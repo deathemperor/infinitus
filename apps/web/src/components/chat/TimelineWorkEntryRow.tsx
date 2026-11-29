@@ -21,10 +21,7 @@ import {
   workEntryViewedImagePath,
 } from "@infinitus/client-runtime/work-log/presentation";
 import { t3ToolResultIndicatesFailure } from "@infinitus/client-runtime/t3ToolSummary";
-import {
-  turnItemHasDetail,
-  turnItemNeedsDetailFetch,
-} from "@infinitus/client-runtime/work-log/item-detail";
+import { turnItemNeedsDetailFetch } from "@infinitus/client-runtime/work-log/item-detail";
 import { claudeSkillInvocation } from "@infinitus/shared/toolActivity";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { memo, use, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
@@ -82,6 +79,7 @@ import {
   sliceThoughtPreviewSource,
   thoughtPreviewMarkdown,
 } from "./TimelineWorkEntryRow.logic";
+import { inspectorHasDetail } from "./V2ItemInspector.logic";
 
 export function useThreadReadTarget(entry: TimelineWorkEntry, environmentId: EnvironmentId) {
   const rawThreadId = threadReadTargetId(entry);
@@ -527,7 +525,7 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
           : Boolean(
               viewedImage ||
               workEntry.questionAnswer ||
-              turnItemHasDetail(workEntry.projectedItem.item),
+              inspectorHasDetail(workEntry.projectedItem.item),
             ));
   const iconWrapperClass = cn(
     "flex size-4 items-center justify-center",

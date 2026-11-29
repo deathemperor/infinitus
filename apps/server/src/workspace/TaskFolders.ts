@@ -421,14 +421,16 @@ const make = Effect.gen(function* () {
         return refuse(
           `and ${managedPolicyDeniedMessage(layoutCommandsOffBy, "project worktree layout commands")}`,
         );
-      const approved = yield* approvals
-        .isApproved({ projectId: project.projectId, kind, command: text })
-        // An approval that cannot be read is not one.
-        .pipe(
-          Effect.catch((cause) =>
-            Effect.logWarning(cause.detail, { cause }).pipe(Effect.as(false)),
-          ),
-        );
+      const approved = yield* (
+        approvals
+          .isApproved({ projectId: project.projectId, kind, command: text })
+          // An approval that cannot be read is not one.
+          .pipe(
+            Effect.catch((cause) =>
+              Effect.logWarning(cause.detail, { cause }).pipe(Effect.as(false)),
+            ),
+          )
+      );
       if (!approved)
         return refuse(
           "which nobody has approved as it is written now. Review and approve it in the web or desktop app, under Worktree layout in the project's settings or when starting a worktree thread there.",
@@ -505,8 +507,11 @@ const make = Effect.gen(function* () {
     const pointer = yield* fileSystem
       .readFileString(path.join(folder, ".git"))
       .pipe(Effect.orElseSucceed(() => ""));
-    const gitDir = /^gitdir:\s*(.+?)\s*$/m.exec(pointer)?.[1];
-    return gitDir === undefined ? null : path.resolve(folder, gitDir);
+    const prefix = "gitdir: ";
+    const gitDir = pointer.startsWith(prefix)
+      ? pointer.slice(prefix.length).replace(/[\r\n]+$/u, "")
+      : "";
+    return gitDir === "" ? null : path.resolve(folder, gitDir);
   });
   // A repository that is itself a linked worktree registers worktrees under the Git dir it shares.
   const commonGitDir = Effect.fnUntraced(function* (repositoryPath: string) {
@@ -547,12 +552,11 @@ const make = Effect.gen(function* () {
     const resolved = yield* linkedGitDir(checkout);
     if (resolved === null)
       return `${checkout.worktreePath} is not a Git worktree of ${checkout.repositoryPath}`;
-    const head = (yield* fileSystem
-      .readFileString(path.join(resolved, "HEAD"))
-      .pipe(Effect.orElseSucceed(() => ""))).trim();
-    return head === `ref: refs/heads/${branch}`
-      ? null
-      : `${checkout.worktreePath} is not on the branch ${branch}`;
+    // Asked of Git: a reftable repository's HEAD file names no branch.
+    const head = yield* git
+      .currentBranch(checkout.worktreePath)
+      .pipe(Effect.orElseSucceed(() => null));
+    return head === branch ? null : `${checkout.worktreePath} is not on the branch ${branch}`;
   });
 
   const mapped = (taskFolder: Pick<TaskFolder, "root" | "anchor">, source: string) =>
@@ -730,14 +734,13 @@ const make = Effect.gen(function* () {
     source: string,
     target: string,
     trackedRepositories: ReadonlyArray<string>,
-    skip?: string,
   ) => Effect.Effect<void, PlatformError.PlatformError> = Effect.fnUntraced(
-    function* (source, target, trackedRepositories, skip) {
+    function* (source, target, trackedRepositories) {
       yield* fileSystem.makeDirectory(target, { recursive: true });
       for (const name of yield* fileSystem.readDirectory(source)) {
         const entry = path.join(source, name);
         const link = path.join(target, name);
-        if (name === ".git" || name === skip || trackedRepositories.includes(entry)) continue;
+        if (name === ".git" || trackedRepositories.includes(entry)) continue;
         if (yield* exists(link)) continue;
         if (trackedRepositories.some((repository) => isWithinRoot(path, repository, entry))) {
           yield* linkFolder(entry, link, trackedRepositories);
@@ -757,6 +760,7 @@ const make = Effect.gen(function* () {
     target: string,
     relative: string,
   ) {
+    const destination = path.join(source, relative);
     const segments = relative.split(path.sep);
     for (const [index, segment] of segments.entries()) {
       source = path.join(source, segment);
@@ -766,7 +770,7 @@ const make = Effect.gen(function* () {
       if (Option.isSome(link)) {
         if (path.resolve(path.dirname(target), link.value) !== source) return false;
         yield* fileSystem.remove(target);
-        if (!last) yield* linkFolder(source, target, [], segments[index + 1]);
+        if (!last) yield* linkFolder(source, target, [destination]);
       } else if (!last) {
         yield* fileSystem.makeDirectory(target, { recursive: true });
       }
@@ -1450,9 +1454,14 @@ const make = Effect.gen(function* () {
           !taskFolder.projectIsWorktree &&
           isWithinRoot(path, repositoryPath, taskFolder.projectRoot) &&
           repositoryPath !== taskFolder.projectRoot;
+        // The link can be the path itself or a folder above it.
+        const linkedTo = insideLinkedProject
+          ? yield* fileSystem.realPath(worktreePath).pipe(Effect.orElseSucceed(() => null))
+          : null;
         const wasLinked =
-          insideLinkedProject &&
-          Option.isSome(yield* fileSystem.readLink(worktreePath).pipe(Effect.option));
+          linkedTo !== null &&
+          linkedTo ===
+            (yield* fileSystem.realPath(repositoryPath).pipe(Effect.orElseSucceed(() => null)));
         const opened = insideLinkedProject
           ? yield* openLinkedPath(
               taskFolder.projectRoot,
@@ -1496,7 +1505,22 @@ const make = Effect.gen(function* () {
             });
           }
         }).pipe(
-          Effect.onError(() => relink),
+          // Git keeps a worktree whose post-checkout hook failed; nothing records it, so it goes.
+          Effect.onError(() =>
+            occupied(worktreePath).pipe(
+              Effect.flatMap((left) =>
+                left
+                  ? removeCheckout(
+                      { repositoryPath, worktreePath },
+                      true,
+                      existing ? undefined : branch,
+                    )
+                  : Effect.void,
+              ),
+              Effect.ignoreCause({ log: true }),
+              Effect.andThen(relink),
+            ),
+          ),
           Effect.mapError(fail("add-repository", `Could not create the ${folder.name} worktree`)),
         );
         const updated: TaskFolder = {
