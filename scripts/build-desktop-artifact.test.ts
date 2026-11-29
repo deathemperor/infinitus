@@ -711,6 +711,7 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
     ),
   );
 
+<<<<<<< HEAD
   it.effect("nests the native helper as a login item that keeps its own signature (#777)", () =>
     Effect.gen(function* () {
       const nested = yield* createBuildConfig(
@@ -751,6 +752,37 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
       assert.notProperty(plain.mac as object, "signIgnore");
       assert.notInclude(plain.files as string[], `!${NATIVE_HELPER_STAGE_ROOT}`);
     }).pipe(Effect.provide(ConfigProvider.layer(ConfigProvider.fromEnv({ env: {} })))),
+=======
+  it.effect("unpacks web fonts and device models for macOS differential updates", () =>
+    Effect.gen(function* () {
+      for (const [platform, target] of [
+        ["mac", "zip"],
+        ["linux", "AppImage"],
+        ["win", "nsis"],
+      ] as const) {
+        const config = yield* createBuildConfig(
+          platform,
+          target,
+          "1.2.3",
+          false,
+          false,
+          undefined,
+          undefined,
+        );
+        const unpacked = (file: string) =>
+          (config.asarUnpack as string[]).some((glob) => NodePath.matchesGlob(file, glob));
+        for (const ext of ["otf", "ttf", "woff", "woff2", "glb"]) {
+          assert.equal(
+            unpacked(`apps/server/dist/client/assets/example.${ext}`),
+            platform === "mac",
+          );
+        }
+        assert.isFalse(unpacked("apps/server/dist/client/assets/parser.wasm"));
+        assert.isFalse(unpacked("apps/server/dist/client/assets/main.js"));
+        assert.isFalse(unpacked("node_modules/example/font.ttf"));
+      }
+    }),
+>>>>>>> upstream-sync-7a00a2bc73-upstream-renamed
   );
 
   it.effect("names the Electron window class in the Linux desktop entry", () =>
