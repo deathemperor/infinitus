@@ -1,16 +1,24 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
 import * as HostProcess from "@infinitus/shared/HostProcess";
+import * as Console from "effect/Console";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as TestClock from "effect/testing/TestClock";
+import { Command } from "effect/cli";
 
 import packageJson from "../../package.json" with { type: "json" };
 import { posixLauncherScript } from "../cloud/pinnedRuntime.ts";
-import { installCli, isForegroundProcStat, isForegroundPs, offerCliInstall } from "./install.ts";
+import {
+  installCli,
+  installCommand,
+  isForegroundProcStat,
+  isForegroundPs,
+  offerCliInstall,
+} from "./install.ts";
 
 const VERSION = packageJson.version;
 
@@ -196,6 +204,7 @@ it.layer(NodeServices.layer)("infinitus install", (it) => {
     }),
   );
 
+<<<<<<< HEAD
   it.effect(
     "asks npx users without a infinitus command once per minor release and installs on yes",
     () =>
@@ -300,6 +309,59 @@ it.layer(NodeServices.layer)("infinitus install", (it) => {
         assert.equal(
           (yield* fs.readFileString(declined)).trim(),
           VERSION.split(".").slice(0, 2).join("."),
+=======
+  it.effect("prints a shell-ready launcher command when another t3 runs first", () =>
+    Effect.gen(function* () {
+      const fs = yield* FileSystem.FileSystem;
+      const path = yield* Path.Path;
+      const { root, provide } = yield* setup;
+      const otherBin = path.join(root, "other-bin");
+      const newBin = path.join(root, "new bin");
+      yield* fs.makeDirectory(otherBin);
+      yield* fs.writeFileString(path.join(otherBin, "t3"), "", { mode: 0o755 });
+      const output: Array<string> = [];
+      yield* provide(Command.runWith(installCommand, { version: VERSION })([]), {
+        PATH: `${otherBin}:${newBin}`,
+        T3CODE_INSTALL_BIN_DIR: newBin,
+      }).pipe(
+        Effect.provideService(Console.Console, {
+          ...globalThis.console,
+          log: (...args: ReadonlyArray<unknown>) => {
+            output.push(args.join(" "));
+          },
+        }),
+      );
+      assert.include(output.join("\n"), `so run '${path.join(newBin, "t3")}' to use this one.`);
+    }),
+  );
+
+  it.effect("asks npx users without a t3 command once per minor release and installs on yes", () =>
+    Effect.gen(function* () {
+      const fs = yield* FileSystem.FileSystem;
+      const path = yield* Path.Path;
+      const { root, npmPackage, runtimeDir, executable, link, provide } = yield* setup;
+      let asked = 0;
+      const offer = (
+        answer: boolean | undefined | Effect.Effect<boolean>,
+        options: {
+          readonly args?: ReadonlyArray<string>;
+          readonly env?: NodeJS.ProcessEnv;
+          readonly interactive?: boolean;
+          readonly foreground?: boolean;
+        } = {},
+      ) =>
+        provide(
+          offerCliInstall({
+            args: options.args ?? ["connect"],
+            interactive: options.interactive ?? true,
+            foreground: Effect.succeed(options.foreground ?? true),
+            confirm: Effect.andThen(
+              Effect.sync(() => (asked += 1)),
+              Effect.isEffect(answer) ? answer : Effect.succeed(answer),
+            ),
+          }),
+          options.env,
+>>>>>>> upstream-sync-b7d20ab548-upstream-renamed
         );
         yield* offer(true);
         assert.equal(asked, 1);
