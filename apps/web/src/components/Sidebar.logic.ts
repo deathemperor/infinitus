@@ -1,7 +1,11 @@
 import type { EnvironmentServerConfig } from "@infinitus/client-runtime/connection";
 import { scopeThreadRef, scopedThreadKey } from "@infinitus/client-runtime/environment";
-import { resolveThreadWorkingStartedAt } from "@infinitus/client-runtime/state/models";
-import { isShownUnderParent } from "@infinitus/client-runtime/state/threads";
+import { threadKey as threadEntityKey } from "@infinitus/client-runtime/state/entities";
+import {
+  resolveThreadConnectionStatus,
+  resolveThreadWorkingStartedAt,
+} from "@infinitus/client-runtime/state/models";
+import { isShownUnderParent, movedThreadCopyKeys } from "@infinitus/client-runtime/state/threads";
 import { backgroundWorkHoldsCompletion } from "@infinitus/shared/orchestrationV2PendingBackgroundWork";
 import { threadPullRequestSearchTerms } from "@infinitus/shared/threadPullRequests";
 import * as React from "react";
@@ -604,13 +608,14 @@ export async function deleteSelectedThreadEntries<
 export function filterSidebarV2VisibleThreads<
   T extends Pick<SidebarThreadSummary, "archivedAt" | "environmentId" | "id" | "lineage"> & {
     projectId: string;
+    handoff?: SidebarThreadSummary["handoff"];
   },
 >(
   threads: readonly T[],
   scopedProjectKeys: ReadonlySet<string> | null,
   delegatedUnderParent: ReadonlySet<string>,
 ): T[] {
-  return threads.filter(
+  const listed = threads.filter(
     (thread) =>
       thread.archivedAt === null &&
       !isShownUnderParent(
@@ -620,6 +625,14 @@ export function filterSidebarV2VisibleThreads<
       ) &&
       (scopedProjectKeys === null ||
         scopedProjectKeys.has(`${thread.environmentId}:${thread.projectId}`)),
+  );
+  // Only a continuation the sidebar lists hides its source; otherwise both would vanish.
+  const movedCopies = movedThreadCopyKeys(listed);
+  return listed.filter(
+    (thread) =>
+      !movedCopies.has(
+        threadEntityKey({ environmentId: thread.environmentId, threadId: thread.id }),
+      ),
   );
 }
 
@@ -666,6 +679,7 @@ type ThreadStatusInput = Pick<
   | "interactionMode"
   | "latestRun"
   | "runtime"
+  | "connectionPhase"
 > & {
   lastVisitedAt?: string | null | undefined;
   pendingBackgroundTasks?: SidebarThreadSummary["pendingBackgroundTasks"] | undefined;
@@ -924,6 +938,9 @@ export function resolveAdjacentThreadId<T>(input: {
 }
 
 export type SidebarThreadStatus =
+  | "connecting"
+  | "reconnecting"
+  | "offline"
   | "approval"
   | "input"
   | "request"
@@ -966,7 +983,10 @@ type SidebarThreadStatusInput = Pick<
   | "pendingGuestMessageCount"
   | "runtime"
   | "blockedOnThreadWait"
->;
+  | "connectionPhase"
+> & {
+  readonly pendingBackgroundTasks?: SidebarThreadSummary["pendingBackgroundTasks"];
+};
 
 export function resolveSidebarThreadStatus(thread: SidebarThreadStatusInput): SidebarThreadStatus {
   if (thread.hasPendingApprovals || thread.pendingSubagentRequest === "approval") {
@@ -979,6 +999,8 @@ export function resolveSidebarThreadStatus(thread: SidebarThreadStatusInput): Si
   if ((thread.pendingGuestMessageCount ?? 0) > 0) {
     return "request";
   }
+  const connectionStatus = resolveThreadConnectionStatus(thread);
+  if (connectionStatus !== null) return connectionStatus;
   if (thread.runtime?.status === "running" && thread.blockedOnThreadWait === true) {
     return "waiting";
   }
@@ -1265,6 +1287,21 @@ export function resolveThreadStatusPill(input: {
       label: msg("Guest Request"),
       colorClass: "text-guest-foreground",
       dotClass: "bg-guest",
+      pulse: false,
+    };
+  }
+
+  const connectionStatus = resolveThreadConnectionStatus(thread);
+  if (connectionStatus !== null) {
+    return {
+      label:
+        connectionStatus === "connecting"
+          ? msg("Connecting")
+          : connectionStatus === "reconnecting"
+            ? msg("Reconnecting")
+            : msg("Offline"),
+      colorClass: "text-sidebar-muted-foreground",
+      dotClass: "bg-sidebar-muted-foreground",
       pulse: false,
     };
   }
