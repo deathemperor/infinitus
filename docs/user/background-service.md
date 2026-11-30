@@ -143,6 +143,24 @@ protection takes effect at once. The server's protection from the kernel's
 out-of-memory killer takes effect after `t3 service restart`. `t3 service status` reports whether
 the protection is in place, and `t3 service protect --undo` removes it.
 
+When the host is in trouble, the sidebar (or a pill at the bottom of the thread
+list on mobile) says so: **Memory is slowing agents down** (this can happen before
+memory runs out), **Almost out of disk space** (where Infinitus keeps its data and
+worktrees), or **Machine overloaded** (work waiting for a CPU or for the disk).
+A machine that is merely busy shows nothing. With several machines in trouble,
+one notice covers them all. On Linux the warning names the agents using the most
+memory or CPU, and you can force stop one there to free the machine for the
+rest. Their threads also show a warning icon in the thread list.
+
+You can hide the notice until the problem clears, for an hour, or until tomorrow
+(on mobile, swipe the pill away to hide it until the problem clears). Hiding
+lasts only on that device, and a different problem always shows. A notice hidden
+until the problem clears also shows again if the problem comes back later, or if
+no device was connected to that machine for a while. The thread warning icons
+stay. A machine running an older Infinitus
+can't tell when a problem clears, so there only the timed choices are
+offered and a swipe hides the pill for an hour.
+
 ## Troubleshooting
 
 Start with `infinitus service status` on the host. It prints the log path and checks

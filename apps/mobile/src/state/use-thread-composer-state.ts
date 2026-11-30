@@ -48,7 +48,7 @@ import {
 } from "@infinitus/client-runtime/state/threads";
 import { resolveThreadWorkingStartedAt } from "@infinitus/client-runtime/state/models";
 import { deriveThreadTitleSeed } from "@infinitus/client-runtime/operations";
-import { upgradeLegacyContextMessage } from "@infinitus/shared/composerContextLegacy";
+import type { UpgradedLegacyContext } from "@infinitus/shared/composerContextLegacy";
 import { restoreAttachmentOnlyBootstrapPrompt } from "@infinitus/shared/composerContextReferences";
 import {
   composerContextSendBlockReason,
@@ -163,15 +163,14 @@ const EMPTY_THREAD_SEQUENCE_ATOM = Atom.make(0);
 export function appendReviewCommentToDraft(input: {
   readonly environmentId: EnvironmentId;
   readonly threadId: ThreadId;
-  readonly text: string;
+  readonly draft: UpgradedLegacyContext;
   readonly attachments?: ReadonlyArray<DraftComposerImageAttachment>;
 }): void {
   const threadKey = scopedThreadKey(input.environmentId, input.threadId);
-  const upgraded = upgradeLegacyContextMessage(input.text);
   if (
     !insertComposerDraftContext(
       threadKey,
-      reidentifyComposerContext(upgraded.text, upgraded.records, uuidv4),
+      reidentifyComposerContext(input.draft.text, input.draft.records, uuidv4),
     )
   ) {
     Dialog.alert(
