@@ -1,7 +1,7 @@
 import type { UsageProviderKind } from "@infinitus/contracts";
 import type { TranscriptUsageFormat } from "@infinitus/provider-core/server/usage";
 import { piUsageFormat } from "@infinitus/provider-pi/server/usage";
-import { grokUsageFormat } from "@infinitus/provider-grok/server/usage";
+import { grokUsageFormat } from "./grokTranscriptUsage.ts";
 import { museUsageFormat } from "@infinitus/provider-muse/server/usage";
 
 import { claudeUsageFormat } from "../provider/Drivers/claudeUsage.ts";

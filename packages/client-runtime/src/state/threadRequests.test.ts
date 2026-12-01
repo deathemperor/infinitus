@@ -922,9 +922,15 @@ it("bounds the parts of a megabyte of approval text and still shows what it ends
   }
 });
 
+<<<<<<< HEAD
 it("splits a quarter megabyte of approval text the same way as a short one", () => {
   // A megabyte outran the 5 s ceiling on the fork's GitHub-hosted runners; a quadratic split still would.
   const size = 1 << 18;
+=======
+it("splits long approval text the same way as a short one", () => {
+  // Long enough that work growing faster than the text times out; a megabyte took a second.
+  const size = 1 << 16;
+>>>>>>> upstream-sync-f09ee99ad8-upstream-renamed
   const fill = (unit: string) => unit.repeat(size / unit.length);
   const count = (text: string) => {
     const { parts } = approvalTextParts(text, {
