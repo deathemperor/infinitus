@@ -79,6 +79,8 @@ export async function importComposerContextClipboard(
   destinationEnvironmentId?: EnvironmentId,
   /** The machines the destination links to, whose threads its agent can read too. */
   linkedEnvironments: ReadonlyMap<EnvironmentId, string> = new Map(),
+  /** Server attachments the destination already sends, such as a queued edit's own files. */
+  sentAttachmentIds: ReadonlySet<string> = new Set(),
 ) {
   const copied =
     decodeComposerContextFragment(input.fragment) ?? decodeComposerContextClipboardHtml(input.html);
@@ -131,7 +133,11 @@ export async function importComposerContextClipboard(
   try {
     for (const record of retained) {
       checkAborted(signal);
-      if (!("attachmentId" in record)) {
+      if (
+        !("attachmentId" in record) ||
+        (fragment.source.environmentId === destinationEnvironmentId &&
+          sentAttachmentIds.has(record.attachmentId))
+      ) {
         records.push(record);
         continue;
       }
