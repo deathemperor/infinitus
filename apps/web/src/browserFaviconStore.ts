@@ -27,6 +27,7 @@ import {
   isStorableFaviconDataUrl,
   isValidFaviconCapturedAt,
   migratePersistedBrowserFaviconState,
+  readPersistedBrowserFaviconState,
 } from "./browserFaviconLogic";
 import { useComposerDraftStore } from "./composerDraftStore";
 import { createMemoryStorage, type StateStorage } from "./lib/storage";
@@ -171,7 +172,7 @@ function mergeBrowserFaviconState(
 ): BrowserFaviconStoreState {
   return {
     ...currentState,
-    ...migratePersistedBrowserFaviconState(persistedState),
+    ...readPersistedBrowserFaviconState(persistedState),
   };
 }
 
