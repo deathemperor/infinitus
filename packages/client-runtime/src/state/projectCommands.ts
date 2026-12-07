@@ -117,12 +117,10 @@ export function createProjectEnvironmentAtoms<R, E>(
           registry.set(atom, null);
       }),
     execute: (input) =>
-      fileMetadata.seedAfterRead(
-        request(WS_METHODS.projectsReadFile, input),
-        (result, isCurrent) =>
-          result.exists === false
-            ? Effect.void
-            : fileMetadata.rememberFile(input.cwd, result, isCurrent),
+      fileMetadata.seedAfterRead(request(WS_METHODS.projectsReadFile, input), (result, isCurrent) =>
+        result.exists === false
+          ? Effect.void
+          : fileMetadata.rememberFile(input.cwd, result, isCurrent),
       ),
   });
   const projectConcurrency = {
@@ -226,6 +224,15 @@ export function createProjectEnvironmentAtoms<R, E>(
       tag: WS_METHODS.projectsCreateNew,
       scheduler: projectScheduler,
       concurrency: { mode: "serial", key: ({ environmentId }) => environmentId },
+    }),
+    moveThreadWorkspace: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:threads:move-workspace",
+      tag: WS_METHODS.threadsMoveWorkspace,
+      scheduler: projectScheduler,
+      concurrency: {
+        mode: "serial",
+        key: ({ environmentId, input }) => `${environmentId}:${input.threadId}`,
+      },
     }),
     createFromThread: createEnvironmentRpcCommand(runtime, {
       label: "environment-data:projects:create-from-thread",

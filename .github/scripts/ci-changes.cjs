@@ -26,9 +26,22 @@ const EXTRA_OWNERS = [
   [/^apps\/desktop\/gnome-extension\//, ["@infinitus/scripts"]],
   [/^native\/browser-secret\//, ["@infinitus/desktop"]],
   [/^native\/kde-snap-shot\//, ["@infinitus/desktop"]],
-  [/^native\/libghostty-vt\//, ["@infinitus/web"]],
+  [/^native\/libghostty-vt\//, ["@infinitus/web", "@infinitus/mobile-nitro"]],
   // apps/server/src/cloud/ConnectReachability.test.ts checks the guide's headings.
   [/^docs\/user\/t3-connect-troubleshooting\.md$/, ["t3"]],
+  // apps/mobile-nitro imports/bundles/symlinks shared catalogs, assets, browser streams, and native sources from apps/mobile.
+  [/^apps\/mobile\/gt\.config\.json$/, ["@infinitus/mobile-nitro"]],
+  [/^apps\/mobile\/src\/i18n\/translations\//, ["@infinitus/mobile-nitro"]],
+  [/^apps\/mobile\/assets\//, ["@infinitus/mobile-nitro"]],
+  [
+    /^apps\/mobile\/src\/features\/(browser\/preview-stream|devices\/device-stream)\.browser\.ts$/,
+    ["@infinitus/mobile-nitro"],
+  ],
+  [/^apps\/mobile\/modules\/(t3-highlights|t3-terminal)\//, ["@infinitus/mobile-nitro"]],
+  [
+    /^apps\/mobile\/modules\/t3-preview-tunnel\/ios\/T3SocksListener\.swift$/,
+    ["@infinitus/mobile-nitro"],
+  ],
 ];
 const RUST = /^native\/(resource-monitor|kde-snap-shot|hyprland-snap-shot)\//;
 
