@@ -16,7 +16,8 @@ set -eu
 # + #65: `list` splits banked resets by kind (`resets.kinds`: Claude's Fable and weekly resets), and `reset <slot> --kind <kind>` spends that kind.
 # + #67, #69: a banked reset spent early (claude.ai, the CLI's /reset, `swapd reset`) lifts a dated limit-hit report and the no-return bar; both had held the account spent until the old reset.
 # 0.3.4: #63, #65, #67, #69 released.
+# + #71 (0.3.5): an account whose subscription lapsed reads `no-subscription` instead of an endless 403/429 backoff that looked throttled.
 cargo install --locked --git https://github.com/deathemperor/swapd \
-    --rev 608f4e04401e28c7947f0dae75e731b9e364b1c4 \
+    --rev 55460254e9cec39d2af449ac303caeea65d4fbc9 \
     --root "$INFINITUS_ENGINE_BUILD_ROOT" swapd
 "$INFINITUS_ENGINE_BUILD_ROOT/bin/swapd" --version

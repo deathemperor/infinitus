@@ -93,7 +93,10 @@ final class ProxyUsageLedgerTests: XCTestCase {
         let old = ProxyUsageRecord(timestamp: "2020-01-01T00:00:00Z", authIndex: "a1",
                                     provider: "claude", model: "claude-sonnet-4-5",
                                     tokenBreakdown: .init())
-        let recent = ProxyUsageRecord(timestamp: "2026-09-01T00:00:00Z", authIndex: "a1",
+        // Relative to now: the prune keeps 90 days back from the clock, so a fixed date
+        // inside the window today falls out of it later (this one did on 2026-11-30).
+        let recentStamp = ISO8601DateFormatter().string(from: Date().addingTimeInterval(-86_400))
+        let recent = ProxyUsageRecord(timestamp: recentStamp, authIndex: "a1",
                                        provider: "claude", model: "claude-sonnet-4-5",
                                        tokenBreakdown: .init())
         try await ledger.append([old])
@@ -101,7 +104,7 @@ final class ProxyUsageLedgerTests: XCTestCase {
 
         let all = try await ledger.records(since: .distantPast)
         XCTAssertEqual(all.count, 1)
-        XCTAssertEqual(all[0].timestamp, "2026-09-01T00:00:00Z")
+        XCTAssertEqual(all.first?.timestamp, recentStamp)
     }
 
     // MARK: price table
