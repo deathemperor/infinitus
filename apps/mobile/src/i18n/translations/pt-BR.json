@@ -266,10 +266,10 @@
   "82bcca755b3375da": "O túnel de pré-visualização está desativado lá, então seus servidores locais só abrem no navegador transmitido.",
   "02149a5e94cf92b9": "Este dispositivo não consegue abrir páginas de localhost",
   "01e9eeba94f16e47": [["reason"], " Você ainda pode usar o navegador transmitido para esta aba."],
-  "dfeb121b3d5b58c6": ["Atualize o Infinitus em ", ["environment"]],
+  "c364d535f8116cf0": ["Atualize o Infinitus em ", ["environment"]],
   "75468727bc97f171": ["Sem conexão com ", ["environment"]],
   "ef0966762e0bc8a2": ["Não é possível acessar ", ["host"]],
-  "af5b12bdf2165f3d": [
+  "32818a21328e18e1": [
     ["environment"],
     " executa uma versão do Infinitus que não consegue abrir as páginas de localhost dele neste dispositivo. Atualize-o lá e tente novamente."
   ],
@@ -317,13 +317,13 @@
   "79be67c8885af022": "Reconectar",
   "d3525873a1d4f72a": "Nova aba",
   "25ac3bfd75b701a9": ["Novo dispositivo conectado a ", ["environment"]],
-  "dc169b011b0738a6": [
+  "67318358a13ef142": [
     ["device"],
     " se conectou pelo ",
     ["product"],
     ". Se não foi você, remova-o em Configurações → Acesso no Infinitus desse computador."
   ],
-  "c8b9648b261cadc6": [
+  "b92701905e42a9f9": [
     [
       "count",
       "plural",
@@ -581,7 +581,7 @@
   "20de429f218cecde": [["name"], " está sobrecarregado"],
   "cc68f10e6c5a1150": "Os agentes ficam esperando enquanto o sistema libera memória, então podem parar de responder. Parar o maior agente ajuda os demais.",
   "86bfd4007360f1b2": "Os agentes falham quando o disco enche. Remova os worktrees de que você não precisa mais.",
-  "54088d2b7b56b87b": [
+  "003ec3f658c63c87": [
     "Restam ",
     ["free"],
     " onde o Infinitus guarda seus dados e worktrees. Os agentes falham quando ele enche. Remova os worktrees de que você não precisa mais."
@@ -827,7 +827,7 @@
   "06f372b474ad4cc7": "Ambiente offline",
   "d499607681259951": "Reconecte para carregar as issues.",
   "9d4dd7d1d3c2c1bf": "Issues indisponíveis",
-  "129754340233135d": "Atualize o servidor do Infinitus do ambiente para navegar pelas issues.",
+  "a02fea087b7787f3": "Atualize o servidor do Infinitus do ambiente para navegar pelas issues.",
   "a20baba0c6f9c47f": "Conectar um ambiente",
   "6302509a41c43566": "Adicione um ambiente em Configurações para navegar pelas issues dele.",
   "ee07a37a7d4fa36f": "Falha ao carregar a próxima página.",
@@ -2264,7 +2264,7 @@
   "4453bd64f3953ed4": ["Pasta de configuração, ex.: ", ["path"]],
   "200b118f02777c45": "Adicionar",
   "a7ddc2e3231f2462": "Atualizar ambientes",
-  "b7a9f45c51f95881": ["Entre na sua conta Infinitus para configurar o ", ["product"], "."],
+  "d829b402eade78f7": ["Entre na sua conta Infinitus para configurar o ", ["product"], "."],
   "ec88a8212d95fe67": "Não mostrar novamente",
   "f340e3b7ed882d90": [
     "Ele continua na sua conta ",
@@ -2363,18 +2363,44 @@
   "8a8ff278f0e01f14": "Atualizar ambientes na nuvem",
   "27c4ea0622dd8d08": "Nenhum ambiente conectado ainda.",
   "20fb17df3ae85930": "Toque em + para adicionar um.",
+  "e6c774f715d65012": "Data do vínculo indisponível",
+  "94faa9bf76c95da8": ["Vinculado em ", ["date"]],
+  "d72c13c30407b66f": "Túnel gerenciado",
+  "e05efae41456075d": "Só publicação de atividade",
+  "899d14ca4313cbfc": "Não foi possível cancelar o registro do servidor.",
+  "c99e8d1021a90ea8": "Não foi possível cancelar o registro do servidor",
+  "6f56ff5d7cff7b06": [["message"], "\n\nID do trace: ", ["traceId"]],
+  "69ab232e17f6e4b2": "Cancelar registro",
+  "9c8411f7f834de25": "Cancelar o registro do servidor?",
+  "b6156f7ff674672f": [
+    "“",
+    ["environment"],
+    "” será removido desta conta. O acesso ao ",
+    ["product"],
+    " será revogado, qualquer túnel gerenciado será removido e um espaço de host ficará disponível. As conexões locais nos seus dispositivos não são alteradas."
+  ],
+  "5bd53cc3c8ecec50": "Carregando ambientes",
+  "4c233923f48b1abf": "Nenhum servidor registrado",
+  "a82f6e5f21e1a8d8": [
+    "Vincule um servidor pelas Configurações locais dele para acessá-lo pelo ",
+    ["product"],
+    "."
+  ],
+  "531e92cd18322177": "Cancelando o registro…",
+  "ccea560ea29dcb76": "Servidores registrados",
+  "42ab8bd084473b95": "As conexões deste dispositivo são gerenciadas em Configurações.",
   "30744965b7824336": "Desativado",
-  "a0027242afc82925": "Os agentes não enviam feedback para a equipe do Infinitus.",
+  "1888884a3adf70a0": "Os agentes não enviam feedback para a equipe do Infinitus.",
   "67b629d0f2dcabdb": "Quando eu pedir",
   "0c642bfe7530bfda": "Quando você pede, vê um breve relatório e o envia se aprovar.",
   "7649181bd2173f19": "Automático",
-  "1c3550ca6f3e631a": "Os agentes também relatam por conta própria os problemas que encontram no Infinitus.",
+  "7c0eba1a2b9b94ce": "Os agentes também relatam por conta própria os problemas que encontram no Infinitus.",
   "7f4410b72f4ab572": ["Beta: ", ["feature"]],
   "1c1929d5704758d3": "Ambientes vinculados",
   "c7bf5f50c9f01bd4": "Permite que os agentes de uma máquina trabalhem nas suas outras máquinas, e os delas nela. Ative em cada máquina. Enquanto desativado, nada novo começa por um vínculo; as tarefas em execução terminam.",
   "eaa192350a5a77de": "Checkout rápido de worktree",
-  "852caba091be79ab": "No Mac, clona novos worktrees a partir de um checkout em cache na pasta Infinitus home em vez de gravar cada arquivo. Usa o checkout normal do Git quando não consegue. Desativar exclui o cache.",
-  "6bcab932555ed08c": "Os relatórios vão para a equipe do Infinitus. Um relatório que você pede é mostrado primeiro para você em um cartão, com um resumo dos turnos recentes. Ative \"Incluir a conversa\" nele para adicionar as mensagens dos turnos de que o relatório trata.",
+  "b7f284188c72c58f": "No Mac, clona novos worktrees a partir de um checkout em cache na pasta Infinitus home em vez de gravar cada arquivo. Usa o checkout normal do Git quando não consegue. Desativar exclui o cache.",
+  "a60e450fd15059f9": "Os relatórios vão para a equipe do Infinitus. Um relatório que você pede é mostrado primeiro para você em um cartão, com um resumo dos turnos recentes. Ative \"Incluir a conversa\" nele para adicionar as mensagens dos turnos de que o relatório trata.",
   "e16a9dad2a2b646f": "Conecte um ambiente para experimentar os betas dele.",
   "115808deb6cce3ae": "Beta: Feedback dos agentes",
   "0679c5c182b11ff5": ["Beta: Feedback dos agentes · ", ["label"]],
@@ -2805,7 +2831,7 @@
   "ed2b58aa84b4ca1c": "Manter ativo enquanto os agentes trabalham",
   "6422aaf10e826a7a": "Impede que o computador entre em repouso enquanto os agentes trabalham. Fechar a tampa do notebook ainda o coloca em repouso.",
   "b35682794f0edef1": "Conexões",
-  "e629567149ce1724": "Conta Infinitus",
+  "20834fea563bd34b": "Conta Infinitus",
   "d29aa6295b2ed960": "entrar",
   "15368ca423bc9cd5": "sair",
   "d84e696bb1658803": "login",
@@ -3008,32 +3034,6 @@
     ["tracker"],
     " para cada projeto. As issues deles aparecem ao lado das do repositório, e os agentes criam novas issues no primeiro, a menos que outro seja pedido."
   ],
-  "e6c774f715d65012": "Data do vínculo indisponível",
-  "94faa9bf76c95da8": ["Vinculado em ", ["date"]],
-  "d72c13c30407b66f": "Túnel gerenciado",
-  "e05efae41456075d": "Só publicação de atividade",
-  "899d14ca4313cbfc": "Não foi possível cancelar o registro do servidor.",
-  "c99e8d1021a90ea8": "Não foi possível cancelar o registro do servidor",
-  "6f56ff5d7cff7b06": [["message"], "\n\nID do trace: ", ["traceId"]],
-  "69ab232e17f6e4b2": "Cancelar registro",
-  "9c8411f7f834de25": "Cancelar o registro do servidor?",
-  "b6156f7ff674672f": [
-    "“",
-    ["environment"],
-    "” será removido desta conta. O acesso ao ",
-    ["product"],
-    " será revogado, qualquer túnel gerenciado será removido e um espaço de host ficará disponível. As conexões locais nos seus dispositivos não são alteradas."
-  ],
-  "5bd53cc3c8ecec50": "Carregando ambientes",
-  "4c233923f48b1abf": "Nenhum servidor registrado",
-  "a82f6e5f21e1a8d8": [
-    "Vincule um servidor pelas Configurações locais dele para acessá-lo pelo ",
-    ["product"],
-    "."
-  ],
-  "531e92cd18322177": "Cancelando o registro…",
-  "ccea560ea29dcb76": "Servidores registrados",
-  "42ab8bd084473b95": "As conexões deste dispositivo são gerenciadas em Configurações.",
   "a7a73f7a39f6790a": "Uma linha",
   "68a4c492229c25be": "Quebrar em duas linhas",
   "410063bc7b926619": "Ícone e nome",
@@ -3376,8 +3376,8 @@
   "334d39ccc4da3883": "Inserir valores com segurança",
   "60bdf5a1798475b3": "Inserir com segurança",
   "11635de46626cc0f": "Recusar",
-  "40a7e6fe2f6fce24": "Feedback para a equipe do Infinitus",
-  "04c01f2b2fd9f85e": "Enviar este relatório para a equipe do Infinitus?",
+  "e499e650f399aa2e": "Feedback para a equipe do Infinitus",
+  "d6f5f2c58d7e4d67": "Enviar este relatório para a equipe do Infinitus?",
   "b8cf226928423636": "Isto é tudo o que sai da sua máquina. Nada é enviado até você tocar em Enviar.",
   "840a2c62208b6191": "Incluir a conversa",
   "3edaf4f782a485b3": "Somente quem pode executar agentes nesta máquina pode enviar ou recusar o relatório.",
@@ -3555,7 +3555,7 @@
   "6d49600afc9dede2": "Nenhuma mensagem aguardando nesta fila.",
   "509a461bc24d0107": "Anexos",
   "7ac271fd763812bc": "Mensagem na fila",
-  "202218c66cf95127": "Enviado pelo Infinitus",
+  "76a7cafbcb3fafe2": "Enviado pelo Infinitus",
   "79dc8f0e03d92a29": "Editando",
   "a4a5a4c55a65e00d": ["Ações da mensagem da fila ", ["number"]],
   "30acc752519ca54c": "Enviar agora",
@@ -9923,7 +9923,6 @@
   "dd4c9171aa1932db": "Contexto transferido",
   "93518930036bf744": "Thread ramificada",
   "680804065f42e3a9": "Thread criada",
-  "e499e650f399aa2e": "Feedback para a equipe do Infinitus",
   "804788512db53b4b": ["Vincular ", ["target"]],
   "3731506899160dae": "Chamada de ferramenta",
   "91fd96002f12aebc": "Plano atualizado",
@@ -10934,11 +10933,6 @@
   "f85063dff043ecce": ["Endereço ", ["url"], ". Mostrar os controles do navegador"],
   "c2e9b932ea44799a": "Sair do picture-in-picture",
   "ae2afe28c1d8d481": "Picture-in-picture",
-  "c364d535f8116cf0": ["Atualize o Infinitus em ", ["environment"]],
-  "32818a21328e18e1": [
-    ["environment"],
-    " executa uma versão do Infinitus que não consegue abrir as páginas de localhost dele neste dispositivo. Atualize-o lá e tente novamente."
-  ],
   "ca6caf15eddf0fb3": "O envio foi recusado.",
   "1e1462aa94650d01": "Não foi possível salvar o download",
   "e0dba26c06830eb7": "Escolher arquivos",
@@ -10967,7 +10961,6 @@
       "t": "s"
     }
   },
-  "d829b402eade78f7": ["Entre na sua conta Infinitus para configurar o ", ["product"], "."],
   "2e796ee1bd9002c7": "Ajuda a equipe do Infinitus a corrigir problemas de conexão. Os traces incluem tempos, tipos de erro, um ID desta sessão do app e a versão do app, nunca suas conversas, prompts ou código. Você pode mudar isso em Configurações > Sobre o Infinitus > Diagnóstico.",
   "303f9e0e53a6ce33": ["Ações de ", ["environment"]],
   "380ac33a4ff9f22e": "Carregando ambientes",
@@ -11019,25 +11012,6 @@
         "other": [["count"], " ambientes"]
       }
     ]
-  ],
-  "67318358a13ef142": [
-    ["device"],
-    " se conectou pelo ",
-    ["product"],
-    ". Se não foi você, remova-o em Configurações → Acesso no Infinitus desse computador."
-  ],
-  "b92701905e42a9f9": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " dispositivo se conectou"],
-        "other": [["count"], " dispositivos se conectaram"]
-      }
-    ],
-    " pelo ",
-    ["product"],
-    ". Se não foi você, remova-os em Configurações → Acesso no Infinitus desse computador."
   ],
   "223b829673626076": [
     ["device"],
@@ -11280,11 +11254,6 @@
     }
   ],
   "da26d922c7e1895b": ["Forçar parada de ", ["name"]],
-  "003ec3f658c63c87": [
-    "Restam ",
-    ["free"],
-    " onde o Infinitus guarda seus dados e worktrees. Os agentes falham quando ele enche. Remova os worktrees de que você não precisa mais."
-  ],
   "c4664e872a13bbbb": "Filtrar threads por ambiente",
   "52df2c66071357de": "Filtrar threads por projeto",
   "e0b74d6b4e32d3af": "Redefinir filtros de threads",
@@ -11344,7 +11313,6 @@
   "6fe4f3dc8564a2e4": "Carregando mais issues",
   "916ef61df1b2381a": "Tentar carregar mais issues novamente",
   "ceb3277ddbff1866": "Carregar mais issues",
-  "a02fea087b7787f3": "Atualize o servidor do Infinitus do ambiente para navegar pelas issues.",
   "c0a2d58ea50122a3": "O rastreador recusou.",
   "f101ed3586e8039c": "Fechar paleta de comandos",
   "fc080539514cc277": "Pesquisar comandos, projetos e threads",
@@ -12037,7 +12005,6 @@
     " na página de login."
   ],
   "b10ae6065e6c2f3f": "Indisponível nesta plataforma",
-  "20834fea563bd34b": "Conta Infinitus",
   "2c4a1f91841daf05": "Uma thread, mesma conversa",
   "f6073c3a3b8a7b7a": "Uma thread, sessão nova",
   "767c5d67fe1a1da5": [["label"], ", ", ["value"]],
@@ -12141,10 +12108,7 @@
   "1c86fec6cd534e04": ["Mover ", ["item"], " para depois"],
   "7a9aecbb0df4bf6b": ["Mover ", ["item"], " para ", ["line"]],
   "2c1b72057929c0eb": ["Remover ", ["item"]],
-  "b7f284188c72c58f": "No Mac, clona novos worktrees a partir de um checkout em cache na pasta Infinitus home em vez de gravar cada arquivo. Usa o checkout normal do Git quando não consegue. Desativar exclui o cache.",
   "7cee3cfe258c7213": "Resume on another account",
-  "1888884a3adf70a0": "Os agentes não enviam feedback para a equipe do Infinitus.",
-  "7c0eba1a2b9b94ce": "Os agentes também relatam por conta própria os problemas que encontram no Infinitus.",
   "c8c52fccfab3ed12": "Dias inativos",
   "bd1801b4c1402c9f": "Os padrões de conclusão automática diferem",
   "a39859173ceced06": "Agrupa as threads em andamento e em monitoramento em uma seção Trabalhando. Elas voltam ao topo da lista quando precisam de você. Enquanto isso estiver ativado, as threads ativas são ordenadas por tempo e não podem ser movidas.",
@@ -12715,7 +12679,6 @@
   "c8b554791f39f200": [["title"], " ", ["before"], " → ", ["after"], " tokens"],
   "a2195e7a986c1341": "Pendente",
   "c2cd1abeed1da46d": "Compactação do contexto",
-  "76a7cafbcb3fafe2": "Enviado pelo Infinitus",
   "c37f986818531665": "Editar mensagem pendente",
   "8cc966edcc6d4778": "Delete pending message",
   "de5331276861cb54": "Copiar mensagem",

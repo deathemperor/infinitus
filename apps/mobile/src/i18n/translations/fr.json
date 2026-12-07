@@ -273,10 +273,10 @@
     ["reason"],
     " Tu peux toujours utiliser le navigateur diffusé pour cet onglet."
   ],
-  "dfeb121b3d5b58c6": ["Mettez à jour Infinitus sur ", ["environment"]],
+  "c364d535f8116cf0": ["Mettez à jour Infinitus sur ", ["environment"]],
   "75468727bc97f171": ["Non connecté à ", ["environment"]],
   "ef0966762e0bc8a2": ["Impossible d’atteindre ", ["host"]],
-  "af5b12bdf2165f3d": [
+  "32818a21328e18e1": [
     ["environment"],
     " exécute une version de Infinitus qui ne peut pas ouvrir ses pages localhost sur cet appareil. Mettez-la à jour là-bas, puis réessayez."
   ],
@@ -324,13 +324,13 @@
   "79be67c8885af022": "Se reconnecter",
   "d3525873a1d4f72a": "Nouvel onglet",
   "25ac3bfd75b701a9": ["Nouvel appareil connecté à ", ["environment"]],
-  "dc169b011b0738a6": [
+  "67318358a13ef142": [
     ["device"],
     " s’est connecté via ",
     ["product"],
     ". Si ce n’était pas vous, supprimez-le dans Paramètres → Accès de Infinitus sur cet ordinateur."
   ],
-  "c8b9648b261cadc6": [
+  "b92701905e42a9f9": [
     [
       "count",
       "plural",
@@ -588,7 +588,7 @@
   "20de429f218cecde": [["name"], " est surchargé"],
   "cc68f10e6c5a1150": "Les agents attendent sans cesse que le système libère de la mémoire, ils peuvent donc cesser de répondre. Arrêter le plus gros agent aide les autres.",
   "86bfd4007360f1b2": "Les agents échouent une fois le disque plein. Supprimez les worktrees dont vous n’avez plus besoin.",
-  "54088d2b7b56b87b": [
+  "003ec3f658c63c87": [
     "Il reste ",
     ["free"],
     " là où Infinitus conserve ses données et ses worktrees. Les agents échouent une fois l’espace plein. Supprimez les worktrees dont vous n’avez plus besoin."
@@ -834,7 +834,7 @@
   "06f372b474ad4cc7": "Environnement hors ligne",
   "d499607681259951": "Reconnectez-vous pour charger les tickets.",
   "9d4dd7d1d3c2c1bf": "Tickets indisponibles",
-  "129754340233135d": "Mettez à jour le serveur Infinitus de l’environnement pour parcourir les tickets.",
+  "a02fea087b7787f3": "Mettez à jour le serveur Infinitus de l’environnement pour parcourir les tickets.",
   "a20baba0c6f9c47f": "Connecter un environnement",
   "6302509a41c43566": "Ajoutez un environnement dans Paramètres pour parcourir ses tickets.",
   "ee07a37a7d4fa36f": "Le chargement de la page suivante a échoué.",
@@ -2273,7 +2273,7 @@
   "4453bd64f3953ed4": ["Dossier de configuration, ex. ", ["path"]],
   "200b118f02777c45": "Ajouter",
   "a7ddc2e3231f2462": "Actualiser les environnements",
-  "b7a9f45c51f95881": [
+  "d829b402eade78f7": [
     "Connectez-vous à votre compte Infinitus pour configurer ",
     ["product"],
     "."
@@ -2376,18 +2376,44 @@
   "8a8ff278f0e01f14": "Actualiser les environnements cloud",
   "27c4ea0622dd8d08": "Aucun environnement connecté pour l’instant.",
   "20fb17df3ae85930": "Touchez + pour en ajouter une.",
+  "e6c774f715d65012": "Date d’association indisponible",
+  "94faa9bf76c95da8": ["Associé le ", ["date"]],
+  "d72c13c30407b66f": "Tunnel géré",
+  "e05efae41456075d": "Publication de l’activité uniquement",
+  "899d14ca4313cbfc": "Impossible de désinscrire le serveur.",
+  "c99e8d1021a90ea8": "Impossible de désinscrire le serveur",
+  "6f56ff5d7cff7b06": [["message"], "\n\nID de trace : ", ["traceId"]],
+  "69ab232e17f6e4b2": "Désinscrire",
+  "9c8411f7f834de25": "Désinscrire le serveur ?",
+  "b6156f7ff674672f": [
+    "« ",
+    ["environment"],
+    " » sera retiré de ce compte. L’accès ",
+    ["product"],
+    " sera révoqué, tout tunnel géré sera supprimé et un emplacement d’hôte sera libéré. Les connexions locales sur vos appareils ne sont pas modifiées."
+  ],
+  "5bd53cc3c8ecec50": "Chargement des environnements",
+  "4c233923f48b1abf": "Aucun serveur inscrit",
+  "a82f6e5f21e1a8d8": [
+    "Associez un serveur depuis ses Paramètres locaux pour le joindre via ",
+    ["product"],
+    "."
+  ],
+  "531e92cd18322177": "Désinscription…",
+  "ccea560ea29dcb76": "Serveurs inscrits",
+  "42ab8bd084473b95": "Les connexions de cet appareil sont gérées dans les Paramètres.",
   "30744965b7824336": "Désactivé",
-  "a0027242afc82925": "Les agents n'envoient aucun retour à l'équipe Infinitus.",
+  "1888884a3adf70a0": "Les agents n'envoient aucun retour à l'équipe Infinitus.",
   "67b629d0f2dcabdb": "À ma demande",
   "0c642bfe7530bfda": "À votre demande, un court rapport vous est présenté et vous l'envoyez si vous l'approuvez.",
   "7649181bd2173f19": "Automatique",
-  "1c3550ca6f3e631a": "Les agents signalent aussi spontanément les problèmes qu'ils rencontrent dans Infinitus.",
+  "7c0eba1a2b9b94ce": "Les agents signalent aussi spontanément les problèmes qu'ils rencontrent dans Infinitus.",
   "7f4410b72f4ab572": ["Bêta : ", ["feature"]],
   "1c1929d5704758d3": "Environnements associés",
   "c7bf5f50c9f01bd4": "Permet aux agents d’une machine de travailler sur vos autres machines, et aux leurs de travailler sur celle-ci. Activez l’option sur chaque machine. Tant qu’elle est désactivée, rien de nouveau ne démarre via une association ; les tâches en cours se terminent.",
   "eaa192350a5a77de": "Checkout rapide des worktrees",
-  "852caba091be79ab": "Sur Mac, clone les nouveaux worktrees depuis une copie en cache dans le dossier Infinitus home au lieu d’écrire chaque fichier. Utilise le checkout Git normal quand ce n’est pas possible. La désactivation supprime le cache.",
-  "6bcab932555ed08c": "Les rapports sont envoyés à l'équipe Infinitus. Un rapport demandé vous est d'abord présenté dans une carte, avec un résumé des derniers tours. Activez « Inclure la conversation » dans cette carte pour ajouter les messages des tours concernés par le rapport.",
+  "b7f284188c72c58f": "Sur Mac, clone les nouveaux worktrees depuis une copie en cache dans le dossier Infinitus home au lieu d’écrire chaque fichier. Utilise le checkout Git normal quand ce n’est pas possible. La désactivation supprime le cache.",
+  "a60e450fd15059f9": "Les rapports sont envoyés à l'équipe Infinitus. Un rapport demandé vous est d'abord présenté dans une carte, avec un résumé des derniers tours. Activez « Inclure la conversation » dans cette carte pour ajouter les messages des tours concernés par le rapport.",
   "e16a9dad2a2b646f": "Connectez un environnement pour essayer ses bêtas.",
   "115808deb6cce3ae": "Bêta : Retours des agents",
   "0679c5c182b11ff5": ["Bêta : Retours des agents · ", ["label"]],
@@ -2833,7 +2859,7 @@
   "ed2b58aa84b4ca1c": "Empêcher la mise en veille pendant que les agents travaillent",
   "6422aaf10e826a7a": "Empêche l’ordinateur de se mettre en veille pendant que les agents travaillent. Fermer le capot d’un portable le met quand même en veille.",
   "b35682794f0edef1": "Connexions",
-  "e629567149ce1724": "Compte Infinitus",
+  "20834fea563bd34b": "Compte Infinitus",
   "d29aa6295b2ed960": "se connecter",
   "15368ca423bc9cd5": "se déconnecter",
   "d84e696bb1658803": "identifiant",
@@ -3036,32 +3062,6 @@
     ["tracker"],
     " pour chaque projet. Leurs tickets s'affichent à côté de ceux du dépôt, et les agents créent les nouveaux tickets dans le premier, sauf si vous leur indiquez une autre destination."
   ],
-  "e6c774f715d65012": "Date d’association indisponible",
-  "94faa9bf76c95da8": ["Associé le ", ["date"]],
-  "d72c13c30407b66f": "Tunnel géré",
-  "e05efae41456075d": "Publication de l’activité uniquement",
-  "899d14ca4313cbfc": "Impossible de désinscrire le serveur.",
-  "c99e8d1021a90ea8": "Impossible de désinscrire le serveur",
-  "6f56ff5d7cff7b06": [["message"], "\n\nID de trace : ", ["traceId"]],
-  "69ab232e17f6e4b2": "Désinscrire",
-  "9c8411f7f834de25": "Désinscrire le serveur ?",
-  "b6156f7ff674672f": [
-    "« ",
-    ["environment"],
-    " » sera retiré de ce compte. L’accès ",
-    ["product"],
-    " sera révoqué, tout tunnel géré sera supprimé et un emplacement d’hôte sera libéré. Les connexions locales sur vos appareils ne sont pas modifiées."
-  ],
-  "5bd53cc3c8ecec50": "Chargement des environnements",
-  "4c233923f48b1abf": "Aucun serveur inscrit",
-  "a82f6e5f21e1a8d8": [
-    "Associez un serveur depuis ses Paramètres locaux pour le joindre via ",
-    ["product"],
-    "."
-  ],
-  "531e92cd18322177": "Désinscription…",
-  "ccea560ea29dcb76": "Serveurs inscrits",
-  "42ab8bd084473b95": "Les connexions de cet appareil sont gérées dans les Paramètres.",
   "a7a73f7a39f6790a": "Une ligne",
   "68a4c492229c25be": "Sur deux lignes",
   "410063bc7b926619": "Icône et nom",
@@ -3403,8 +3403,8 @@
   "334d39ccc4da3883": "Saisir les valeurs de façon sécurisée",
   "60bdf5a1798475b3": "Saisir de façon sécurisée",
   "11635de46626cc0f": "Refuser",
-  "40a7e6fe2f6fce24": "Retour pour l'équipe Infinitus",
-  "04c01f2b2fd9f85e": "Envoyer ce rapport à l'équipe Infinitus ?",
+  "e499e650f399aa2e": "Retour pour l'équipe Infinitus",
+  "d6f5f2c58d7e4d67": "Envoyer ce rapport à l'équipe Infinitus ?",
   "b8cf226928423636": "Voici tout ce qui quitte votre machine. Rien n'est envoyé tant que vous n'appuyez pas sur Envoyer.",
   "840a2c62208b6191": "Inclure la conversation",
   "3edaf4f782a485b3": "Seule une personne autorisée à exécuter des agents sur cette machine peut l'envoyer ou le refuser.",
@@ -3582,7 +3582,7 @@
   "6d49600afc9dede2": "Aucun message en attente dans cette file.",
   "509a461bc24d0107": "Pièces jointes",
   "7ac271fd763812bc": "Message en file d’attente",
-  "202218c66cf95127": "Envoyé par Infinitus",
+  "76a7cafbcb3fafe2": "Envoyé par Infinitus",
   "79dc8f0e03d92a29": "En cours de modification",
   "a4a5a4c55a65e00d": ["Actions pour le message en file d’attente ", ["number"]],
   "30acc752519ca54c": "Envoyer maintenant",
@@ -9978,7 +9978,6 @@
   "dd4c9171aa1932db": "Contexte transféré",
   "93518930036bf744": "Fil dupliqué",
   "680804065f42e3a9": "Fil créé",
-  "e499e650f399aa2e": "Retour pour l'équipe Infinitus",
   "804788512db53b4b": ["Associer ", ["target"]],
   "3731506899160dae": "Appel d’outil",
   "91fd96002f12aebc": "Plan mis à jour",
@@ -11005,11 +11004,6 @@
   "f85063dff043ecce": ["Adresse ", ["url"], ". Afficher les commandes du navigateur"],
   "c2e9b932ea44799a": "Quitter l’image dans l’image",
   "ae2afe28c1d8d481": "Image dans l’image",
-  "c364d535f8116cf0": ["Mettez à jour Infinitus sur ", ["environment"]],
-  "32818a21328e18e1": [
-    ["environment"],
-    " exécute une version de Infinitus qui ne peut pas ouvrir ses pages localhost sur cet appareil. Mettez-la à jour là-bas, puis réessayez."
-  ],
   "ca6caf15eddf0fb3": "L’envoi a été refusé.",
   "1e1462aa94650d01": "Impossible d’enregistrer le téléchargement",
   "e0dba26c06830eb7": "Choisir des fichiers",
@@ -11038,11 +11032,6 @@
       "t": "s"
     }
   },
-  "d829b402eade78f7": [
-    "Connectez-vous à votre compte Infinitus pour configurer ",
-    ["product"],
-    "."
-  ],
   "2e796ee1bd9002c7": "Aide l’équipe Infinitus à résoudre les problèmes de connexion. Les traces contiennent des durées, des types d’erreur, un identifiant de cette session de l’app et la version de l’app, jamais vos fils, prompts ni votre code. Modifiable dans Réglages > À propos de Infinitus > Diagnostic.",
   "303f9e0e53a6ce33": ["Actions pour ", ["environment"]],
   "380ac33a4ff9f22e": "Chargement des environnements",
@@ -11094,25 +11083,6 @@
         "other": [["count"], " environnements"]
       }
     ]
-  ],
-  "67318358a13ef142": [
-    ["device"],
-    " s’est connecté via ",
-    ["product"],
-    ". Si ce n’était pas vous, supprimez-le dans Paramètres → Accès de Infinitus sur cet ordinateur."
-  ],
-  "b92701905e42a9f9": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " appareil s’est connecté"],
-        "other": [["count"], " appareils se sont connectés"]
-      }
-    ],
-    " via ",
-    ["product"],
-    ". Si ce n’était pas vous, supprimez-les dans Paramètres → Accès de Infinitus sur cet ordinateur."
   ],
   "223b829673626076": [
     ["device"],
@@ -11355,11 +11325,6 @@
     }
   ],
   "da26d922c7e1895b": ["Forcer l’arrêt de ", ["name"]],
-  "003ec3f658c63c87": [
-    "Il reste ",
-    ["free"],
-    " là où Infinitus conserve ses données et ses worktrees. Les agents échouent une fois l’espace plein. Supprimez les worktrees dont vous n’avez plus besoin."
-  ],
   "c4664e872a13bbbb": "Filtrer les fils par environnement",
   "52df2c66071357de": "Filtrer les fils par projet",
   "e0b74d6b4e32d3af": "Réinitialiser les filtres de fils",
@@ -11419,7 +11384,6 @@
   "6fe4f3dc8564a2e4": "Chargement de tickets supplémentaires",
   "916ef61df1b2381a": "Réessayer de charger plus de tickets",
   "ceb3277ddbff1866": "Charger plus de tickets",
-  "a02fea087b7787f3": "Mettez à jour le serveur Infinitus de l’environnement pour parcourir les tickets.",
   "c0a2d58ea50122a3": "Le gestionnaire de tickets l’a refusé.",
   "f101ed3586e8039c": "Fermer la palette de commandes",
   "fc080539514cc277": "Rechercher des commandes, des projets et des fils",
@@ -12116,7 +12080,6 @@
     " sur la page de connexion."
   ],
   "b10ae6065e6c2f3f": "Indisponible sur cette plateforme",
-  "20834fea563bd34b": "Compte Infinitus",
   "2c4a1f91841daf05": "Un seul fil, même conversation",
   "f6073c3a3b8a7b7a": "Un seul fil, nouvelle session",
   "767c5d67fe1a1da5": [["label"], ", ", ["value"]],
@@ -12220,10 +12183,7 @@
   "1c86fec6cd534e04": ["Déplacer ", ["item"], " plus tard"],
   "7a9aecbb0df4bf6b": ["Déplacer ", ["item"], " vers ", ["line"]],
   "2c1b72057929c0eb": ["Retirer ", ["item"]],
-  "b7f284188c72c58f": "Sur Mac, clone les nouveaux worktrees depuis une copie en cache dans le dossier Infinitus home au lieu d’écrire chaque fichier. Utilise le checkout Git normal quand ce n’est pas possible. La désactivation supprime le cache.",
   "7cee3cfe258c7213": "Resume on another account",
-  "1888884a3adf70a0": "Les agents n'envoient aucun retour à l'équipe Infinitus.",
-  "7c0eba1a2b9b94ce": "Les agents signalent aussi spontanément les problèmes qu'ils rencontrent dans Infinitus.",
   "c8c52fccfab3ed12": "Jours d’inactivité",
   "bd1801b4c1402c9f": "Les valeurs par défaut de clôture automatique diffèrent",
   "a39859173ceced06": "Regroupe les fils en cours et en surveillance dans une section En cours. Ils reviennent en haut de la liste quand ils ont besoin de vous. Tant que l’option est activée, les fils actifs sont triés par date et ne peuvent pas être déplacés.",
@@ -12779,7 +12739,6 @@
   "c8b554791f39f200": [["title"], " ", ["before"], " → ", ["after"], " jetons"],
   "a2195e7a986c1341": "En attente",
   "c2cd1abeed1da46d": "Compactage du contexte",
-  "76a7cafbcb3fafe2": "Envoyé par Infinitus",
   "c37f986818531665": "Modifier le message en attente",
   "8cc966edcc6d4778": "Delete pending message",
   "de5331276861cb54": "Copier le message",

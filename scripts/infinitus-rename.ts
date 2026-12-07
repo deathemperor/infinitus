@@ -188,6 +188,10 @@ export const FILE_RENAMES: ReadonlyArray<readonly [from: string, to: string]> = 
     "apps/mobile/src/features/cloud/T3ConnectProfilePage.tsx",
     "apps/mobile/src/features/cloud/InfinitusConnectProfilePage.tsx",
   ],
+  [
+    "apps/mobile-nitro/src/features/settings/T3ConnectProfilePage.tsx",
+    "apps/mobile-nitro/src/features/settings/InfinitusConnectProfilePage.tsx",
+  ],
   ["apps/web/src/cloud/useT3ConnectTurnOn.ts", "apps/web/src/cloud/useInfinitusConnectTurnOn.ts"],
 ];
 
@@ -240,6 +244,7 @@ export function isCandidate(path: string): boolean {
 export const COPY_ROOTS: ReadonlyArray<string> = [
   "apps/web/src/",
   "apps/mobile/src/",
+  "apps/mobile-nitro/src/",
   "apps/desktop/src/",
   "packages/client-runtime/src/",
   "packages/shared/src/",

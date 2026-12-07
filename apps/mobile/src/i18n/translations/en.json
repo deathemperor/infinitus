@@ -266,12 +266,12 @@
   "82bcca755b3375da": "The preview tunnel is off there, so its local servers only open in the streamed browser.",
   "02149a5e94cf92b9": "This device can't open localhost pages",
   "01e9eeba94f16e47": [["reason"], " You can still use the streamed browser for this tab."],
-  "dfeb121b3d5b58c6": ["Update T3 Code on ", ["environment"]],
+  "c364d535f8116cf0": ["Update Infinitus on ", ["environment"]],
   "75468727bc97f171": ["Not connected to ", ["environment"]],
   "ef0966762e0bc8a2": ["Can't reach ", ["host"]],
-  "af5b12bdf2165f3d": [
+  "32818a21328e18e1": [
     ["environment"],
-    " runs a version of T3 Code that can't open its localhost pages on this device. Update it there, then try again."
+    " runs a version of Infinitus that can't open its localhost pages on this device. Update it there, then try again."
   ],
   "e0024a2eaf9b5531": [
     "Pages on ",
@@ -317,13 +317,13 @@
   "79be67c8885af022": "Reconnect",
   "d3525873a1d4f72a": "New tab",
   "25ac3bfd75b701a9": ["New device signed in to ", ["environment"]],
-  "dc169b011b0738a6": [
+  "67318358a13ef142": [
     ["device"],
     " connected through ",
     ["product"],
-    ". If this was not you, remove it in Settings → Access in T3 Code on that computer."
+    ". If this was not you, remove it in Settings → Access in Infinitus on that computer."
   ],
-  "c8b9648b261cadc6": [
+  "b92701905e42a9f9": [
     [
       "count",
       "plural",
@@ -334,7 +334,7 @@
     ],
     " connected through ",
     ["product"],
-    ". If this was not you, remove them in Settings → Access in T3 Code on that computer."
+    ". If this was not you, remove them in Settings → Access in Infinitus on that computer."
   ],
   "1b724aa461039271": "Deny",
   "24cb27df6ff1c9fc": "Approve",
@@ -577,9 +577,9 @@
   "20de429f218cecde": [["name"], " is overloaded"],
   "cc68f10e6c5a1150": "Agents keep waiting while the system frees up memory, so they may stop responding. Stopping the largest agent helps the rest.",
   "86bfd4007360f1b2": "Agents fail once the disk is full. Remove worktrees you no longer need.",
-  "54088d2b7b56b87b": [
+  "003ec3f658c63c87": [
     ["free"],
-    " left where T3 Code keeps its data and worktrees. Agents fail once it is full. Remove worktrees you no longer need."
+    " left where Infinitus keeps its data and worktrees. Agents fail once it is full. Remove worktrees you no longer need."
   ],
   "79c1175191d93fb9": "Work waits for a free CPU most of the time, so agents and builds run slowly.",
   "a6932d527b6e3772": "Work waits on disk reads and writes most of the time, so agents run slowly.",
@@ -822,7 +822,7 @@
   "06f372b474ad4cc7": "Environment offline",
   "d499607681259951": "Reconnect to load issues.",
   "9d4dd7d1d3c2c1bf": "Issues unavailable",
-  "129754340233135d": "Update the environment's T3 Code server to browse issues.",
+  "a02fea087b7787f3": "Update the environment's Infinitus server to browse issues.",
   "a20baba0c6f9c47f": "Connect an environment",
   "6302509a41c43566": "Add an environment in Settings to browse its issues.",
   "ee07a37a7d4fa36f": "The next page failed.",
@@ -2242,7 +2242,7 @@
   "4453bd64f3953ed4": ["Config folder, e.g. ", ["path"]],
   "200b118f02777c45": "Add",
   "a7ddc2e3231f2462": "Refresh environments",
-  "b7a9f45c51f95881": ["Sign in to your T3 account to set up ", ["product"], "."],
+  "d829b402eade78f7": ["Sign in to your Infinitus account to set up ", ["product"], "."],
   "ec88a8212d95fe67": "Don't show this again",
   "f340e3b7ed882d90": [
     "It stays on your ",
@@ -2333,18 +2333,44 @@
   "8a8ff278f0e01f14": "Refresh cloud environments",
   "27c4ea0622dd8d08": "No environments connected yet.",
   "20fb17df3ae85930": "Tap + to add one.",
+  "e6c774f715d65012": "Link date unavailable",
+  "94faa9bf76c95da8": ["Linked ", ["date"]],
+  "d72c13c30407b66f": "Managed tunnel",
+  "e05efae41456075d": "Activity publishing only",
+  "899d14ca4313cbfc": "Could not deregister the server.",
+  "c99e8d1021a90ea8": "Could not deregister server",
+  "6f56ff5d7cff7b06": [["message"], "\n\nTrace ID: ", ["traceId"]],
+  "69ab232e17f6e4b2": "Deregister",
+  "9c8411f7f834de25": "Deregister server?",
+  "b6156f7ff674672f": [
+    "“",
+    ["environment"],
+    "” will be removed from this account. ",
+    ["product"],
+    " access will be revoked, any managed tunnel will be removed, and a host space will become available. Local connections on your devices are not changed."
+  ],
+  "5bd53cc3c8ecec50": "Loading environments",
+  "4c233923f48b1abf": "No servers registered",
+  "a82f6e5f21e1a8d8": [
+    "Link a server from its local Settings to reach it through ",
+    ["product"],
+    "."
+  ],
+  "531e92cd18322177": "Deregistering…",
+  "ccea560ea29dcb76": "Registered servers",
+  "42ab8bd084473b95": "Connections on this device are managed in Settings.",
   "30744965b7824336": "Off",
-  "a0027242afc82925": "Agents send no feedback to the T3 team.",
+  "1888884a3adf70a0": "Agents send no feedback to the Infinitus team.",
   "67b629d0f2dcabdb": "When I ask",
   "0c642bfe7530bfda": "When you ask, you see a short report and send it if you approve.",
   "7649181bd2173f19": "Automatic",
-  "1c3550ca6f3e631a": "Agents also report T3 Code problems they hit on their own.",
+  "7c0eba1a2b9b94ce": "Agents also report Infinitus problems they hit on their own.",
   "7f4410b72f4ab572": ["Beta: ", ["feature"]],
   "1c1929d5704758d3": "Linked environments",
   "c7bf5f50c9f01bd4": "Let agents on a machine work on your other machines, and theirs on it. Turn it on for each machine. While off, nothing new starts over a link; running tasks finish.",
   "eaa192350a5a77de": "Fast worktree checkout",
-  "852caba091be79ab": "On a Mac, clone new worktrees from a checkout cached in the T3 home folder instead of writing every file. Uses Git’s normal checkout when it can’t. Turning it off deletes the cache.",
-  "6bcab932555ed08c": "Reports go to the T3 team. A report you ask for is shown to you first in a card, with an outline of recent turns. Turn on Include the conversation there to add the messages of the turns the report is about.",
+  "b7f284188c72c58f": "On a Mac, clone new worktrees from a checkout cached in the Infinitus home folder instead of writing every file. Uses Git’s normal checkout when it can’t. Turning it off deletes the cache.",
+  "a60e450fd15059f9": "Reports go to the Infinitus team. A report you ask for is shown to you first in a card, with an outline of recent turns. Turn on Include the conversation there to add the messages of the turns the report is about.",
   "e16a9dad2a2b646f": "Connect an environment to try its betas.",
   "115808deb6cce3ae": "Beta: Agent feedback",
   "0679c5c182b11ff5": ["Beta: Agent feedback · ", ["label"]],
@@ -2766,7 +2792,7 @@
   "ed2b58aa84b4ca1c": "Keep awake while agents work",
   "6422aaf10e826a7a": "Stop the computer from sleeping while agents work. Closing a laptop lid still sleeps it.",
   "b35682794f0edef1": "Connections",
-  "e629567149ce1724": "T3 Account",
+  "20834fea563bd34b": "Infinitus Account",
   "d29aa6295b2ed960": "sign in",
   "15368ca423bc9cd5": "sign out",
   "d84e696bb1658803": "login",
@@ -2969,32 +2995,6 @@
     ["scope"],
     "s for each project. Their issues list beside the repository's own, and agents file new issues in the first one unless asked for another."
   ],
-  "e6c774f715d65012": "Link date unavailable",
-  "94faa9bf76c95da8": ["Linked ", ["date"]],
-  "d72c13c30407b66f": "Managed tunnel",
-  "e05efae41456075d": "Activity publishing only",
-  "899d14ca4313cbfc": "Could not deregister the server.",
-  "c99e8d1021a90ea8": "Could not deregister server",
-  "6f56ff5d7cff7b06": [["message"], "\n\nTrace ID: ", ["traceId"]],
-  "69ab232e17f6e4b2": "Deregister",
-  "9c8411f7f834de25": "Deregister server?",
-  "b6156f7ff674672f": [
-    "“",
-    ["environment"],
-    "” will be removed from this account. ",
-    ["product"],
-    " access will be revoked, any managed tunnel will be removed, and a host space will become available. Local connections on your devices are not changed."
-  ],
-  "5bd53cc3c8ecec50": "Loading environments",
-  "4c233923f48b1abf": "No servers registered",
-  "a82f6e5f21e1a8d8": [
-    "Link a server from its local Settings to reach it through ",
-    ["product"],
-    "."
-  ],
-  "531e92cd18322177": "Deregistering…",
-  "ccea560ea29dcb76": "Registered servers",
-  "42ab8bd084473b95": "Connections on this device are managed in Settings.",
   "a7a73f7a39f6790a": "One line",
   "68a4c492229c25be": "Wrap to two lines",
   "410063bc7b926619": "Icon and name",
@@ -3327,8 +3327,8 @@
   "334d39ccc4da3883": "Enter values securely",
   "60bdf5a1798475b3": "Enter securely",
   "11635de46626cc0f": "Decline",
-  "40a7e6fe2f6fce24": "Feedback for the T3 team",
-  "04c01f2b2fd9f85e": "Send this report to the T3 team?",
+  "e499e650f399aa2e": "Feedback for the Infinitus team",
+  "d6f5f2c58d7e4d67": "Send this report to the Infinitus team?",
   "b8cf226928423636": "This is everything that leaves your machine. Nothing is sent unless you tap Send.",
   "840a2c62208b6191": "Include the conversation",
   "3edaf4f782a485b3": "Only someone who can run agents on this machine can send or decline it.",
@@ -3506,7 +3506,7 @@
   "6d49600afc9dede2": "No messages waiting in this queue.",
   "509a461bc24d0107": "Attachments",
   "7ac271fd763812bc": "Queued message",
-  "202218c66cf95127": "Sent by T3 Code",
+  "76a7cafbcb3fafe2": "Sent by Infinitus",
   "79dc8f0e03d92a29": "Editing",
   "a4a5a4c55a65e00d": ["Actions for queued message ", ["number"]],
   "30acc752519ca54c": "Send now",
@@ -9764,7 +9764,6 @@
   "dd4c9171aa1932db": "Context handed off",
   "93518930036bf744": "Thread forked",
   "680804065f42e3a9": "Thread created",
-  "e499e650f399aa2e": "Feedback for the Infinitus team",
   "804788512db53b4b": ["Link ", ["target"]],
   "3731506899160dae": "Tool call",
   "91fd96002f12aebc": "Plan updated",
@@ -10758,11 +10757,6 @@
   "f85063dff043ecce": ["Address ", ["url"], ". Show the browser controls"],
   "c2e9b932ea44799a": "Exit picture in picture",
   "ae2afe28c1d8d481": "Picture in picture",
-  "c364d535f8116cf0": ["Update Infinitus on ", ["environment"]],
-  "32818a21328e18e1": [
-    ["environment"],
-    " runs a version of Infinitus that can't open its localhost pages on this device. Update it there, then try again."
-  ],
   "ca6caf15eddf0fb3": "The upload was refused.",
   "1e1462aa94650d01": "Could not save the download",
   "e0dba26c06830eb7": "Choose files",
@@ -10791,7 +10785,6 @@
       "t": "s"
     }
   },
-  "d829b402eade78f7": ["Sign in to your Infinitus account to set up ", ["product"], "."],
   "2e796ee1bd9002c7": "Helps the Infinitus team fix connection problems. Traces hold timings, error types, an ID for this app session, and the app version, never your threads, prompts, or code. You can change this in Settings > About Infinitus > Diagnostics.",
   "303f9e0e53a6ce33": ["Actions for ", ["environment"]],
   "380ac33a4ff9f22e": "Loading environments",
@@ -10838,25 +10831,6 @@
         "other": [["count"], " environments"]
       }
     ]
-  ],
-  "67318358a13ef142": [
-    ["device"],
-    " connected through ",
-    ["product"],
-    ". If this was not you, remove it in Settings → Access in Infinitus on that computer."
-  ],
-  "b92701905e42a9f9": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " device"],
-        "other": [["count"], " devices"]
-      }
-    ],
-    " connected through ",
-    ["product"],
-    ". If this was not you, remove them in Settings → Access in Infinitus on that computer."
   ],
   "223b829673626076": [
     ["device"],
@@ -11100,10 +11074,6 @@
     }
   ],
   "da26d922c7e1895b": ["Force stop ", ["name"]],
-  "003ec3f658c63c87": [
-    ["free"],
-    " left where Infinitus keeps its data and worktrees. Agents fail once it is full. Remove worktrees you no longer need."
-  ],
   "c4664e872a13bbbb": "Filter threads by environment",
   "52df2c66071357de": "Filter threads by project",
   "e0b74d6b4e32d3af": "Reset thread filters",
@@ -11167,7 +11137,6 @@
   "6fe4f3dc8564a2e4": "Loading more issues",
   "916ef61df1b2381a": "Retry loading more issues",
   "ceb3277ddbff1866": "Load more issues",
-  "a02fea087b7787f3": "Update the environment's Infinitus server to browse issues.",
   "c0a2d58ea50122a3": "The tracker refused it.",
   "f101ed3586e8039c": "Close command palette",
   "fc080539514cc277": "Search commands, projects, and threads",
@@ -11862,7 +11831,6 @@
     " on the sign-in page."
   ],
   "b10ae6065e6c2f3f": "Unavailable on this platform",
-  "20834fea563bd34b": "Infinitus Account",
   "2c4a1f91841daf05": "One thread, same conversation",
   "f6073c3a3b8a7b7a": "One thread, fresh session",
   "767c5d67fe1a1da5": [["label"], ", ", ["value"]],
@@ -11966,10 +11934,7 @@
   "1c86fec6cd534e04": ["Move ", ["item"], " later"],
   "7a9aecbb0df4bf6b": ["Move ", ["item"], " to ", ["line"]],
   "2c1b72057929c0eb": ["Remove ", ["item"]],
-  "b7f284188c72c58f": "On a Mac, clone new worktrees from a checkout cached in the Infinitus home folder instead of writing every file. Uses Git’s normal checkout when it can’t. Turning it off deletes the cache.",
   "7cee3cfe258c7213": "Resume on another account",
-  "1888884a3adf70a0": "Agents send no feedback to the Infinitus team.",
-  "7c0eba1a2b9b94ce": "Agents also report Infinitus problems they hit on their own.",
   "c8c52fccfab3ed12": "Inactive days",
   "bd1801b4c1402c9f": "Auto-settle defaults differ",
   "a39859173ceced06": "Fold working and monitoring threads into a Working section. They return to the top of the list when they need you. While this is on, active threads are ordered by time and cannot be moved.",
@@ -12521,7 +12486,6 @@
   "c8b554791f39f200": [["title"], " ", ["before"], " → ", ["after"], " tokens"],
   "a2195e7a986c1341": "Pending",
   "c2cd1abeed1da46d": "Context compaction",
-  "76a7cafbcb3fafe2": "Sent by Infinitus",
   "c37f986818531665": "Edit pending message",
   "8cc966edcc6d4778": "Delete pending message",
   "de5331276861cb54": "Copy message",
