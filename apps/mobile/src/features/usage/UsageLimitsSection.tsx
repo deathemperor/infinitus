@@ -1,4 +1,4 @@
-import { errorDisplayMessage } from "@infinitus/client-runtime/errors";
+import { environmentIdsKey, resetCreditFailureText } from "@infinitus/client-runtime/state/usage";
 import * as Dialog from "../../components/ui/Dialog";
 import { RegistryContext, useAtomMount, useAtomValue } from "@effect/atom-react";
 import { normalizeProviderAccentColor } from "@infinitus/client-runtime/state/provider-instance-display";
@@ -19,8 +19,8 @@ import {
 } from "@infinitus/shared/usageLimits";
 import { resetKindTitle } from "@infinitus/client-runtime/state/infinitusAccounts";
 import { formatDuration, limitsNotice } from "@infinitus/shared/usageLimitsCopy";
-import { msg, T, useGT, useMessages, Var } from "gt-react-native";
-import { type ReactNode, useContext, useRef, useState } from "react";
+import { msg, part, plural, T, useGT, useMessages, Var } from "gt-react-native";
+import { type ReactNode, use, useContext, useRef, useState } from "react";
 import { Atom } from "effect/reactivity";
 import { Pressable, View } from "react-native";
 import { tryOpenExternalUrl } from "../../lib/openExternalUrl";
@@ -33,8 +33,9 @@ import { serverEnvironment } from "../../state/server";
 import { readEnvironmentScope, useEnvironmentScope } from "../../state/session";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { useNowMinuteMs } from "../../lib/clock";
+import { NativeWorkspaceTabActivityContext } from "../../native/v5-workspace-context";
+import { useAtomValueWhileVisible } from "../home/home-route-visibility";
 import {
-  environmentIdsKey,
   limitsAutoRefreshSetAtom,
   limitsRefreshFailuresAtom,
   refreshEnvironmentLimits,
@@ -160,7 +161,7 @@ function AccountInstanceLabel({ value }: { readonly value: string }) {
     <Pressable
       className="shrink active:opacity-60"
       accessibilityRole="button"
-      accessibilityLabel={revealed ? gt("Hide account label") : gt("Reveal account label")}
+      accessibilityLabel={revealed ? gt`Hide account label` : gt`Reveal account label`}
       onPress={() => setRevealed((current) => !current)}
     >
       <Text className="text-xs text-foreground-tertiary" numberOfLines={1}>
@@ -258,8 +259,8 @@ function resetHoldText(
     case "cooldown": {
       const left = hold.until ? formatDuration(Date.parse(hold.until) - now, resolve) : null;
       return left
-        ? resolve(msg("Cooling down · {left}", { left }))
-        : resolve(msg("Cooling down", { $context: "reset credit waiting between uses" }));
+        ? resolve(msg`Cooling down · ${{ left }}`)
+        : resolve(msg({ context: "reset credit waiting between uses" })`Cooling down`);
     }
     case "blocked":
       return resolve(msg("Not usable right now"));
@@ -316,16 +317,22 @@ function ResetCreditLine(props: {
   const count = credits.availableCount;
   const bank =
     count === 0
-      ? gt("No reset credits banked")
+      ? gt`No reset credits banked`
       : expiresIn
-        ? gt(
-            "{count, plural, one {{count} reset credit banked · next expires in {expiresIn}} other {{count} reset credits banked · next expires in {expiresIn}}}",
-            { count, expiresIn },
-          )
-        : gt(
-            "{count, plural, one {{count} reset credit banked} other {{count} reset credits banked}}",
+        ? gt`${plural(
             { count },
-          );
+            {
+              one: part`${{ count }} reset credit banked · next expires in ${{ expiresIn }}`,
+              other: part`${{ count }} reset credits banked · next expires in ${{ expiresIn }}`,
+            },
+          )}`
+        : gt`${plural(
+            { count },
+            {
+              one: part`${{ count }} reset credit banked`,
+              other: part`${{ count }} reset credits banked`,
+            },
+          )}`;
   const summary = kind ? `${resetKindTitle(kind)} · ${bank}` : bank;
   // Why the next credit waits: Claude's resets work only at a limit and cool
   // down between claims. The button holds rather than spending a tap on "no".
@@ -346,18 +353,14 @@ function ResetCreditLine(props: {
       );
       return;
     }
-    setStatus(
-      "error" in result.cause && result.cause.error instanceof Error
-        ? (errorDisplayMessage(result.cause.error, resolveNow) ?? result.cause.error.message)
-        : resolveNow(msg("Could not use the reset credit.")),
-    );
+    setStatus(resetCreditFailureText(result, resolveNow));
   };
 
   const confirm = () => {
     if (!readEnvironmentScope(environmentId, AuthProvidersManageScope)) return;
     Dialog.alert(
       kind
-        ? resolveNow(msg("Use a {kind} reset?", { kind: resetKindTitle(kind) }))
+        ? resolveNow(msg`Use a ${{ kind: resetKindTitle(kind) }} reset?`)
         : resolveNow(msg("Use a reset credit?")),
       kind === "fable"
         ? resolveNow(
@@ -401,8 +404,8 @@ function ResetCreditLine(props: {
             style={hold === null ? undefined : { opacity: 0.5 }}
           >
             {busy
-              ? gt("Using…", { $context: "reset credit is being used" })
-              : gt("Use reset", { $context: "button that redeems a reset credit" })}
+              ? gt({ context: "reset credit is being used" })`Using…`
+              : gt({ context: "button that redeems a reset credit" })`Use reset`}
           </Text>
         </Pressable>
       ) : null}
@@ -429,8 +432,13 @@ export function useRefreshLimits(
   active = false,
 ) {
   const registry = useContext(RegistryContext);
-  const presentations = useAtomValue(environmentPresentations.presentationsAtom);
-  const now = useNowMinuteMs();
+  // A retained Usage tab stays mounted while another tab is shown; it holds still until shown.
+  const tabActive = use(NativeWorkspaceTabActivityContext)?.active ?? true;
+  const presentations = useAtomValueWhileVisible(
+    environmentPresentations.presentationsAtom,
+    tabActive,
+  );
+  const now = useNowMinuteMs(tabActive);
   const [refreshing, setRefreshing] = useState(false);
   const refreshingRef = useRef(false);
   const selected = [...presentations].filter(
@@ -441,7 +449,9 @@ export function useRefreshLimits(
     .filter(([, presentation]) => presentation.connection.phase === "connected")
     .map(([environmentId]) => environmentId);
   const connectedKey = environmentIdsKey(connectedIds);
-  useAtomMount(active && connectedKey !== "" ? limitsAutoRefreshSetAtom(connectedKey) : IDLE_ATOM);
+  useAtomMount(
+    active && tabActive && connectedKey !== "" ? limitsAutoRefreshSetAtom(connectedKey) : IDLE_ATOM,
+  );
   const failedIds = new Set(
     useAtomValue(limitsRefreshFailuresAtom(environmentIdsKey(selected.map(([id]) => id)))),
   );
@@ -479,7 +489,7 @@ export function resetLabels(
   const countdown = resetCountdown(window, now);
   if (countdown === null) return null;
   if (countdown.kind === "now") {
-    const full = resolve(msg("resets now", { $context: "usage limit" }));
+    const full = resolve(msg({ context: "usage limit" })`resets now`);
     return { full, compact: full };
   }
   if (countdown.kind === "momentarily") {
@@ -487,7 +497,7 @@ export function resetLabels(
     return { full: momentarily, compact: momentarily };
   }
   const duration = formatDuration(countdown.ms, resolve);
-  return { full: resolve(msg("resets in {duration}", { duration })), compact: duration };
+  return { full: resolve(msg`resets in ${{ duration }}`), compact: duration };
 }
 
 export function refillLabel(
@@ -499,16 +509,14 @@ export function refillLabel(
   const countdown = resetCountdown(window, now);
   if (countdown === null) return null;
   if (countdown.kind === "now") {
-    return resolve(msg("↻ +{percent}% now", { percent, $context: "usage limit refill" }));
+    return resolve(msg({ context: "usage limit refill" })`↻ +${{ percent }}% now`);
   }
   if (countdown.kind === "momentarily") {
-    return resolve(msg("↻ +{percent}% Resets momentarily", { percent }));
+    return resolve(msg`↻ +${{ percent }}% Resets momentarily`);
   }
   return resolve(
-    msg("↻ +{percent}% in {duration}", {
-      percent,
-      duration: formatDuration(countdown.ms, resolve),
-      $context: "usage limit refill",
-    }),
+    msg({
+      context: "usage limit refill",
+    })`↻ +${{ percent }}% in ${{ duration: formatDuration(countdown.ms, resolve) }}`,
   );
 }

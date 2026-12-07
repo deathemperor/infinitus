@@ -6,6 +6,7 @@ import {
 } from "@infinitus/contracts";
 import { parseT3ProjectFile } from "@infinitus/shared/t3ProjectFile";
 import { executeAtomQuery } from "@infinitus/client-runtime/state/runtime";
+import * as Option from "effect/Option";
 import { AsyncResult } from "effect/reactivity";
 
 import {
@@ -27,6 +28,9 @@ function toT3ProjectFile(
   return parseT3ProjectFile(data.contents);
 }
 
+// Matches the destination read bound used when a draft changes project or machine.
+const REFRESH_WAIT_MS = 5_000;
+
 /**
  * The names are tried in the server's order — `infinitus.json`, then
  * upstream's `t3.json` — and the first file that reads decides.
@@ -37,23 +41,28 @@ export async function readT3ProjectFile(
   signal?: AbortSignal,
 ): Promise<T3ProjectFile | null> {
   for (const fileName of T3_PROJECT_FILE_NAMES) {
-    const result = await executeAtomQuery(
-      appAtomRegistry,
-      getProjectFileQueryAtom(environmentId, workspaceRoot, fileName),
-      { reportDefect: false, reportFailure: false, signal },
-    );
+    const query = getProjectFileQueryAtom(environmentId, workspaceRoot, fileName);
+    // A refresh that fails, or stalls on a reconnecting host, keeps the last file read.
+    const lastRead = Option.getOrNull(AsyncResult.value(appAtomRegistry.get(query)));
+    const refreshWait = AbortSignal.timeout(REFRESH_WAIT_MS);
+    const result = await executeAtomQuery(appAtomRegistry, query, {
+      reportDefect: false,
+      reportFailure: false,
+      signal:
+        lastRead === null ? signal : AbortSignal.any(signal ? [signal, refreshWait] : [refreshWait]),
+    });
     const file = toT3ProjectFile(
       environmentId,
       workspaceRoot,
       fileName,
-      result._tag === "Success" ? result.value : null,
+      result._tag === "Success" ? result.value : lastRead,
     );
     if (file !== undefined) return file;
   }
   return null;
 }
 
-/** The project's file from an earlier read, or `undefined` when none has loaded yet. */
+/** The project's settled file, or `undefined` while none has loaded or a refresh is in flight. */
 export function peekT3ProjectFile(
   environmentId: EnvironmentId,
   workspaceRoot: string,
@@ -62,7 +71,7 @@ export function peekT3ProjectFile(
     const result = appAtomRegistry.get(
       getProjectFileQueryAtom(environmentId, workspaceRoot, fileName),
     );
-    if (!AsyncResult.isSuccess(result)) return undefined;
+    if (!AsyncResult.isSuccess(result) || result.waiting) return undefined;
     const file = toT3ProjectFile(environmentId, workspaceRoot, fileName, result.value);
     if (file !== undefined) return file;
   }

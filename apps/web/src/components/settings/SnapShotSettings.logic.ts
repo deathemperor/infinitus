@@ -25,7 +25,7 @@ export function snapShotStatus(
   return snapShotSetupSummary(state, enabled, resolve);
 }
 
-export function snapShotSetupSummary(
+function snapShotSetupSummary(
   state: DesktopSnapShotState,
   enabled: boolean,
   resolve: MessageResolver = m,
@@ -78,9 +78,7 @@ export function snapShotSetupButtonLabel(
   if (!state) return resolve(msg("Continue setup"));
   if (captureSetupAccessReady(state)) return resolve(msg("Manage capture"));
   const desktop = captureSetupDesktopName(state);
-  return desktop
-    ? resolve(msg("Set up {desktop} capture", { desktop }))
-    : resolve(msg("Continue setup"));
+  return desktop ? resolve(msg`Set up ${{ desktop }} capture`) : resolve(msg("Continue setup"));
 }
 
 export function snapShotSetupComplete(

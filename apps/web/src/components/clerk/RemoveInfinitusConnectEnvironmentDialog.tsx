@@ -51,7 +51,7 @@ export function RemoveInfinitusConnectEnvironmentDialog({
       <T>Infinitus Connect settings</T>
     </InlineButton>
   ) : (
-    gt("Infinitus Connect settings")
+    gt`T3 Connect settings`
   );
 
   return (
@@ -79,7 +79,7 @@ export function RemoveInfinitusConnectEnvironmentDialog({
                   in <Var>{accountPageLink}</Var> to free it.
                 </T>
               ) : shown.registration === "unregistered" ? (
-                gt("It's no longer on your Infinitus Connect account.")
+                gt`It's no longer on your T3 Connect account.`
               ) : (
                 <T>
                   This doesn't change your Infinitus Connect account. To deregister it there, use{" "}

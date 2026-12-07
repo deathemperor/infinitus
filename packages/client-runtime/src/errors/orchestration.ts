@@ -1,7 +1,11 @@
-import { OrchestrationDispatchCommandError } from "@infinitus/contracts";
+import {
+  OrchestrationDispatchCommandError,
+  OrchestrationV2ThreadLaunchError,
+} from "@infinitus/contracts";
 import * as Schema from "effect/Schema";
 
 const isOrchestrationDispatchCommandError = Schema.is(OrchestrationDispatchCommandError);
+const isOrchestrationV2ThreadLaunchError = Schema.is(OrchestrationV2ThreadLaunchError);
 
 export function wasBootstrapThreadDeleted(error: unknown): boolean {
   return (
@@ -13,4 +17,8 @@ export function wasBootstrapThreadNotCreated(error: unknown): boolean {
   return (
     isOrchestrationDispatchCommandError(error) && error.bootstrapThreadDisposition === "not-created"
   );
+}
+
+export function wasLaunchThreadIdTaken(error: unknown): boolean {
+  return isOrchestrationV2ThreadLaunchError(error) && error.threadIdTaken === true;
 }

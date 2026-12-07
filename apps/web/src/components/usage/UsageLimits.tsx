@@ -10,6 +10,7 @@ import {
 } from "@infinitus/contracts";
 import { useAtomValue } from "@effect/atom-react";
 import { normalizeProviderAccentColor } from "@infinitus/client-runtime/state/provider-instance-display";
+import { resetCreditFailureText } from "@infinitus/client-runtime/state/usage";
 import {
   type LimitPace,
   paceOf,
@@ -18,7 +19,7 @@ import {
 } from "@infinitus/shared/usageLimits";
 import { resetKindTitle } from "@infinitus/client-runtime/state/infinitusAccounts";
 import { GaugeIcon, TrendingDownIcon, TrendingUpIcon } from "lucide-react";
-import { msg, T, useGT, useMessages } from "gt-react";
+import { msg, T, useGT, useMessages, plural, part } from "gt-react";
 import { Fragment, useLayoutEffect, useState } from "react";
 
 import { usePrimarySettings } from "../../hooks/useSettings";
@@ -143,20 +144,11 @@ function WindowBar({
   const summary =
     timeLeft === null
       ? resetsIn
-        ? gt("{label}: {remaining}% left, {resetsIn}", { label, remaining, resetsIn })
-        : gt("{label}: {remaining}% left", { label, remaining })
+        ? gt`${{ label }}: ${{ remaining }}% left, ${{ resetsIn }}`
+        : gt`${{ label }}: ${{ remaining }}% left`
       : resetsIn
-        ? gt("{label}: {remaining}% left, {timeLeft}% of the window left, {resetsIn}", {
-            label,
-            remaining,
-            timeLeft,
-            resetsIn,
-          })
-        : gt("{label}: {remaining}% left, {timeLeft}% of the window left", {
-            label,
-            remaining,
-            timeLeft,
-          });
+        ? gt`${{ label }}: ${{ remaining }}% left, ${{ timeLeft }}% of the window left, ${{ resetsIn }}`
+        : gt`${{ label }}: ${{ remaining }}% left, ${{ timeLeft }}% of the window left`;
 
   return (
     <SharedTooltipTrigger
@@ -174,8 +166,8 @@ function WindowBar({
           <div className="flex flex-col gap-0.5">
             <span className="text-foreground">
               {timeLeft !== null
-                ? gt("{remaining}% left · {timeLeft}% of the window left", { remaining, timeLeft })
-                : gt("{remaining}% left", { remaining })}
+                ? gt`${{ remaining }}% left · ${{ timeLeft }}% of the window left`
+                : gt`${{ remaining }}% left`}
             </span>
             {timeLeft !== null ? (
               <span className="text-muted-foreground">
@@ -185,8 +177,8 @@ function WindowBar({
             {resetsAt ? (
               <span className="text-muted-foreground">
                 {resetsIn
-                  ? gt("Resets {resetsAt} · {resetsIn}", { resetsAt, resetsIn })
-                  : gt("Resets {resetsAt}", { resetsAt })}
+                  ? gt`Resets ${{ resetsAt }} · ${{ resetsIn }}`
+                  : gt`Resets ${{ resetsAt }}`}
               </span>
             ) : null}
           </div>
@@ -246,7 +238,7 @@ export function LimitWindows({
             <span className="flex min-w-0 items-center gap-2 text-xs">
               <span className="truncate text-muted-foreground">{window.label}</span>
               <span className="ms-auto shrink-0 font-medium text-foreground tabular-nums">
-                {gt("{remaining}% left", { remaining: remainingPercent(window) })}
+                {gt`${{ remaining: remainingPercent(window) }}% left`}
               </span>
             </span>
             <WindowBar color={color} window={window} now={now} />
@@ -300,11 +292,7 @@ export function useResetCredit(
       );
       return;
     }
-    setStatus(
-      "error" in result.cause && result.cause.error instanceof Error
-        ? result.cause.error.message
-        : m(msg("Could not use the reset credit.")),
-    );
+    setStatus(resetCreditFailureText(result, m));
   };
 
   return { canManageProviders, confirming, setConfirming, busy, status, redeem };
@@ -334,7 +322,7 @@ export function ResetCreditDialog({
         <AlertDialogHeader>
           <AlertDialogTitle>
             {kind ? (
-              gt("Use a {kind} reset?", { kind: resetKindTitle(kind) })
+              gt`Use a ${{ kind: resetKindTitle(kind) }} reset?`
             ) : (
               <T>Use a reset credit?</T>
             )}
@@ -367,20 +355,26 @@ export function resetCreditsSummary(
   if (count === 0) return resolve(msg("No reset credits banked"));
   if (compact)
     return expiresIn
-      ? resolve(msg("{count} banked · expires in {expiresIn}", { count, expiresIn }))
-      : resolve(msg("{count} banked", { count }));
+      ? resolve(msg`${{ count }} banked · expires in ${{ expiresIn }}`)
+      : resolve(msg`${{ count }} banked`);
   return expiresIn
     ? resolve(
-        msg(
-          "{count, plural, one {{count} reset credit banked · next expires in {expiresIn}} other {{count} reset credits banked · next expires in {expiresIn}}}",
-          { count, expiresIn },
-        ),
+        msg`${plural(
+          { count },
+          {
+            one: part`${{ count }} reset credit banked · next expires in ${{ expiresIn }}`,
+            other: part`${{ count }} reset credits banked · next expires in ${{ expiresIn }}`,
+          },
+        )}`,
       )
     : resolve(
-        msg(
-          "{count, plural, one {{count} reset credit banked} other {{count} reset credits banked}}",
+        msg`${plural(
           { count },
-        ),
+          {
+            one: part`${{ count }} reset credit banked`,
+            other: part`${{ count }} reset credits banked`,
+          },
+        )}`,
       );
 }
 
@@ -400,7 +394,7 @@ function resetHoldText(
       return resolve(msg("Usable once you hit a limit"));
     case "cooldown": {
       const left = hold.until ? formatDuration(Date.parse(hold.until) - now, resolve) : null;
-      return left ? resolve(msg("Cooling down · {left}", { left })) : resolve(msg("Cooling down"));
+      return left ? resolve(msg`Cooling down · ${{ left }}`) : resolve(msg("Cooling down"));
     }
     case "blocked":
       return resolve(msg("Not usable right now"));
@@ -480,7 +474,7 @@ function ResetCreditLine({
             if (readEnvironmentScope(environmentId, AuthProvidersManageScope)) setConfirming(true);
           }}
         >
-          {busy ? gt("Using…") : gt("Use reset")}
+          {busy ? gt`Using…` : gt`Use reset`}
         </Button>
       ) : null}
       {hold ? <span>{hold}</span> : null}

@@ -139,6 +139,17 @@ import Migration0126 from "./Migrations/126_ForkHistoryMembership.ts";
 import Migration0127 from "./Migrations/127_WorkflowMailSender.ts";
 import Migration0128 from "./Migrations/128_WorkflowPools.ts";
 import Migration0129 from "./Migrations/129_WorkflowRunSubject.ts";
+import Migration0130 from "./Migrations/130_PeerLinkReachabilityErrors.ts";
+import Migration0131 from "./Migrations/131_AgentFeedbackErrorCode.ts";
+import Migration0132 from "./Migrations/132_WorkflowOpenedRunReceipts.ts";
+import Migration0133 from "./Migrations/133_WorkflowRunTagIndex.ts";
+import Migration0134 from "./Migrations/134_PullRequestThreadIndex.ts";
+import Migration0135 from "./Migrations/135_WorkflowRunReferenceLookup.ts";
+import Migration0136 from "./Migrations/136_ScheduledTaskPendingOutcome.ts";
+import Migration0137 from "./Migrations/137_ScheduledRunPromptIndex.ts";
+import Migration0138 from "./Migrations/138_RunRestartContinuationIndex.ts";
+import Migration0139 from "./Migrations/139_PendingSettleScripts.ts";
+import Migration0140 from "./Migrations/140_CleanMessageSearchIndex.ts";
 
 const migrationEntries = [
   [1, "OrchestrationEvents", Migration0001],
@@ -281,6 +292,18 @@ const migrationEntries = [
   [127, "WorkflowMailSender", Migration0127],
   [128, "WorkflowPools", Migration0128],
   [129, "WorkflowRunSubject", Migration0129],
+  // Upstream's 120-130, renumbered after the fork's 129.
+  [130, "PeerLinkReachabilityErrors", Migration0130],
+  [131, "AgentFeedbackErrorCode", Migration0131],
+  [132, "WorkflowOpenedRunReceipts", Migration0132],
+  [133, "WorkflowRunTagIndex", Migration0133],
+  [134, "PullRequestThreadIndex", Migration0134],
+  [135, "WorkflowRunReferenceLookup", Migration0135],
+  [136, "ScheduledTaskPendingOutcome", Migration0136],
+  [137, "ScheduledRunPromptIndex", Migration0137],
+  [138, "RunRestartContinuationIndex", Migration0138],
+  [139, "PendingSettleScripts", Migration0139],
+  [140, "CleanMessageSearchIndex", Migration0140],
 ] as const;
 
 export const migrationManifest = migrationEntries.map(([id, name]) => [id, name] as const);
