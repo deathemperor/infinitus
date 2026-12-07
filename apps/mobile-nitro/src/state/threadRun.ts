@@ -23,6 +23,7 @@ import {
   type ThreadId,
 } from "@infinitus/contracts";
 import { restoreAttachmentOnlyBootstrapPrompt } from "@infinitus/shared/composerContextReferences";
+import { trimMessageText } from "@infinitus/shared/model";
 import { Atom } from "effect/reactivity";
 import { msg } from "gt-i18n";
 
@@ -234,7 +235,7 @@ export async function saveQueuedRunEdit(
     input: {
       threadId: ref.threadId,
       runId: edit.runId,
-      text: restoreAttachmentOnlyBootstrapPrompt(text.trim(), attachments.length > 0),
+      text: restoreAttachmentOnlyBootstrapPrompt(trimMessageText(text), attachments.length > 0),
       ...(edit.followsThreadSelection ? {} : { modelSelection: edit.modelSelection }),
       edit: { messageId: edit.messageId, attachments },
     },

@@ -85,7 +85,7 @@ const checkForUpdatesFromMenu = Effect.gen(function* () {
       type: "info",
       title: m(msg("You're up to date!")),
       message: m(
-        msg`T3 Code ${{ version: updateState.currentVersion }} is currently the newest version available.`,
+        msg`Infinitus ${{ version: updateState.currentVersion }} is currently the newest version available.`,
       ),
       buttons: [m(msg("OK"))],
     });
@@ -96,8 +96,8 @@ const checkForUpdatesFromMenu = Effect.gen(function* () {
       message:
         updateState.availableVersion === null
           ? m(msg("A new version of Infinitus is available."))
-          : m(msg`T3 Code ${{ version: updateState.availableVersion }} is available.`),
-      detail: m(msg`You're running T3 Code ${{ version: updateState.currentVersion }}.`),
+          : m(msg`Infinitus ${{ version: updateState.availableVersion }} is available.`),
+      detail: m(msg`You're running Infinitus ${{ version: updateState.currentVersion }}.`),
       buttons: [m(msg({ context: "button, downloads an app update" })`Download`), m(msg("Later"))],
       defaultId: 0,
       cancelId: 1,
@@ -110,7 +110,7 @@ const checkForUpdatesFromMenu = Effect.gen(function* () {
       message:
         updateState.availableVersion === null
           ? m(msg("A new version of Infinitus is already downloading."))
-          : m(msg`T3 Code ${{ version: updateState.availableVersion }} is already downloading.`),
+          : m(msg`Infinitus ${{ version: updateState.availableVersion }} is already downloading.`),
       buttons: [m(msg("OK"))],
     });
   } else if (updateState.status === "downloaded") {
@@ -121,7 +121,7 @@ const checkForUpdatesFromMenu = Effect.gen(function* () {
       message:
         version === null
           ? m(msg("A new version of Infinitus is ready to install."))
-          : m(msg`T3 Code ${{ version }} is ready to install.`),
+          : m(msg`Infinitus ${{ version }} is ready to install.`),
       detail: m(
         msg("Infinitus will restart to install it. Any running tasks will be interrupted."),
       ),
