@@ -252,6 +252,7 @@ export async function startSideChat(
         runtimeMode: input.runtimeMode,
         interactionMode: "default",
         createdAt: new Date().toISOString(),
+        resendUntilAnswered: true,
       },
     },
     { reportFailure: false },

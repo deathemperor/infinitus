@@ -84,6 +84,8 @@
         "@effect/platform-node-shared",
         "@infinitus/web",
         "ffi-rs",
+        "koffi",
+        "speech-rule-engine",
         "transcribe-cpp",
       ],
     },

@@ -39,9 +39,15 @@
   "b5716de795a380ee": "O Infinitus vai usar o backend do Windows nesta execução e tentar o WSL de novo na próxima vez que o app iniciar.",
   "1d2cdba7f33a334f": "O backend do WSL não pôde iniciar",
   "8ecc611ee8a72f38": "Usando o backend do Windows para que o Infinitus possa abrir. Reative o backend do WSL em Configurações > Compartilhamento e acesso quando a distro do WSL for corrigida.",
+<<<<<<< HEAD
   "a4951a06d2891096": "Another Infinitus server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `infinitus update`. If the older launcher cannot update, run `infinitus service uninstall` and optionally reinstall with `t3 service install` from a current CLI. Use `npx t3@latest` if `t3` is missing or outdated, and pass `--base-dir` with the service's Infinitus home to each command. Then reopen Infinitus. You can also set a separate T3CODE_HOME and pair with the running server.",
   "f5efb74b93e4717b": [
     "The Infinitus background service is using this Infinitus home (PID ",
+=======
+  "a0f3db04ab73708f": "Outro servidor do Infinitus, como o serviço em segundo plano, está usando este diretório de dados, ou um serviço em segundo plano mais antigo está configurado para ele. Pare esse servidor ou tente `t3 update`. Se o inicializador mais antigo não conseguir atualizar, execute `t3 service uninstall` e, se quiser, reinstale com `t3 service install` a partir de uma CLI atual. Use `npx t3@latest` se o `t3` estiver ausente ou desatualizado e passe `--base-dir` com o Infinitus home do serviço em cada comando. Depois, reabra o Infinitus. Você também pode definir um T3CODE_HOME separado e parear com o servidor em execução.",
+  "996c81f427f78a77": [
+    "O serviço em segundo plano do Infinitus está usando este Infinitus home (PID ",
+>>>>>>> upstream-sync-f0a9d81650-upstream-renamed
     ["pid"],
     ", port ",
     ["port"],
@@ -49,15 +55,25 @@
     ["version"],
     "). Stop it with `infinitus service uninstall`, passing `--base-dir` with this Infinitus home, and reopen Infinitus. You can also set a separate T3CODE_HOME and pair with the running server."
   ],
+<<<<<<< HEAD
   "d7cbb63121c7a226": [
     "The Infinitus background service is using this Infinitus home (PID ",
+=======
+  "376656ff341a6466": [
+    "O serviço em segundo plano do Infinitus está usando este Infinitus home (PID ",
+>>>>>>> upstream-sync-f0a9d81650-upstream-renamed
     ["pid"],
     ", port ",
     ["port"],
     "). Stop it with `infinitus service uninstall`, passing `--base-dir` with this Infinitus home, and reopen Infinitus. You can also set a separate T3CODE_HOME and pair with the running server."
   ],
+<<<<<<< HEAD
   "e88c5911f47e5faa": [
     "Another Infinitus server (for example `infinitus serve`, or one started over SSH) is using this Infinitus home (PID ",
+=======
+  "3633117f7de9e202": [
+    "Outro servidor do Infinitus (por exemplo, `t3 serve` ou um iniciado por SSH) está usando este Infinitus home (PID ",
+>>>>>>> upstream-sync-f0a9d81650-upstream-renamed
     ["pid"],
     ", port ",
     ["port"],
@@ -65,8 +81,13 @@
     ["version"],
     "). If an Infinitus app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Infinitus. You can also set a separate T3CODE_HOME and pair with the running server."
   ],
+<<<<<<< HEAD
   "ca5be20be2a359bf": [
     "Another Infinitus server (for example `infinitus serve`, or one started over SSH) is using this Infinitus home (PID ",
+=======
+  "cd59b38365cb0c45": [
+    "Outro servidor do Infinitus (por exemplo, `t3 serve` ou um iniciado por SSH) está usando este Infinitus home (PID ",
+>>>>>>> upstream-sync-f0a9d81650-upstream-renamed
     ["pid"],
     ", port ",
     ["port"],

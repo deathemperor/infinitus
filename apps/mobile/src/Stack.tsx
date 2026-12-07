@@ -227,12 +227,16 @@ const ROUTE_TITLES: Readonly<Record<string, string | Msg>> = {
   ThreadFiles: msg("Files"),
   WorkflowRun: msg({ context: "noun, page title for one workflow run" })`Run`,
   SettingsLegal: msg("Legal"),
+<<<<<<< HEAD
   ConnectOnboarding: msg`Set up ${{ product: CONNECT_NAME }}`,
+=======
+  ConnectOnboarding: msg`Set up ${{ product: "Infinitus Connect" }}`,
+>>>>>>> upstream-sync-f0a9d81650-upstream-renamed
   Connections: msg("Environments"),
   ConnectionsNew: msg("Add Environment"),
 };
 
-// Thread settings keep the Duo's vertical bar so cancel, search, filter and confirm sit in the
+// Thread settings keep the Duo's vertical bar so close, search and filter sit in the
 // rail. The picker stack spans the sheet so its header reaches the rail, and insets its content.
 const THREAD_SETTINGS_ROUTE = sheetRoute({
   detent: "full",

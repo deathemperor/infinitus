@@ -1,4 +1,6 @@
 import { thrownErrorMessage } from "@infinitus/client-runtime/errors";
+import { promptLinkSourceControl } from "@infinitus/client-runtime/prompt-links";
+import { sourceControlClients } from "@infinitus/client-runtime/source-control-clients";
 import type { EnvironmentProject } from "@infinitus/client-runtime/state/shell";
 import {
   isAttachmentOnlyBootstrapPrompt,
@@ -9,9 +11,9 @@ import {
   repositoryGroupingKeyOf,
   type ServerProvider,
 } from "@infinitus/contracts";
+import { trimMessageText } from "@infinitus/shared/model";
 import {
   buildNewThreadLink,
-  parsePromptLinkRepository,
   PROMPT_LINK_MAX_PROMPT_LENGTH,
   type PromptLinkRepository,
   sanitizeLinkedPrompt,
@@ -35,7 +37,7 @@ export function promptLinkFor(
     readonly model: string | null;
   },
 ): string | null {
-  const trimmed = isAttachmentOnlyBootstrapPrompt(prompt) ? "" : prompt.trim();
+  const trimmed = isAttachmentOnlyBootstrapPrompt(prompt) ? "" : trimMessageText(prompt);
   if (trimmed.length > PROMPT_LINK_MAX_PROMPT_LENGTH) return null;
   if (sanitizeLinkedPrompt(trimmed).text.length === 0) return null;
   return buildNewThreadLink({ prompt: trimmed, ...context, origin: configuredHostedAppUrl() });
@@ -46,10 +48,8 @@ export function promptLinkRepositoryOf(
 ): PromptLinkRepository | null {
   const identity = project?.repositoryIdentity;
   if (identity == null) return null;
-  const key = repositoryGroupingKeyOf(identity);
-  return key.startsWith("github.com/")
-    ? parsePromptLinkRepository(key.slice("github.com/".length))
-    : null;
+  const key = sourceControlClients.canonicalRepositoryKey(repositoryGroupingKeyOf(identity));
+  return promptLinkSourceControl.repository(`https://${key}`);
 }
 
 export function composerPromptLink(input: {
