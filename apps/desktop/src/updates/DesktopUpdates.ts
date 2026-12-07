@@ -1271,6 +1271,10 @@ export const make = Effect.gen(function* () {
       ) {
         return;
       }
+      // The release that already failed to apply stays behind a click: downloading it
+      // again would only prepare the same failure (upstream's retry refuses it too).
+      const notApplied = yield* Ref.get(notAppliedVersionRef);
+      if (Option.isSome(notApplied) && notApplied.value === state.availableVersion) return;
       // The check that offered it just ran, so the download needs no fresh one.
       const result = yield* downloadAvailableUpdate(false);
       if (result.accepted) {
