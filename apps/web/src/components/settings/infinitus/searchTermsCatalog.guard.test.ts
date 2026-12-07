@@ -2,6 +2,7 @@
 import * as NodeFS from "node:fs";
 import * as NodeURL from "node:url";
 import { describe, expect, it } from "vite-plus/test";
+import { m } from "../../../i18n/messages";
 import { SETTINGS_SEARCH_ITEMS, type SettingsSearchItem } from "../settingsSearch";
 import { PREF_COPY } from "./prefsForm.logic";
 
@@ -155,7 +156,7 @@ describe("Infinitus settings-search terms against the native catalog", () => {
     const dead = Object.entries(CATALOG_PAGES).flatMap(([id, slugs]) => {
       const item = items.find((candidate) => candidate.id === id);
       if (item === undefined) return [];
-      const vocabulary = pageVocabulary(source, slugs, item.title);
+      const vocabulary = pageVocabulary(source, slugs, m(item.title));
       const allowed = new Set((ALIASES[id] ?? []).map(stem));
       return (item.searchTerms ?? [])
         .flatMap((terms) => terms.split(/\s+/))

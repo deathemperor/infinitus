@@ -180,11 +180,11 @@ export function CloudEnvironmentConnectRows({
       toastManager.add({
         type: "success",
         title: savedWithoutRelay.has(environment.environmentId)
-          ? gt`T3 Connect route added`
+          ? gt`Infinitus Connect route added`
           : gt`Environment added`,
         description: savedWithoutRelay.has(environment.environmentId)
-          ? gt`${{ environment: environment.label }} falls back to T3 Connect when its other routes are unreachable.`
-          : gt`Connecting to ${{ environment: environment.label }} through T3 Connect.`,
+          ? gt`${{ environment: environment.label }} falls back to Infinitus Connect when its other routes are unreachable.`
+          : gt`Connecting to ${{ environment: environment.label }} through Infinitus Connect.`,
       });
       return true;
     }
@@ -193,7 +193,7 @@ export function CloudEnvironmentConnectRows({
     }
     const cause = squashAtomCommandFailure(result);
     const message =
-      thrownErrorMessage(cause, m) ?? gt`Could not connect the T3 Connect environment.`;
+      thrownErrorMessage(cause, m) ?? gt`Could not connect the Infinitus Connect environment.`;
     const traceId = findErrorTraceId(cause);
     console.error("[t3-connect] Could not connect environment", { message, traceId, cause });
     toastManager.add({
@@ -380,7 +380,7 @@ export function CloudEnvironmentConnectRows({
             ? "bg-warning"
             : "bg-muted-foreground/35";
     const notAdded = savedWithoutRelay.has(environment.environmentId)
-      ? gt`Saved without T3 Connect`
+      ? gt`Saved without Infinitus Connect`
       : gt`Not added`;
     const statusText =
       unsupported && !savedEnvironment

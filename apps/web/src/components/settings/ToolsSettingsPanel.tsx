@@ -626,9 +626,9 @@ function AgentMcpServerRows({
           <span className="inline-flex flex-wrap items-center gap-1.5">
             <AgentIcons sources={server.sources} />
             {added
-              ? gt`Already in T3 Code. From ${{ agents: sources }}.`
+              ? gt`Already in Infinitus. From ${{ agents: sources }}.`
               : server.unsupported === "sse"
-                ? gt`Uses SSE, which T3 Code doesn't support. From ${{ agents: sources }}.`
+                ? gt`Uses SSE, which Infinitus doesn't support. From ${{ agents: sources }}.`
                 : gt`From ${{ agents: sources }}.`}
           </span>
         }
@@ -638,7 +638,7 @@ function AgentMcpServerRows({
               <Button
                 size="sm"
                 variant="outline"
-                aria-label={gt`Add ${{ server: server.name }} to T3 Code`}
+                aria-label={gt`Add ${{ server: server.name }} to Infinitus`}
                 disabled={!canAdd}
                 onClick={() => onImport(server, suggestMcpServerName(server.name, names))}
               >

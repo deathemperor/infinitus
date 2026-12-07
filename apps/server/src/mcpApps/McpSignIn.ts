@@ -242,7 +242,7 @@ const make = Effect.gen(function* () {
         throughRunOrdinal: 0,
         keepIf: unfinished,
         reason: "manual_shutdown",
-        detail: `Signed in to ${input.server}; reopening through T3's MCP gateway.`,
+        detail: `Signed in to ${input.server}; reopening through ${PRODUCT_NAME}'s MCP gateway.`,
       });
       if (!released) {
         yield* Effect.logInfo("mcp-sign-in.reopen-deferred", {
@@ -567,7 +567,7 @@ const make = Effect.gen(function* () {
       return yield* fail(name, "Turn on Labs → MCP gateway to sign servers in here.");
     }
     if (unavailable !== undefined || Option.isNone(oauth)) {
-      return yield* fail(name, `T3 Code can't sign ${name} in for the gateway.`);
+      return yield* fail(name, `${PRODUCT_NAME} can't sign ${name} in for the gateway.`);
     }
     return { server, oauth: oauth.value };
   });
@@ -746,7 +746,7 @@ const make = Effect.gen(function* () {
           Effect.mapError((error) =>
             fail(
               input.name,
-              `Saved, but T3 Code couldn't sign out of the old address: ${error.detail}`,
+              `Saved, but ${PRODUCT_NAME} couldn't sign out of the old address: ${error.detail}`,
             ),
           ),
         );

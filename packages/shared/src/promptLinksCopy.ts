@@ -15,7 +15,7 @@ function promptLinkErrorMessage(error: PromptLinkError, resolve: M): string {
   switch (error) {
     case "prompt-too-long":
       return resolve(
-        msg`This prompt is longer than ${{ maxLength: PROMPT_LINK_MAX_PROMPT_LENGTH.toLocaleString("en-US") }} characters, so T3 Code did not open it.`,
+        msg`This prompt is longer than ${{ maxLength: PROMPT_LINK_MAX_PROMPT_LENGTH.toLocaleString("en-US") }} characters, so Infinitus did not open it.`,
       );
     case "prompt-only-hidden":
       return resolve(

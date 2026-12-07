@@ -7,7 +7,7 @@ import type {
   OrchestrationV2ThreadShell,
 } from "@infinitus/contracts";
 import { desktopUpdateChannelOf } from "@infinitus/shared/cliRelease";
-import { msg } from "gt-react";
+import { msg, part, plural } from "gt-react";
 
 import { m, type MessageResolver } from "../i18n/messages";
 import { channelSwitchLabel } from "./sidebar/updateEverything.logic";
@@ -209,7 +209,7 @@ export function getDesktopUpdateInstallConfirmationMessage(
   const version = state.downloadedVersion ?? state.availableVersion;
   return version
     ? resolve(
-        msg`Install update ${{ version }} and restart T3 Code?
+        msg`Install update ${{ version }} and restart Infinitus?
 
 Any running tasks will be interrupted. Make sure you're ready before continuing.`,
       )
@@ -316,13 +316,16 @@ export function getDesktopUpdateRunningTurnsDialog(
   const version = state.downloadedVersion ?? state.availableVersion;
   return {
     title: version
-      ? resolve(msg("Install update {version} and restart Infinitus?", { version }))
+      ? resolve(msg`Install update ${{ version }} and restart Infinitus?`)
       : resolve(msg("Install update and restart Infinitus?")),
     description: resolve(
-      msg(
-        "{count, plural, one {{count} running thread would be interrupted. Install when it finishes, or install now and cut it off.} other {{count} running threads would be interrupted. Install when they finish, or install now and cut them off.}}",
+      msg`${plural(
         { count },
-      ),
+        {
+          one: part`${{ count }} running thread would be interrupted. Install when it finishes, or install now and cut it off.`,
+          other: part`${{ count }} running threads would be interrupted. Install when they finish, or install now and cut them off.`,
+        },
+      )}`,
     ),
   };
 }
@@ -337,10 +340,13 @@ export function getDesktopUpdateArmedDialog(
 } {
   return {
     title: resolve(
-      msg(
-        "{count, plural, one {Installing when {count} running thread finishes} other {Installing when {count} running threads finish}}",
+      msg`${plural(
         { count },
-      ),
+        {
+          one: part`Installing when ${{ count }} running thread finishes`,
+          other: part`Installing when ${{ count }} running threads finish`,
+        },
+      )}`,
     ),
     description: resolve(
       msg("The update installs on its own once every running thread on this Mac has finished."),
@@ -351,10 +357,13 @@ export function getDesktopUpdateArmedDialog(
 /** The update button while "Install when they finish" is armed. */
 export function getDesktopUpdateArmedTooltip(count: number, resolve: MessageResolver = m): string {
   return resolve(
-    msg(
-      "{count, plural, one {Installs when {count} running thread finishes. Click to cancel.} other {Installs when {count} running threads finish. Click to cancel.}}",
+    msg`${plural(
       { count },
-    ),
+      {
+        one: part`Installs when ${{ count }} running thread finishes. Click to cancel.`,
+        other: part`Installs when ${{ count }} running threads finish. Click to cancel.`,
+      },
+    )}`,
   );
 }
 

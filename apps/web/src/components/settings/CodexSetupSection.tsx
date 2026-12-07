@@ -641,11 +641,11 @@ function ManagedCodexSetup({
             ? installation?.installedVersion
               ? installation?.source === "local"
                 ? gt`Using your installed Codex · v${{ version: installation.installedVersion }}.`
-                : gt`Managed by T3 Code · v${{ version: installation.installedVersion }}.`
+                : gt`Managed by Infinitus · v${{ version: installation.installedVersion }}.`
               : installation?.source === "local"
                 ? gt`Using your installed Codex.`
-                : gt`Managed by T3 Code.`
-            : (installation?.message ?? gt`T3 Code downloads and manages Codex for you.`);
+                : gt`Managed by Infinitus.`
+            : (installation?.message ?? gt`Infinitus downloads and manages Codex for you.`);
   const accountDescription = finishingSignIn ? (
     gt`Finishing sign-in...`
   ) : installActive ? (
@@ -1137,7 +1137,7 @@ export function CodexManagedRuntimeFields({
     <>
       <SettingsRow
         title={gt`Binary path`}
-        description={gt`Selected by T3 Code.`}
+        description={gt`Selected by Infinitus.`}
         control={
           <div className="w-full sm:w-80">
             <Input

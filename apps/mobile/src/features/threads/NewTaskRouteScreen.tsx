@@ -321,10 +321,10 @@ export function NewTaskRouteScreen({ route }: StaticScreenProps<NewTaskRoutePara
         await releaseShareReservation(incomingShare.id, incomingShare.destination);
       } catch (error) {
         Dialog.alert(
-          gt("Could not change destination"),
+          gt`Could not change destination`,
           error instanceof Error
             ? error.message
-            : gt("The shared content reservation could not be updated."),
+            : gt`The shared content reservation could not be updated.`,
         );
         return;
       }
@@ -428,7 +428,7 @@ export function NewTaskRouteScreen({ route }: StaticScreenProps<NewTaskRoutePara
             >
               {Platform.OS === "android" ? (
                 <NavigationRow
-                  title={gt("Add to an existing thread")}
+                  title={gt`Add to an existing thread`}
                   disabled={reservedDestinationProject !== null}
                   onPress={() => void selectExistingThread()}
                   leading={
@@ -442,7 +442,7 @@ export function NewTaskRouteScreen({ route }: StaticScreenProps<NewTaskRoutePara
               ) : (
                 <Pressable
                   accessibilityRole="button"
-                  accessibilityLabel={gt("Add to an existing thread")}
+                  accessibilityLabel={gt`Add to an existing thread`}
                   disabled={reservedDestinationProject !== null}
                   onPress={() => void selectExistingThread()}
                   className="flex-row items-center gap-3 bg-card px-4 py-3.5"

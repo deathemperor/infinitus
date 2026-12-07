@@ -168,8 +168,8 @@ function HostedPromptLinkLanding({
             {gt`${plural(
               { count: prompt.hiddenCharacters },
               {
-                one: part`T3 Code removed ${{ count: prompt.hiddenCharacters }} hidden character. Read the prompt before you send it.`,
-                other: part`T3 Code removed ${{ count: prompt.hiddenCharacters }} hidden characters. Read the prompt before you send it.`,
+                one: part`Infinitus removed ${{ count: prompt.hiddenCharacters }} hidden character. Read the prompt before you send it.`,
+                other: part`Infinitus removed ${{ count: prompt.hiddenCharacters }} hidden characters. Read the prompt before you send it.`,
               },
             )}`}
           </AlertDescription>

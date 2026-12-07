@@ -53,7 +53,7 @@ const environment = (id: string, accounts: UsageSummary["accounts"]) => ({
   canReadDiagnostics: true,
   isConnected: true,
   error: null,
-  needsCursorKeychainAccess: false,
+  accessRequests: [],
   summary: summary(accounts),
 });
 

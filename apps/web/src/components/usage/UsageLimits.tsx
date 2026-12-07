@@ -321,11 +321,7 @@ export function ResetCreditDialog({
       <AlertDialogPopup>
         <AlertDialogHeader>
           <AlertDialogTitle>
-            {kind ? (
-              gt`Use a ${{ kind: resetKindTitle(kind) }} reset?`
-            ) : (
-              <T>Use a reset credit?</T>
-            )}
+            {kind ? gt`Use a ${{ kind: resetKindTitle(kind) }} reset?` : <T>Use a reset credit?</T>}
           </AlertDialogTitle>
           <AlertDialogDescription>{resetCreditEffect(kind, m)}</AlertDialogDescription>
         </AlertDialogHeader>

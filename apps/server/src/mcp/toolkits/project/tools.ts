@@ -1,4 +1,5 @@
 import { McpAttachmentInput } from "../attachment/input.ts";
+import { PRODUCT_NAME } from "@infinitus/shared/productName";
 import {
   clampedPositiveInt,
   NonNegativeInt,
@@ -200,7 +201,9 @@ const ThreadLaunchTool = Tool.make("t3_thread_launch", {
 const ThreadImportTool = Tool.make("t3_thread_import", {
   ...shared,
   description:
-    "Create a thread here that continues a conversation handed off from another T3 Code environment. `messages` become its history; `continuationPrompt` starts its first run. A retry with the same `source` returns the same thread.",
+    "Create a thread here that continues a conversation handed off from another " +
+    PRODUCT_NAME +
+    " environment. `messages` become its history; `continuationPrompt` starts its first run. A retry with the same `source` returns the same thread.",
   parameters: OrchestratorMcpThreadImportInput,
   success: OrchestratorMcpThreadImportResult,
   dependencies: [

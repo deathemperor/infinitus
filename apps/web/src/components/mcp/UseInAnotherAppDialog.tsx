@@ -101,7 +101,7 @@ function UseInAnotherAppDialog({ requested }: { readonly requested: EnvironmentI
                 title={
                   environment === null
                     ? gt`Connect to an environment first.`
-                    : gt`T3 Connect is not available in this build.`
+                    : gt`Infinitus Connect is not available in this build.`
                 }
               />
             </WizardPanel>
@@ -398,8 +398,8 @@ function GateScreen({
       <T>Check again</T>
     </Button>
   );
-  const offlineTitle = gt`${{ environment: name }}'s T3 Connect is offline`;
-  const cannotCheckTitle = gt`Can't check T3 Connect on ${{ environment: name }}`;
+  const offlineTitle = gt`${{ environment: name }}'s Infinitus Connect is offline`;
+  const cannotCheckTitle = gt`Can't check Infinitus Connect on ${{ environment: name }}`;
   const checkAgain = retry(() => void check());
   switch (gate.kind) {
     case "checking":
@@ -412,10 +412,10 @@ function GateScreen({
     case "sign-in":
       return (
         <GateMessage
-          title={gt`Sign in to T3 Connect`}
+          title={gt`Sign in to Infinitus Connect`}
           lines={[
             gt`Apps like Poke and Claude run in the cloud. They need a public address to reach ${{ environment: name }}.`,
-            gt`T3 Connect gives ${{ environment: name }} that address. Each app still needs your approval.`,
+            gt`Infinitus Connect gives ${{ environment: name }} that address. Each app still needs your approval.`,
           ]}
         >
           {/* Clerk's sign-in is its own modal, so this dialog closes first. */}
@@ -438,7 +438,7 @@ function GateScreen({
         </GateMessage>
       );
     case "update":
-      return <GateMessage title={gt`Update T3 Code on ${{ environment: name }}`} />;
+      return <GateMessage title={gt`Update Infinitus on ${{ environment: name }}`} />;
     case "no-relay-read":
       return (
         <GateMessage
@@ -467,7 +467,7 @@ function GateScreen({
       }
       return (
         <GateMessage
-          title={gt`Turn on T3 Connect for ${{ environment: name }}`}
+          title={gt`Turn on Infinitus Connect for ${{ environment: name }}`}
           lines={[
             gt`${{ environment: name }} gets a public https address, with no router setup.`,
             gt`Only apps you approve can use it. You can turn it off in Settings.`,
@@ -599,8 +599,8 @@ function ConnectStep({
     access === null ? (
       <p className="text-sm text-muted-foreground">
         {app === null
-          ? gt`When the app opens the sign-in page, choose what it may do and approve with your T3 Connect account.`
-          : gt`When ${{ app: app.name }} opens the sign-in page, choose what it may do and approve with your T3 Connect account.`}
+          ? gt`When the app opens the sign-in page, choose what it may do and approve with your Infinitus Connect account.`
+          : gt`When ${{ app: app.name }} opens the sign-in page, choose what it may do and approve with your Infinitus Connect account.`}
       </p>
     ) : (
       <ApprovalCode

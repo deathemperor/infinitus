@@ -42,6 +42,7 @@ import { forkParked } from "../../serverActivation.ts";
 import * as PeerForwarding from "../PeerForwarding.ts";
 import * as PeerLinks from "../PeerLinks.ts";
 import * as HandoffGit from "./HandoffGit.ts";
+import { PRODUCT_NAME } from "@infinitus/shared/productName";
 
 /** What the thread there starts with, unless the move names its own. */
 const DEFAULT_CONTINUATION =
@@ -636,7 +637,7 @@ const make = Effect.gen(function* () {
       if (scope.thread === undefined) {
         return yield* new ThreadHandoffError({
           reason: "refused",
-          message: "Only an agent running in a T3 thread can ask to move it.",
+          message: `Only an agent running in a ${PRODUCT_NAME} thread can ask to move it.`,
         });
       }
       const threadId = scope.thread.threadId;

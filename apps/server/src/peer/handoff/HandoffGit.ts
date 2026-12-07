@@ -8,6 +8,7 @@ import * as Semaphore from "effect/Semaphore";
 
 import { branchNameFromHeadRef } from "../../vcs/gitRefs.ts";
 import * as VcsProcess from "../../vcs/VcsProcess.ts";
+import { PRODUCT_NAME } from "@infinitus/shared/productName";
 
 /** A bundle larger than one upload can carry is refused; push the branch first. */
 export const MAX_HANDOFF_BUNDLE_BYTES = 50 * 1024 * 1024;
@@ -137,9 +138,9 @@ export class HandoffGit extends Context.Service<
 >()("t3/peer/handoff/HandoffGit") {}
 
 const IDENTITY = {
-  GIT_AUTHOR_NAME: "T3 Code",
+  GIT_AUTHOR_NAME: PRODUCT_NAME,
   GIT_AUTHOR_EMAIL: "t3code@users.noreply.github.com",
-  GIT_COMMITTER_NAME: "T3 Code",
+  GIT_COMMITTER_NAME: PRODUCT_NAME,
   GIT_COMMITTER_EMAIL: "t3code@users.noreply.github.com",
 };
 
@@ -270,7 +271,7 @@ const make = Effect.gen(function* () {
       yield* requirePortableTree(input.cwd, tree);
       return (yield* git(
         input.cwd,
-        ["commit-tree", tree, "-p", tip, "-m", `T3 Code handoff ${input.handoffId}`],
+        ["commit-tree", tree, "-p", tip, "-m", `${PRODUCT_NAME} handoff ${input.handoffId}`],
         { env },
       )).stdout.trim();
     }).pipe(

@@ -213,7 +213,9 @@ function steps(
             "Check that this device is signed in to the same Infinitus Connect account as the host.",
           ),
         ),
-        resolve(msg`On ${{ host }}, open Settings > Sharing & access and turn Infinitus Connect on.`),
+        resolve(
+          msg`On ${{ host }}, open Settings > Sharing & access and turn Infinitus Connect on.`,
+        ),
       ];
     case "tunnel_pending":
       return [resolve(msg("Wait a minute. Infinitus retries on its own.")), checkHost];
@@ -224,7 +226,9 @@ function steps(
       ];
     case "tunnel_not_enabled":
       return [
-        resolve(msg`On ${{ host }}, open Settings > Sharing & access and turn Infinitus Connect on.`),
+        resolve(
+          msg`On ${{ host }}, open Settings > Sharing & access and turn Infinitus Connect on.`,
+        ),
       ];
     case "released":
     case "tunnel_down":

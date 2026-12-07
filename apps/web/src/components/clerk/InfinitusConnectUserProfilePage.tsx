@@ -229,7 +229,7 @@ export function InfinitusConnectUserProfilePage() {
       toastManager.add({
         type: "success",
         title: gt`Server deregistered`,
-        description: gt`T3 Connect access was revoked and a host space is now available.`,
+        description: gt`Infinitus Connect access was revoked and a host space is now available.`,
       });
       return;
     }

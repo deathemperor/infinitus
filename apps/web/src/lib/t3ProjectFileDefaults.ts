@@ -49,7 +49,9 @@ export async function readT3ProjectFile(
       reportDefect: false,
       reportFailure: false,
       signal:
-        lastRead === null ? signal : AbortSignal.any(signal ? [signal, refreshWait] : [refreshWait]),
+        lastRead === null
+          ? signal
+          : AbortSignal.any(signal ? [signal, refreshWait] : [refreshWait]),
     });
     const file = toT3ProjectFile(
       environmentId,

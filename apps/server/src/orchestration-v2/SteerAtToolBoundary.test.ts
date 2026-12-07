@@ -1,3 +1,4 @@
+import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import { assert, it } from "@effect/vitest";
 import {
   CommandId,
@@ -44,7 +45,7 @@ const layerTest = ThreadManagementService.layer.pipe(
       layerDatabase,
       ServerSettings.layerTest(),
       CommandReceiptStore.layer.pipe(Layer.provide(layerDatabase)),
-      ProjectionStore.layer.pipe(Layer.provide(layerDatabase)),
+      ProjectionStore.layer.pipe(Layer.provide(NodeCrypto.layer), Layer.provide(layerDatabase)),
       ProviderReplayHarness.layerWithRegistry(
         { name: "steer-at-tool-boundary" },
         ProviderAdapterRegistry.layerFromAdapters([adapter]),

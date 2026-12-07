@@ -38,7 +38,7 @@ export function UsageProviderSettings({
   return (
     <>
       <SettingsSection
-        title={gt("Usage providers")}
+        title={gt`Usage providers`}
         headerAction={
           !readOnly ? (
             <div className="flex gap-2">

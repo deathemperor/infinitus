@@ -32,6 +32,7 @@ import * as ThreadCommandExecutor from "./ThreadCommandExecutor.ts";
 
 const layerTestDatabase = SqlitePersistence.layerMemory;
 const layerTestStores = Layer.merge(EventStore.layer, ProjectionStore.layer).pipe(
+  Layer.provide(NodeCrypto.layer),
   Layer.provide(layerTestDatabase),
 );
 

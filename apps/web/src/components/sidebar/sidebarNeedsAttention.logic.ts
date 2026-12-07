@@ -1,12 +1,9 @@
 import type { InfinitusLimitStop } from "@infinitus/contracts/infinitus";
 import { limitStopKey } from "@infinitus/client-runtime/state/infinitusLimitStops";
+import { filterVisibleThreadListThreads } from "@infinitus/client-runtime/state/thread-list";
 
 import type { SidebarThreadSummary } from "../../types";
-import {
-  filterSidebarV2VisibleThreads,
-  resolveSidebarThreadStatus,
-  type SidebarThreadStatus,
-} from "../Sidebar.logic";
+import { resolveSidebarThreadStatus, type SidebarThreadStatus } from "../Sidebar.logic";
 
 /**
  * Fork (#269 D, #270 C, #1627): the threads blocked on the user across every project and
@@ -43,7 +40,7 @@ export function collectNeedsAttention(
   delegatedUnderParent: ReadonlySet<string>,
 ): ReadonlyArray<NeedsAttentionEntry> {
   const entries: NeedsAttentionEntry[] = [];
-  for (const thread of filterSidebarV2VisibleThreads(threads, null, delegatedUnderParent)) {
+  for (const thread of filterVisibleThreadListThreads(threads, { delegatedUnderParent })) {
     const stop = limitStops.get(limitStopKey(thread.environmentId, thread.id)) ?? null;
     const status = resolveSidebarThreadStatus(thread, { limitStopped: stop !== null });
     if (status !== "approval" && status !== "input" && status !== "limited") continue;

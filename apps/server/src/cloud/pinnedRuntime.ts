@@ -189,9 +189,7 @@ const resolveGithubReleaseAssets = Effect.fn("cloud.pinned_runtime.resolve_githu
           (cause) =>
             new PinnedRuntimeInstallError({
               step:
-                cause._tag === "TimeoutError"
-                  ? "listing releases (timed out)"
-                  : "listing releases",
+                cause._tag === "TimeoutError" ? "listing releases (timed out)" : "listing releases",
               httpStatus:
                 HttpClientError.isHttpClientError(cause) && cause.reason._tag === "StatusCodeError"
                   ? cause.reason.response.status

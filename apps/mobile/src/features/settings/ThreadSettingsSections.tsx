@@ -59,7 +59,7 @@ export function SettingsLabsRouteScreen() {
           icon="bolt.circle"
           capability="fastWorktreeCheckout"
           setting="fastWorktreeCheckout"
-          description={gt`On a Mac, clone new worktrees from a checkout cached in the T3 home folder instead of writing every file. Uses Git’s normal checkout when it can’t. Turning it off deletes the cache.`}
+          description={gt`On a Mac, clone new worktrees from a checkout cached in the Infinitus home folder instead of writing every file. Uses Git’s normal checkout when it can’t. Turning it off deletes the cache.`}
         />
         <AgentFeedbackSection />
       </ScrollView>
@@ -153,7 +153,7 @@ export function AutoSettleSettingsRows(props: {
           {/* Fork (#648): the swap-based resume, beside upstream's reset-time one. */}
           <SettingsSwitchRow
             icon="arrow.clockwise"
-            label={gt("Resume on another account")}
+            label={gt`Resume on another account`}
             value={uniformMobileSetting(displayTargets, "infinitusResumeOnLimit")}
             disabled={disabled}
             onValueChange={(value) => writeToAll({ infinitusResumeOnLimit: value })}
