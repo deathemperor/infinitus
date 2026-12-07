@@ -59,7 +59,11 @@ export function OutdatedServerUpdateSection({
     if (busy || !release || !targetVersion) return;
     Dialog.alert(
       gt`Update ${{ environment: label }}?`,
+<<<<<<< HEAD
       gt`Install ${{ product: PRODUCT_NAME }} ${{ version: targetVersion }}. ${{ product: PRODUCT_NAME }} restarts on that machine and reconnects. Running threads may be interrupted.`,
+=======
+      gt`Install ${{ product: "Infinitus" }} ${{ version: targetVersion }}. ${{ product: "Infinitus" }} restarts on that machine and reconnects. Running threads may be interrupted.`,
+>>>>>>> upstream-sync-a4c988f936-upstream-renamed
       [
         { text: gt`Cancel`, style: "cancel" },
         {
@@ -94,7 +98,11 @@ export function OutdatedServerUpdateSection({
               ? release.targetVersion
                 ? gt`Version ${{ version: release.targetVersion }} is available.`
                 : gt`No newer version is available yet.`
+<<<<<<< HEAD
               : gt`This app needs a newer version of ${{ product: PRODUCT_NAME }} on this machine.`}
+=======
+              : gt`This app needs a newer version of ${{ product: "Infinitus" }} on this machine.`}
+>>>>>>> upstream-sync-a4c988f936-upstream-renamed
         </Text>
         {error || state.status === "failed" ? (
           <Text selectable accessibilityRole="alert" className="text-sm text-danger-foreground">

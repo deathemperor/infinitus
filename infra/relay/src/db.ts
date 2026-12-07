@@ -56,6 +56,7 @@ export const NeonDatabase = Effect.gen(function* () {
   const orgId = yield* Config.NonEmptyString("NEON_ORG_ID").pipe(Config.option);
   const project =
     mode === "shared-database"
+<<<<<<< HEAD
       ? yield* Neon.Project("RelayNeonProject", {
           name: "infinitus-relay",
           region: "aws-ap-southeast-1",
@@ -64,6 +65,14 @@ export const NeonDatabase = Effect.gen(function* () {
           historyRetentionSeconds: 21600,
           ...(Option.isSome(orgId) ? { orgId: orgId.value } : {}),
           migrations,
+=======
+      ? yield* Planetscale.PostgresDatabase("RelayPostgresDatabase", {
+          name: "t3coderelay",
+          region: { slug: "us-west" },
+          clusterSize: "PS_320",
+          migrations: { dir: schema.out, table: "relay_migrations" },
+          replicas: 2,
+>>>>>>> upstream-sync-a4c988f936-upstream-renamed
         }).pipe(RemovalPolicy.retain())
       : yield* Neon.Project.ref("RelayNeonProject", { stage: "prod" });
   const branch =
@@ -77,6 +86,7 @@ export const NeonDatabase = Effect.gen(function* () {
 export const RelayHyperdrive = Effect.gen(function* () {
   const { branch, project } = yield* NeonDatabase;
   return yield* Cloudflare.Hyperdrive.Connection("RelayHyperdrive", {
+<<<<<<< HEAD
     // The direct endpoint: Hyperdrive is the pooler, so Neon's pgbouncer
     // stays out of the path (Cloudflare's Neon guide says the same).
     origin: (branch ?? project).origin,
@@ -86,5 +96,13 @@ export const RelayHyperdrive = Effect.gen(function* () {
     // Infinitus: this account's Hyperdrive accepts 5-20; upstream's 40 is
     // sized for their PlanetScale cluster and comes back on every sync.
     originConnectionLimit: 20,
+=======
+    // Through PgBouncer: direct connections cap Hyperdrive at Postgres's max_connections (100).
+    origin: runtimeRole.pooledOrigin,
+    caching: {
+      disabled: true,
+    },
+    originConnectionLimit: 200,
+>>>>>>> upstream-sync-a4c988f936-upstream-renamed
   });
 });

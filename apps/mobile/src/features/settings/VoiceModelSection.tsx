@@ -16,6 +16,7 @@ import { speechModelDownloadPercent } from "@infinitus/shared/speech";
 import { AsyncResult } from "effect/reactivity";
 import { type ReactNode, useEffect, useState } from "react";
 import { Platform, Text as NativeText, View } from "react-native";
+import { useFormattingLocale } from "../../i18n/formattingLocale";
 import { m } from "../../i18n/messages";
 
 import { SymbolView } from "../../components/ui/AppSymbol";
@@ -131,6 +132,7 @@ function languageLabel(code: string, locale: string) {
 function ModelStats(props: { readonly model: EnvironmentSpeechModel; readonly language: string }) {
   const { model, language } = props;
   const locale = useLocale();
+  const decimal = new Intl.NumberFormat(useFormattingLocale(), { maximumFractionDigits: 2 });
   const data = model.benchmark;
   const code = !data
     ? undefined
@@ -148,7 +150,7 @@ function ModelStats(props: { readonly model: EnvironmentSpeechModel; readonly la
               <Text className="font-infinitus-medium text-foreground">
                 <Var>{score.grade}</Var>
               </Text>{" "}
-              (<Var>{score.errorPercent}</Var>% error)
+              (<Var>{decimal.format(score.errorPercent)}</Var>% error)
             </T>,
           ],
         ] as const)
@@ -159,7 +161,7 @@ function ModelStats(props: { readonly model: EnvironmentSpeechModel; readonly la
             "speed",
             <>
               <Text className="font-infinitus-medium text-foreground">
-                {Number(data.secondsPer30s.accelerated.toFixed(2))} s
+                {decimal.format(data.secondsPer30s.accelerated)} s
               </Text>{" "}
               / 30 s
             </>,
@@ -330,7 +332,11 @@ export function LocalModelChoice(props: {
             ? gt`Local model · ${{ size: formatBytes(active.size) }}`
             : voice.canManage
               ? gt`No model installed · Choose one to download`
+<<<<<<< HEAD
               : gt`No model installed · Add one using ${{ product: PRODUCT_NAME }} on ${{ environment: props.label }}`
+=======
+              : gt`No model installed · Add one using ${{ product: "Infinitus" }} on ${{ environment: props.label }}`
+>>>>>>> upstream-sync-a4c988f936-upstream-renamed
       }
       selected={props.selected}
       onPress={() => {

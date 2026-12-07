@@ -26,9 +26,15 @@
   "b5716de795a380ee": "本次启动 Infinitus 将使用 Windows 后端，并在下次启动应用时重试 WSL。",
   "1d2cdba7f33a334f": "WSL 后端无法启动",
   "8ecc611ee8a72f38": "正在回退到 Windows 后端，以便打开 Infinitus。修复 WSL 发行版后，请在“设置 > 共享与访问”中重新启用 WSL 后端。",
+<<<<<<< HEAD
   "a4951a06d2891096": "Another Infinitus server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `infinitus update`. If the older launcher cannot update, run `infinitus service uninstall` and optionally reinstall with `t3 service install` from a current CLI. Use `npx t3@latest` if `t3` is missing or outdated, and pass `--base-dir` with the service's Infinitus home to each command. Then reopen Infinitus. You can also set a separate T3CODE_HOME and pair with the running server.",
   "f5efb74b93e4717b": [
     "The Infinitus background service is using this Infinitus home (PID ",
+=======
+  "a0f3db04ab73708f": "另一个 Infinitus 服务器（例如后台服务）正在使用此数据目录，或此目录已配置旧版后台服务。请停止该服务器，或尝试 `t3 update`。如果旧版启动器无法更新，请运行 `t3 service uninstall`，并可使用当前 CLI 运行 `t3 service install` 重新安装。如果 `t3` 缺失或过旧，请使用 `npx t3@latest`，并在每条命令中通过 `--base-dir` 指定该服务的 Infinitus 主目录。然后重新打开 Infinitus。你也可以设置单独的 T3CODE_HOME，并与正在运行的服务器配对。",
+  "996c81f427f78a77": [
+    "Infinitus 后台服务正在使用此 Infinitus 主目录（PID ",
+>>>>>>> upstream-sync-a4c988f936-upstream-renamed
     ["pid"],
     ", port ",
     ["port"],
@@ -36,15 +42,25 @@
     ["version"],
     "). Stop it with `infinitus service uninstall`, passing `--base-dir` with this Infinitus home, and reopen Infinitus. You can also set a separate T3CODE_HOME and pair with the running server."
   ],
+<<<<<<< HEAD
   "d7cbb63121c7a226": [
     "The Infinitus background service is using this Infinitus home (PID ",
+=======
+  "376656ff341a6466": [
+    "Infinitus 后台服务正在使用此 Infinitus 主目录（PID ",
+>>>>>>> upstream-sync-a4c988f936-upstream-renamed
     ["pid"],
     ", port ",
     ["port"],
     "). Stop it with `infinitus service uninstall`, passing `--base-dir` with this Infinitus home, and reopen Infinitus. You can also set a separate T3CODE_HOME and pair with the running server."
   ],
+<<<<<<< HEAD
   "e88c5911f47e5faa": [
     "Another Infinitus server (for example `infinitus serve`, or one started over SSH) is using this Infinitus home (PID ",
+=======
+  "3633117f7de9e202": [
+    "另一个 Infinitus 服务器（例如 `t3 serve`，或通过 SSH 启动的服务器）正在使用此 Infinitus 主目录（PID ",
+>>>>>>> upstream-sync-a4c988f936-upstream-renamed
     ["pid"],
     ", port ",
     ["port"],
@@ -52,8 +68,13 @@
     ["version"],
     "). If an Infinitus app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Infinitus. You can also set a separate T3CODE_HOME and pair with the running server."
   ],
+<<<<<<< HEAD
   "ca5be20be2a359bf": [
     "Another Infinitus server (for example `infinitus serve`, or one started over SSH) is using this Infinitus home (PID ",
+=======
+  "cd59b38365cb0c45": [
+    "另一个 Infinitus 服务器（例如 `t3 serve`，或通过 SSH 启动的服务器）正在使用此 Infinitus 主目录（PID ",
+>>>>>>> upstream-sync-a4c988f936-upstream-renamed
     ["pid"],
     ", port ",
     ["port"],

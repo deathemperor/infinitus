@@ -227,7 +227,11 @@ const ROUTE_TITLES: Readonly<Record<string, string | Msg>> = {
   ThreadFiles: msg("Files"),
   WorkflowRun: msg({ context: "noun, page title for one workflow run" })`Run`,
   SettingsLegal: msg("Legal"),
+<<<<<<< HEAD
   ConnectOnboarding: msg`Set up ${{ product: CONNECT_NAME }}`,
+=======
+  ConnectOnboarding: msg`Set up ${{ product: "Infinitus Connect" }}`,
+>>>>>>> upstream-sync-a4c988f936-upstream-renamed
   Connections: msg("Environments"),
   ConnectionsNew: msg("Add Environment"),
 };

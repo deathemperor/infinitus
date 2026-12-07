@@ -11,6 +11,7 @@ import * as SqlClient from "effect/sql/SqlClient";
 import * as Statement from "effect/sql/Statement";
 import * as TestClock from "effect/testing/TestClock";
 
+<<<<<<< HEAD
 import WorkflowsMigration from "../persistence/Migrations/120_Workflows.ts";
 import WorkflowSkippedRunsMigration from "../persistence/Migrations/123_WorkflowSkippedRuns.ts";
 import WorkflowRunIndexesMigration from "../persistence/Migrations/124_WorkflowRunIndexes.ts";
@@ -20,6 +21,18 @@ import WorkflowPoolsMigration from "../persistence/Migrations/128_WorkflowPools.
 import WorkflowRunSubjectMigration from "../persistence/Migrations/129_WorkflowRunSubject.ts";
 import WorkflowOpenedRunReceiptsMigration from "../persistence/Migrations/132_WorkflowOpenedRunReceipts.ts";
 import WorkflowRunTagIndexMigration from "../persistence/Migrations/133_WorkflowRunTagIndex.ts";
+=======
+import WorkflowsMigration from "../persistence/Migrations/110_Workflows.ts";
+import WorkflowSkippedRunsMigration from "../persistence/Migrations/113_WorkflowSkippedRuns.ts";
+import WorkflowRunIndexesMigration from "../persistence/Migrations/114_WorkflowRunIndexes.ts";
+import WorkflowRunTagsMigration from "../persistence/Migrations/115_WorkflowRunTags.ts";
+import WorkflowMailSenderMigration from "../persistence/Migrations/117_WorkflowMailSender.ts";
+import WorkflowPoolsMigration from "../persistence/Migrations/118_WorkflowPools.ts";
+import WorkflowRunSubjectMigration from "../persistence/Migrations/119_WorkflowRunSubject.ts";
+import WorkflowOpenedRunReceiptsMigration from "../persistence/Migrations/122_WorkflowOpenedRunReceipts.ts";
+import WorkflowRunTagIndexMigration from "../persistence/Migrations/123_WorkflowRunTagIndex.ts";
+import WorkflowRunResultPreviewsMigration from "../persistence/Migrations/131_WorkflowRunResultPreviews.ts";
+>>>>>>> upstream-sync-a4c988f936-upstream-renamed
 import * as MilestoneHub from "../milestones/MilestoneHub.ts";
 import * as WorkflowStore from "./WorkflowStore.ts";
 
@@ -46,6 +59,7 @@ const withStore = <A, E>(
         Effect.andThen(WorkflowRunSubjectMigration),
         Effect.andThen(WorkflowOpenedRunReceiptsMigration),
         Effect.andThen(WorkflowRunTagIndexMigration),
+        Effect.andThen(WorkflowRunResultPreviewsMigration),
       ),
     );
     return yield* Effect.provide(
@@ -779,7 +793,7 @@ const pools = Effect.fnUntraced(function* (runIds: ReadonlyArray<string>) {
     held: Effect.map(
       sql<{ readonly place: string }>`
         SELECT run_id || '/' || name AS place FROM workflow_pool_places
-        WHERE state = 'held' ORDER BY seq
+        WHERE state IN ('held', 'back') ORDER BY seq
       `,
       (rows) => rows.map((row) => row.place),
     ),

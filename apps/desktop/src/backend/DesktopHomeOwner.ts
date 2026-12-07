@@ -108,18 +108,32 @@ export const homeOwnedMessage = (owner: Option.Option<HomeOwner>): string =>
       if (owner.serviceManaged) {
         return owner.serverVersion
           ? m(
+<<<<<<< HEAD
               msg`The Infinitus background service is using this Infinitus home (PID ${{ pid: variables.pid }}, port ${{ port: variables.port }}, version ${{ version: variables.version }}). Stop it with \`infinitus service uninstall\`, passing \`--base-dir\` with this Infinitus home, and reopen Infinitus. You can also set a separate T3CODE_HOME and pair with the running server.`,
             )
           : m(
               msg`The Infinitus background service is using this Infinitus home (PID ${{ pid: variables.pid }}, port ${{ port: variables.port }}). Stop it with \`infinitus service uninstall\`, passing \`--base-dir\` with this Infinitus home, and reopen Infinitus. You can also set a separate T3CODE_HOME and pair with the running server.`,
+=======
+              msg`The Infinitus background service is using this Infinitus home (PID ${{ pid: variables.pid }}, port ${{ port: variables.port }}, version ${{ version: variables.version }}). Stop it with \`t3 service uninstall\`, passing \`--base-dir\` with this Infinitus home, and reopen Infinitus. You can also set a separate T3CODE_HOME and pair with the running server.`,
+            )
+          : m(
+              msg`The Infinitus background service is using this Infinitus home (PID ${{ pid: variables.pid }}, port ${{ port: variables.port }}). Stop it with \`t3 service uninstall\`, passing \`--base-dir\` with this Infinitus home, and reopen Infinitus. You can also set a separate T3CODE_HOME and pair with the running server.`,
+>>>>>>> upstream-sync-a4c988f936-upstream-renamed
             );
       }
       return owner.serverVersion
         ? m(
+<<<<<<< HEAD
             msg`Another Infinitus server (for example \`infinitus serve\`, or one started over SSH) is using this Infinitus home (PID ${{ pid: variables.pid }}, port ${{ port: variables.port }}, version ${{ version: variables.version }}). If an Infinitus app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Infinitus. You can also set a separate T3CODE_HOME and pair with the running server.`,
           )
         : m(
             msg`Another Infinitus server (for example \`infinitus serve\`, or one started over SSH) is using this Infinitus home (PID ${{ pid: variables.pid }}, port ${{ port: variables.port }}). If an Infinitus app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Infinitus. You can also set a separate T3CODE_HOME and pair with the running server.`,
+=======
+            msg`Another Infinitus server (for example \`t3 serve\`, or one started over SSH) is using this Infinitus home (PID ${{ pid: variables.pid }}, port ${{ port: variables.port }}, version ${{ version: variables.version }}). If an Infinitus app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Infinitus. You can also set a separate T3CODE_HOME and pair with the running server.`,
+          )
+        : m(
+            msg`Another Infinitus server (for example \`t3 serve\`, or one started over SSH) is using this Infinitus home (PID ${{ pid: variables.pid }}, port ${{ port: variables.port }}). If an Infinitus app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Infinitus. You can also set a separate T3CODE_HOME and pair with the running server.`,
+>>>>>>> upstream-sync-a4c988f936-upstream-renamed
           );
     },
   });
