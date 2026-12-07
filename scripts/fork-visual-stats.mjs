@@ -20,7 +20,21 @@ const jsonl = (rows) => rows.map((row) => JSON.stringify(row)).join("\n") + "\n"
 await NodeFSP.writeFile(
   NodePath.join(stateDir, "settings.json"),
   JSON.stringify({
-    providers: { claudeAgent: { homePath: claudeHome }, codex: { homePath: codexHome } },
+    // Usage reads only instances whose owner allowed it (upstream's usageAccess, v0.1.14).
+    providerInstances: {
+      claudeAgent: {
+        driver: "claudeAgent",
+        enabled: true,
+        usageAccess: "allowed",
+        config: { homePath: claudeHome },
+      },
+      codex: {
+        driver: "codex",
+        enabled: true,
+        usageAccess: "allowed",
+        config: { homePath: codexHome },
+      },
+    },
   }),
 );
 await NodeFSP.writeFile(

@@ -48,6 +48,7 @@ import {
   readProject,
   readThreadShell,
   readThreadShells,
+  waitForThreadShell,
 } from "../state/entities";
 import { useUiStateStore } from "../uiStateStore";
 import { useDiffPanelStore } from "../diffPanelStore";
@@ -210,7 +211,7 @@ async function requestThreadUnpinConfirmation(input: {
       [
         input.title === null
           ? m(msg('Unpin thread "this thread"?'))
-          : m(msg('Unpin thread "{title}"?', { title: input.title })),
+          : m(msg`Unpin thread "${{ title: input.title }}"?`),
         m(msg("This will move the thread out of your pinned section.")),
       ].join("\n"),
     ),
@@ -401,6 +402,7 @@ export function useThreadActions() {
 
   const unarchiveThread = async (target: ScopedThreadRef, opts: { navigate?: boolean } = {}) => {
     ThreadUndo.invalidate("archive", scopedThreadKey(target));
+    const requestingRouteHref = router.state.location.href;
     const result = await unarchiveThreadMutation({
       environmentId: target.environmentId,
       input: { threadId: target.threadId },
@@ -410,6 +412,9 @@ export function useThreadActions() {
     }
     refreshArchivedThreadsForEnvironment(target.environmentId);
     if (opts.navigate) {
+      // The reply arrives before the shell stream, and the route sends an unlisted thread home.
+      await waitForThreadShell(target);
+      if (router.state.location.href !== requestingRouteHref) return result;
       return settlePromise(() =>
         router.navigate({
           to: "/$environmentId/$threadId",
@@ -435,16 +440,21 @@ export function useThreadActions() {
       );
     }
 
-    const requestingRouteHref = router.state.location.href;
     const currentRouteThreadRef = getCurrentRouteThreadRef();
     const shouldNavigateToDraft =
       currentRouteThreadRef?.threadId === threadRef.threadId &&
       currentRouteThreadRef.environmentId === threadRef.environmentId;
+    let navigatedDuringArchive = false;
+    // The missing-thread redirect can replace this entry before the reply arrives; any other
+    // history action while the archive is pending is the user's own choice, which must win.
+    const stopWatchingHistory = router.history.subscribe(({ action }) => {
+      if (action.type !== "REPLACE") navigatedDuringArchive = true;
+    });
     const action = ThreadUndo.begin("archive", scopedThreadKey(threadRef));
     const archiveResult = await archiveThreadMutation({
       environmentId: threadRef.environmentId,
       input: { threadId: threadRef.threadId },
-    });
+    }).finally(stopWatchingHistory);
     if (archiveResult._tag === "Failure") {
       action.finish();
       return archiveResult;
@@ -463,7 +473,7 @@ export function useThreadActions() {
       failureTitle: m(msg("Failed to undo archive")),
     });
 
-    if (shouldNavigateToDraft && router.state.location.href === requestingRouteHref) {
+    if (shouldNavigateToDraft && !navigatedDuringArchive) {
       const navigationResult = await settlePromise(() =>
         handleNewThread(scopeProjectRef(thread.environmentId, thread.projectId)),
       );
@@ -755,10 +765,7 @@ export function useThreadActions() {
             : m(msg("Worktree deleted, but Git status refresh failed")),
           description: removalFailed
             ? m(
-                msg("Could not remove {path}. {message}", {
-                  path: displayWorktreePath ?? orphanedWorktreePath,
-                  message,
-                }),
+                msg`Could not remove ${{ path: displayWorktreePath ?? orphanedWorktreePath }}. ${{ message }}`,
               )
             : message,
         }),
@@ -808,7 +815,7 @@ export function useThreadActions() {
     });
   };
 
-  const sendPin = async (target: ScopedThreadRef, opts: { orderKey?: string } = {}) => {
+  const sendPin = async (target: ScopedThreadRef, opts: { orderKey?: string | null } = {}) => {
     if (!readEnvironmentServerConfigLoaded(target.environmentId)) {
       return AsyncResult.failure(
         Cause.fail(
@@ -819,7 +826,8 @@ export function useThreadActions() {
         ),
       );
     }
-    const orderKey = opts.orderKey ?? topOfPinnedRunOrderKey();
+    const orderKey =
+      opts.orderKey === undefined ? topOfPinnedRunOrderKey() : (opts.orderKey ?? undefined);
     ThreadUndo.invalidate("pin", scopedThreadKey(target));
     // Pinning clears snooze, so older Settled or Snoozed undos would fight this pin.
     ThreadUndo.invalidate("settle", scopedThreadKey(target));
@@ -1027,7 +1035,12 @@ export function useThreadActions() {
     return ThreadUndo.executeThreadUndo(
       plan,
       async (step) => {
-        if (cancelledOnDevice) return AsyncResult.success(undefined);
+        if (
+          cancelledOnDevice &&
+          !ThreadUndo.restoresAfterDeviceCancel(step, readThreadShell(target))
+        ) {
+          return AsyncResult.success(undefined);
+        }
         switch (step.action) {
           case "unsettle": {
             const result = await unsettleThread(target, step.restoreUnsettledAt);
@@ -1065,7 +1078,7 @@ export function useThreadActions() {
           [
             title === null
               ? m(msg('Delete thread "this thread"?'))
-              : m(msg('Delete thread "{title}"?', { title })),
+              : m(msg`Delete thread "${{ title }}"?`),
             m(msg("This permanently clears conversation history for this thread.")),
           ].join("\n"),
           { variant: "destructive" },

@@ -146,6 +146,27 @@ describe("infinitus-rename", () => {
     );
   });
 
+  it("renames the product name in GT v12 tagged templates", () => {
+    const source = [
+      "gt`Restart T3 Code to finish connecting ${{ label }} to T3 Connect.`",
+      'msg({ context: "noun" })`T3 home`',
+      'gt`${plural({ count }, { one: part`${{ count }} T3 thread`, other: "T3 threads" })}`',
+      "String.raw`^\\[!T3-INSIGHT-${nonce}\\]`",
+    ].join("\n");
+    const path = "apps/web/src/components/Example.tsx";
+    const out = applyRenames(source, path);
+    expect(out).toBe(
+      [
+        "gt`Restart Infinitus to finish connecting ${{ label }} to Infinitus Connect.`",
+        'msg({ context: "noun" })`Infinitus home`',
+        'gt`${plural({ count }, { one: part`${{ count }} Infinitus thread`, other: "Infinitus threads" })}`',
+        "String.raw`^\\[!T3-INSIGHT-${nonce}\\]`",
+      ].join("\n"),
+    );
+    expect(applyRenames(out, path)).toBe(out);
+    expect(remainingRenames(out, path)).toEqual([]);
+  });
+
   it("leaves the compat-read identifiers alone", () => {
     // The names a user's disk, a shipped build or an external service holds
     // (#1368's checklist) are not the table's to rewrite.

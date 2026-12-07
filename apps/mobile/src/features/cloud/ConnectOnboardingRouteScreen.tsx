@@ -67,10 +67,10 @@ function ConfiguredConnectOnboardingRouteScreen() {
   return (
     <View collapsable={false} className="flex-1 bg-sheet">
       <AppBar
-        title={gt("Set up {product}", { product: CONNECT_NAME })}
+        title={gt`Set up ${{ product: CONNECT_NAME }}`}
         onClose={handleClose}
         refresh={{
-          accessibilityLabel: gt("Refresh environments"),
+          accessibilityLabel: gt`Refresh environments`,
           disabled: isRefreshing,
           onPress: handleRefresh,
         }}
@@ -99,9 +99,7 @@ function ConfiguredConnectOnboardingRouteScreen() {
         ) : (
           <View collapsable={false} className="rounded-[24px] bg-grouped-card p-5">
             <Text className="text-sm leading-normal text-foreground-muted">
-              {gt("Sign in to your Infinitus account to set up {product}.", {
-                product: CONNECT_NAME,
-              })}
+              {gt`Sign in to your Infinitus account to set up ${{ product: CONNECT_NAME }}.`}
             </Text>
           </View>
         )}
@@ -112,15 +110,13 @@ function ConfiguredConnectOnboardingRouteScreen() {
               <ConnectionTracesSwitch />
             </View>
             <Text className="px-2 text-sm leading-normal text-foreground-muted">
-              {gt(
-                "Helps the Infinitus team fix connection problems. Traces hold timings, error types, an ID for this app session, and the app version, never your threads, prompts, or code. You can change this in Settings > About Infinitus > Diagnostics.",
-              )}
+              {gt`Helps the Infinitus team fix connection problems. Traces hold timings, error types, an ID for this app session, and the app version, never your threads, prompts, or code. You can change this in Settings > About Infinitus > Diagnostics.`}
             </Text>
           </View>
         ) : null}
 
         {userId ? (
-          <Button label={gt("Don't show this again")} tone="text" onPress={handleDontShowAgain} />
+          <Button label={gt`Don't show this again`} tone="text" onPress={handleDontShowAgain} />
         ) : null}
       </ScrollView>
     </View>

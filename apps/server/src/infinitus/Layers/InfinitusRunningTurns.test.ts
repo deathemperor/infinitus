@@ -1,3 +1,4 @@
+import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import { assert, it } from "@effect/vitest";
 import {
   EventId,
@@ -87,7 +88,12 @@ function threadWithRun(
 }
 
 const layer = InfinitusRunningTurnsLive.pipe(
-  Layer.provideMerge(ProjectionStore.layer.pipe(Layer.provideMerge(SqlitePersistence.layerMemory))),
+  Layer.provideMerge(
+    ProjectionStore.layer.pipe(
+      Layer.provide(NodeCrypto.layer),
+      Layer.provideMerge(SqlitePersistence.layerMemory),
+    ),
+  ),
 );
 
 it.effect("lists the threads whose run is live, a waiting one included (#829)", () =>

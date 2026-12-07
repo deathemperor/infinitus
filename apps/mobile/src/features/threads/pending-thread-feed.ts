@@ -3,7 +3,10 @@ import {
   type ThreadGuestMessage,
   type ThreadGuestShare,
 } from "@infinitus/contracts";
-import { LIVE_ACTIVITY_ROW_ID, type ThreadFeedEntry } from "../../lib/threadActivity";
+import {
+  LIVE_ACTIVITY_ROW_ID,
+  type ThreadFeedEntry,
+} from "@infinitus/client-runtime/work-log/thread-feed";
 import { scopedThreadKey } from "../../lib/scopedEntities";
 import { threadHasCaughtUpTo } from "@infinitus/client-runtime/state/threads";
 import { resolveUserMessageGrouping } from "@infinitus/client-runtime/user-message";

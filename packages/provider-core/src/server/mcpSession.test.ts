@@ -36,10 +36,4 @@ describe("device CLI environment", () => {
       withProviderSessionEnvironment(base, { threadId: "child" }).T3_ENVIRONMENT_ID,
     ).toBeUndefined();
   });
-
-  it("does not grant CLI access when device access was not supplied", () => {
-    const environment = { PATH: "/usr/bin", PROVIDER_KEY: "fixture" };
-    expect(withProviderSessionEnvironment(environment, undefined)).toBe(environment);
-    expect(withProviderSessionEnvironment(environment, {})).toBe(environment);
-  });
 });

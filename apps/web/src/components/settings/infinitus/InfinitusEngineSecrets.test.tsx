@@ -16,16 +16,24 @@ const { fake } = vi.hoisted(() => ({
 }));
 
 // GT's real hooks need its browser runtime; English passes through as the app renders it.
-vi.mock("gt-react", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("gt-react")>()),
-  useGT:
-    () =>
-    (text: string, values: Record<string, unknown> = {}) =>
-      text.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key])),
-  useMessages: () => (text: string) => text,
-  T: ({ children }: { children: ReactNode }) => children,
-  Var: ({ children }: { children: ReactNode }) => children,
-}));
+vi.mock("gt-react", async (importOriginal) => {
+  const gt = await importOriginal<typeof import("gt-react")>();
+  // English with no provider: `gt` renders through `msg` (call, tagged template or
+  // `({ context })` tag) and the fallback resolver.
+  const render = (...args: Parameters<typeof gt.msg>): unknown => {
+    const built: unknown = (gt.msg as (...a: unknown[]) => unknown)(...args);
+    return typeof built === "function"
+      ? (...rest: unknown[]) => gt.mFallback((built as (...a: unknown[]) => never)(...rest))
+      : gt.mFallback(built as never);
+  };
+  return {
+    ...gt,
+    useGT: () => render,
+    useMessages: () => gt.mFallback,
+    T: ({ children }: { children: ReactNode }) => children,
+    Var: ({ children }: { children: ReactNode }) => children,
+  };
+});
 vi.mock("../../../state/environments", () => ({
   usePrimaryEnvironmentId: () => "env-1",
   usePrimaryEnvironment: () => ({

@@ -100,7 +100,7 @@ export function SettingsDiagnosticsRouteScreen() {
   };
 
   return (
-    <SettingsScreen title={gt("Diagnostics")}>
+    <SettingsScreen title={gt`Diagnostics`}>
       <ScrollView
         contentInsetAdjustmentBehavior="automatic"
         showsVerticalScrollIndicator={false}
@@ -111,7 +111,7 @@ export function SettingsDiagnosticsRouteScreen() {
         {crashReportingAvailable ? <CrashReportsSetting /> : null}
         {connectionTracesAvailable ? <ConnectionTracesSetting /> : null}
 
-        <SettingsSection title={gt("Startup crashes")}>
+        <SettingsSection title={gt`Startup crashes`}>
           {state.status === "loading" ? (
             <View className="items-center gap-3 px-6 py-8">
               <AppActivityIndicator />
@@ -122,14 +122,14 @@ export function SettingsDiagnosticsRouteScreen() {
           ) : state.status === "unavailable" ? (
             <EmptyState
               icon="exclamationmark.triangle"
-              title={gt("Crash log unavailable")}
-              detail={gt("Startup crash records are only kept in store and TestFlight builds.")}
+              title={gt`Crash log unavailable`}
+              detail={gt`Startup crash records are only kept in store and TestFlight builds.`}
             />
           ) : records.length === 0 ? (
             <EmptyState
               icon="checkmark.circle"
-              title={gt("No startup crashes")}
-              detail={gt("Nothing has taken the app down during launch in the last 7 days.")}
+              title={gt`No startup crashes`}
+              detail={gt`Nothing has taken the app down during launch in the last 7 days.`}
             />
           ) : (
             records.map((record, index) => (
@@ -139,10 +139,10 @@ export function SettingsDiagnosticsRouteScreen() {
         </SettingsSection>
 
         <View className="gap-3">
-          <SettingsSection title={gt("Actions")}>
+          <SettingsSection title={gt`Actions`}>
             <SettingsActionRow
               icon={copied ? "checkmark" : "doc.on.doc"}
-              label={copied ? gt("Copied") : gt("Copy crash report")}
+              label={copied ? gt`Copied` : gt`Copy crash report`}
               disabled={state.status !== "ready"}
               onPress={() => void copyReport()}
             />
@@ -191,10 +191,10 @@ function CrashReportsSetting() {
 
   return (
     <View className="gap-3">
-      <SettingsSection title={gt("Crash reports")}>
+      <SettingsSection title={gt`Crash reports`}>
         <SettingsSwitchRow
           icon="tray.and.arrow.up"
-          label={gt("Send crash reports")}
+          label={gt`Send crash reports`}
           disabled={!ready || saving}
           value={enabled}
           onValueChange={change}
@@ -215,14 +215,11 @@ function ConnectionTracesSetting() {
   const gt = useGT();
   return (
     <View className="gap-3">
-      <SettingsSection title={gt("Connection diagnostics")}>
+      <SettingsSection title={gt`Connection diagnostics`}>
         <ConnectionTracesSwitch />
       </SettingsSection>
       <Text className="px-2 text-sm leading-normal text-foreground-muted">
-        {gt(
-          "When the app connects to a computer through {product}, it sends the Infinitus team how long each step took, any error type, an ID for this app session, and the app version. Traces never include your threads, prompts, or code.",
-          { product: CONNECT_NAME },
-        )}
+        {gt`When the app connects to a computer through ${{ product: CONNECT_NAME }}, it sends the Infinitus team how long each step took, any error type, an ID for this app session, and the app version. Traces never include your threads, prompts, or code.`}
       </Text>
     </View>
   );

@@ -16,9 +16,9 @@ const BRAND_MARK_SOURCES = {
 } as const;
 const BRAND_MARK_SOURCE = BRAND_MARK_SOURCES[resolveMobileBrandMarkVariant(appVariant)];
 const STAGE_LABELS = {
-  Alpha: msg("Alpha", { $context: "app release stage badge" }),
-  Dev: msg("Dev", { $context: "app release stage badge" }),
-  Nightly: msg("Nightly", { $context: "app release stage badge" }),
+  Alpha: msg({ context: "app release stage badge" })`Alpha`,
+  Dev: msg({ context: "app release stage badge" })`Dev`,
+  Nightly: msg({ context: "app release stage badge" })`Nightly`,
 } as const;
 const DEFAULT_STAGE_LABEL = STAGE_LABELS[resolveMobileStageLabel(appVariant)];
 

@@ -417,9 +417,10 @@ pages under `docs/internals/` keep taking narratives out of these bullets.
 - `apps/mobile/src/features/connection/EnvironmentConnectionNotice.tsx` and
   `apps/mobile/src/features/home/workspace-connection-status.ts` — the
   connection icon says what the label says. The header status returns label
-  and `showsProgress` from one function, so a retry that recorded a failure
-  keeps its spinner instead of reading "Reconnecting to X" beside a
-  wifi-slash; the full-screen notice drops `bolt.horizontal.circle` and
+  and `showsProgress` from one function (since v0.1.14 upstream's lives in
+  `client-runtime/state/workspace`; the mobile wrapper lays the fork's rule
+  over it), so a retry that recorded a failure keeps its spinner instead of
+  reading "Reconnecting to X" beside a wifi-slash; the full-screen notice drops `bolt.horizontal.circle` and
   shows wifi-slash for every non-retrying phase.
 - `apps/mobile/src/features/connection/ConnectionsNewRouteScreen.tsx` — upstream's
   `PairingForm` mounts `InfinitusNearbyServers` above the Host field (#651) and
@@ -855,8 +856,9 @@ pages under `docs/internals/` keep taking narratives out of these bullets.
   `ALL_SETTINGS_NAV_GROUPS` before Maintenance, the `infinitusOnly` search flag with the
   `hasInfinitusEnvironment` availability it reads, `isSettingsSectionActive`
   so a nested page's nav item is the only one lit, `CONNECT_NAME` as the
-  Connect section's title, and search terms naming `infinitus.json` and the
-  fork's providers.
+  Connect section's title, search terms naming `infinitus.json` and the
+  fork's providers, and `SETTINGS_SEARCH_ITEMS` exported for
+  `infinitus/searchTermsCatalog.guard.test.ts` (upstream keeps it private).
 - `apps/web/src/lib/infinitusNotifications.logic.ts`, `apps/web/src/components/desktop/DesktopBadgeCoordinator.tsx`, `apps/web/src/components/desktop/NotificationModeMigration.tsx`, `apps/web/src/components/settings/DesktopBadgeSettings.tsx`, `apps/desktop/src/electron/ElectronNotification.ts`, `apps/desktop/src/ipc/methods/notifications.ts` — what the fork layers on upstream's thread notifications (#11481, ruling #1032): held / limited banners, `quietForViewer`, the queue rule, the Dock badge, the one-time mode migration. Rules and traps: `docs/internals/notifications.md`.
 - `apps/web/src/components/settings/SettingsSidebarNav.tsx` — one import from
   `infinitus/settingsNav.ts`, `...INFINITUS_SECTION_ICONS` spread into the icon
@@ -893,7 +895,10 @@ pages under `docs/internals/` keep taking narratives out of these bullets.
   runs on a quarter megabyte: a megabyte outran the 5 s ceiling on hosted runners.
 - `apps/server/src/provider/agentContextBudget.json` — the fork's measured
   agent context (product names, fork MCP tools and instructions); re-measure
-  with `AgentContextBudget.test.ts` on every sync.
+  with `AgentContextBudget.test.ts` on every sync. The test's Claude case
+  passes the fork's MCP server key `infinitus`: since v0.1.14 the adapter
+  appends the orchestration instructions only for its own key, so upstream's
+  `t3-code` fixture measures an append without them.
 - `apps/web/src/routes/_chat.settings.devices.tsx` — upstream's Devices page
   (#25651) owns `/settings/devices`, so the fork's Devices pane (pairing
   requests, the catalog's `devices` prefs, crash reports) renders under it

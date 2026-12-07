@@ -15,7 +15,7 @@ import * as NodeProcess from "node:process";
 const GENERATE: Record<string, readonly [string, ...string[]]> = {
   "apps/web": ["node_modules/.bin/gt", "generate"],
   "apps/mobile": ["node_modules/.bin/gt", "generate"],
-  "apps/desktop": [NodeProcess.execPath, "scripts/i18n-generate.mjs"],
+  "apps/desktop": ["node_modules/.bin/gt", "generate"],
 };
 
 type Catalog = Record<string, unknown>;

@@ -1,4 +1,8 @@
-import { AssetWorkspaceAssetNotFoundError } from "@infinitus/contracts";
+import {
+  AssetSourceControlMediaUrlValidationError,
+  AssetWorkspaceAssetNotFoundError,
+  SOURCE_CONTROL_MEDIA_ASSET,
+} from "@infinitus/contracts";
 import * as Schema from "effect/Schema";
 import { msg, useGT } from "gt-react-native";
 import * as Dialog from "./Dialog";
@@ -47,6 +51,7 @@ class PreviewResolutionError extends Schema.TaggedError<PreviewResolutionError>(
 
 const isPreviewResolutionError = Schema.is(PreviewResolutionError);
 const isAssetNotFoundError = Schema.is(AssetWorkspaceAssetNotFoundError);
+const isUnproxiedMediaError = Schema.is(AssetSourceControlMediaUrlValidationError);
 
 function remotePreviewFailureMessage(error: unknown): string {
   if (!isAssetNotFoundError(error)) {
@@ -55,7 +60,7 @@ function remotePreviewFailureMessage(error: unknown): string {
     );
   }
   const path = error.checkedPath ?? ("path" in error.resource ? error.resource.path : undefined);
-  return path ? m(msg("The file was not found at {path}.", { path })) : error.message;
+  return path ? m(msg`The file was not found at ${{ path }}.`) : error.message;
 }
 
 interface ResolvedPreviewUri {
@@ -93,6 +98,11 @@ async function resolvePreviewUri(
       return value;
     })
     .catch((error: unknown) => {
+      // The server cannot fetch this host (an older release, or the host turned off), so the
+      // inline image loaded it directly; the preview does the same.
+      if (item.resource._tag === SOURCE_CONTROL_MEDIA_ASSET && isUnproxiedMediaError(error)) {
+        return item.resource.url;
+      }
       throw new PreviewResolutionError({
         cause: error,
         fallbackMessage: remotePreviewFailureMessage(error),
@@ -119,6 +129,7 @@ function ResolvedFilePreview(
     readonly onRequestClose: () => void;
     readonly onOpenError?: (error: unknown) => void;
     readonly onPresent: (isFinished: () => boolean) => void;
+    readonly onAttachFile?: FilePreviewModalProps["onAttachFile"];
   },
 ) {
   const gt = useGT();
@@ -138,7 +149,7 @@ function ResolvedFilePreview(
   const retrying = useRef(false);
   const onResolutionError = useEffectEvent((error: PreviewResolutionError) => {
     if (props.onOpenError) props.onOpenError(error.cause);
-    else Dialog.alert(gt("Could not open preview"), error.fallbackMessage);
+    else Dialog.alert(gt`Could not open preview`, error.fallbackMessage);
     props.onRequestClose();
   });
   // Resolves once per presentation and holds local file leases until it closes.
@@ -204,6 +215,7 @@ function ResolvedFilePreview(
         key={freshUrlAttempt}
         source={{ kind: "image", images, selectedIndex }}
         onRequestClose={onRequestClose}
+        onAttachFile={props.onAttachFile}
         onPresent={props.onPresent}
         {...(reusedSelectedUrl
           ? { onOpenError: retryWithFreshUrl }
@@ -217,12 +229,12 @@ function ResolvedFilePreview(
   if (!uri) return null;
   const onOpenError = (error: unknown) => {
     if (props.onOpenError) return props.onOpenError(error);
-    Dialog.alert(gt("Could not open preview"), nativeViewerErrorMessage(error), [
-      { text: gt("Cancel"), style: "cancel" },
+    Dialog.alert(gt`Could not open preview`, nativeViewerErrorMessage(error), [
+      { text: gt`Cancel`, style: "cancel" },
       ...(selected.kind === "document"
         ? [
             {
-              text: gt("Save or share"),
+              text: gt`Save or share`,
               onPress: () => {
                 const input = {
                   attachment: {
@@ -235,7 +247,7 @@ function ResolvedFilePreview(
                   ? shareLocalAttachment({ ...input, uri })
                   : downloadAndShareAttachment({ ...input, url: uri });
                 void sharing.catch(() =>
-                  Dialog.alert(gt("Could not share file"), gt("Please try again.")),
+                  Dialog.alert(gt`Could not share file`, gt`Please try again.`),
                 );
               },
             },
@@ -255,6 +267,7 @@ function ResolvedFilePreview(
         ...(actionsSource ? { actionsSource } : {}),
       }}
       onRequestClose={onRequestClose}
+      onAttachFile={props.onAttachFile}
       onPresent={props.onPresent}
       onOpenError={reusedSelectedUrl ? retryWithFreshUrl : onOpenError}
     />
@@ -308,6 +321,7 @@ export function FilePreviewSession(props: FilePreviewModalProps & FilePreviewSes
       onRequestClose={props.onRequestClose}
       progressiveGallery={props.progressiveGallery}
       Viewer={props.Viewer}
+      onAttachFile={props.onAttachFile}
       onPresent={onPresent}
       {...(props.onOpenError ? { onOpenError: props.onOpenError } : {})}
     />

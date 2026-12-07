@@ -22,7 +22,7 @@ export interface Rename {
   /** Prose: a match opening or inside quotes or backticks, or after "real"/"upstream's", is a literal and stays. */
   readonly prose?: true;
   /**
-   * Translatable copy: only the English text of a `msg()` or `gt()` call or a `<T>` element in
+   * Translatable copy: only the English text of a `msg()` or `gt()` call or tagged template, or a `<T>` element in
    * the roots the gt CLI scans, and the strings of their catalogs. The catalogs are keyed by a
    * hash of that text, so `scripts/infinitus-rename-catalogs.ts` re-keys them afterwards.
    */
@@ -188,6 +188,10 @@ export const FILE_RENAMES: ReadonlyArray<readonly [from: string, to: string]> = 
     "apps/mobile/src/features/cloud/T3ConnectProfilePage.tsx",
     "apps/mobile/src/features/cloud/InfinitusConnectProfilePage.tsx",
   ],
+  [
+    "apps/mobile-nitro/src/features/settings/T3ConnectProfilePage.tsx",
+    "apps/mobile-nitro/src/features/settings/InfinitusConnectProfilePage.tsx",
+  ],
   ["apps/web/src/cloud/useT3ConnectTurnOn.ts", "apps/web/src/cloud/useInfinitusConnectTurnOn.ts"],
 ];
 
@@ -240,6 +244,7 @@ export function isCandidate(path: string): boolean {
 export const COPY_ROOTS: ReadonlyArray<string> = [
   "apps/web/src/",
   "apps/mobile/src/",
+  "apps/mobile-nitro/src/",
   "apps/desktop/src/",
   "packages/client-runtime/src/",
   "packages/shared/src/",
@@ -253,10 +258,24 @@ function appliesTo(rename: Rename, path: string | undefined): boolean {
 }
 
 const CATALOG = /\/i18n\/translations\/[^/]+\.json$/;
-/** Every string of a catalog; in source, a `msg()`/`gt()` call's English and a `<T>` element. */
+/**
+ * Every string of a catalog; in source, a `msg()`/`gt()` call's English, a GT v12 tagged template
+ * (`` gt`…` ``, `` msg({ context })`…` ``, a plural branch's `` part`…` ``) and a `<T>` element.
+ */
 const CATALOG_SPANS = /"(?:[^"\\\n]|\\.)*"/g;
-const SOURCE_SPANS =
-  /(?<![\w$.])(?:msg|gt)\(\s*(?:"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\]|\\.)*`)|(?<![\w$.])<T(?:\s[^<>]*)?>[\s\S]*?<\/T>/g;
+/** A template literal with no `${…}` of its own, as it sits inside an outer one's expression. */
+const FLAT_TEMPLATE = String.raw`\`(?:[^\`\\]|\\.)*\``;
+/** A `${…}` expression two braces deep, holding a plural branch's `` part`…` `` whole. */
+const TEMPLATE_EXPRESSION = String.raw`\$\{(?:[^{}\`]|\{(?:[^{}\`]|${FLAT_TEMPLATE})*\}|${FLAT_TEMPLATE})*\}`;
+const TAGGED_TEMPLATE = String.raw`(?<![\w$.])(?:msg|gt|part)(?:\(\{[^()\`]*\}\))?\`(?:[^\`\\$]|\\.|\$(?!\{)|${TEMPLATE_EXPRESSION})*\``;
+const SOURCE_SPANS = new RegExp(
+  [
+    String.raw`(?<![\w$.])(?:msg|gt)\(\s*(?:"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|\`(?:[^\`\\]|\\.)*\`)`,
+    TAGGED_TEMPLATE,
+    String.raw`(?<![\w$.])<T(?:\s[^<>]*)?>[\s\S]*?<\/T>`,
+  ].join("|"),
+  "g",
+);
 
 function copySpans(path: string | undefined): RegExp {
   return path !== undefined && CATALOG.test(path) ? CATALOG_SPANS : SOURCE_SPANS;

@@ -140,9 +140,7 @@ export function createManagedRelaySession(input: ManagedRelaySessionInput): Mana
             return new ManagedRelaySessionError({
               ...translatableMessage(
                 reason
-                  ? msg("Could not obtain the Infinitus Connect session token: {reason}", {
-                      reason,
-                    })
+                  ? msg`Could not obtain the Infinitus Connect session token: ${{ reason }}`
                   : msg("Could not obtain the Infinitus Connect session token."),
               ),
               cause,

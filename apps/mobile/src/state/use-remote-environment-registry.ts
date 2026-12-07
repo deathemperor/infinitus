@@ -6,7 +6,7 @@ import { Discovery } from "@infinitus/client-runtime/relay";
 import type { EnvironmentId } from "@infinitus/contracts";
 import { CONNECT_NAME, PRODUCT_NAME } from "@infinitus/shared/productName";
 import * as Cause from "effect/Cause";
-import { msg } from "gt-react-native";
+import { msg, type Msg } from "gt-react-native";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { runAtomCommand } from "@infinitus/client-runtime/state/runtime";
 
@@ -26,16 +26,10 @@ import { serverEnvironment } from "./server";
 import { relayEnvironmentDiscovery } from "./relay";
 import { connectPairingUrl as connectPairingUrlCommand } from "../connection/onboarding";
 
-const RELAY_REMOVAL_ACCOUNT_NOTE: Record<Discovery.RelayEnvironmentRegistration, string> = {
-  registered: msg(
-    "It stays on your {connect} account and keeps its host space. Deregister it under {account} → {connect} to free it.",
-    { connect: CONNECT_NAME, account: `${PRODUCT_NAME} Account` },
-  ),
-  unregistered: msg("It's no longer on your {connect} account.", { connect: CONNECT_NAME }),
-  unknown: msg(
-    "This doesn't change your {connect} account. To deregister it there, use {account} → {connect}.",
-    { connect: CONNECT_NAME, account: `${PRODUCT_NAME} Account` },
-  ),
+const RELAY_REMOVAL_ACCOUNT_NOTE: Record<Discovery.RelayEnvironmentRegistration, string | Msg> = {
+  registered: msg`It stays on your ${{ connect: CONNECT_NAME }} account and keeps its host space. Deregister it under ${{ account: `${PRODUCT_NAME} Account` }} → ${{ connect: CONNECT_NAME }} to free it.`,
+  unregistered: msg`It's no longer on your ${{ connect: CONNECT_NAME }} account.`,
+  unknown: msg`This doesn't change your ${{ connect: CONNECT_NAME }} account. To deregister it there, use ${{ account: `${PRODUCT_NAME} Account` }} → ${{ connect: CONNECT_NAME }}.`,
 };
 
 const connectionPairingUrlAtom = Atom.make("").pipe(
@@ -203,16 +197,14 @@ export function useRemoteConnections() {
         environmentId,
       );
       const openAccount = {
-        text: m(msg("Open {account}", { account: `${PRODUCT_NAME} Account` })),
+        text: m(msg`Open ${{ account: `${PRODUCT_NAME} Account` }}`),
         onPress: () => navigation.navigate("SettingsAuth"),
       };
       const cancel = { text: m(msg("Cancel")), style: "cancel" } as const;
       Dialog.alert(
         m(msg("Remove from this device?")),
         `${m(
-          msg("Forget {name} and its cached threads on this device.", {
-            name: environment.environmentLabel,
-          }),
+          msg`Forget ${{ name: environment.environmentLabel }} and its cached threads on this device.`,
         )}\n\n${m(RELAY_REMOVAL_ACCOUNT_NOTE[registration])}`,
         registration === "unregistered" || !hasCloudPublicConfig()
           ? [cancel, remove]
@@ -223,10 +215,7 @@ export function useRemoteConnections() {
     Dialog.alert(
       m(msg("Remove from this device?")),
       m(
-        msg(
-          "Forget {name} and its cached threads on this device. Switch it off instead to keep it saved.",
-          { name: environment.environmentLabel },
-        ),
+        msg`Forget ${{ name: environment.environmentLabel }} and its cached threads on this device. Switch it off instead to keep it saved.`,
       ),
       [{ text: m(msg("Cancel")), style: "cancel" }, remove],
     );

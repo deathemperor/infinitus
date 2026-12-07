@@ -10,13 +10,13 @@ import type {
   PullRequestReviewPosition,
 } from "@infinitus/contracts";
 import { ArrowUpRightIcon } from "lucide-react";
-import { T, useGT, Var } from "gt-react";
+import { T, useGT, Var, plural, part } from "gt-react";
 import { useState } from "react";
 
 import { useRenderedAppearance } from "~/hooks/useTheme";
 import {
   getRenderablePatch,
-  resolveDiffThemeName,
+  useDiffThemeName,
   resolveFileDiffPreviousPath,
 } from "~/lib/diffRendering";
 import { PREFERRED_HIGHLIGHTER } from "~/lib/syntaxHighlighting";
@@ -193,6 +193,7 @@ function ExcerptDiff({
   onOpenFile: (path: string) => void;
 }) {
   const resolvedTheme = useRenderedAppearance();
+  const diffThemeName = useDiffThemeName(resolvedTheme);
   const loadExcerptFiles = excerptLoader(excerpt, file, slice.rows, loadDiffFiles);
 
   const annotations = (() => {
@@ -252,7 +253,7 @@ function ExcerptDiff({
     diffStyle: "unified" as const,
     lineDiffType: "none" as const,
     overflow: "scroll" as const,
-    theme: resolveDiffThemeName(resolvedTheme),
+    theme: diffThemeName,
     themeType: resolvedTheme,
     preferredHighlighter: PREFERRED_HIGHLIGHTER,
     unsafeCSS: EXCERPT_UNSAFE_CSS,
@@ -306,25 +307,25 @@ function ExcerptDiff({
           <span className="flex items-center gap-2 text-xs text-muted-foreground">
             <span className="tabular-nums">
               {excerpt.side === "old"
-                ? gt(
-                    "{total, plural, one {removed code, showing {shown} of {total} diff lines} other {removed code, showing {shown} of {total} diff lines}}",
+                ? gt`${plural(
+                    { total: slice.total },
                     {
-                      shown: slice.shown,
-                      total: slice.total,
+                      one: part`removed code, showing ${{ shown: slice.shown }} of ${{ total: slice.total }} diff line`,
+                      other: part`removed code, showing ${{ shown: slice.shown }} of ${{ total: slice.total }} diff lines`,
                     },
-                  )
-                : gt(
-                    "{total, plural, one {showing {shown} of {total} diff lines} other {showing {shown} of {total} diff lines}}",
+                  )}`
+                : gt`${plural(
+                    { total: slice.total },
                     {
-                      shown: slice.shown,
-                      total: slice.total,
+                      one: part`showing ${{ shown: slice.shown }} of ${{ total: slice.total }} diff line`,
+                      other: part`showing ${{ shown: slice.shown }} of ${{ total: slice.total }} diff lines`,
                     },
-                  )}
+                  )}`}
             </span>
             <Button
               size="icon-xs"
               variant="ghost-muted"
-              aria-label={gt("Open {path} in Code", { path: excerpt.path })}
+              aria-label={gt`Open ${{ path: excerpt.path }} in Code`}
               onClick={() => onOpenFile(excerpt.path)}
             >
               <ArrowUpRightIcon aria-hidden />
@@ -388,13 +389,13 @@ export function GuideCommentDraft({
       text=""
       completionScope={commenting.canComment ? commenting.completionScope : null}
       placeholder={
-        commenting.canComment ? gt("Add a comment…") : gt("Ask the agent about these lines…")
+        commenting.canComment ? gt`Add a comment…` : gt`Ask the agent about these lines…`
       }
-      submitLabel={commenting.canComment ? gt("Add to review") : gt("Ask agent")}
+      submitLabel={commenting.canComment ? gt`Add to review` : gt`Ask agent`}
       {...(commenting.canComment && onAskAgent !== null
         ? {
             secondaryAction: {
-              label: gt("Ask agent"),
+              label: gt`Ask agent`,
               onAction: (text: string) => askAgent(text),
             },
           }

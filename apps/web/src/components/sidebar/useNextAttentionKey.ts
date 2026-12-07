@@ -1,6 +1,7 @@
 import type { ResolvedKeybindingsConfig, ScopedThreadRef } from "@infinitus/contracts";
 import { scopeThreadRef, scopedThreadKey } from "@infinitus/client-runtime/environment";
 import { limitStopKey } from "@infinitus/client-runtime/state/infinitusLimitStops";
+import { hasUnseenCompletion } from "@infinitus/client-runtime/state/thread-status";
 import { useAtomValue } from "@effect/atom-react";
 import { useEffect } from "react";
 
@@ -12,7 +13,6 @@ import { infinitusLimitStopsAtom } from "../../state/infinitus";
 import type { SidebarThreadSummary } from "../../types";
 import { useUiStateStore } from "../../uiStateStore";
 import {
-  hasUnseenCompletion,
   resolveSidebarThreadStatus,
   resolveThreadLastVisitedAt,
   threadShortcutContext,
