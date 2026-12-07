@@ -4,8 +4,8 @@
   "0d4569fb5cff90e0": "正在检查新版本…",
   "be924a534cb8ecc5": ["版本 ", ["version"], " 可用。它可能包含修复。"],
   "72dea87608e4858d": ["更新到 ", ["version"]],
-  "f5d6ce2d99bfd656": ["正在下载 ", ["version"], "。下载完成后 Infinitus 将重启。"],
-  "0bd4046617777107": [
+  "5f0124086aff4eaf": ["正在下载 ", ["version"], "。下载完成后 Infinitus 将重启。"],
+  "98ba6418f82d8caf": [
     "正在下载 ",
     ["version"],
     "（",
@@ -21,13 +21,13 @@
   "2a1bb6d6e945a5e9": "复制详情",
   "36376190a4b2e0fa": "退出",
   "8ac85f6f6b935f15": "服务器没有输出任何内容。",
-  "c7854618856ecd2f": ["版本 ", ["version"], "。Infinitus 会在后台重试。日志：", ["logDir"]],
+  "fb59780ade21f789": ["版本 ", ["version"], "。Infinitus 会在后台重试。日志：", ["logDir"]],
   "4f12f349194f1c68": "WSL 后端仍不可用",
   "b5716de795a380ee": "本次启动 Infinitus 将使用 Windows 后端，并在下次启动应用时重试 WSL。",
   "1d2cdba7f33a334f": "WSL 后端无法启动",
   "8ecc611ee8a72f38": "正在回退到 Windows 后端，以便打开 Infinitus。修复 WSL 发行版后，请在“设置 > 共享与访问”中重新启用 WSL 后端。",
   "a0f3db04ab73708f": "另一个 Infinitus 服务器（例如后台服务）正在使用此数据目录，或此目录已配置旧版后台服务。请停止该服务器，或尝试 `t3 update`。如果旧版启动器无法更新，请运行 `t3 service uninstall`，并可使用当前 CLI 运行 `t3 service install` 重新安装。如果 `t3` 缺失或过旧，请使用 `npx t3@latest`，并在每条命令中通过 `--base-dir` 指定该服务的 Infinitus 主目录。然后重新打开 Infinitus。你也可以设置单独的 T3CODE_HOME，并与正在运行的服务器配对。",
-  "f8a451b31416092a": [
+  "996c81f427f78a77": [
     "Infinitus 后台服务正在使用此 Infinitus 主目录（PID ",
     ["pid"],
     "，端口 ",
@@ -36,14 +36,14 @@
     ["version"],
     "）。请使用 `t3 service uninstall` 停止它，并通过 `--base-dir` 传入此 Infinitus 主目录，然后重新打开 Infinitus。你也可以设置单独的 T3CODE_HOME 并与正在运行的服务器配对。"
   ],
-  "d330689bf4d09b3c": [
+  "376656ff341a6466": [
     "Infinitus 后台服务正在使用此 Infinitus 主目录（PID ",
     ["pid"],
     "，端口 ",
     ["port"],
     "）。请使用 `t3 service uninstall` 停止它，并通过 `--base-dir` 传入此 Infinitus 主目录，然后重新打开 Infinitus。你也可以设置单独的 T3CODE_HOME 并与正在运行的服务器配对。"
   ],
-  "57a607f86f2e172e": [
+  "3633117f7de9e202": [
     "另一个 Infinitus 服务器（例如 `t3 serve`，或通过 SSH 启动的服务器）正在使用此 Infinitus 主目录（PID ",
     ["pid"],
     "，端口 ",
@@ -52,7 +52,7 @@
     ["version"],
     "）。如果是另一台机器上的 Infinitus 应用通过 SSH 启动了它，该应用会重新启动它：请在那里移除或断开该 SSH 环境，或退出该应用。然后停止该服务器，并重新打开 Infinitus。你也可以设置单独的 T3CODE_HOME 并与正在运行的服务器配对。"
   ],
-  "ced465c680b76749": [
+  "cd59b38365cb0c45": [
     "另一个 Infinitus 服务器（例如 `t3 serve`，或通过 SSH 启动的服务器）正在使用此 Infinitus 主目录（PID ",
     ["pid"],
     "，端口 ",
@@ -100,19 +100,19 @@
   "936b24e87270b744": "Nightly 版",
   "e0b83984bb26f730": "稳定版",
   "401d077e95c45668": "已是最新版本！",
-  "8fad8b3d58041567": ["Infinitus ", ["version"], " 已是最新版本。"],
+  "dc762d77a6d321bb": ["Infinitus ", ["version"], " 已是最新版本。"],
   "bc180ba81f137d59": "有可用更新",
   "5bb4cbec222203da": "Infinitus 有新版本可用。",
-  "e63b9fa18a099b0c": ["Infinitus ", ["version"], " 可用。"],
-  "ea99dc48faea2f7d": ["你当前运行的是 Infinitus ", ["version"], "。"],
+  "36761ce85e56b6b8": ["Infinitus ", ["version"], " 可用。"],
+  "6607c565e7315fa1": ["你当前运行的是 Infinitus ", ["version"], "。"],
   "716c7a6c7bba40ad": "下载",
   "e821adbeb7085e2f": "稍后",
   "6b1b0f96f8c91702": "正在下载更新",
   "c1643255a3b13207": "Infinitus 的新版本已在下载中。",
-  "5145d26d268fab9c": ["Infinitus ", ["version"], " 已在下载中。"],
+  "f5acd71c1a19bede": ["Infinitus ", ["version"], " 已在下载中。"],
   "e53efea34895f488": "更新已就绪",
   "45c2322f252a6c12": "Infinitus 的新版本已准备好安装。",
-  "302750b9666e25e9": ["Infinitus ", ["version"], " 已准备好安装。"],
+  "bdd1c320fd822645": ["Infinitus ", ["version"], " 已准备好安装。"],
   "84bd9ccb36bb850b": "Infinitus 将重启以安装更新，正在运行的任务会被中断。",
   "2a756fa33474e953": "重启",
   "ff98238d55935e08": "检查更新失败",

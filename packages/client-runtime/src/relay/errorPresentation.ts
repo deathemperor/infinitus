@@ -89,7 +89,7 @@ export function relayProtectedErrorText(error: RelayProtectedError): MarkedText 
     case "RelayEnvironmentLinkLimitExceededError":
       return error.maxTunnels < T3CHAT_PLAN_TUNNEL_LIMITS.premier
         ? [
-            msg`Relay refused the link: this account already has its maximum of ${{ maxTunnels: error.maxTunnels }} managed tunnels. Unlink an environment, or link a paid T3 Chat account in your T3 Connect account settings on web or desktop. Pro raises the default limit to ${{ pro: T3CHAT_PLAN_TUNNEL_LIMITS.pro }} and Premier to ${{ premier: T3CHAT_PLAN_TUNNEL_LIMITS.premier }}.`,
+            msg`Relay refused the link: this account already has its maximum of ${{ maxTunnels: error.maxTunnels }} managed tunnels. Unlink an environment, or link a paid T3 Chat account in your Infinitus Connect account settings on web or desktop. Pro raises the default limit to ${{ pro: T3CHAT_PLAN_TUNNEL_LIMITS.pro }} and Premier to ${{ premier: T3CHAT_PLAN_TUNNEL_LIMITS.premier }}.`,
           ]
         : [
             msg`Relay refused the link: this account already has its maximum of ${{ maxTunnels: error.maxTunnels }} managed tunnels. Unlink an environment to free one up.`,
@@ -98,6 +98,16 @@ export function relayProtectedErrorText(error: RelayProtectedError): MarkedText 
       return [msg("Relay rejected an expired agent activity publish proof.")];
     case "RelayAgentActivityPublishProofInvalidError":
       return [msg`Relay rejected the agent activity publish proof (${{ reason: error.reason }}).`];
+    case "RelayHostRequestInvalidError":
+      return error.reason === "key_mismatch"
+        ? [msg("This machine's key changed. Refresh and compare the code again.")]
+        : [msg`Relay rejected the machine request (${{ reason: error.reason }}).`];
+    case "RelayHostRequestNotFoundError":
+      return [msg("This machine request no longer exists.")];
+    case "RelayHostRequestConflictError":
+      return [msg("This machine request was already handled.")];
+    case "RelayHostRequestRateLimitedError":
+      return [msg("Too many machines are waiting for this address.")];
     case "RelayInternalError":
       return [msg`Relay encountered an internal error (${{ reason: error.reason }}).`];
   }

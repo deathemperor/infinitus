@@ -134,7 +134,7 @@ function ThemeJsonEditor({
         onScroll={syncScroll}
         placeholder={
           // oxlint-disable-next-line t3code/no-untranslated-copy -- example theme JSON
-          '{\n  "version": 1,\n  "name": "Aurora",\n  "appearance": "light",\n  "colors": { ... }\n}'
+          '{\n  "version": 1,\n  "name": "Rosewood",\n  "appearance": "light",\n  "colors": { ... }\n}'
         }
         spellCheck={false}
         value={value}
@@ -552,7 +552,7 @@ function ThemeImportBody({
                   <T>Theme file</T>
                 </p>
                 <p className="truncate text-xs text-muted-foreground">
-                  {fileName ?? gt`Drop T3 Code or VS Code .json files`}
+                  {fileName ?? gt`Drop Infinitus or VS Code .json files`}
                 </p>
               </div>
               {chooseButton()}

@@ -1,8 +1,8 @@
 import { useAtomValue } from "@effect/atom-react";
 import { scheduledTaskWorktreeBaseRef } from "@infinitus/client-runtime/scheduled-task-worktree";
 import type { EnvironmentProject } from "@infinitus/client-runtime/state/shell";
+import { filterSearchableThreads } from "@infinitus/client-runtime/state/thread-search";
 import {
-  isListedThreadLineage,
   trimAsciiWhitespace,
   type EnvironmentId,
   type ThreadId,
@@ -315,14 +315,12 @@ export function ScheduledTaskThreadScreen() {
     ...(threadId !== null && currentLabel.toLocaleLowerCase().includes(needle)
       ? [{ key: threadId, title: currentLabel, thread: null }]
       : []),
-    ...shells
+    ...filterSearchableThreads(shells)
       .filter(
         (thread) =>
           thread.environmentId === environmentId &&
           thread.projectId === projectId &&
           thread.id !== threadId &&
-          thread.archivedAt === null &&
-          isListedThreadLineage(thread.lineage) &&
           thread.title.toLocaleLowerCase().includes(needle),
       )
       .sort((left, right) => right.updatedAt.localeCompare(left.updatedAt))

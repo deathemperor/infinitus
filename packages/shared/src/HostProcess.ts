@@ -42,6 +42,24 @@ export const LinuxLibc = Context.Reference<"gnu" | "musl">(
   },
 );
 
+/** The running glibc, such as `2.39`; undefined off glibc. */
+export const GlibcVersion = Context.Reference<string | undefined>(
+  "@infinitus/shared/HostProcess/GlibcVersion",
+  {
+    defaultValue: () => {
+      try {
+        const report = process.report?.getReport() as
+          | { header?: { glibcVersionRuntime?: unknown } }
+          | undefined;
+        const version = report?.header?.glibcVersionRuntime;
+        return typeof version === "string" ? version : undefined;
+      } catch {
+        return undefined;
+      }
+    },
+  },
+);
+
 export const Hostname = Context.Reference<string>("@infinitus/shared/HostProcess/Hostname", {
   defaultValue: () => NodeOS.hostname(),
 });

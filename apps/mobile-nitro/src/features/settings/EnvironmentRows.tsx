@@ -89,10 +89,14 @@ export function setEnvironmentEnabled(environmentId: EnvironmentId, enabled: boo
   void runAtomCommand(appAtomRegistry, environmentCatalog.setEnabled, { environmentId, enabled });
 }
 
+export function setEnvironmentPinned(environmentId: EnvironmentId, pinned: boolean): void {
+  void runAtomCommand(appAtomRegistry, environmentCatalog.setPinned, { environmentId, pinned });
+}
+
 const RELAY_REMOVAL_ACCOUNT_NOTE: Record<Discovery.RelayEnvironmentRegistration, string | Msg> = {
-  registered: msg`It stays on your ${{ connect: "T3 Connect" }} account and keeps its host space. Deregister it under ${{ account: "T3 Account" }} → ${{ connect: "T3 Connect" }} to free it.`,
-  unregistered: msg`It's no longer on your ${{ connect: "T3 Connect" }} account.`,
-  unknown: msg`This doesn't change your ${{ connect: "T3 Connect" }} account. To deregister it there, use ${{ account: "T3 Account" }} → ${{ connect: "T3 Connect" }}.`,
+  registered: msg`It stays on your ${{ connect: "Infinitus Connect" }} account and keeps its host space. Deregister it under ${{ account: "Infinitus Account" }} → ${{ connect: "Infinitus Connect" }} to free it.`,
+  unregistered: msg`It's no longer on your ${{ connect: "Infinitus Connect" }} account.`,
+  unknown: msg`This doesn't change your ${{ connect: "Infinitus Connect" }} account. To deregister it there, use ${{ account: "Infinitus Account" }} → ${{ connect: "Infinitus Connect" }}.`,
 };
 
 /** apps/mobile's onRemoveEnvironmentPress: confirms, and resolves whether it removed. */
@@ -116,7 +120,7 @@ export async function removeEnvironment(environmentId: EnvironmentId): Promise<b
       `${mNow(msg`Forget ${{ name }} and its cached threads on this device.`)}\n\n${mNow(RELAY_REMOVAL_ACCOUNT_NOTE[registration])}`,
       [
         { title: mNow(msg("Cancel")), style: "cancel" },
-        ...(withAccount ? [{ title: mNow(msg`Open ${{ account: "T3 Account" }}`) }] : []),
+        ...(withAccount ? [{ title: mNow(msg`Open ${{ account: "Infinitus Account" }}`) }] : []),
         { title: mNow(msg("Remove")), style: "destructive" },
       ],
     );
@@ -324,7 +328,6 @@ export function ConnectionEnvironmentRow(props: {
   const label = entry.target.label;
   const displayUrl = connectionCatalogDisplayUrl(entry) ?? "";
   const relay = hasRelayRoute(entry);
-  const [labelInput, setLabelInput] = useState(label);
   const [urlInput, setUrlInput] = useState(displayUrl);
   const status = useConnectionStatus(presentation);
   const connection = presentation.connection;
@@ -342,7 +345,6 @@ export function ConnectionEnvironmentRow(props: {
   const save = async () => {
     const result = await runAtomCommand(appAtomRegistry, updateBearerConnection, {
       environmentId,
-      label: labelInput.trim(),
       httpBaseUrl: urlInput.trim(),
     });
     if (result._tag === "Success") {
@@ -420,6 +422,17 @@ export function ConnectionEnvironmentRow(props: {
             </Text>
           )}
         </Pressable>
+        <Pressable
+          onPress={() => setEnvironmentPinned(environmentId, entry.pinned !== true)}
+          layout={{ minWidth: 40, minHeight: 40, alignItems: "center", justifyContent: "center" }}
+        >
+          <Icon
+            name="pin"
+            size={15}
+            color={entry.pinned === true ? theme.foreground : theme.iconMuted}
+            opacity={entry.pinned === true ? 1 : 0.45}
+          />
+        </Pressable>
         <Switch
           value={status.enabled}
           disabled={status.unsupported && !status.canRetry}
@@ -455,24 +468,16 @@ export function ConnectionEnvironmentRow(props: {
           {relay ? (
             <Text fontSize={14} color={theme.secondary} numberOfLines={0}>
               {m(
-                msg`Managed by ${{ product: "T3 Connect" }}. Tunnel details update automatically.`,
+                msg`Managed by ${{ product: "Infinitus Connect" }}. Tunnel details update automatically.`,
               )}
             </Text>
           ) : (
-            <>
-              <FormField
-                label={m(msg({ context: "noun, environment name field" })`Label`)}
-                placeholder={m(msg("My MacBook"))}
-                defaultValue={label}
-                onChange={setLabelInput}
-              />
-              <FormField
-                label="URL"
-                placeholder="192.168.1.100:8080"
-                defaultValue={displayUrl}
-                onChange={setUrlInput}
-              />
-            </>
+            <FormField
+              label="URL"
+              placeholder="192.168.1.100:8080"
+              defaultValue={displayUrl}
+              onChange={setUrlInput}
+            />
           )}
           <View layout={{ flexDirection: "row", justifyContent: "flex-end", gap: 8 }}>
             {relay ? null : (
@@ -526,6 +531,8 @@ function CloudRowShell(props: {
   readonly value: boolean;
   readonly disabled: boolean;
   readonly onValueChange: (enabled: boolean) => void;
+  readonly pinned?: boolean;
+  readonly onTogglePinned?: () => void;
   readonly onOpen?: () => void;
   readonly chevron: "open" | "dimmed" | null;
 }) {
@@ -573,6 +580,19 @@ function CloudRowShell(props: {
             : `${props.statusText} ${m(msg("Trace ID:"))} ${props.traceId}`}
         </Text>
       </Pressable>
+      {props.onTogglePinned === undefined ? null : (
+        <Pressable
+          onPress={props.onTogglePinned}
+          layout={{ minWidth: 40, minHeight: 40, alignItems: "center", justifyContent: "center" }}
+        >
+          <Icon
+            name="pin"
+            size={15}
+            color={props.pinned === true ? theme.foreground : theme.iconMuted}
+            opacity={props.pinned === true ? 1 : 0.45}
+          />
+        </Pressable>
+      )}
       <Switch value={props.value} disabled={props.disabled} onChange={props.onValueChange} />
       {props.chevron === null ? null : (
         <Pressable
@@ -623,6 +643,8 @@ function ConnectedCloudRow(props: {
       value={status.enabled}
       disabled={status.unsupported && !status.canRetry}
       onValueChange={(enabled) => setEnvironmentEnabled(environmentId, enabled)}
+      pinned={presentation.entry.pinned === true}
+      onTogglePinned={() => setEnvironmentPinned(environmentId, presentation.entry.pinned !== true)}
       {...(open === undefined ? {} : { onOpen: () => open(environmentId) })}
       chevron={open === undefined ? null : "open"}
     />
@@ -791,7 +813,7 @@ export function CloudEnvironmentRows(props: {
       {discoveryError !== null && !discovery.refreshing ? (
         <Card padding={20}>
           <Text fontSize={16} fontWeight="bold" color={theme.foreground}>
-            {m(msg`Could not load ${{ product: "T3 Connect" }} environments`)}
+            {m(msg`Could not load ${{ product: "Infinitus Connect" }} environments`)}
           </Text>
           <Text fontSize={14} color={theme.secondary} numberOfLines={0}>
             {errorDisplayMessage(discoveryError, m) ?? discoveryError.message}
