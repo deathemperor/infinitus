@@ -10,6 +10,23 @@ release cut folds the fragments and `## Unreleased` into the new section.
 ## Unreleased
 
 
+## 0.5.0-alpha.51
+
+### Mac
+- With swapd 0.3.5 bundled, an account whose Claude subscription lapsed shows as having no subscription, instead of sitting throttled behind days-old usage windows and its old plan label.
+
+### Desktop
+- Brings in upstream T3 Code v0.1.14.
+- Usage now asks before reading each agent's usage history and sign-in, so Usage, Stats and per-account costs stay empty until you allow it.
+- Snooze a thread indefinitely, draw on image attachments before sending, and save files from chat and the Files panel.
+- MCP servers and skills can be set per thread, and agents can add a project's MCP server without writing keys to settings.
+- A machine short on memory or disk, or overloaded, now warns you and tells its agents.
+- Jira Cloud as an issue tracker, GitLab CI job retries and Forgejo auto-merge.
+- An update that failed to apply is no longer downloaded again by itself.
+
+### Phone
+- Choose the text and code fonts, hide viewed files in pull requests, and share a turn's final reply.
+
 ## 0.5.0-alpha.50
 
 ### Desktop
