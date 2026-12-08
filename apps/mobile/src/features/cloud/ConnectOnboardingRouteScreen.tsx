@@ -67,7 +67,11 @@ function ConfiguredConnectOnboardingRouteScreen() {
   return (
     <View collapsable={false} className="flex-1 bg-sheet">
       <AppBar
+<<<<<<< HEAD
         title={gt`Set up ${{ product: CONNECT_NAME }}`}
+=======
+        title={gt`Set up ${{ product: "Infinitus Connect" }}`}
+>>>>>>> upstream-sync-4f43dcd202-upstream-renamed
         onClose={handleClose}
         refresh={{
           accessibilityLabel: gt`Refresh environments`,
@@ -99,7 +103,11 @@ function ConfiguredConnectOnboardingRouteScreen() {
         ) : (
           <View collapsable={false} className="rounded-[24px] bg-grouped-card p-5">
             <Text className="text-sm leading-normal text-foreground-muted">
+<<<<<<< HEAD
               {gt`Sign in to your Infinitus account to set up ${{ product: CONNECT_NAME }}.`}
+=======
+              {gt`Sign in to your Infinitus account to set up ${{ product: "Infinitus Connect" }}.`}
+>>>>>>> upstream-sync-4f43dcd202-upstream-renamed
             </Text>
           </View>
         )}
