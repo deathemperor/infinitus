@@ -45,7 +45,14 @@ describe("the shell's own sign-in (#1213)", () => {
     const gate = (over: Parameters<typeof fleetSignInGate>[0]) => fleetSignInGate(over);
     // The bug this feature is for: the fleet advertises no `addOAuth`, so both
     // of the app's paths are shut and the page drew no button at all.
-    const shut = { shellOAuth: false, offers: true, inApp: true, offersAdd: true, canAdd: false };
+    const shut = {
+      shellOAuth: false,
+      offers: true,
+      inApp: true,
+      offersAdd: true,
+      canAdd: false,
+      adoptsLogin: false,
+    };
     expect(gate(shut)).toEqual({ inApp: false, canAdd: false });
     expect(gate({ ...shut, shellOAuth: true })).toEqual({ inApp: true, canAdd: false });
     // With the capability the app's own flow runs, and the shell's still wins.
@@ -58,6 +65,11 @@ describe("the shell's own sign-in (#1213)", () => {
     expect(gate({ ...shut, offers: false, canAdd: true, shellOAuth: true })).toEqual({
       inApp: true,
       canAdd: false,
+    });
+    // A fleet that adopts a login: never a sign-in, which would be another provider's.
+    expect(gate({ ...shut, canAdd: true, shellOAuth: true, adoptsLogin: true })).toEqual({
+      inApp: false,
+      canAdd: true,
     });
   });
 

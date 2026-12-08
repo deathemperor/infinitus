@@ -311,10 +311,19 @@ describe("sign-in from the phone", () => {
       ...readySnapshot,
       commands: names.map((name) => ({ name })) as never,
     });
-    expect(fleetSignsInFromPhone(commands(["signin-begin"]), { canAdd: true })).toBe(true);
-    expect(fleetSignsInFromPhone(commands(["signin-begin"]), { canAdd: false })).toBe(false);
+    expect(
+      fleetSignsInFromPhone(commands(["signin-begin"]), { canAdd: true, adoptsLogin: false }),
+    ).toBe(true);
+    expect(
+      fleetSignsInFromPhone(commands(["signin-begin"]), { canAdd: false, adoptsLogin: false }),
+    ).toBe(false);
+    expect(
+      fleetSignsInFromPhone(commands(["signin-begin"]), { canAdd: true, adoptsLogin: true }),
+    ).toBe(false);
     // An older build has only `add`, which puts the sign-in on the Mac's own screen.
-    expect(fleetSignsInFromPhone(commands(["add"]), { canAdd: true })).toBe(false);
+    expect(fleetSignsInFromPhone(commands(["add"]), { canAdd: true, adoptsLogin: false })).toBe(
+      false,
+    );
   });
 
   it("gives up polling on the app's refusal, not on a dropped socket", () => {

@@ -42,10 +42,12 @@ public struct SwapdEngine: AccountEngine {
 
     /// Antigravity signs itself in and swapd adopts the login it keeps, so
     /// there is no browser sign-in or token to add; nor does its driver
-    /// start a window (`ignite`) or know a limit reset.
+    /// start a window (`ignite`) or know a limit reset. The daemon rotates
+    /// Claude alone, so an Antigravity switch is by hand.
     public func capabilities(for fleet: Provider) -> EngineCapabilities {
         guard fleet == .antigravity else { return Self.engineCapabilities }
-        return Self.engineCapabilities.subtracting([.addToken, .addOAuth, .ignite, .autoIgnite, .reset])
+        return Self.engineCapabilities.subtracting(
+            [.addToken, .addOAuth, .autoSwitch, .ignite, .autoIgnite, .reset])
     }
 
     public func snapshot() async throws -> [EngineFleet] {

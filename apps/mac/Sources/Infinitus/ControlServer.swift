@@ -571,7 +571,7 @@ final class ControlServer {
                                       relogin: relogin, headless: headless)
             } else if fleet.capabilities.contains(.addCurrent), fleet.provider != .claude {
                 let name = fleet.provider.displayName
-                throw Fail("\(name) signs itself in: sign in to it under Settings › Providers, then add the account from the menu bar")
+                throw Fail("\(name) signs itself in: sign in to it under Settings › Providers, then choose Add account in the desktop app")
             } else if fleet.capabilities.contains(.addCurrent) {
                 flow.start(model: model, relogin: relogin, headless: headless)
             } else {

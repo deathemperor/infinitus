@@ -305,7 +305,7 @@ export function commandFailureMessage(cause: Cause.Cause<unknown>): string {
     The older `add` hand-off puts the sign-in on the Mac's own screen, so the phone skips it. */
 export function fleetSignsInFromPhone(
   snapshot: InfinitusSnapshot,
-  section: Pick<FleetSectionModel, "canAdd">,
+  section: Pick<FleetSectionModel, "canAdd" | "adoptsLogin">,
 ): boolean {
   return fleetSignInGate({
     shellOAuth: false,
@@ -313,6 +313,7 @@ export function fleetSignsInFromPhone(
     inApp: true,
     offersAdd: snapshotOffersAdd(snapshot),
     canAdd: section.canAdd,
+    adoptsLogin: section.adoptsLogin,
   }).inApp;
 }
 

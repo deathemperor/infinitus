@@ -113,6 +113,8 @@ export interface FleetSectionModel {
   /** The fleet runs an in-app sign-in (`add <fleet>`), so the section offers
       "Add account". Read off the capabilities, never the engine's name. */
   readonly canAdd: boolean;
+  /** Add takes the login the provider's own CLI already holds: there is no sign-in to run. */
+  readonly adoptsLogin: boolean;
 }
 
 /** One window of one account's projection: where it stands, the measured
@@ -268,6 +270,15 @@ const RELOGIN_USAGE_STATUS = "relogin_required";
 
 function fleetCanAdd(fleet: InfinitusFleet): boolean {
   return fleet.capabilities.some((capability) => ADD_CAPABILITIES.has(capability));
+}
+
+/** Claude is out: Infinitus signs Claude Code in itself, whatever the engine offers. */
+function fleetAdoptsLogin(fleet: InfinitusFleet): boolean {
+  return (
+    fleet.provider !== "claude" &&
+    fleet.capabilities.includes("addCurrent") &&
+    !fleet.capabilities.includes("addOAuth")
+  );
 }
 
 const RESET_KIND_TITLES: Readonly<Record<string, string>> = {
@@ -467,6 +478,7 @@ export function buildFleetSection(fleet: InfinitusFleet): FleetSectionModel {
       .sort((left, right) => left.number - right.number)
       .map((account) => buildRow(fleet, account)),
     canAdd: fleetCanAdd(fleet),
+    adoptsLogin: fleetAdoptsLogin(fleet),
   };
 }
 

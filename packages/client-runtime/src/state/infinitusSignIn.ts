@@ -92,7 +92,7 @@ export function snapshotOffersSignIn(snapshot: Pick<InfinitusSnapshot, "commands
 /** Which sign-in a fleet's section draws. `inApp` is a flow this client runs (the shell's
     `add-oauth` #1213 or the app's in-app sign-in #677); `canAdd` the older hand-off to the Mac
     (#672). The shell's path asks the app for nothing, so the `addOAuth` capability does not gate
-    it. */
+    it. A fleet that adopts a login has no sign-in, so only `add` is left. */
 export function fleetSignInGate(input: {
   /** This shell can run this fleet's own `add-oauth`. */
   readonly shellOAuth: boolean;
@@ -104,7 +104,10 @@ export function fleetSignInGate(input: {
   readonly offersAdd: boolean;
   /** The fleet advertises `addOAuth`. */
   readonly canAdd: boolean;
+  /** The fleet's Add takes a login the provider's CLI already holds. */
+  readonly adoptsLogin: boolean;
 }): { readonly inApp: boolean; readonly canAdd: boolean } {
+  if (input.adoptsLogin) return { inApp: false, canAdd: input.offersAdd && input.canAdd };
   return {
     inApp: input.shellOAuth || (input.offers && input.inApp && input.canAdd),
     canAdd: !input.offers && !input.shellOAuth && input.offersAdd && input.canAdd,

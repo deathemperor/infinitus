@@ -607,7 +607,7 @@ final class SwapdEngineTests: XCTestCase {
         XCTAssertEqual(engine.capabilities(for: .claude), engine.capabilities)
         let offered = engine.capabilities(for: .antigravity)
         XCTAssertTrue(offered.isSuperset(of: [.switch, .hold, .rename, .remove, .addCurrent]))
-        XCTAssertTrue(offered.isDisjoint(with: [.addOAuth, .addToken, .ignite, .autoIgnite, .reset]))
+        XCTAssertTrue(offered.isDisjoint(with: [.addOAuth, .addToken, .autoSwitch, .ignite, .autoIgnite, .reset]))
         // The stub engine has no `add`; what it was asked is the point.
         try? await engine.addCurrent(fleet: .antigravity)
         XCTAssertEqual(try argv(), ["add --provider antigravity --json"])
