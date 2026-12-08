@@ -122,6 +122,28 @@ final class SwapdMappingTests: XCTestCase {
         XCTAssertEqual(fleets[1].accounts[0].usage?.scoped?.first?.pct, 75)
     }
 
+    /// Antigravity's two model groups: Gemini's windows are the account's
+    /// gauges, the other group's are named beside them.
+    func testAntigravityIsAFleetOfItsOwn() throws {
+        let list = try list("""
+        {"schemaVersion":1,"providers":[
+          {"provider":"claude","installed":true,"activeSlot":1,"accounts":[\(Self.account(slot: 1))]},
+          {"provider":"antigravity","installed":true,"activeSlot":1,"accounts":[
+            {"slot":1,"email":"g@example.com","organizationName":"","organizationUuid":"","active":true,
+             "disabled":false,"preferred":false,"autoIgnite":false,"usageStatus":"ok","windows":[
+               {"kind":"7d","pct":25,"resetsAt":"2026-12-15T03:45:20Z"},
+               {"kind":"5h","pct":10,"resetsAt":"2026-12-08T08:45:20Z"},
+               {"kind":"scoped","name":"Claude/GPT","pct":50},
+               {"kind":"scoped","name":"Claude/GPT 5h","pct":0}]}]}]}
+        """)
+        let fleets = SwapdMapping.fleets(from: list, now: now)
+        XCTAssertEqual(fleets.map(\.key), ["swapd/claude", "swapd/antigravity"])
+        let usage = try XCTUnwrap(fleets[1].accounts[0].usage)
+        XCTAssertEqual(usage.fiveHour?.pct, 10)
+        XCTAssertEqual(usage.sevenDay?.pct, 25)
+        XCTAssertEqual(usage.scoped?.map(\.name), ["Claude/GPT", "Claude/GPT 5h"])
+    }
+
     /// swapd 0.3's `autoIgnite` rides along per account; the control
     /// server refuses the verb for a row that carries none.
     func testAutoIgniteFlagIsCarriedWhenTheEngineReportsIt() throws {
@@ -578,6 +600,17 @@ final class SwapdEngineTests: XCTestCase {
         try await engine.reset(fleet: .claude, number: 1, kind: "fable")
         XCTAssertEqual(try argv(), ["reset 1 --provider claude --json",
                                     "reset 1 --kind fable --provider claude --json"])
+    }
+
+    func testAntigravityOffersOnlyWhatItsDriverHasAVerbFor() async throws {
+        let engine = try makeEngine()
+        XCTAssertEqual(engine.capabilities(for: .claude), engine.capabilities)
+        let offered = engine.capabilities(for: .antigravity)
+        XCTAssertTrue(offered.isSuperset(of: [.switch, .hold, .rename, .remove, .addCurrent]))
+        XCTAssertTrue(offered.isDisjoint(with: [.addOAuth, .addToken, .ignite, .autoIgnite, .reset]))
+        // The stub engine has no `add`; what it was asked is the point.
+        try? await engine.addCurrent(fleet: .antigravity)
+        XCTAssertEqual(try argv(), ["add --provider antigravity --json"])
     }
 
     func testAutoIgniteIsTheEnginesOwnVerb() async throws {

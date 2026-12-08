@@ -16,6 +16,8 @@ CLIProxyAPI and 9Router are optional alternatives, installed separately. In **Se
 
 With swapd enabled, its fleet appears in Accounts even before it holds an account. Choose **Add account**: in the desktop app on the owning Mac, the sign-in opens in your browser and the account joins the fleet when it completes, with nothing to paste. Repeat once per login. If Claude Code on that Mac is already signed in, the menu bar popup's setup card offers to adopt that login in one click instead; its **Sign in…** button opens the desktop app, where Accounts has **Add account**. From the desktop app on another machine, **Add account** opens the sign-in in that machine's browser and the owning Mac finishes it when you approve. From a web browser, **Add account** opens the provider's sign-in as a link; if it shows an authorization code, paste it into that sign-in flow, and if it ends on a page that does not load, copy that page's address from the browser and paste it into the flow. Cancel the flow if you no longer want to add the account.
 
+For Antigravity, sign in to it under **Settings → Providers**, then add the account from its section in the menu bar popup: swapd adopts the login Antigravity holds. To add a second account, sign in to Antigravity with it and add again.
+
 CLIProxyAPI accounts can be added from its accounts controls. For 9Router, open its dashboard and use **Providers → Connect Claude Code**. The available actions depend on the engine and provider.
 
 ## Read usage and switch accounts

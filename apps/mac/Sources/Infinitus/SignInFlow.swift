@@ -397,7 +397,7 @@ import InfinitusCore
                 }
                 // The blessed pair: capture the fresh credential into
                 // its slot, then restore whoever was active before.
-                try await engine.addCurrent()
+                try await engine.addCurrent(fleet: .claude)
                 if let n = restoreTo {
                     try? await engine.switchTo(fleet: .claude, number: n)
                 }

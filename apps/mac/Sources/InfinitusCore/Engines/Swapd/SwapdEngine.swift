@@ -40,6 +40,14 @@ public struct SwapdEngine: AccountEngine {
         .refreshAccount, .autoIgnite, .reset,
     ]
 
+    /// Antigravity signs itself in and swapd adopts the login it keeps, so
+    /// there is no browser sign-in or token to add; nor does its driver
+    /// start a window (`ignite`) or know a limit reset.
+    public func capabilities(for fleet: Provider) -> EngineCapabilities {
+        guard fleet == .antigravity else { return Self.engineCapabilities }
+        return Self.engineCapabilities.subtracting([.addToken, .addOAuth, .ignite, .autoIgnite, .reset])
+    }
+
     public func snapshot() async throws -> [EngineFleet] {
         let list = try await cli.list()
         memory.keep(list)
@@ -120,9 +128,9 @@ public struct SwapdEngine: AccountEngine {
     public func remove(fleet: Provider, number: Int) async throws {
         try await cli.removeAccount(provider: fleet, slot: number)
     }
-    /// No fleet argument on the protocol's add verbs: swapd's default
+    public func addCurrent(fleet: Provider) async throws { try await cli.addCurrent(provider: fleet) }
+    /// No fleet argument on the protocol's token verb: swapd's default
     /// provider is claude, which is the fleet this can be reached from.
-    public func addCurrent() async throws { try await cli.addCurrent(provider: .claude) }
     public func addToken(_ token: String) async throws { try await cli.addToken(provider: .claude, token) }
 
     /// `swapd add-oauth`: the URL to open, with the engine's loopback

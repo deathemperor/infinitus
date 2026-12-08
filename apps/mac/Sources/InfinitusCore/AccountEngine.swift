@@ -9,13 +9,14 @@ import Foundation
 
 /// Whose accounts a fleet holds.
 public enum Provider: String, Codable, Sendable, CaseIterable {
-    case claude, codex, gemini, kiro, other
+    case claude, codex, gemini, antigravity, kiro, other
 
     public var displayName: String {
         switch self {
         case .claude: return "Claude"
         case .codex: return "Codex"
         case .gemini: return "Gemini"
+        case .antigravity: return "Antigravity"
         case .kiro: return "Kiro"
         case .other: return "Other"
         }
@@ -165,6 +166,9 @@ public protocol AccountEngine: Sendable {
     var id: String { get }
     var displayName: String { get }
     var capabilities: EngineCapabilities { get }
+    /// What this engine can do for one provider's fleet: `capabilities`,
+    /// less what that provider has no verb for.
+    func capabilities(for fleet: Provider) -> EngineCapabilities
 
     /// One fleet per provider the engine holds (the proxy pools several).
     func snapshot() async throws -> [EngineFleet]
@@ -211,7 +215,8 @@ public protocol AccountEngine: Sendable {
     @discardableResult
     func rename(fleet: Provider, number: Int, _ name: String) async throws -> [EngineFleet]?
     func remove(fleet: Provider, number: Int) async throws
-    func addCurrent() async throws
+    /// Adopt the login the provider's own CLI holds right now.
+    func addCurrent(fleet: Provider) async throws
     func addToken(_ token: String) async throws
     /// OAuth add: returns the URL to open; `awaitOAuthAdd` polls to completion.
     func beginOAuthAdd(fleet: Provider) async throws -> URL
@@ -255,6 +260,7 @@ public struct SharedUsage: Sendable {
 }
 
 public extension AccountEngine {
+    func capabilities(for fleet: Provider) -> EngineCapabilities { capabilities }
     /// Default: engines that read usage from their own store ignore it.
     func offerSharedUsage(_ byEmail: [String: SharedUsage]) async {}
     func refresh(fleet: Provider, number: Int) async throws -> EngineFleet {
@@ -270,7 +276,7 @@ public extension AccountEngine {
     func reset(fleet: Provider, number: Int, kind: String?) async throws -> [EngineFleet]? { throw EngineError.unsupported("reset") }
     func rename(fleet: Provider, number: Int, _ name: String) async throws -> [EngineFleet]? { throw EngineError.unsupported("rename") }
     func remove(fleet: Provider, number: Int) async throws { throw EngineError.unsupported("remove") }
-    func addCurrent() async throws { throw EngineError.unsupported("addCurrent") }
+    func addCurrent(fleet: Provider) async throws { throw EngineError.unsupported("addCurrent") }
     func addToken(_ token: String) async throws { throw EngineError.unsupported("addToken") }
     func beginOAuthAdd(fleet: Provider) async throws -> URL { throw EngineError.unsupported("addOAuth") }
     func awaitOAuthAdd() async throws { throw EngineError.unsupported("addOAuth") }

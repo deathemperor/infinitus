@@ -515,7 +515,7 @@ final class ControlServer {
             // holds — the first-account onboarding this verb is for, with
             // nothing to show; only an engine without that opens a sign-in.
             if fleet.capabilities.contains(.addCurrent) {
-                model.addFirstAccount()
+                model.adoptCurrentLogin(fleet.engine, fleet.provider)
             } else if fleet.capabilities.contains(.addOAuth) {
                 model.addOAuthAccount(engineID: fleet.engineID, provider: fleet.provider)
             } else {
@@ -569,6 +569,9 @@ final class ControlServer {
             if fleet.capabilities.contains(.addOAuth) {
                 model.addOAuthAccount(engineID: fleet.engineID, provider: fleet.provider,
                                       relogin: relogin, headless: headless)
+            } else if fleet.capabilities.contains(.addCurrent), fleet.provider != .claude {
+                let name = fleet.provider.displayName
+                throw Fail("\(name) signs itself in: sign in to it under Settings › Providers, then add the account from the menu bar")
             } else if fleet.capabilities.contains(.addCurrent) {
                 flow.start(model: model, relogin: relogin, headless: headless)
             } else {
