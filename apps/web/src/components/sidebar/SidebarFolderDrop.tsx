@@ -9,7 +9,7 @@ import { useState, type DragEvent, type ReactNode } from "react";
 
 import { useOpenLocalWorkspace } from "../../hooks/useOpenLocalWorkspace";
 import { randomUUID } from "../../lib/utils";
-import { resolveDroppedFolderPath } from "../chat/folderDrop";
+import { resolveLocalFilePath } from "../chat/folderDrop";
 import { splitTransferredFiles } from "../chat/workspaceFileDrop";
 import { setFileDragActive } from "../Sidebar.logic";
 import { toastManager } from "../ui/toast";
@@ -58,7 +58,7 @@ export function SidebarFolderDrop(props: { children: ReactNode }) {
     }
     // One at a time, so the last folder is the one left open.
     for (const folder of folders) {
-      const workspaceRoot = resolveDroppedFolderPath(folder, bridge.getPathForFile);
+      const workspaceRoot = resolveLocalFilePath(folder, bridge.getPathForFile);
       const response =
         workspaceRoot === null
           ? null
@@ -74,7 +74,7 @@ export function SidebarFolderDrop(props: { children: ReactNode }) {
         stackedThreadToast({
           type: "error",
           title: gt`Could not add "${{ name: folder.name }}"`,
-          description: response?.message ?? gt`T3 Code could not read the folder's path.`,
+          description: response?.message ?? gt`Infinitus could not read the folder's path.`,
         }),
       );
     }

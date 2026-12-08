@@ -1,15 +1,15 @@
 import { useAtomValue } from "@effect/atom-react";
 import { scheduledTaskWorktreeBaseRef } from "@infinitus/client-runtime/scheduled-task-worktree";
 import type { EnvironmentProject } from "@infinitus/client-runtime/state/shell";
+import { filterSearchableThreads } from "@infinitus/client-runtime/state/thread-search";
 import {
-  isListedThreadLineage,
   trimAsciiWhitespace,
   type EnvironmentId,
   type ThreadId,
   type VcsListRefsResult,
   type VcsRef,
 } from "@infinitus/contracts";
-import { foldRefSearchText, sanitizeNewRefName } from "@infinitus/shared/git";
+import { refSearchMatches, sanitizeNewRefName } from "@infinitus/shared/git";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { msg } from "gt-i18n";
 import { useEffect, useMemo, useState } from "react";
@@ -179,9 +179,9 @@ export function ScheduledTaskBranchScreen() {
 
   if (session === null) return <MissingDraft />;
 
-  const needle = foldRefSearchText(query.trim());
+  const needle = query.trim();
   const visibleBranches = pages.branches.filter(
-    (branch) => !branch.isRemote && foldRefSearchText(branch.name).includes(needle),
+    (branch) => !branch.isRemote && refSearchMatches(branch.name, needle),
   );
   const selectedBranchName =
     trimAsciiWhitespace(session.draft.baseRef) || sanitizedQuery.length > 0 || !pages.loaded
@@ -260,12 +260,18 @@ export function ScheduledTaskBranchScreen() {
                       fontSize={16}
                       color={theme.foreground}
                       numberOfLines={1}
+                      iosRenderer="label"
                       ellipsizeMode="tail"
                     >
                       {branch.name}
                     </Text>
                     {subtitle === undefined ? null : (
-                      <Text fontSize={12} color={theme.secondary} numberOfLines={1}>
+                      <Text
+                        fontSize={12}
+                        color={theme.secondary}
+                        numberOfLines={1}
+                        iosRenderer="label"
+                      >
                         {subtitle}
                       </Text>
                     )}
@@ -315,14 +321,12 @@ export function ScheduledTaskThreadScreen() {
     ...(threadId !== null && currentLabel.toLocaleLowerCase().includes(needle)
       ? [{ key: threadId, title: currentLabel, thread: null }]
       : []),
-    ...shells
+    ...filterSearchableThreads(shells)
       .filter(
         (thread) =>
           thread.environmentId === environmentId &&
           thread.projectId === projectId &&
           thread.id !== threadId &&
-          thread.archivedAt === null &&
-          isListedThreadLineage(thread.lineage) &&
           thread.title.toLocaleLowerCase().includes(needle),
       )
       .sort((left, right) => right.updatedAt.localeCompare(left.updatedAt))

@@ -222,7 +222,7 @@ function issueListModel(input: {
           ? {
               icon: "git.issue",
               title: m(msg("Issues unavailable")),
-              detail: m(msg("Update the environment's T3 Code server to browse issues.")),
+              detail: m(msg("Update the environment's Infinitus server to browse issues.")),
             }
           : {
               icon: "git.issue",
@@ -505,6 +505,7 @@ export function IssuesScreen() {
       <View layout={{ flex: 1 }} style={{ background: inSidebar ? theme.drawer : theme.screen }}>
         <NavigationBar
           title={forgeTitle}
+          railCompose
           search={{
             debounceMs: 300,
             placeholder: m(msg("Search issues")),

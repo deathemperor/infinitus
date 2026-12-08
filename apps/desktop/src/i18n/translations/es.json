@@ -8,12 +8,12 @@
     " está disponible. Puede incluir una corrección."
   ],
   "72dea87608e4858d": ["Actualizar a ", ["version"]],
-  "f5d6ce2d99bfd656": [
+  "5f0124086aff4eaf": [
     "Descargando ",
     ["version"],
     ". Infinitus se reiniciará cuando termine la descarga."
   ],
-  "0bd4046617777107": [
+  "98ba6418f82d8caf": [
     "Descargando ",
     ["version"],
     " (",
@@ -33,7 +33,7 @@
   "2a1bb6d6e945a5e9": "Copiar detalles",
   "36376190a4b2e0fa": "Salir",
   "8ac85f6f6b935f15": "El servidor no escribió ninguna salida.",
-  "c7854618856ecd2f": [
+  "fb59780ade21f789": [
     "Versión ",
     ["version"],
     ". Infinitus lo vuelve a intentar en segundo plano. Registros: ",
@@ -44,7 +44,7 @@
   "1d2cdba7f33a334f": "No se pudo iniciar el backend de WSL",
   "8ecc611ee8a72f38": "Se usa el backend de Windows para que Infinitus pueda abrirse. Vuelve a activar el backend de WSL en Ajustes > Compartir y acceso cuando la distro de WSL esté arreglada.",
   "a0f3db04ab73708f": "Otro servidor de Infinitus, como el servicio en segundo plano, está usando este directorio de datos, o hay configurado un servicio en segundo plano antiguo para él. Detén ese servidor o prueba `t3 update`. Si el lanzador antiguo no puede actualizarse, ejecuta `t3 service uninstall` y, si quieres, reinstálalo con `t3 service install` desde una CLI actual. Usa `npx t3@latest` si falta `t3` o está desactualizado, y pasa `--base-dir` con el directorio de Infinitus del servicio a cada comando. Después vuelve a abrir Infinitus. También puedes definir otro T3CODE_HOME y emparejarte con el servidor en ejecución.",
-  "f8a451b31416092a": [
+  "996c81f427f78a77": [
     "El servicio en segundo plano de Infinitus está usando este directorio de Infinitus (PID ",
     ["pid"],
     ", puerto ",
@@ -53,14 +53,14 @@
     ["version"],
     "). Detenlo con `t3 service uninstall`, pasando `--base-dir` con este directorio de Infinitus, y vuelve a abrir Infinitus. También puedes definir otro T3CODE_HOME y emparejarte con el servidor en ejecución."
   ],
-  "d330689bf4d09b3c": [
+  "376656ff341a6466": [
     "El servicio en segundo plano de Infinitus está usando este directorio de Infinitus (PID ",
     ["pid"],
     ", puerto ",
     ["port"],
     "). Detenlo con `t3 service uninstall`, pasando `--base-dir` con este directorio de Infinitus, y vuelve a abrir Infinitus. También puedes definir otro T3CODE_HOME y emparejarte con el servidor en ejecución."
   ],
-  "57a607f86f2e172e": [
+  "3633117f7de9e202": [
     "Otro servidor de Infinitus (por ejemplo, `t3 serve` o uno iniciado por SSH) está usando este directorio de Infinitus (PID ",
     ["pid"],
     ", puerto ",
@@ -69,7 +69,7 @@
     ["version"],
     "). Si lo inició por SSH una app de Infinitus en otra máquina, esa app lo reinicia: quita o desconecta allí ese entorno SSH, o cierra esa app. Después detén el servidor y vuelve a abrir Infinitus. También puedes definir otro T3CODE_HOME y emparejarte con el servidor en ejecución."
   ],
-  "ced465c680b76749": [
+  "cd59b38365cb0c45": [
     "Otro servidor de Infinitus (por ejemplo, `t3 serve` o uno iniciado por SSH) está usando este directorio de Infinitus (PID ",
     ["pid"],
     ", puerto ",
@@ -117,19 +117,19 @@
   "936b24e87270b744": "Nightly",
   "e0b83984bb26f730": "Estable",
   "401d077e95c45668": "¡Estás al día!",
-  "8fad8b3d58041567": ["Infinitus ", ["version"], " es la versión más reciente disponible."],
+  "dc762d77a6d321bb": ["Infinitus ", ["version"], " es la versión más reciente disponible."],
   "bc180ba81f137d59": "Actualización disponible",
   "5bb4cbec222203da": "Hay una nueva versión de Infinitus disponible.",
-  "e63b9fa18a099b0c": ["Infinitus ", ["version"], " está disponible."],
-  "ea99dc48faea2f7d": ["Estás usando Infinitus ", ["version"], "."],
+  "36761ce85e56b6b8": ["Infinitus ", ["version"], " está disponible."],
+  "6607c565e7315fa1": ["Estás usando Infinitus ", ["version"], "."],
   "716c7a6c7bba40ad": "Descargar",
   "e821adbeb7085e2f": "Más tarde",
   "6b1b0f96f8c91702": "Descargando actualización",
   "c1643255a3b13207": "Ya se está descargando una nueva versión de Infinitus.",
-  "5145d26d268fab9c": ["Ya se está descargando Infinitus ", ["version"], "."],
+  "f5acd71c1a19bede": ["Ya se está descargando Infinitus ", ["version"], "."],
   "e53efea34895f488": "Actualización lista",
   "45c2322f252a6c12": "Una nueva versión de Infinitus está lista para instalarse.",
-  "302750b9666e25e9": ["Infinitus ", ["version"], " está listo para instalarse."],
+  "bdd1c320fd822645": ["Infinitus ", ["version"], " está listo para instalarse."],
   "84bd9ccb36bb850b": "Infinitus se reiniciará para instalarla. Las tareas en ejecución se interrumpirán.",
   "2a756fa33474e953": "Reiniciar",
   "ff98238d55935e08": "Error al buscar actualizaciones",
