@@ -4,7 +4,7 @@
 
 ## Add account and sign in again
 
-Add account and re-login (#671): a fleet whose capabilities carry `addOAuth` or `addCurrent` (swapd declares both since its `add-oauth`, #1530; the gate once read `addOAuth` alone and missed it, #1213) gets "Add account" in its header and "Sign in again" on a `relogin_required` row, both native's `add <fleet>` (the sign-in opens on the Mac), then the page polls `wait-add --timeout 5` until the app says the flow ended (`addAccount.logic.ts`); hidden on a build whose manifest lacks `add`.
+Add account and re-login (#671): a fleet whose capabilities carry `addOAuth` or `addCurrent` (swapd declares both since its `add-oauth`, #1530; the gate once read `addOAuth` alone and missed it, #1213) gets "Add account" in its header and "Sign in again" on a `relogin_required` row, both native's `add <fleet>` (the sign-in opens on the Mac), then the page polls `wait-add --timeout 5` until the app says the flow ended (`addAccount.logic.ts`); hidden on a build whose manifest lacks `add`. A non-Claude fleet with `addCurrent` and no `addOAuth` (Antigravity) takes this path even where an in-app sign-in exists: every sign-in here is Claude's or the engine's OAuth, and its Add only adopts the login the provider's CLI holds.
 
 ## Sign-in inside the desktop app
 
