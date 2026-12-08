@@ -160,7 +160,7 @@ const readySnapshot: InfinitusSnapshot = {
     {
       key: "claude",
       engineID: "swapd",
-      provider: "Claude",
+      provider: "claude",
       capabilities: ["switch", "hold", "prefer", "rename", "remove"],
       caveat: "Usage readings lag the engine by a minute.",
       activeNumber: 1,
@@ -228,7 +228,7 @@ describe("AccountsPage", () => {
         {
           key: "claude",
           engineID: "swapd",
-          provider: "Claude",
+          provider: "claude",
           capabilities: ["switch"],
           activeNumber: 3,
           accounts: [
@@ -558,7 +558,7 @@ describe("AccountsPage", () => {
   it("offers add account and re-login only where the build and the fleet allow it", () => {
     testState.snapshot = addableSnapshot;
     const markup = renderToStaticMarkup(<AccountsPage />);
-    expect(markup).toContain("Add account: Claude (swapd)");
+    expect(markup).toContain("Add account: claude (swapd)");
     expect(markup).not.toContain("Add account: OpenAI (cliproxy)");
     expect(markup).toContain("Sign in again as spare");
 
@@ -576,7 +576,7 @@ describe("AccountsPage", () => {
         addableSnapshot.fleets[1]!,
       ],
     };
-    expect(renderToStaticMarkup(<AccountsPage />)).toContain("Add account: Claude (swapd)");
+    expect(renderToStaticMarkup(<AccountsPage />)).toContain("Add account: claude (swapd)");
 
     // The same fleets on a build whose manifest has no `add` verb.
     testState.snapshot = { ...addableSnapshot, commands: [] };
@@ -601,7 +601,7 @@ describe("AccountsPage", () => {
     const markup = renderToStaticMarkup(<AccountsPage />);
     expect(markup).toContain("A sign-in is already running in Infinitus.");
     expect(markup).toContain(
-      'aria-label="Add account: Claude (swapd)" aria-busy="true" disabled=""',
+      'aria-label="Add account: claude (swapd)" aria-busy="true" disabled=""',
     );
   });
 
@@ -623,7 +623,7 @@ describe("AccountsPage", () => {
       renderer = create(<AccountsPage />);
     });
     const button = renderer.root.findAll(
-      (node) => node.props["aria-label"] === "Add account: Claude (swapd)",
+      (node) => node.props["aria-label"] === "Add account: claude (swapd)",
     )[0]!;
 
     await act(async () => {
@@ -682,7 +682,7 @@ describe("AccountsPage", () => {
       renderer = create(<AccountsPage />);
     });
     const button = renderer.root.findAll(
-      (node) => node.props["aria-label"] === "Add account: Claude (swapd)",
+      (node) => node.props["aria-label"] === "Add account: claude (swapd)",
     )[0]!;
     await act(async () => {
       button.props.onClick();
@@ -752,7 +752,7 @@ describe("AccountsPage", () => {
       renderer = create(<AccountsPage />);
     });
     const button = renderer.root.findAll(
-      (node) => node.props["aria-label"] === "Add account: Claude (swapd)",
+      (node) => node.props["aria-label"] === "Add account: claude (swapd)",
     )[0]!;
     await act(async () => {
       button.props.onClick();
@@ -766,10 +766,10 @@ describe("AccountsPage", () => {
     await nextPoll();
 
     // No shell: the page is a link for this device to open.
-    const link = byLabel("Open the sign-in page: Claude (swapd)")!;
+    const link = byLabel("Open the sign-in page: claude (swapd)")!;
     expect(link.props.href).toBe("https://claude.ai/oauth");
     expect(link.props.target).toBe("_blank");
-    const field = byLabel("Sign-in code: Claude (swapd)")!;
+    const field = byLabel("Sign-in code: claude (swapd)")!;
     expect(field.props.type).toBe("password");
     expect(field.props.autoComplete).toBe("off");
 
@@ -847,7 +847,7 @@ describe("AccountsPage", () => {
       renderer = create(<AccountsPage />);
     });
     const button = renderer.root.findAll(
-      (node) => node.props["aria-label"] === "Add account: Claude (swapd)",
+      (node) => node.props["aria-label"] === "Add account: claude (swapd)",
     )[0]!;
     await act(async () => {
       button.props.onClick();
@@ -860,13 +860,13 @@ describe("AccountsPage", () => {
     const nextPoll = () => act(() => vi.advanceTimersByTimeAsync(SIGN_IN_POLL_MS));
     await nextPoll();
 
-    expect(byLabel("Open the sign-in page: Claude (swapd)")!.props.href).toBe(
+    expect(byLabel("Open the sign-in page: claude (swapd)")!.props.href).toBe(
       "https://claude.ai/oauth",
     );
     expect(statusText()).toBe(
       "Sign in on the sign-in page. It ends on a page that will not load: copy that page's address and paste it here.",
     );
-    const field = byLabel("Sign-in address: Claude (swapd)")!;
+    const field = byLabel("Sign-in address: claude (swapd)")!;
     expect(field.props.type).toBe("password");
     expect(field.props.placeholder).toBe("Paste the address the browser ended on");
 
@@ -923,7 +923,7 @@ describe("AccountsPage", () => {
       renderer = create(<AccountsPage />);
     });
     const button = renderer.root.findAll(
-      (node) => node.props["aria-label"] === "Add account: Claude (swapd)",
+      (node) => node.props["aria-label"] === "Add account: claude (swapd)",
     )[0]!;
     await act(async () => {
       button.props.onClick();
@@ -947,7 +947,7 @@ describe("AccountsPage", () => {
     // The code field is up while the app waits for the paste; the code goes
     // to the shell, never through a command.
     const field = renderer.root.findAll(
-      (node) => node.props["aria-label"] === "Sign-in code: Claude (swapd)",
+      (node) => node.props["aria-label"] === "Sign-in code: claude (swapd)",
     );
     if (field.length > 0) {
       const form = renderer.root.findAll((node) => node.type === "form")[0]!;
@@ -1013,7 +1013,7 @@ describe("AccountsPage", () => {
       label: "Sign in again — spare",
     });
     const cancel = renderer.root.findAll(
-      (node) => node.props["aria-label"] === "Cancel sign-in: Claude (swapd)",
+      (node) => node.props["aria-label"] === "Cancel sign-in: claude (swapd)",
     )[0]!;
     await act(async () => {
       cancel.props.onClick();
