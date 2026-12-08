@@ -433,6 +433,14 @@ describe("add account and re-login", () => {
     expect(buildFleetSection(fleet({ capabilities: ["addToken"] })).canAdd).toBe(false);
   });
 
+  it("adopts a login only where no sign-in runs, and never for Claude", () => {
+    const adopts = (provider: string, capabilities: ReadonlyArray<string>) =>
+      buildFleetSection(fleet({ provider, capabilities })).adoptsLogin;
+    expect(adopts("antigravity", ["addCurrent"])).toBe(true);
+    expect(adopts("antigravity", ["addCurrent", "addOAuth"])).toBe(false);
+    expect(adopts("claude", ["addCurrent"])).toBe(false);
+  });
+
   it("keeps the section of a fleet that holds no account yet", () => {
     // A freshly installed engine reports its provider before its first
     // account (#1319); the section is the header the Add button hangs on.

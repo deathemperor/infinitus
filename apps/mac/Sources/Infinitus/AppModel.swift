@@ -1587,12 +1587,18 @@ final class AppModel: ObservableObject {
     /// `swapd add` registers whichever account Claude Code is signed in
     /// as — the "adopt the current login" onboarding path.
     func addFirstAccount() {
-        guard let engine = currentLoginEngine, !addingFirstAccount else { return }
+        guard let engine = currentLoginEngine else { return }
+        adoptCurrentLogin(engine, .claude)
+    }
+
+    /// The same for any provider whose own CLI does the signing in.
+    func adoptCurrentLogin(_ engine: any AccountEngine, _ provider: Provider) {
+        guard !addingFirstAccount else { return }
         addingFirstAccount = true
         firstAccountMessage = nil
         Task {
             do {
-                try await engine.addCurrent()
+                try await engine.addCurrent(fleet: provider)
                 await refreshSnapshot()
             } catch {
                 // The engine's own text when it gave one (`swapd add` says

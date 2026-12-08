@@ -1,4 +1,4 @@
-import { ClaudeAI, Gemini, type Icon, KiroIcon, OpenAI } from "../Icons";
+import { AntigravityIcon, ClaudeAI, Gemini, type Icon, KiroIcon, OpenAI } from "../Icons";
 
 /** The providers a fleet can report (native's `Provider`), by the name the
     snapshot carries. `other` and anything newer have no mark. */
@@ -8,6 +8,7 @@ const PROVIDER_PRESENTATION: Readonly<
   claude: { label: "Claude", mark: ClaudeAI },
   codex: { label: "Codex", mark: OpenAI },
   gemini: { label: "Gemini", mark: Gemini },
+  antigravity: { label: "Antigravity", mark: AntigravityIcon },
   kiro: { label: "Kiro", mark: KiroIcon },
 };
 

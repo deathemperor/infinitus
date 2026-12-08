@@ -761,7 +761,8 @@ function AccountsBody({
       {shown.map(({ fleet, section }) => {
         // Only the engine whose sign-in is a loopback OAuth flow takes the
         // shell path; the others keep the app's.
-        const shellOAuth = signIn.shellOAuth && fleetRunsShellOAuth(section.engineID);
+        const shellOAuth =
+          signIn.shellOAuth && fleetRunsShellOAuth(section.engineID) && !section.adoptsLogin;
         return (
           <FleetSection
             key={section.key}

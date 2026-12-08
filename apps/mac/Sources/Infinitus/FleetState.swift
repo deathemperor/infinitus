@@ -41,7 +41,7 @@ final class FleetState: ObservableObject, Identifiable {
     private var hostSink: AnyCancellable?
     private var forwarding = false
 
-    var capabilities: EngineCapabilities { engine.capabilities }
+    var capabilities: EngineCapabilities { engine.capabilities(for: provider) }
 
     init(fleet: EngineFleet, engine: any AccountEngine, host: AppModel) {
         id = fleet.key
@@ -478,7 +478,10 @@ extension FleetState: FleetModel {
     func startRelogin(_ account: Account) {
         if capabilities.contains(.addOAuth) {
             host.addOAuthAccount(engineID: engineID, provider: provider, relogin: account)
-        } else if capabilities.contains(.addCurrent) { host.startRelogin(account) }
+        } else if capabilities.contains(.addCurrent) {
+            // The in-app flow signs in Claude Code and nothing else.
+            if provider == .claude { host.startRelogin(account) } else { host.adoptCurrentLogin(engine, provider) }
+        }
     }
     func toggleEngine() { host.toggleEngine() }
     func relaunchApp() { host.relaunchApp() }
@@ -490,7 +493,9 @@ extension FleetState: FleetModel {
     func addAccount() {
         if capabilities.contains(.addOAuth) {
             host.addOAuthAccount(engineID: engineID, provider: provider)
-        } else if capabilities.contains(.addCurrent) { host.addAccount() }
+        } else if capabilities.contains(.addCurrent) {
+            if provider == .claude { host.addAccount() } else { host.adoptCurrentLogin(engine, provider) }
+        }
     }
     var canAddAccount: Bool {
         capabilities.contains(.addCurrent) || capabilities.contains(.addOAuth)

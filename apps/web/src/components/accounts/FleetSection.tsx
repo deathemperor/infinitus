@@ -83,6 +83,7 @@ export function FleetSection({
     inApp: signIn.inApp,
     offersAdd,
     canAdd: section.canAdd,
+    adoptsLogin: section.adoptsLogin,
   });
   const appBusy = !signIn.shellOAuth && signInRunning;
   const busy = inApp ? signInBusy(signIn.flow) || appBusy : addAccountBusy(addFlow, signInRunning);
@@ -208,7 +209,7 @@ export function FleetSection({
         // Add account does here — the shell's browser sign-in, the app's
         // flow, or adopting the login the Mac's Claude Code holds.
         <p className="text-muted-foreground text-xs">
-          {emptyFleetHint(inApp, canAdd, signIn.shellOAuth)}
+          {emptyFleetHint(inApp, canAdd, signIn.shellOAuth, section)}
         </p>
       ) : null}
       {band === null ? null : <ExhaustedBand band={band} />}
@@ -246,7 +247,14 @@ export function FleetSection({
 
 /** What "Add account" does on a fleet with no accounts, so the empty header
     is a first step and not a dead end. */
-function emptyFleetHint(inApp: boolean, canAdd: boolean, shellOAuth: boolean): string {
+function emptyFleetHint(
+  inApp: boolean,
+  canAdd: boolean,
+  shellOAuth: boolean,
+  section: Pick<FleetSectionModel, "adoptsLogin" | "provider">,
+): string {
+  if (canAdd && section.adoptsLogin)
+    return `No accounts yet. Add account adopts the login ${fleetProvider(section.provider).label} on the Mac holds.`;
   if (inApp && shellOAuth) return "No accounts yet. Add account signs one in through your browser.";
   if (inApp) return "No accounts yet. Add account starts the provider's sign-in.";
   if (canAdd) return "No accounts yet. Add account adopts the login Claude Code on the Mac holds.";

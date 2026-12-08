@@ -17,7 +17,8 @@ set -eu
 # + #67, #69: a banked reset spent early (claude.ai, the CLI's /reset, `swapd reset`) lifts a dated limit-hit report and the no-return bar; both had held the account spent until the old reset.
 # 0.3.4: #63, #65, #67, #69 released.
 # + #71 (0.3.5): an account whose subscription lapsed reads `no-subscription` instead of an endless 403/429 backoff that looked throttled.
+# + #73: Antigravity is a provider: its accounts list, measure, add and switch, with usage read through `agy usage`.
 cargo install --locked --git https://github.com/deathemperor/swapd \
-    --rev 55460254e9cec39d2af449ac303caeea65d4fbc9 \
+    --rev e8fb98d75bd5ec51a7962ae76c13d526b53d5b06 \
     --root "$INFINITUS_ENGINE_BUILD_ROOT" swapd
 "$INFINITUS_ENGINE_BUILD_ROOT/bin/swapd" --version
