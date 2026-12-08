@@ -50,7 +50,7 @@ export function environmentMismatchError(input: {
   return new ConnectionBlockedError({
     reason: "configuration",
     ...translatableDetail(
-      msg`This address now runs a different T3 Code install (${{ actual: input.actual }}, not ${{ expected: input.expected }}). Remove this connection and add it again.`,
+      msg`This address now runs a different Infinitus install (${{ actual: input.actual }}, not ${{ expected: input.expected }}). Remove this connection and add it again.`,
     ),
   });
 }
@@ -113,12 +113,25 @@ function relayProtectedError(error: RelayProtectedError): ConnectionAttemptError
       });
     case "RelayEnvironmentLinkProofInvalidError":
     case "RelayEnvironmentLinkLimitExceededError":
+    case "RelayHostRequestInvalidError":
+    case "RelayHostRequestNotFoundError":
+    case "RelayHostRequestConflictError":
+    case "RelayHostRequestRateLimitedError":
       return new ConnectionBlockedError({
         reason: "permission",
         detail,
         i18nMessage,
         traceId,
         hop: "relay",
+      });
+    case "RelayAgentActivityPublishRateLimitedError":
+      return new ConnectionTransientError({
+        reason: "relay-unavailable",
+        detail,
+        i18nMessage,
+        traceId,
+        hop: "relay",
+        httpStatus: 429,
       });
     case "RelayEnvironmentEndpointTimedOutError":
       return new ConnectionTransientError({

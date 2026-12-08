@@ -1,6 +1,10 @@
 {
   "677fb82e5defc97a": "Échec du démarrage de Infinitus",
   "260cc100b137681f": "Ce home Infinitus n’est pas disponible",
+  "25002513620c32a7": "Saisissez l’URL racine d’un serveur de développement Infinitus actif sur cet appareil, votre réseau local ou votre tailnet.",
+  "be9c862bf6362cf6": "Saisissez le chemin complet du dossier de compilation contenant index.html.",
+  "2fcf62b16083c240": "Impossible d’enregistrer le choix de l’interface",
+  "e65bbe9fcd576a10": "OK",
   "0d4569fb5cff90e0": "Recherche d’une version plus récente…",
   "be924a534cb8ecc5": [
     "La version ",
@@ -8,12 +12,12 @@
     " est disponible. Elle peut contenir un correctif."
   ],
   "72dea87608e4858d": ["Mettre à jour vers ", ["version"]],
-  "f5d6ce2d99bfd656": [
+  "5f0124086aff4eaf": [
     "Téléchargement de ",
     ["version"],
     ". Infinitus redémarrera une fois le téléchargement terminé."
   ],
-  "0bd4046617777107": [
+  "98ba6418f82d8caf": [
     "Téléchargement de ",
     ["version"],
     " (",
@@ -33,7 +37,7 @@
   "2a1bb6d6e945a5e9": "Copier les détails",
   "36376190a4b2e0fa": "Quitter",
   "8ac85f6f6b935f15": "Le serveur n’a écrit aucune sortie.",
-  "c7854618856ecd2f": [
+  "fb59780ade21f789": [
     "Version ",
     ["version"],
     ". Infinitus réessaie en arrière-plan. Journaux : ",
@@ -44,7 +48,7 @@
   "1d2cdba7f33a334f": "Le backend WSL n’a pas pu démarrer",
   "8ecc611ee8a72f38": "Retour au backend Windows pour que Infinitus puisse s’ouvrir. Réactivez le backend WSL depuis Paramètres > Partage et accès une fois la distribution WSL réparée.",
   "a0f3db04ab73708f": "Un autre serveur Infinitus, comme le service en arrière-plan, utilise ce répertoire de données, ou un ancien service en arrière-plan est configuré pour lui. Arrêtez ce serveur ou essayez `t3 update`. Si l’ancien lanceur ne peut pas se mettre à jour, exécutez `t3 service uninstall` puis, si besoin, réinstallez avec `t3 service install` depuis une CLI à jour. Utilisez `npx t3@latest` si `t3` est absent ou obsolète, et passez `--base-dir` avec le home Infinitus du service à chaque commande. Rouvrez ensuite Infinitus. Vous pouvez aussi définir un T3CODE_HOME distinct et vous appairer avec le serveur en cours d’exécution.",
-  "f8a451b31416092a": [
+  "996c81f427f78a77": [
     "Le service en arrière-plan de Infinitus utilise ce home Infinitus (PID ",
     ["pid"],
     ", port ",
@@ -53,14 +57,14 @@
     ["version"],
     "). Arrêtez-le avec `t3 service uninstall` en passant `--base-dir` avec ce home Infinitus, puis rouvrez Infinitus. Vous pouvez aussi définir un T3CODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."
   ],
-  "d330689bf4d09b3c": [
+  "376656ff341a6466": [
     "Le service en arrière-plan de Infinitus utilise ce home Infinitus (PID ",
     ["pid"],
     ", port ",
     ["port"],
     "). Arrêtez-le avec `t3 service uninstall` en passant `--base-dir` avec ce home Infinitus, puis rouvrez Infinitus. Vous pouvez aussi définir un T3CODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."
   ],
-  "57a607f86f2e172e": [
+  "3633117f7de9e202": [
     "Un autre serveur Infinitus (par exemple `t3 serve`, ou un serveur démarré via SSH) utilise ce home Infinitus (PID ",
     ["pid"],
     ", port ",
@@ -69,7 +73,7 @@
     ["version"],
     "). Si une app Infinitus sur une autre machine l’a démarré via SSH, cette app le redémarre : supprimez ou déconnectez-y cet environnement SSH, ou quittez cette app. Arrêtez ensuite le serveur et rouvrez Infinitus. Vous pouvez aussi définir un T3CODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."
   ],
-  "ced465c680b76749": [
+  "cd59b38365cb0c45": [
     "Un autre serveur Infinitus (par exemple `t3 serve`, ou un serveur démarré via SSH) utilise ce home Infinitus (PID ",
     ["pid"],
     ", port ",
@@ -111,7 +115,6 @@
     ["origin"],
     " veut voir le texte et les images copiés dans le presse-papiers"
   ],
-  "e65bbe9fcd576a10": "OK",
   "53295a39c8061ae4": "Autorisez Infinitus dans Réglages Système › Confidentialité et sécurité, puis redémarrez Infinitus.",
   "2605288cfd106cc8": ["Aperçu · ", ["title"]],
   "5fc83e63e028cfed": "Aperçu du navigateur",
@@ -120,19 +123,19 @@
   "936b24e87270b744": "Nightly",
   "e0b83984bb26f730": "Stable",
   "401d077e95c45668": "Vous êtes à jour !",
-  "8fad8b3d58041567": ["Infinitus ", ["version"], " est actuellement la version la plus récente."],
+  "dc762d77a6d321bb": ["Infinitus ", ["version"], " est actuellement la version la plus récente."],
   "bc180ba81f137d59": "Mise à jour disponible",
   "5bb4cbec222203da": "Une nouvelle version de Infinitus est disponible.",
-  "e63b9fa18a099b0c": ["Infinitus ", ["version"], " est disponible."],
-  "ea99dc48faea2f7d": ["Vous utilisez Infinitus ", ["version"], "."],
+  "36761ce85e56b6b8": ["Infinitus ", ["version"], " est disponible."],
+  "6607c565e7315fa1": ["Vous utilisez Infinitus ", ["version"], "."],
   "716c7a6c7bba40ad": "Télécharger",
   "e821adbeb7085e2f": "Plus tard",
   "6b1b0f96f8c91702": "Téléchargement de la mise à jour",
   "c1643255a3b13207": "Une nouvelle version de Infinitus est déjà en cours de téléchargement.",
-  "5145d26d268fab9c": ["Infinitus ", ["version"], " est déjà en cours de téléchargement."],
+  "f5acd71c1a19bede": ["Infinitus ", ["version"], " est déjà en cours de téléchargement."],
   "e53efea34895f488": "Mise à jour prête",
   "45c2322f252a6c12": "Une nouvelle version de Infinitus est prête à être installée.",
-  "302750b9666e25e9": ["Infinitus ", ["version"], " est prêt à être installé."],
+  "bdd1c320fd822645": ["Infinitus ", ["version"], " est prêt à être installé."],
   "84bd9ccb36bb850b": "Infinitus va redémarrer pour l’installer. Les tâches en cours seront interrompues.",
   "2a756fa33474e953": "Redémarrer",
   "ff98238d55935e08": "Échec de la recherche de mises à jour",
@@ -180,6 +183,10 @@
   "cc423ba542c74378": "Recharger",
   "f3ff0e3448460f67": "Forcer le rechargement",
   "27887a295c8c4ffa": "Afficher/masquer les outils de développement",
+  "dd0d11e600a7b1c0": "Utiliser une interface personnalisée…",
+  "2460235e5d97a094": "Interface enregistrée indisponible",
+  "65b878f79a7dbd5a": "Rétablir l’interface par défaut",
+  "0ab7f3c4b5dc0f32": "Rétablir l’interface intégrée",
   "3f9808d216329e7f": "Taille réelle",
   "02adc8412a6aa3bf": "Zoom avant",
   "5cba23e34a00dd4f": "Zoom arrière",
@@ -189,6 +196,25 @@
   "e70c04e71faf3b55": "Zoom",
   "212f81a832f97856": "Tout ramener au premier plan",
   "b6cdad5a66a21f36": "Aide",
+  "cfbdf75fdb0c8102": "Interface personnalisée",
+  "592b87004f71321e": "Infinitus chargera cette interface au démarrage. Revenez à l’originale via Affichage.",
+  "8186594f19285dea": "URL du serveur de développement ou dossier de compilation",
+  "d0e24bc088b596e9": "Parcourir…",
+  "823f1de841139edb": "N’utilisez que du code de confiance.",
+  "bcc8af7701664bbc": "Cette interface et ses futures modifications peuvent accéder à vos environnements connectés et exécuter des commandes avec vos droits.",
+  "913be9aaf7c9ef7c": "Utilisation à vos risques et périls. La responsabilité de T3 Tools est limitée.",
+  "5b9857a9cd0e7a6f": "Conditions d’utilisation",
+  "da5fddb339325f89": "Guide des interfaces personnalisées",
+  "cb27bf7770f47446": "Faire confiance et utiliser",
+  "248cca9d2ff58753": "Frontend personnalisé indisponible",
+  "8d0e24a49eef1cd1": "Vérifiez le serveur de développement et réessayez.",
+  "84da4a267b180590": "Compilez l’application web dans ce dossier. La fenêtre se recharge dès que index.html apparaît.",
+  "54aa046892677e0e": "Réessayer",
+  "986a47a9a75b3176": "Utiliser le frontend intégré",
+  "b98a6454af6f04d4": "En HTTP non chiffré, votre code et le trafic de rechargement à chaud peuvent être visibles. Utilisez HTTPS ou Tailscale sur les réseaux partagés.",
+  "4a406815f8830c75": "Comparez cette empreinte à celle du terminal du serveur. Continuez uniquement si elles correspondent et si vous faites confiance au réseau.",
+  "0b5b18ce5695dd0c": "L’identité du serveur de l’interface a changé",
+  "15966797423d9820": "Faire confiance à ce serveur d’interface ?",
   "45e4a6de6b15817b": "Aucune suggestion",
   "65f3b974446a77d7": "Copier le lien",
   "699e785bd8e7ccee": "Copier l’adresse e-mail",
