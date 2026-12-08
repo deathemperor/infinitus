@@ -10,6 +10,8 @@ import {
 import * as Effect from "effect/Effect";
 import * as Cause from "effect/Cause";
 import { AsyncResult, type Atom } from "effect/reactivity";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import { threadOutboxRetryDelayMs, type QueuedThreadMessage } from "./thread-outbox-model";
 
@@ -27,6 +29,11 @@ const state = vi.hoisted(() => ({
   prepare: vi.fn(),
   storageRemove: vi.fn(async (_message: QueuedThreadMessage) => {}),
   checkout: vi.fn(),
+  removeStoredMessage: vi.fn(async () => {}),
+  pendingTaskAlert:
+    vi.fn<
+      (title: string, message: string, buttons: { text: string; onPress?: () => void }[]) => void
+    >(),
   // Delivery runs commands as Effects; tests steer them with the settled results the mocks return.
   command: (Effect: typeof import("effect/Effect"), settle: (input: unknown) => unknown) => ({
     label: "command",
@@ -63,6 +70,8 @@ const state = vi.hoisted(() => ({
   },
 }));
 vi.mock("react-native", () => ({ Alert: { alert: vi.fn() } }));
+vi.mock("../components/ui/Dialog", () => ({ alert: state.pendingTaskAlert }));
+vi.mock("./shell", () => ({ environmentShell: {} }));
 vi.mock("./session", async () => {
   const { Atom } = await import("effect/reactivity");
   const { appAtomRegistry } = await import("./atom-registry");
@@ -140,7 +149,11 @@ vi.mock("./thread-outbox", async () => {
     storage: {
       load: async () => ({ messages: [], errors: [] }),
       write: async () => {},
+<<<<<<< HEAD
       remove: (message) => state.storageRemove(message),
+=======
+      remove: state.removeStoredMessage,
+>>>>>>> upstream-sync-e875148eba-upstream-renamed
     },
   });
   return {
@@ -152,15 +165,12 @@ vi.mock("./thread-outbox", async () => {
       state.manager.update(message, revision),
   };
 });
-vi.mock("./thread-outbox-removal", () => ({
-  removeThreadOutboxMessage: (message: QueuedThreadMessage, revision?: number) =>
-    state.manager.remove(message, revision),
-}));
-vi.mock("./use-thread-outbox", async () => {
+vi.mock("./use-thread-outbox", async (importOriginal) => {
   const { Atom } = await import("effect/reactivity");
   const { appAtomRegistry } = await import("./atom-registry");
   const editingQueuedMessageIdsAtom = Atom.make<Record<string, boolean>>({}).pipe(Atom.keepAlive);
   return {
+<<<<<<< HEAD
     editingQueuedMessageIdsAtom,
     holdEditingQueuedMessage: (messageId: string) => {
       appAtomRegistry.set(editingQueuedMessageIdsAtom, {
@@ -173,6 +183,9 @@ vi.mock("./use-thread-outbox", async () => {
       appAtomRegistry.set(editingQueuedMessageIdsAtom, rest);
     },
     retryingQueuedMessageIdsAtom: Atom.make({}).pipe(Atom.keepAlive),
+=======
+    ...(await importOriginal<typeof import("./use-thread-outbox")>()),
+>>>>>>> upstream-sync-e875148eba-upstream-renamed
     threadOutboxShellStatusesAtom: Atom.make(new Map([["secondary", "live"]])),
   };
 });
@@ -182,12 +195,15 @@ vi.mock("./use-composer-drafts", async () => {
     composerDraftsAtom: Atom.make({}),
     removeDeliveredCloudQueuedMessage: async () => {},
     appendComposerDraftAttachments: vi.fn(),
+    clearComposerDraft: vi.fn(),
+    clearComposerDraftContent: vi.fn(),
     flushComposerDrafts: vi.fn(async () => {}),
     getComposerDraftSnapshot: vi.fn(() => ({ text: state.draftText, attachments: [] })),
     mergeComposerDraftContent: vi.fn(async (_key: string, input: { text: string }) => {
       state.draftText += `\n${input.text}`;
     }),
     replaceComposerDraftAttachments: vi.fn(),
+    scheduleUnusedComposerAttachmentCleanup: vi.fn(),
     setFreshSessionPending: vi.fn(),
     undoComposerDraftMerge: vi.fn(),
     updateComposerDraftSettings: vi.fn(),
@@ -195,7 +211,10 @@ vi.mock("./use-composer-drafts", async () => {
   };
 });
 
+import { usePendingTaskListActions } from "../features/home/usePendingTaskListActions";
 import { appAtomRegistry } from "./atom-registry";
+import { buildPendingNewTasks } from "./pending-new-tasks-model";
+import { pendingThreadCreationOutcomesAtom } from "./pending-thread-creation";
 import { environmentSession } from "./session";
 import { deletePendingThreadMessage } from "./delete-pending-thread-message";
 import { dispatchingQueuedMessagesAtom } from "./queued-message-dispatch";
@@ -258,6 +277,7 @@ beforeEach(() => {
   appAtomRegistry.set(state.manager.queuedMessagesByThreadKeyAtom, {});
   appAtomRegistry.set(dispatchingQueuedMessagesAtom, {});
   appAtomRegistry.set(editingQueuedMessageIdsAtom, {});
+  appAtomRegistry.set(pendingThreadCreationOutcomesAtom, {});
   for (const command of [
     state.start,
     state.metadata,
@@ -338,6 +358,79 @@ describe("queued PR checkout", () => {
     await runDrain();
     expect(state.start).not.toHaveBeenCalled();
     expect(remaining()).toEqual([queued]);
+  });
+
+  it("does not deliver a pending PR task confirmed for deletion while checkout is running", async () => {
+    const queued = queuedPullRequest();
+    const environments = workspaceConnections.environmentsAtom as unknown as Atom.Writable<
+      ReadonlyArray<{ environmentId: string; connectionState: string }>
+    >;
+    const connected = [{ environmentId: "secondary", connectionState: "connected" }];
+    appAtomRegistry.set(environments, [
+      { environmentId: "secondary", connectionState: "disconnected" },
+    ]);
+    state.cleanups.push(() => appAtomRegistry.set(environments, connected));
+    setOperateGrant("secondary", true);
+    await state.manager.enqueue(queued);
+    const [task] = buildPendingNewTasks({
+      queuedMessages: remaining(),
+      drafts: {},
+      sendGate: {
+        connectedEnvironmentIds: new Set(),
+        operableEnvironmentIds: new Set(),
+        shellStatuses: new Map(),
+        retryingMessageIds: {},
+      },
+    });
+    if (!task) throw new Error("Missing pending task");
+
+    let openDeleteDialog: () => void = () => {
+      throw new Error("Pending task actions did not render");
+    };
+    function PendingTaskActions({ pendingTask }: { pendingTask: NonNullable<typeof task> }) {
+      const { confirmDeletePendingTask } = usePendingTaskListActions(() => {});
+      openDeleteDialog = () => confirmDeletePendingTask(pendingTask);
+      return null;
+    }
+    renderToStaticMarkup(createElement(PendingTaskActions, { pendingTask: task }));
+    openDeleteDialog();
+    const confirmDeletion = state.pendingTaskAlert.mock.lastCall?.[2].find(
+      ({ text }) => text === "Delete",
+    )?.onPress;
+    if (!confirmDeletion) throw new Error("Missing confirmation action");
+
+    const checkoutStarted = Promise.withResolvers<void>();
+    const checkout =
+      Promise.withResolvers<AsyncResult.AsyncResult<typeof preparedCheckout, Error>>();
+    state.checkout.mockImplementationOnce(() => {
+      checkoutStarted.resolve();
+      return checkout.promise;
+    });
+    const removalStarted = Promise.withResolvers<void>();
+    const removal = Promise.withResolvers<void>();
+    state.removeStoredMessage.mockImplementationOnce(() => {
+      removalStarted.resolve();
+      return removal.promise;
+    });
+    const drained = runDrain();
+    appAtomRegistry.set(environments, connected);
+    await checkoutStarted.promise;
+    confirmDeletion();
+    const removed = Promise.withResolvers<void>();
+    const unsubscribe = appAtomRegistry.subscribe(editingQueuedMessageIdsAtom, (ids) => {
+      if (!ids[queued.messageId]) removed.resolve();
+    });
+    await removalStarted.promise;
+    checkout.resolve(AsyncResult.success(preparedCheckout));
+    await drained;
+    removal.resolve();
+    await removed.promise.finally(unsubscribe);
+
+    expect(remaining()).toEqual([]);
+    const outcomes = appAtomRegistry.get(pendingThreadCreationOutcomesAtom);
+    expect(
+      Object.values(outcomes).find(({ message }) => message.messageId === queued.messageId)?.kind,
+    ).toBeUndefined();
   });
 });
 afterEach(() => {

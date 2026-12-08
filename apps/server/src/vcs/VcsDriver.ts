@@ -11,6 +11,8 @@ import type {
 import { CheckpointRef } from "@infinitus/contracts";
 import * as VcsProcess from "./VcsProcess.ts";
 
+export const CHECKPOINT_REFS_PREFIX = "refs/t3/orchestration-v2/checkpoints";
+
 export interface VcsCaptureCheckpointInput {
   readonly cwd: string;
   readonly checkpointRef: CheckpointRef;

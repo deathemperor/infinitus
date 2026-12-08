@@ -5,6 +5,7 @@ import type { WorkspaceState } from "../../state/workspaceModel";
 
 export type { WorkspaceConnectionStatusPresentation } from "@infinitus/client-runtime/state/workspace";
 
+<<<<<<< HEAD
 /**
  * The label and the icon say the same thing: while a retry is in flight the
  * label reads "Reconnecting", so the spinner stays even after the last attempt
@@ -21,4 +22,12 @@ export function workspaceConnectionStatusPresentation(state: WorkspaceState, res
     return presentation;
   }
   return { ...presentation, showsProgress: true };
+=======
+export function workspaceConnectionStatusPresentation(
+  state: WorkspaceState,
+  resolve = m,
+  syncingRows = false,
+) {
+  return Workspace.workspaceConnectionStatusPresentation(state, resolve, syncingRows);
+>>>>>>> upstream-sync-e875148eba-upstream-renamed
 }

@@ -153,7 +153,11 @@ function NewConnectDeviceToast({ hosts }: { readonly hosts: ReadonlyArray<Manage
       description:
         notice.devices.length === 1
           ? m(
+<<<<<<< HEAD
               msg`${{ device }} connected through ${{ product: CONNECT_NAME }}. Not you? Review it.`,
+=======
+              msg`${{ device }} connected through ${{ product: "Infinitus Connect" }}. Not you? Review it.`,
+>>>>>>> upstream-sync-e875148eba-upstream-renamed
             )
           : m(
               msg`${plural(
@@ -162,7 +166,11 @@ function NewConnectDeviceToast({ hosts }: { readonly hosts: ReadonlyArray<Manage
                   one: part`${{ count: notice.devices.length }} device`,
                   other: part`${{ count: notice.devices.length }} devices`,
                 },
+<<<<<<< HEAD
               )} connected through ${{ product: CONNECT_NAME }}. Not you? Review them.`,
+=======
+              )} connected through ${{ product: "Infinitus Connect" }}. Not you? Review them.`,
+>>>>>>> upstream-sync-e875148eba-upstream-renamed
             ),
       timeout: 0,
       actionProps: {

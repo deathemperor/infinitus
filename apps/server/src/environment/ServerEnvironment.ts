@@ -7,12 +7,17 @@ import {
   type ExecutionEnvironmentDescriptor,
 } from "@infinitus/contracts";
 import * as HostProcess from "@infinitus/shared/HostProcess";
+<<<<<<< HEAD
 import { resolveInfinitusControlSocketPath } from "@infinitus/shared/infinitusControl";
 import { lanHttpBaseUrls } from "../infinitus/Layers/LanBaseUrls.ts";
+=======
+import { MAX_SOCKET_ACK_WINDOW } from "@infinitus/shared/socketFrameParts";
+>>>>>>> upstream-sync-e875148eba-upstream-renamed
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
+import * as Fiber from "effect/Fiber";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
@@ -22,12 +27,14 @@ import * as Schema from "effect/Schema";
 import packageJson from "../../package.json" with { type: "json" };
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
 import { resolveServerInstallation } from "../cli/invocation.ts";
+import { readAlwaysOn } from "../cloud/alwaysOn.ts";
 import { readAgentActivityPublishingActive } from "../cloud/config.ts";
 import { resolveServerSelfUpdateCapability } from "../cloud/selfUpdate.ts";
 import { resolveServiceLauncherMode } from "../cloud/serviceLauncherClient.ts";
 import * as ServerConfig from "../config.ts";
 import { databaseMigrationHead } from "../persistence/databaseMigrationHead.ts";
 import * as ProcessRunner from "../processRunner.ts";
+import * as ServerSettings from "../serverSettings.ts";
 import { isSpeechPlatformSupported } from "../speech/platform.ts";
 import { resolveServerEnvironmentLabel } from "./ServerEnvironmentLabel.ts";
 import { detectServerEnvironmentMachineKind } from "./ServerEnvironmentMachine.ts";
@@ -200,8 +207,15 @@ export const make = Effect.gen(function* () {
   const hostLibc = hostPlatform === "linux" ? yield* HostProcess.LinuxLibc : undefined;
   const environmentId = yield* identity.getEnvironmentId;
   const cwdBaseName = path.basename(serverConfig.cwd).trim();
-  const label = yield* resolveServerEnvironmentLabel({ cwdBaseName });
-  const machine = yield* detectServerEnvironmentMachineKind();
+  // Host label and machine probes spawn OS commands; run them concurrently with startup and join on descriptor reads.
+  const hostMetadataFiber = yield* Effect.all(
+    {
+      label: resolveServerEnvironmentLabel({ cwdBaseName }),
+      machine: detectServerEnvironmentMachineKind(),
+    },
+    { concurrency: "unbounded" },
+  ).pipe(Effect.forkScoped);
+  const serverSettings = yield* ServerSettings.ServerSettingsService;
   const launcher = yield* resolveServiceLauncherMode();
   const serverSelfUpdate = resolveServerSelfUpdateCapability({
     desktopManaged: serverConfig.mode === "desktop",
@@ -227,14 +241,8 @@ export const make = Effect.gen(function* () {
   const lanBaseUrls = lanHttpBaseUrls({ host: serverConfig.host, port: serverConfig.port });
 
   const databaseMigration = databaseMigrationHead(serverConfig.dbPath);
-  const descriptor: ExecutionEnvironmentDescriptor = {
+  const baseDescriptor: Omit<ExecutionEnvironmentDescriptor, "label" | "platform"> = {
     environmentId,
-    label,
-    platform: {
-      os: platformOs(hostPlatform),
-      arch: platformArch(hostArchitecture),
-      ...(machine === null ? {} : { machine }),
-    },
     serverVersion: packageJson.version,
     orchestrationProtocolVersion: ORCHESTRATION_PROTOCOL_VERSION,
     ...(databaseMigration === undefined ? {} : { databaseMigration }),
@@ -243,6 +251,7 @@ export const make = Effect.gen(function* () {
       connectionProbe: true,
       attachmentUploads: true,
       accessTokenRenewal: true,
+      sessionKeyPairing: true,
       questionAttachments: true,
       fileAttachments: { maxUploadBytes: PROVIDER_SEND_TURN_MAX_FILE_BYTES },
       pullRequests: true,
@@ -297,6 +306,7 @@ export const make = Effect.gen(function* () {
       ...(hostPlatform === "win32" ? {} : { localServerStop: true }),
       previewTunnelSetting: true,
       environmentIcon: true,
+      environmentName: true,
       projectCloneTracking: true,
       projectOrganization: true,
       ignoredFileListing: true,
@@ -319,6 +329,7 @@ export const make = Effect.gen(function* () {
       infinitus: infinitusSocketPath !== null,
       serverBrowser: true,
       peerLinks: true,
+      threadGroups: true,
       mcpModeLimitHeader: true,
       linkFence: true,
       linkThreadStream: true,
@@ -332,24 +343,30 @@ export const make = Effect.gen(function* () {
       shellOlderSettled: true,
       htmlPreviewTheme: true,
       agentFeedback: true,
+      wsAckWindow: MAX_SOCKET_ACK_WINDOW,
     },
     ...(lanBaseUrls.length === 0 ? {} : { lanHttpBaseUrls: lanBaseUrls }),
   };
 
-  // Publishing opt-in and relay links change at runtime (also from the `t3 connect` CLI), so the
-  // capability is read per request. The descriptor is the clients' liveness probe: when file I/O
-  // stalls, answer with the last value read and keep one shared read in flight instead of hanging.
+  // Publishing opt-in, relay links and uptime change at runtime (also from the `t3 connect` CLI),
+  // so they are read per request. The descriptor is the clients' liveness probe: when file I/O
+  // stalls, answer with the last values read and keep one shared read in flight instead of hanging.
   const scope = yield* Effect.scope;
-  let lastAgentActivityPublishing = false;
-  let pendingRead: Deferred.Deferred<boolean> | undefined;
+  const readRuntimeFields = Effect.all({
+    agentActivityPublishing: readAgentActivityPublishingActive(secrets),
+    alwaysOn: readAlwaysOn(secrets),
+  });
+  type RuntimeFields = Effect.Success<typeof readRuntimeFields>;
+  let lastRuntimeFields: RuntimeFields = { agentActivityPublishing: false, alwaysOn: undefined };
+  let pendingRead: Deferred.Deferred<RuntimeFields> | undefined;
   const startRead = Effect.suspend(() => {
     if (pendingRead !== undefined) return Effect.succeed(pendingRead);
-    const read = Deferred.makeUnsafe<boolean>();
+    const read = Deferred.makeUnsafe<RuntimeFields>();
     pendingRead = read;
-    return readAgentActivityPublishingActive(secrets).pipe(
-      Effect.tap((active) =>
+    return readRuntimeFields.pipe(
+      Effect.tap((fields) =>
         Effect.sync(() => {
-          lastAgentActivityPublishing = active;
+          lastRuntimeFields = fields;
         }),
       ),
       Effect.ensuring(
@@ -362,19 +379,43 @@ export const make = Effect.gen(function* () {
       Effect.as(read),
     );
   }).pipe(Effect.uninterruptible);
-  const agentActivityPublishing = startRead.pipe(
+  const runtimeFields = startRead.pipe(
     Effect.flatMap((read) => Deferred.await(read).pipe(Effect.timeoutOption("1 second"))),
-    Effect.map(Option.getOrElse(() => lastAgentActivityPublishing)),
+    Effect.map(Option.getOrElse(() => lastRuntimeFields)),
+  );
+
+  // A settings `environmentName` renames this environment live; empty uses the machine's name.
+  // Settings are cached in memory, but a reload can wait on disk, so a stall keeps the last name.
+  let lastEnvironmentName = "";
+  const environmentName = serverSettings.getSettings.pipe(
+    Effect.map((settings) => {
+      lastEnvironmentName = settings.environmentName.trim();
+      return lastEnvironmentName;
+    }),
+    Effect.timeoutOption("1 second"),
+    Effect.map(Option.getOrElse(() => lastEnvironmentName)),
+    Effect.orElseSucceed(() => lastEnvironmentName),
   );
 
   return ServerEnvironment.of({
     getEnvironmentId: Effect.succeed(environmentId),
-    getDescriptor: agentActivityPublishing.pipe(
-      Effect.map((agentActivityPublishing) => ({
-        ...descriptor,
-        capabilities: { ...descriptor.capabilities, agentActivityPublishing },
-      })),
-    ),
+    getDescriptor: Effect.gen(function* () {
+      const [{ label: machineLabel, machine }, { agentActivityPublishing, alwaysOn }, name] =
+        yield* Effect.all([Fiber.join(hostMetadataFiber), runtimeFields, environmentName], {
+          concurrency: "unbounded",
+        });
+      return {
+        ...baseDescriptor,
+        label: name || machineLabel,
+        platform: {
+          os: platformOs(hostPlatform),
+          arch: platformArch(hostArchitecture),
+          ...(machine === null ? {} : { machine }),
+        },
+        ...(alwaysOn === undefined ? {} : { alwaysOn }),
+        capabilities: { ...baseDescriptor.capabilities, agentActivityPublishing },
+      };
+    }),
   });
 });
 
