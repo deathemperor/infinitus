@@ -10,6 +10,11 @@ release cut folds the fragments and `## Unreleased` into the new section.
 ## Unreleased
 
 
+## 0.5.0-alpha.52
+
+### Mac
+- Antigravity accounts show in the menu bar and on the Accounts page with their 5-hour and weekly limits, and you can switch between them.
+
 ## 0.5.0-alpha.51
 
 ### Mac
