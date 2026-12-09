@@ -104,7 +104,7 @@ function QueuedRunSender(props: {
             label: senderShell?.title.trim() || linkedSender?.title.trim() || gt`Agent`,
           }
         : attribution === "t3code"
-          ? { icon: null, label: gt`Sent by T3 Code` }
+          ? { icon: null, label: gt`Sent by Infinitus` }
           : null;
   if (sender === null) return null;
   return (
@@ -284,12 +284,11 @@ export function ThreadQueueSheet({ route }: StaticScreenProps<QueueTarget>) {
       {queuedRuns.map(({ run, text, attachments, context, message }, index) => {
         const controls = resolveThreadQueueRowControls({
           busy: busyRunId !== null,
-          // A fresh message starts its own turn: it may skip compaction, but not steer into a turn.
           canPromoteToSteer:
             !workspaceMissing &&
             (workflow?.canPromoteToSteer ?? false) &&
             !queuedRuns[index]!.stopBlocksPromotion &&
-            (run.freshContext !== true || workflow?.promoteSkipsCompaction === true),
+            (!queuedRuns[index]!.startsOwnTurn || workflow?.promoteSkipsCompaction === true),
           canSendNow: !workspaceMissing && workflow?.canSendNow === true,
           editBlocked: editBlockedReason !== null,
           isEditing: editing?.runId === run.id,

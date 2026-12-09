@@ -75,7 +75,7 @@ export const WIDGET_REFRESH_INTERVAL = 5 * 60_000;
 export function createWidgetRefresher<Id>(refresh: (id: Id) => Promise<unknown>) {
   const attempted = new Map<Id, number>();
   const pending = new Set<Id>();
-  return async (connected: readonly Id[], now: number) => {
+  const run = async (connected: readonly Id[], now: number) => {
     await Promise.allSettled(
       connected.map(async (id) => {
         if (pending.has(id) || now - (attempted.get(id) ?? -Infinity) < WIDGET_REFRESH_INTERVAL)
@@ -90,6 +90,11 @@ export function createWidgetRefresher<Id>(refresh: (id: Id) => Promise<unknown>)
       }),
     );
   };
+  return Object.assign(run, {
+    resetCooldown: () => {
+      attempted.clear();
+    },
+  });
 }
 
 // Widget snapshots must not persist account emails.
@@ -167,7 +172,7 @@ function subscriptionUsageText(
   maxHiddenWindows: number,
 ): SubscriptionUsageText {
   return {
-    refresh: resolve(msg`Open ${{ app: "T3" }} to refresh`),
+    refresh: resolve(msg`Open ${{ app: "Infinitus" }} to refresh`),
     noSessionLimit: resolve(msg("No session limit reported")),
     noWeeklyLimit: resolve(msg("No weekly limit reported")),
     subscriptionRemaining: resolve(msg("Subscription remaining")),
@@ -177,10 +182,10 @@ function subscriptionUsageText(
     ),
     left: resolve(msg({ context: "follows a bold percentage, as in 40% left" })`left`),
     notApplicable: resolve(msg({ context: "no usage limit for the chosen period" })`N/A`),
-    openApp: resolve(msg`Open ${{ app: "T3" }}`),
+    openApp: resolve(msg`Open ${{ app: "Infinitus" }}`),
     noLimits: resolve(msg("No subscription limits available.")),
     asOf: resolve(msg`As of ${{ time: "{time}" }}`),
-    tapToConnect: resolve(msg`Tap to connect in ${{ app: "T3" }}`),
+    tapToConnect: resolve(msg`Tap to connect in ${{ app: "Infinitus" }}`),
     providerAccessibility: resolve(
       // oxlint-disable-next-line t3code/no-untranslated-copy -- placeholders the widget fills in
       msg`${{ provider: "{provider}" }}. ${{ detail: "{detail}" }}.`,
@@ -196,8 +201,8 @@ function subscriptionUsageText(
           msg`${plural(
             { count: index + 1 },
             {
-              one: part`${{ count: index + 1 }} more in ${{ app: "T3" }}`,
-              other: part`${{ count: index + 1 }} more in ${{ app: "T3" }}`,
+              one: part`${{ count: index + 1 }} more in ${{ app: "Infinitus" }}`,
+              other: part`${{ count: index + 1 }} more in ${{ app: "Infinitus" }}`,
             },
           )}`,
         ),
@@ -263,7 +268,7 @@ function subscriptionUsageProps(
           name,
           colors,
           detail: !fresh
-            ? resolve(msg`Open ${{ app: "T3" }} to refresh`)
+            ? resolve(msg`Open ${{ app: "Infinitus" }} to refresh`)
             : pool.accounts.length > 1
               ? resolve(
                   msg`${plural(
@@ -344,7 +349,7 @@ export function subscriptionUsageTimeline(snapshot: SubscriptionUsageSnapshot, n
         provider.windows.length > 0 && provider.expiresAt <= date
           ? {
               ...provider,
-              detail: snapshot.text?.refresh ?? m(msg`Open ${{ app: "T3" }} to refresh`),
+              detail: snapshot.text?.refresh ?? m(msg`Open ${{ app: "Infinitus" }} to refresh`),
               windows: [],
               totalWindows: 0,
             }

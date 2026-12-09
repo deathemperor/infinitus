@@ -12,23 +12,12 @@ import {
 } from "@infinitus/client-runtime/state/subagentRuntime";
 import { REASONING_EFFORT_OPTION_IDS } from "@infinitus/client-runtime/state/thread-execution";
 import type { OrchestrationV2Subagent, ServerProvider } from "@infinitus/contracts";
-import { copySorted } from "@infinitus/shared/Array";
 import { resolveSelectableModel } from "@infinitus/shared/model";
 import { msg } from "gt-react-native";
 
 import { m, type MessageResolver } from "../../i18n/messages";
 
 export type SubagentRowTone = "working" | "completed" | "failed" | "stopped";
-
-export function orderAgentsSheetRows<T extends Pick<OrchestrationV2Subagent, "status">>(
-  subagents: ReadonlyArray<T>,
-): ReadonlyArray<T> {
-  return copySorted(
-    subagents,
-    (left, right) =>
-      Number(isActiveSubagentStatus(right.status)) - Number(isActiveSubagentStatus(left.status)),
-  );
-}
 
 export interface SubagentRowPresentation {
   readonly title: string;

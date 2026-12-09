@@ -207,7 +207,7 @@ export function getDesktopUpdateInstallConfirmationMessage(
   const version = state.downloadedVersion ?? state.availableVersion;
   return version
     ? resolve(
-        msg`Install update ${{ version }} and restart T3 Code?
+        msg`Install update ${{ version }} and restart Infinitus?
 
 Any running tasks will be interrupted. Make sure you're ready before continuing.`,
       )
