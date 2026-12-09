@@ -3,6 +3,9 @@ import type {
   RelayAgentActivityAggregateState,
   RelayAgentActivityState,
   RelayAgentAwarenessPreferences,
+  RelayHostRequestObserved,
+  RelayHostRequestReported,
+  RelayHostRequestStatus,
   RelayManagedEndpointOrigin,
 } from "@infinitus/contracts/relay";
 import {
@@ -224,6 +227,38 @@ export const relayAccountDeletions = pgTable(
   ],
 );
 
+<<<<<<< HEAD
 // Fork (#1592): the Infinitus Team tables live in their own file; `Drizzle.Schema`
 // reads this one path, so they are re-exported here for the migration generator.
 export * from "../infinitusTeam/schema.ts";
+=======
+// Machines asking to join an account without holding its credentials. Rows store a digest of the
+// intended address, never the address. `linked` means the approval was claimed once; it is terminal.
+// The cron deletes rows a week after they expire.
+export const relayHostRequests = pgTable(
+  "relay_host_requests",
+  {
+    requestId: varchar("request_id", { length: 64 }).primaryKey(),
+    environmentId: varchar("environment_id", { length: 191 }).notNull(),
+    environmentPublicKey: text("environment_public_key").notNull(),
+    hostKeyThumbprint: varchar("host_key_thumbprint", { length: 64 }).notNull(),
+    addressDigest: varchar("address_digest", { length: 64 }).notNull(),
+    managedTunnelsEnabled: boolean("managed_tunnels_enabled").notNull(),
+    reportedJson: jsonb("reported_json").notNull().$type<RelayHostRequestReported>(),
+    observedJson: jsonb("observed_json").$type<RelayHostRequestObserved>(),
+    status: varchar("status", { length: 16 }).notNull().$type<RelayHostRequestStatus>(),
+    approverUserId: varchar("approver_user_id", { length: 255 }),
+    createdAt: varchar("created_at", { length: 64 }).notNull(),
+    lastSeenAt: varchar("last_seen_at", { length: 64 }).notNull(),
+    expiresAt: varchar("expires_at", { length: 64 }).notNull(),
+    decidedAt: varchar("decided_at", { length: 64 }),
+  },
+  (table) => [
+    index("idx_relay_host_requests_address").on(table.addressDigest, table.createdAt),
+    uniqueIndex("idx_relay_host_requests_active_key")
+      .on(table.environmentId, table.hostKeyThumbprint)
+      .where(sql`${table.status} in ('pending', 'approved')`),
+    index("idx_relay_host_requests_expires").on(table.expiresAt),
+  ],
+);
+>>>>>>> upstream-sync-be8b9d800d-upstream-renamed

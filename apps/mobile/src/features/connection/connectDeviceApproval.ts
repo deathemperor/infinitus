@@ -37,7 +37,11 @@ export function connectDeviceApprovalPrompts(input: {
       pairingLinkId: link.id,
       title: m(msg("Approve this device?")),
       message: m(
+<<<<<<< HEAD
         msg`${{ device: describeConnectDevice(device) }} wants to connect to ${{ environment: input.environmentLabel }} through ${{ product: CONNECT_NAME }}. It shows code ${{ code: verificationCode }}. Approve it only if that code matches.`,
+=======
+        msg`${{ device: describeConnectDevice(device) }} wants to connect to ${{ environment: input.environmentLabel }} through ${{ product: "Infinitus Connect" }}. It shows code ${{ code: verificationCode }}. Approve it only if that code matches.`,
+>>>>>>> upstream-sync-be8b9d800d-upstream-renamed
       ),
     }));
 }

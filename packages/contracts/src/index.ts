@@ -1,4 +1,5 @@
 export * from "./baseSchemas.ts";
+export * from "./canonicalDigest.ts";
 export * from "./assistantCitations.ts";
 export * from "./composerContext.ts";
 export * from "./composerContextClipboard.ts";
@@ -81,4 +82,8 @@ export * from "./secretReference.ts";
 export * from "./settingsSecretValue.ts";
 export * from "./clientRpcPermissions.ts";
 
+<<<<<<< HEAD
 export * from "./stats.ts";
+=======
+export * from "./readAloud.ts";
+>>>>>>> upstream-sync-be8b9d800d-upstream-renamed

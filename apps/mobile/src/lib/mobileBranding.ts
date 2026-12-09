@@ -1,10 +1,19 @@
+<<<<<<< HEAD
 export type MobileStageLabel = "Alpha" | "Dev" | "Nightly";
 
 // The fork's line is versioned alpha (0.5.0-alpha.N), so its builds keep
 // "Alpha" where upstream's stable stage moved to "Beta".
 export function resolveMobileStageLabel(appVariant: unknown): MobileStageLabel {
+=======
+export type MobileStageLabel = "Dev" | "Nightly";
+
+export function resolveMobileStageLabel(appVariant: unknown): MobileStageLabel | null {
+  // oxlint-disable-next-line t3code/no-untranslated-copy -- release channel names
+>>>>>>> upstream-sync-be8b9d800d-upstream-renamed
   if (appVariant === "development") return "Dev";
+  // oxlint-disable-next-line t3code/no-untranslated-copy -- release channel names
   if (appVariant === "preview") return "Nightly";
+<<<<<<< HEAD
   return "Alpha";
 }
 
@@ -20,4 +29,7 @@ export function resolveMobileBrandMarkVariant(appVariant: unknown): MobileBrandM
   if (appVariant === "development") return "development";
   if (appVariant === "preview") return "preview";
   return "prod";
+=======
+  return null;
+>>>>>>> upstream-sync-be8b9d800d-upstream-renamed
 }
