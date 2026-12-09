@@ -67,8 +67,27 @@ import { useSearchableSetting } from "./settingsSearch";
 const UNLINK_COMMAND_LABEL = "unlink environment";
 const LINK_COMMAND_LABEL = "link environment";
 
-const failureToast = (title: string, description: string) =>
-  toastManager.add(stackedThreadToast({ type: "error", title, description }));
+const failureToast = (title: string, description: string, fullDescription?: boolean) =>
+  toastManager.add(
+    stackedThreadToast({
+      type: "error",
+      title,
+      description,
+      ...(fullDescription ? { data: { fullDescription } } : {}),
+    }),
+  );
+
+// A PeerLinkError is the linking server's advice, such as how to turn linking on at the peer:
+// it is shown whole, since the part a user needs to act on can come last.
+const linkFailureToast = (title: string, failure: unknown) =>
+  failureToast(
+    title,
+    String(failure),
+    typeof failure === "object" &&
+      failure !== null &&
+      "_tag" in failure &&
+      failure._tag === "PeerLinkError",
+  );
 
 export function LinkedEnvironmentsSettings({
   environmentId,
@@ -124,7 +143,7 @@ export function LinkedEnvironmentsSettings({
       ) : links.data.links.length === 0 ? (
         <SettingsRow
           title={gt`No linked environments`}
-          description={gt`Link another machine running T3 Code, such as a VPS, so agents here can launch and drive threads there.`}
+          description={gt`Link another machine running Infinitus, such as a VPS, so agents here can launch and drive threads there.`}
         />
       ) : (
         links.data.links.map((link) => (
@@ -493,7 +512,7 @@ export function LinkEnvironmentDialog({
       }
       handleOpenChange(false);
     } else if (!isAtomCommandInterrupted(result)) {
-      failureToast(gt`Could not link the environment`, String(squashAtomCommandFailure(result)));
+      linkFailureToast(gt`Could not link the environment`, squashAtomCommandFailure(result));
     }
   };
   return (
@@ -695,7 +714,7 @@ export function useForgetPeerLink(environmentId: EnvironmentId, link: PeerLinkSu
         toastManager.add({
           type: "warning",
           title: gt`${{ label: link.label }} did not answer`,
-          description: gt`Revoke "T3 Code · …" in ${{ label: link.label }}'s Sharing & access to end the session there too.`,
+          description: gt`Revoke "Infinitus · …" in ${{ label: link.label }}'s Sharing & access to end the session there too.`,
         });
       }
     } else if (!isAtomCommandInterrupted(result)) {

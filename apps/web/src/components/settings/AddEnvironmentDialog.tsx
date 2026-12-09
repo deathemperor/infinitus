@@ -490,7 +490,7 @@ export function AddEnvironmentDialog({
     toastManager.add({
       type: "success",
       title: gt`Route added`,
-      description: gt`${{ environment: routeTarget.label }} falls back to T3 Connect when its other routes are unreachable.`,
+      description: gt`${{ environment: routeTarget.label }} falls back to Infinitus Connect when its other routes are unreachable.`,
     });
   };
   const renderRemoteModeBody = () => (
