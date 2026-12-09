@@ -198,7 +198,11 @@ export function SettingsNotificationsRouteScreen() {
           contentContainerClassName="px-5 pt-4"
         >
           <Text className="text-base text-foreground-muted">
+<<<<<<< HEAD
             {gt`Notifications require ${{ product: CONNECT_NAME }} in this app build.`}
+=======
+            {gt`Notifications require ${{ product: "Infinitus Connect" }} in this app build.`}
+>>>>>>> upstream-sync-c3f945a901-upstream-renamed
           </Text>
         </ScrollView>
       </SettingsScreen>
@@ -280,7 +284,11 @@ function ConfiguredSettingsNotificationsRouteScreen() {
       if (!agentAwarenessNotificationsReady()) {
         Dialog.alert(
           gt`Couldn't finish enabling notifications`,
+<<<<<<< HEAD
           gt`Notification access was granted, but this device could not be registered with ${{ product: CONNECT_NAME }}. Notifications will start once registration succeeds.`,
+=======
+          gt`Notification access was granted, but this device could not be registered with ${{ product: "Infinitus Connect" }}. Notifications will start once registration succeeds.`,
+>>>>>>> upstream-sync-c3f945a901-upstream-renamed
         );
       }
       return;
@@ -310,8 +318,13 @@ function ConfiguredSettingsNotificationsRouteScreen() {
 
   const promptSignIn = () => {
     Dialog.alert(
+<<<<<<< HEAD
       gt`Sign in to ${{ product: CONNECT_NAME }}`,
       gt`Live Activity updates require ${{ product: CONNECT_NAME }} so relay can deliver updates to this device.`,
+=======
+      gt`Sign in to ${{ product: "Infinitus Connect" }}`,
+      gt`Live Activity updates require ${{ product: "Infinitus Connect" }} so relay can deliver updates to this device.`,
+>>>>>>> upstream-sync-c3f945a901-upstream-renamed
       [
         { text: gt`Cancel`, style: "cancel" },
         {
@@ -430,7 +443,11 @@ function ConfiguredSettingsNotificationsRouteScreen() {
     } else {
       Dialog.alert(
         gt`Couldn't finish enabling activity updates`,
+<<<<<<< HEAD
         gt`This device could not be registered with ${{ product: CONNECT_NAME }}, so activity updates won't appear yet. They'll start once registration succeeds.`,
+=======
+        gt`This device could not be registered with ${{ product: "Infinitus Connect" }}, so activity updates won't appear yet. They'll start once registration succeeds.`,
+>>>>>>> upstream-sync-c3f945a901-upstream-renamed
       );
     }
   };
@@ -447,7 +464,11 @@ function ConfiguredSettingsNotificationsRouteScreen() {
 
     Dialog.alert(
       gt`Disable notifications`,
+<<<<<<< HEAD
       gt`Open system Settings to disable notifications for ${{ product: PRODUCT_NAME }}.`,
+=======
+      gt`Open system Settings to disable notifications for ${{ product: "Infinitus" }}.`,
+>>>>>>> upstream-sync-c3f945a901-upstream-renamed
       [
         { text: gt`Cancel`, style: "cancel" },
         { text: gt`Open Settings`, onPress: () => void Linking.openSettings() },
@@ -488,11 +509,18 @@ function ConfiguredSettingsNotificationsRouteScreen() {
     );
     if (updateResult._tag === "Failure") {
       setLiveActivityStatus(isSignedIn ? "enabled" : "signed-out");
-      if (!reportPartialEnvironmentUpdate(squashAtomCommandFailure(updateResult))) {
-        reportAtomCommandResult(updateResult, {
-          label: "live activity disable",
-        });
-      }
+      if (isAtomCommandInterrupted(updateResult)) return;
+      const error = squashAtomCommandFailure(updateResult);
+      if (reportPartialEnvironmentUpdate(error)) return;
+      reportAtomCommandResult(updateResult, { label: "live activity disable" });
+      Dialog.alert(
+        Platform.OS === "android"
+          ? gt`Ongoing activity unavailable`
+          : gt`Live Activities unavailable`,
+        error instanceof Error
+          ? (errorDisplayMessage(error, resolveMessage) ?? error.message)
+          : gt`Could not turn off agent activity updates.`,
+      );
       return;
     }
     refreshManagedRelayEnvironments();
@@ -587,7 +615,10 @@ function ConfiguredSettingsNotificationsRouteScreen() {
             }
             onValueChange={(enabled) => void handleLiveActivitiesChange(enabled)}
           />
-          {liveActivityStatus === "signed-out" && canClearLiveActivitiesPreference ? (
+          {/* The switch reads off until this device registers, so it cannot turn a saved preference off. */}
+          {canClearLiveActivitiesPreference &&
+          (liveActivityStatus === "signed-out" ||
+            (liveActivityStatus === "enabled" && !deviceRegistered)) ? (
             <SettingsRow
               icon="bolt.circle"
               label={gt`Turn off Live Activity preference`}
@@ -602,7 +633,11 @@ function ConfiguredSettingsNotificationsRouteScreen() {
                 void openAndroidLiveUpdateSettings().catch(() => {
                   Dialog.alert(
                     gt`Couldn't open Settings`,
+<<<<<<< HEAD
                     gt`Open Android Settings, select ${{ product: PRODUCT_NAME }}, then enable Live Updates in Notifications.`,
+=======
+                    gt`Open Android Settings, select ${{ product: "Infinitus" }}, then enable Live Updates in Notifications.`,
+>>>>>>> upstream-sync-c3f945a901-upstream-renamed
                   );
                 });
               }}

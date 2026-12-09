@@ -10,7 +10,7 @@ import { thrownErrorMessage } from "@infinitus/client-runtime/errors";
 import type { ThreadStructureRuntime } from "@infinitus/client-runtime/state/shell";
 import * as Schema from "effect/Schema";
 import { msg } from "gt-react";
-import { foldRefSearchText, sanitizeNewRefName } from "@infinitus/shared/git";
+import { refSearchMatches, sanitizeNewRefName } from "@infinitus/shared/git";
 import { workspaceRelativeFilePath } from "@infinitus/shared/path";
 import { toSortableTimestamp } from "@infinitus/client-runtime/state/thread-sort";
 import { m, type MessageResolver } from "../i18n/messages";
@@ -33,6 +33,7 @@ export interface EnvironmentOption {
   projectId: ProjectId | null;
   label: string;
   isPrimary: boolean;
+  pinned?: boolean;
   machine: EnvironmentMachineKind;
 }
 
@@ -405,8 +406,7 @@ export function shouldIncludeBranchPickerItem(input: {
   createBranchItemValue: string | null;
   checkoutPullRequestItemValue: string | null;
 }): boolean {
-  const { itemValue, createBranchItemValue, checkoutPullRequestItemValue } = input;
-  const normalizedQuery = foldRefSearchText(input.normalizedQuery);
+  const { itemValue, normalizedQuery, createBranchItemValue, checkoutPullRequestItemValue } = input;
 
   if (normalizedQuery.length === 0) {
     return true;
@@ -420,8 +420,7 @@ export function shouldIncludeBranchPickerItem(input: {
     return true;
   }
 
-  const lowerItemValue = foldRefSearchText(itemValue);
-  if (lowerItemValue.includes(normalizedQuery)) {
+  if (refSearchMatches(itemValue, normalizedQuery)) {
     return true;
   }
 
@@ -429,6 +428,6 @@ export function shouldIncludeBranchPickerItem(input: {
   return (
     sanitizedQuery.length > 0 &&
     sanitizedQuery !== normalizedQuery &&
-    lowerItemValue.includes(sanitizedQuery)
+    refSearchMatches(itemValue, sanitizedQuery)
   );
 }
