@@ -323,7 +323,7 @@ function InfinitusConnectSection() {
       ) : (
         <GroupedSection>
           <GroupedRow
-            title={m(msg`Sign in to ${{ product: "T3 Connect" }}`)}
+            title={m(msg`Sign in to ${{ product: "Infinitus Connect" }}`)}
             subtitle={m(msg("Reach your machines from anywhere, no network setup."))}
             {...(loaded ? { onPress: openAccount, chevron: true } : { tint: theme.tertiary })}
           />
