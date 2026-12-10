@@ -838,7 +838,11 @@ function TaskForm({
     if (draft.schedule.mode === "once" && !offersOnce) {
       Dialog.alert(
         gt`Once is not available here`,
+<<<<<<< HEAD
         gt`This environment runs an older ${{ product: PRODUCT_NAME }}. Update it to schedule a one-time task, or pick another schedule.`,
+=======
+        gt`This environment runs an older ${{ product: "Infinitus" }}. Update it to schedule a one-time task, or pick another schedule.`,
+>>>>>>> upstream-sync-1871d4f075-upstream-renamed
       );
       return;
     }

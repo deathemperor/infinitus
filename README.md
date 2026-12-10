@@ -78,7 +78,13 @@ Every Infinitus build comes from one [GitHub release](https://github.com/deathem
 
 ### Desktop app (macOS, Apple Silicon)
 
+<<<<<<< HEAD
 `Infinitus-<version>-arm64.dmg` from the [latest release](https://github.com/deathemperor/infinitus/releases/latest). It bundles the server and the menu bar app (nested as a login item), updates itself from the releases, and can host your phone, a browser or another desktop. The menu bar app on its own: `brew install --cask deathemperor/tap/infinitus`, or `Infinitus-<version>.zip` from the same release.
+=======
+If you haven't added the Extras bucket, run `scoop bucket add extras` before installing with Scoop.
+
+### Command line
+>>>>>>> upstream-sync-1871d4f075-upstream-renamed
 
 ### Headless server (Linux)
 

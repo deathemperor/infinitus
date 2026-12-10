@@ -150,6 +150,7 @@ const T3_CLI_COMMANDS: ReadonlyArray<string> = [
   "t3 auth session list",
   "t3 auth session revoke",
   "t3 environment",
+  "t3 environment name",
   "t3 environment link",
   "t3 environment list",
   "t3 environment unlink",
@@ -209,6 +210,9 @@ const T3_CLI_COMMANDS: ReadonlyArray<string> = [
   "t3 connect login",
   "t3 connect logout",
   "t3 connect publish",
+  "t3 connect request",
+  "t3 connect request status",
+  "t3 connect request cancel",
   "t3 connect status",
   "t3 connect unlink",
 ];
@@ -217,10 +221,15 @@ export type FeedbackInput = typeof FeedbackInput.Type;
 export type FeedbackReport = typeof FeedbackReport.Type;
 
 // The shared resolver knows the presented tools; the prefix covers the rest, such as these.
+<<<<<<< HEAD
 // Codex also registers `infinitus-direct` for tools it keeps out of Code Mode. Upstream's
 // `t3-code` id stays accepted for older thread history.
 const T3_PREFIX =
   /^(?:mcp__(?:infinitus|t3[-_]?code)(?:[-_]direct)?__|(?:infinitus|t3[-_]?code)(?:[-_]direct)?[.:/])/iu;
+=======
+// Codex also registers `t3-code-direct` for T3 tools it keeps out of Code Mode.
+const T3_PREFIX = /^(?:mcp[-_]{1,2})?t3[-_]?code(?:[-_]direct)?(?:_{1,2}|[.:/])/iu;
+>>>>>>> upstream-sync-1871d4f075-upstream-renamed
 
 /** The bare name of a registered T3 tool however a provider prefixed it, else undefined. */
 export const resolveT3ToolName = (name: string, toolNames: ReadonlyArray<string>) => {

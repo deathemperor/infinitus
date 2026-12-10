@@ -219,7 +219,11 @@ function ConnectionTracesSetting() {
         <ConnectionTracesSwitch />
       </SettingsSection>
       <Text className="px-2 text-sm leading-normal text-foreground-muted">
+<<<<<<< HEAD
         {gt`When the app connects to a computer through ${{ product: CONNECT_NAME }}, it sends the Infinitus team how long each step took, any error type, an ID for this app session, and the app version. Traces never include your threads, prompts, or code.`}
+=======
+        {gt`When the app connects to a computer through ${{ product: "Infinitus Connect" }}, it sends the Infinitus team how long each step took, any error type, an ID for this app session, and the app version. Traces never include your threads, prompts, or code.`}
+>>>>>>> upstream-sync-1871d4f075-upstream-renamed
       </Text>
     </View>
   );
