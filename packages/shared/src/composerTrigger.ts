@@ -1,4 +1,5 @@
 import { parseMarkdownFileLink } from "./markdownLinks.ts";
+import { trimMessageText } from "./model.ts";
 
 export type ComposerTriggerKind = "path" | "pull-request" | "slash-command" | "skill";
 export type ComposerSlashCommand = "model" | "plan" | "default";
@@ -84,13 +85,24 @@ export function isPathWord(
   return /[/\\]/.test(text.slice(wordStart + 1, wordEnd));
 }
 
+const AMOUNT = String.raw`[0-9][0-9,._]*(?:[kKmMbBtT]|[eE][0-9]+)?`;
+const CURRENCY_AMOUNT_QUERY = new RegExp(
+  String.raw`^\.?${AMOUNT}(?:[-–]\p{Sc}?(?:${AMOUNT})?)?[+%]?(?:\/(?:[0-9]+(?:\.[0-9]+)?)?[A-Za-z]*)*[.,;:!?)]*$`,
+  "u",
+);
+
 /**
- * `$5`, `€9.99` and `$10k` are money, not skills. Matches the amounts the inline skill
- * token regexes already refuse to render as skills, plus the punctuation prose puts after
- * one (`$10k.`, `($5)`).
+ * `$5`, `€9.99` and `$10k` are money, not skills, as are prices as prose writes them
+ * (`$5-10`, `$1,000+`, `$20/month`, `$3/1M`, `$8/user/month`) and the punctuation after
+ * one (`$10k.`, `($5)`). Partial forms (`$5-`, `$20/`) match so the menu doesn't flash.
  */
 export function isCurrencyAmountQuery(query: string): boolean {
-  return /^\.?[0-9][0-9,._]*(?:[kKmMbBtT]|[eE][0-9]+)?[.,;:!?)]*$/.test(query);
+  return CURRENCY_AMOUNT_QUERY.test(query);
+}
+
+/** `@table.tsx:266-271` and `@terminal-1:12` already name lines, so there is no file left to search for. */
+export function isLineReferenceQuery(query: string): boolean {
+  return /[^:]:\d+(?:-\d+)?[^\w./\\]*$/u.test(query);
 }
 
 export function detectComposerPullRequestTrigger(token: string, cursor: number) {
@@ -141,7 +153,7 @@ export function detectComposerTrigger(
       rangeEnd: cursor,
     };
   }
-  if (!token.startsWith("@")) {
+  if (!token.startsWith("@") || isLineReferenceQuery(token.slice(1))) {
     return null;
   }
 
@@ -180,6 +192,6 @@ export function isClearComposerCommand(text: string): boolean {
 
 /** `/side [prompt]`, or its alias `/btw [prompt]`, as the whole message. */
 export function parseSideChatCommand(text: string): { prompt: string } | null {
-  const match = /^\/(?:side|btw)(?:\s+([\s\S]*))?$/i.exec(text.trim());
-  return match ? { prompt: match[1]?.trim() ?? "" } : null;
+  const match = /^\/(?:side|btw)(?=\s|$)[^\S\n]*([\s\S]*)$/i.exec(text.trim());
+  return match ? { prompt: trimMessageText(match[1] ?? "") } : null;
 }

@@ -29,6 +29,7 @@ import { msg, useGT, useMessages, type Msg } from "gt-react";
 import { memo, useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import { type ComposerSlashCommand, type ComposerTriggerKind } from "../../composer-logic";
+import { observeResize } from "~/lib/observeResize";
 import { cn } from "~/lib/utils";
 import { Badge } from "../ui/badge";
 import { Command, CommandGroup, CommandItem, CommandList } from "../ui/command";
@@ -313,9 +314,14 @@ const ComposerCommandMenuItem = memo(function ComposerCommandMenuItem(props: {
   // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- measures the rendered description so only cut-off text gets a tooltip
   useLayoutEffect(() => {
     const description = descriptionRef.current;
-    setDescriptionTruncated(
-      props.isActive && !!description && description.scrollWidth > description.clientWidth,
-    );
+    if (!props.isActive || !description) {
+      setDescriptionTruncated(false);
+      return;
+    }
+    const measure = () =>
+      setDescriptionTruncated(description.scrollWidth > description.clientWidth);
+    measure();
+    return observeResize(description, measure);
   }, [props.isActive]);
 
   return (

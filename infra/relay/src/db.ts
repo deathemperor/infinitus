@@ -56,6 +56,7 @@ export const NeonDatabase = Effect.gen(function* () {
   const orgId = yield* Config.NonEmptyString("NEON_ORG_ID").pipe(Config.option);
   const project =
     mode === "shared-database"
+<<<<<<< HEAD
       ? yield* Neon.Project("RelayNeonProject", {
           name: "infinitus-relay",
           region: "aws-ap-southeast-1",
@@ -64,6 +65,14 @@ export const NeonDatabase = Effect.gen(function* () {
           historyRetentionSeconds: 21600,
           ...(Option.isSome(orgId) ? { orgId: orgId.value } : {}),
           migrations,
+=======
+      ? yield* Planetscale.PostgresDatabase("RelayPostgresDatabase", {
+          name: "t3coderelay",
+          region: { slug: "us-west" },
+          clusterSize: "PS_320",
+          migrations: { dir: schema.out, table: "relay_migrations" },
+          replicas: 2,
+>>>>>>> upstream-sync-64387ca669-upstream-renamed
         }).pipe(RemovalPolicy.retain())
       : yield* Neon.Project.ref("RelayNeonProject", { stage: "prod" });
   const branch =
@@ -75,6 +84,7 @@ export const NeonDatabase = Effect.gen(function* () {
 });
 
 export const RelayHyperdrive = Effect.gen(function* () {
+<<<<<<< HEAD
   const { branch, project } = yield* NeonDatabase;
   return yield* Cloudflare.Hyperdrive.Connection("RelayHyperdrive", {
     // The direct endpoint: Hyperdrive is the pooler, so Neon's pgbouncer
@@ -86,5 +96,18 @@ export const RelayHyperdrive = Effect.gen(function* () {
     // Infinitus: this account's Hyperdrive accepts 5-20; upstream's 40 is
     // sized for their PlanetScale cluster and comes back on every sync.
     originConnectionLimit: 20,
+=======
+  const { stage } = yield* Alchemy.Stack;
+  const { runtimeRole } = yield* PlanetscaleDatabase;
+  return yield* Cloudflare.Hyperdrive.Connection("RelayHyperdrive", {
+    // Hyperdrive pools connections itself, so a PgBouncer in front of Postgres only adds work.
+    // Hyperdrive opens every connection the limit allows, and Postgres burns more CPU per query
+    // as backends grow: 150 cost ~10 points of CPU, while about 54 were busy at peak.
+    origin: runtimeRole.origin,
+    caching: {
+      disabled: true,
+    },
+    originConnectionLimit: relayDatabaseMode(stage) === "shared-database" ? 80 : 40,
+>>>>>>> upstream-sync-64387ca669-upstream-renamed
   });
 });
