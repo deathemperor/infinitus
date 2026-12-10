@@ -1,11 +1,7 @@
 import type { RelayAgentActivityAggregateState } from "@infinitus/contracts/relay";
 import { compareSemverVersions, parseSemver } from "@infinitus/shared/semver";
 import { hashTelemetryId } from "@infinitus/shared/telemetryId";
-import {
-  activityPhasePriority,
-  TERMINAL_AGENT_ACTIVITY_DISPLAY_TTL_MS,
-} from "./agentActivityAggregate.ts";
-import { agentActivityExpiresAt } from "./agentActivityPayloads.ts";
+import { activityPhasePriority, aggregateExpiresAt } from "./agentActivityAggregate.ts";
 
 /**
  * Lets the device ignore pushes for an account it no longer has without FCM
@@ -41,14 +37,7 @@ export function androidActivityData(aggregate: RelayAgentActivityAggregateState 
       : failed
         ? "Agent work failed"
         : "Agent work completed";
-  const expiresAt = Math.max(
-    0,
-    ...rows.map((row) =>
-      row.phase === "completed" || row.phase === "failed"
-        ? Date.parse(row.updatedAt) + TERMINAL_AGENT_ACTIVITY_DISPLAY_TTL_MS
-        : agentActivityExpiresAt(row),
-    ),
-  );
+  const expiresAt = aggregate ? aggregateExpiresAt(aggregate) : 0;
   return {
     active: String(activeCount > 0),
     activity_chip: activeCount > 0 ? (attentionCount > 0 ? "Review" : "Active") : "",
