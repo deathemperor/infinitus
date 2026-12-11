@@ -8,6 +8,7 @@ import {
   OrchestratorMcpThreadWaitResult,
   ProjectId,
   RunId,
+  RuntimeRequestId,
   ThreadId,
   TrimmedNonEmptyString,
   type OrchestratorMcpThreadDetail,
@@ -102,6 +103,7 @@ class ThreadToolMissingError extends Schema.TaggedError<ThreadToolMissingError>(
 
 export class ThreadUsageError extends Schema.TaggedError<ThreadUsageError>()("ThreadUsageError", {
   detail: Schema.String,
+  cause: Schema.optional(Schema.Defect()),
 }) {
   override readonly [Runtime.errorReported] = false;
   override get message(): string {
@@ -961,7 +963,9 @@ const decodeThreadIdValue = Schema.decodeUnknownEffect(ThreadId);
 const decodeTitle = Schema.decodeUnknownEffect(TrimmedNonEmptyString);
 const decodeThreadId = (value: string) =>
   decodeThreadIdValue(value.trim()).pipe(
-    Effect.mapError(() => new ThreadUsageError({ detail: `'${value}' is not a thread id.` })),
+    Effect.mapError(
+      (cause) => new ThreadUsageError({ detail: `'${value}' is not a thread id.`, cause }),
+    ),
   );
 
 const threadListCommand = Command.make("list", {
@@ -995,7 +999,8 @@ const threadListCommand = Command.make("list", {
           return yield* printJson(threads);
         }
         for (const thread of threads) {
-          yield* Console.log(`${thread.threadId}  ${thread.status.padEnd(11)}  ${thread.title}`);
+          const status = thread.waitingForInput === true ? "needs input" : thread.status;
+          yield* Console.log(`${thread.threadId}  ${status.padEnd(11)}  ${thread.title}`);
         }
       }),
     ).pipe(reportThreadErrors),
@@ -1055,7 +1060,7 @@ const threadStartCommand = Command.make("start", {
       const modelSelection = yield* launchModelSelection(flags);
       const launch = launchTitle(flags.title, message);
       const title = yield* decodeTitle(launch.title).pipe(
-        Effect.mapError(() => new ThreadUsageError({ detail: "The title is empty." })),
+        Effect.mapError((cause) => new ThreadUsageError({ detail: "The title is empty.", cause })),
       );
       yield* withThreadTools(
         flags,
@@ -1090,6 +1095,57 @@ const threadStartCommand = Command.make("start", {
   ),
 );
 
+const PendingRequestList = Schema.Struct({ requestIds: Schema.Array(RuntimeRequestId) });
+const PendingQuestions = Schema.Struct({
+  requestId: RuntimeRequestId,
+  questions: Schema.Array(Schema.Struct({ id: Schema.String })),
+});
+const PendingRequestAnswered = Schema.Struct({ sequence: NonNegativeInt });
+
+/**
+ * A run waiting on a question never reaches a message queued behind it, so the
+ * message answers the question instead, as the app's composer does.
+ */
+const answerPendingQuestion = Effect.fn("cli.thread.answerPendingQuestion")(function* (
+  tools: ThreadTools,
+  threadId: ThreadId,
+  message: string,
+) {
+  const { requestIds } = yield* tools.call(
+    "t3_pending_request",
+    { action: "list", threadId },
+    PendingRequestList,
+  );
+  const [requestId, ...others] = requestIds;
+  if (requestId === undefined) return null;
+  if (others.length > 0) {
+    return yield* new ThreadUsageError({
+      detail: `Thread ${threadId} is waiting on ${requestIds.length} questions. Answer them in T3 Code.`,
+    });
+  }
+  const { questions } = yield* tools.call(
+    "t3_pending_request",
+    { action: "read", threadId, requestId },
+    PendingQuestions,
+  );
+  if (questions.length > 1) {
+    return yield* new ThreadUsageError({
+      detail: `Thread ${threadId} is waiting on ${questions.length} questions. Answer them in T3 Code.`,
+    });
+  }
+  yield* tools.call(
+    "t3_pending_request",
+    {
+      action: "respond",
+      threadId,
+      requestId,
+      answers: Object.fromEntries(questions.map((question) => [question.id, message])),
+    },
+    PendingRequestAnswered,
+  );
+  return requestId;
+});
+
 const threadSendCommand = Command.make("send", {
   ...projectLocationFlags,
   thread: threadArgument,
@@ -1099,7 +1155,7 @@ const threadSendCommand = Command.make("send", {
   json: jsonFlag,
 }).pipe(
   Command.withDescription(
-    "Send a message to a thread. A busy thread gets it as its next turn; nothing is interrupted.",
+    "Send a message to a thread. A busy thread gets it as its next turn; nothing is interrupted. A thread waiting on a question gets it as the answer.",
   ),
   Command.withHandler((flags) =>
     Effect.gen(function* () {
@@ -1111,6 +1167,23 @@ const threadSendCommand = Command.make("send", {
         Effect.fn("cli.thread.send")(function* (tools) {
           // Work already running when this is sent is not this message's to wait for.
           const followWakes = flags.wait ? yield* threadIsIdle(tools, threadId) : false;
+          const requestId = yield* answerPendingQuestion(tools, threadId, message);
+          if (requestId !== null) {
+            if (flags.wait) {
+              const { thread } = yield* tools.call(
+                "t3_thread_read",
+                { threadId, limit: 1, runLimit: 1 },
+                OrchestratorMcpThreadReadResult,
+              );
+              const runId = thread.activeRunId ?? thread.latestRunId;
+              if (runId !== null) {
+                return yield* finishRun(tools, { threadId, runId, json: flags.json, followWakes });
+              }
+            }
+            return yield* flags.json
+              ? printJson({ threadId, requestId, delivery: "answered" })
+              : Console.log("Answered.");
+          }
           const sent = yield* tools.call(
             "t3_thread_send",
             { threadId, message, mode: "queue", ...output },

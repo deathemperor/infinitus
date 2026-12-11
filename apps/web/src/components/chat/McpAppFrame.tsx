@@ -20,6 +20,8 @@ import {
   mcpAppFileName,
   type McpAppReference,
 } from "@infinitus/shared/mcpApp";
+import { parseThreadLinkHref, threadLinkCandidates } from "@infinitus/shared/threadLinks";
+import { useNavigate } from "@tanstack/react-router";
 import { msg, T, useGT, Var } from "gt-react";
 import { Minimize2Icon } from "lucide-react";
 import { useEffect, useRef, useState, type FocusEvent, type ToggleEvent } from "react";
@@ -34,6 +36,8 @@ import { Button } from "~/components/ui/button";
 import { isElectron } from "~/env";
 import { m } from "~/i18n/messages";
 import { cn, randomUUID } from "~/lib/utils";
+import { resolveThreadOpenRoute } from "~/lib/sideChatPane";
+import { readThreadShell } from "~/state/entities";
 import { useEnvironmentQuery } from "~/state/query";
 import { useTurnItemDetail } from "~/state/queries";
 import { mcpAppEnvironment } from "~/state/mcpApps";
@@ -41,6 +45,7 @@ import { useAtomCommand } from "~/state/use-atom-command";
 import { observeResize } from "~/lib/observeResize";
 import { attachMcpAppDocumentLink } from "./mcpAppDocumentLink";
 import { useNativeTitlebarHeight } from "~/lib/windowControlsOverlay";
+import { buildThreadRouteParams } from "~/threadRoutes";
 
 const commandFailure = (result: {
   readonly cause: Parameters<typeof squashAtomCommandFailure>[0]["cause"];
@@ -173,8 +178,10 @@ export function McpAppFrame(props: {
     reportFailure: false,
   });
 
+  const navigate = useNavigate();
   // Read live values without rebuilding the host and losing the app session.
   const readLive = useStableCallback(() => ({
+    navigate,
     theme,
     width,
     props,
@@ -321,6 +328,17 @@ export function McpAppFrame(props: {
       openLink: async (url) => {
         if (document.activeElement !== frameRef.current || !navigator.userActivation?.isActive) {
           throw new McpAppHostRefusal({ message: "Links open only from a click in the app." });
+        }
+        const { environmentId } = readLive().props;
+        const link = parseThreadLinkHref(url);
+        if (link !== null && (link.environmentId ?? environmentId) === environmentId) {
+          const candidates = threadLinkCandidates(link, environmentId);
+          const ref = candidates.find((ref) => readThreadShell(ref) !== null) ?? candidates[0]!;
+          void readLive().navigate({
+            to: "/$environmentId/$threadId",
+            params: buildThreadRouteParams(resolveThreadOpenRoute(ref, readThreadShell(ref))),
+          });
+          return;
         }
         window.open(url, "_blank", "noopener,noreferrer");
       },
