@@ -16,6 +16,7 @@ import { type ReactNode, useState } from "react";
 
 import { useCopyToClipboard } from "../../hooks/useCopyToClipboard";
 import { useLocalStorage } from "../../hooks/useLocalStorage";
+import { formatFixed } from "../../lib/formatBytes";
 import { environmentAtomList, environmentIdsKey } from "../../state/environmentAtomList";
 import { serverEnvironment } from "../../state/server";
 import { useAtomCommand } from "../../state/use-atom-command";
@@ -38,7 +39,7 @@ const reclaimPermissionsAtom = environmentAtomList(
   serverEnvironment.reclaimDatabaseSpace.permissionAtom,
 );
 
-const formatGiB = (bytes: number) => `${(bytes / 1024 ** 3).toFixed(1)} GiB`;
+const formatGiB = (bytes: number) => `${formatFixed(bytes / 1024 ** 3, 1)} GiB`;
 
 /** Offers to reclaim the space on every machine whose database still holds at least 1 GiB of freed pages. */
 export function DatabaseStorageNotice({
@@ -156,7 +157,7 @@ function ReclaimRow({
       toastManager.add({
         type: "success",
         title: gt`Reclaiming ${{ amount }} on ${{ environment: label }}`,
-        description: gt`T3 Code there restarts and is back in about ${{ minutes }} min.`,
+        description: gt`Infinitus there restarts and is back in about ${{ minutes }} min.`,
       });
       return;
     }
@@ -177,7 +178,7 @@ function ReclaimRow({
       title={gt`${{ amount }} on ${{ environment: label }}`}
       description={
         status.reclaimFailure === undefined
-          ? gt`Restarts T3 Code there. It will be offline for about ${{ minutes }} min.`
+          ? gt`Restarts Infinitus there. It will be offline for about ${{ minutes }} min.`
           : gt`The last attempt failed: ${{ reason: status.reclaimFailure }}`
       }
       control={
