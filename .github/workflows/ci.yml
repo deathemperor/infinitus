@@ -137,7 +137,7 @@ jobs:
     timeout-minutes: 30
 =======
     if: ${{ !cancelled() && needs.changes.outputs.build != 'false' }}
-    runs-on: blacksmith-8vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
 >>>>>>> upstream-sync-107a69e1c2-upstream-renamed
     steps:
