@@ -138,7 +138,11 @@ const newDeviceNotices = createApprovalPromptQueue<NewDeviceNotice>((_notice, an
       notice.hosts.length === 1
         ? notice.devices.length === 1
           ? m(
+<<<<<<< HEAD
               msg`${{ device: firstDevice }} connected through ${{ product: CONNECT_NAME }}. If this was not you, remove it in Settings → Access in Infinitus on that computer.`,
+=======
+              msg`${{ device: firstDevice }} connected through ${{ product: "Infinitus Connect" }}. If this was not you, remove it in Settings → Access in Infinitus on that computer.`,
+>>>>>>> upstream-sync-bf3d21f6fd-upstream-renamed
             )
           : m(
               msg`${plural(
@@ -147,11 +151,19 @@ const newDeviceNotices = createApprovalPromptQueue<NewDeviceNotice>((_notice, an
                   one: part`${{ count: notice.devices.length }} device`,
                   other: part`${{ count: notice.devices.length }} devices`,
                 },
+<<<<<<< HEAD
               )} connected through ${{ product: CONNECT_NAME }}. If this was not you, remove them in Settings → Access in Infinitus on that computer.`,
             )
         : notice.devices.length === 1
           ? m(
               msg`${{ device: firstDevice }} connected through ${{ product: CONNECT_NAME }}. If this was not you, remove it in Settings → Access in Infinitus on each computer.`,
+=======
+              )} connected through ${{ product: "Infinitus Connect" }}. If this was not you, remove them in Settings → Access in Infinitus on that computer.`,
+            )
+        : notice.devices.length === 1
+          ? m(
+              msg`${{ device: firstDevice }} connected through ${{ product: "Infinitus Connect" }}. If this was not you, remove it in Settings → Access in Infinitus on each computer.`,
+>>>>>>> upstream-sync-bf3d21f6fd-upstream-renamed
             )
           : m(
               msg`${plural(
@@ -160,7 +172,11 @@ const newDeviceNotices = createApprovalPromptQueue<NewDeviceNotice>((_notice, an
                   one: part`${{ count: notice.devices.length }} device`,
                   other: part`${{ count: notice.devices.length }} devices`,
                 },
+<<<<<<< HEAD
               )} connected through ${{ product: CONNECT_NAME }}. If this was not you, remove them in Settings → Access in Infinitus on each computer.`,
+=======
+              )} connected through ${{ product: "Infinitus Connect" }}. If this was not you, remove them in Settings → Access in Infinitus on each computer.`,
+>>>>>>> upstream-sync-bf3d21f6fd-upstream-renamed
             ),
       [
         {
