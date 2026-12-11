@@ -24,7 +24,11 @@ import {
   type ServerProviderDraft,
 } from "@infinitus/provider-core/server/snapshotProbe";
 import * as CursorSdkCatalog from "./CursorSdkCatalog.ts";
+<<<<<<< HEAD
 import { PRODUCT_NAME } from "@infinitus/shared/productName";
+=======
+import packageJson from "../../package.json" with { type: "json" };
+>>>>>>> upstream-sync-107a69e1c2-upstream-renamed
 
 const CURSOR_PRESENTATION = {
   displayName: "Grok Build",
@@ -36,6 +40,7 @@ const EMPTY_CAPABILITIES: ModelCapabilities = createModelCapabilities({
 });
 
 const CURSOR_SDK_CATALOG_TIMEOUT_MS = 15_000;
+const CURSOR_SDK_VERSION = packageJson.dependencies["@cursor/sdk"];
 
 export const buildInitialCursorProviderSnapshot = Effect.fn(
   "CursorProviderStatus.buildInitialCursorProviderSnapshot",
@@ -361,7 +366,7 @@ export const checkCursorProviderStatus = Effect.fn("checkCursorProviderStatus")(
     checkedAt,
     cursorSettings,
     parsed: {
-      version: null,
+      version: CURSOR_SDK_VERSION,
       status: "ready",
       auth: cursorSdkAuth(snapshot.user, authenticationType),
     },

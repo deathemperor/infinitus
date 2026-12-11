@@ -86,7 +86,7 @@ export function androidAlertForState(
 }
 
 export function androidAlertForAggregate(input: {
-  readonly previousAggregate: RelayAgentActivityAggregateState;
+  readonly previousAggregate: Pick<RelayAgentActivityAggregateState, "activities">;
   readonly nextAggregate: RelayAgentActivityAggregateState;
   readonly preferences: RelayAgentAwarenessPreferences;
   readonly nowMs: number;
@@ -220,11 +220,20 @@ const make = Effect.gen(function* () {
         terminalState: null,
         nowMs: now.epochMilliseconds,
       });
+      // A cleared card still has a delivery timestamp. Compare all queued threads against
+      // an empty card so the first job cannot silently acknowledge another thread's alert.
       const previousAggregate = target.last_aggregate_json
         ? Option.getOrNull(decodePreviousActivity(target.last_aggregate_json))
+<<<<<<< HEAD
         : null;
       let alert: ReturnType<typeof androidAlertForState | typeof androidAlertForAggregate> =
         job.alert ?? null;
+=======
+        : target.last_live_activity_delivery_at && aggregate
+          ? { activities: [] }
+          : null;
+      let alert: ReturnType<typeof androidAlertForState | typeof androidAlertForAggregate> = null;
+>>>>>>> upstream-sync-107a69e1c2-upstream-renamed
       // Deletions update the card but must not consume another thread's pending completion alert.
       let acknowledgeAggregate = job.state !== null || job.replay === true || aggregate === null;
       if (job.state && preferences.value.notificationsEnabled) {

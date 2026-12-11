@@ -454,7 +454,11 @@ function InfinitusConnectSection() {
         />
       ) : (
         <ListRow
+<<<<<<< HEAD
           label={gt`Sign in to ${{ product: CONNECT_NAME }}`}
+=======
+          label={gt`Sign in to ${{ product: "Infinitus Connect" }}`}
+>>>>>>> upstream-sync-107a69e1c2-upstream-renamed
           description={gt`Reach your machines from anywhere, no network setup.`}
           disabled={!isLoaded}
           onPress={() => navigation.navigate("SettingsAuth")}

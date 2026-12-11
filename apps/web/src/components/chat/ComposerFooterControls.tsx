@@ -199,6 +199,8 @@ export function ComposerPermissionsSection(props: {
 
 export const ComposerFooterPrimaryActions = memo(function ComposerFooterPrimaryActions(props: {
   children?: React.ReactNode;
+  speechAction?: React.ReactNode;
+  speechNotice?: React.ReactNode;
   compact: boolean;
   canOperateThread: boolean;
   threadUsage: ThreadUsageRollup | undefined;
@@ -238,6 +240,8 @@ export const ComposerFooterPrimaryActions = memo(function ComposerFooterPrimaryA
     <>
       {props.threadUsage ? <ComposerThreadUsage usage={props.threadUsage} /> : null}
       <ComposerPrimaryActions
+        speechAction={props.speechAction}
+        speechNotice={props.speechNotice}
         compact={props.compact}
         canOperateThread={props.canOperateThread}
         pendingAction={props.pendingAction}

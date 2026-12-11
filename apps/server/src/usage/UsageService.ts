@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 // @effect-diagnostics-next-line nodeBuiltinImport:off -- Effect's Crypto has no sha256 digest.
 import * as NodeCrypto from "node:crypto";
 import { StatsRequest, StatsSnapshot, type StatsSession } from "@infinitus/contracts";
@@ -10,6 +11,10 @@ import {
 import { makeStatsRepositoryScanner } from "../stats/statsRepositories.ts";
 import * as ProcessRunner from "../processRunner.ts";
 
+=======
+// oxlint-disable-next-line effecttsgo/node-builtin-import -- A synchronous digest inside the pure usage summary builder.
+import * as NodeCrypto from "node:crypto";
+>>>>>>> upstream-sync-107a69e1c2-upstream-renamed
 import {
   defaultInstanceIdForDriver,
   providerInstanceConfigEnabledFlag,
@@ -1804,6 +1809,7 @@ export const make = Effect.gen(function* () {
                 ...saved,
                 sources: markedSources,
                 scanDurationMs: Math.max(0, finishedAtMs - startedAtMs),
+                revision: saved.revision ?? computeUsageSummaryRevision(input, saved.buckets),
               },
               fromMemory: true,
             };
@@ -2394,6 +2400,7 @@ export const make = Effect.gen(function* () {
     const pendingAccessRequests = yield* accessRequests(settings).pipe(
       Effect.provideContext(readerContext),
     );
+    const revision = computeUsageSummaryRevision(input, aggregated.buckets);
 
     const summary = {
       contractVersion: USAGE_CONTRACT_VERSION,
@@ -2423,6 +2430,7 @@ export const make = Effect.gen(function* () {
           }),
       ...(input.modelFilter === undefined ? {} : { modelFilter: input.modelFilter }),
       accessRequests: pendingAccessRequests,
+      revision,
     } satisfies UsageSummary;
 
     const isSettledSummary =
@@ -2489,7 +2497,7 @@ export const make = Effect.gen(function* () {
   const readSummary = Effect.fn("UsageService.readSummary")(function* (
     requested: UsageSummaryInput,
   ) {
-    const { modelFilter: requestedFilter, ...unfiltered } = requested;
+    const { modelFilter: requestedFilter, ifRevision, ...unfiltered } = requested;
     const modelFilter = canonicalModelFilter(requestedFilter);
     const input = modelFilter === undefined ? unfiltered : { ...unfiltered, modelFilter };
     const settings = yield* readSettings;
@@ -2517,7 +2525,15 @@ export const make = Effect.gen(function* () {
         return created;
       }),
     );
-    return yield* Deferred.await(deferred);
+    const summary = yield* Deferred.await(deferred);
+    if (
+      ifRevision !== undefined &&
+      summary.revision !== undefined &&
+      ifRevision === summary.revision
+    ) {
+      return { ...summary, buckets: [], notModified: true } satisfies UsageSummary;
+    }
+    return summary;
   });
 
   const readStatsTranscripts = Effect.fn("UsageService.readStatsTranscripts")(function* (
@@ -2878,4 +2894,28 @@ export const make = Effect.gen(function* () {
   } as const;
 });
 
+<<<<<<< HEAD
 export const layer = Layer.effect(UsageService, make).pipe(Layer.provide(ProcessRunner.layer));
+=======
+const encodeRevisionPayload = Schema.encodeSync(Schema.fromJsonString(Schema.Unknown));
+
+function computeUsageSummaryRevision(input: UsageSummaryInput, buckets: unknown): string {
+  return NodeCrypto.createHash("sha256")
+    .update(
+      encodeRevisionPayload([
+        USAGE_CONTRACT_VERSION,
+        input.timeZone,
+        input.sinceDay,
+        input.untilDay,
+        input.resolution ?? "day",
+        input.sinceTime ?? null,
+        input.untilTime ?? null,
+        input.modelFilter ?? null,
+        buckets,
+      ]),
+    )
+    .digest("base64url");
+}
+
+export const layer = Layer.effect(UsageService, make);
+>>>>>>> upstream-sync-107a69e1c2-upstream-renamed

@@ -21,9 +21,11 @@ import { m, type MessageResolver } from "../../i18n/messages";
 import { copyTextWithHaptic } from "../../lib/copyTextWithHaptic";
 import { relayEnvironmentDiscovery } from "../../state/relay";
 import { useAtomCommand } from "../../state/use-atom-command";
+import { HostRequestsSection } from "./HostRequestsSection";
 import {
   deregisterManagedRelayEnvironmentCommand,
   useManagedRelayEnvironments,
+  useManagedRelayHostRequests,
 } from "./managedRelayState";
 import { CONNECT_NAME } from "@infinitus/shared/productName";
 
@@ -48,7 +50,11 @@ function endpointLabel(
 function confirmDeregister(environment: RelayClientEnvironmentRecord, onConfirm: () => void) {
   const title = m(msg("Deregister server?"));
   const message = m(
+<<<<<<< HEAD
     msg`“${{ environment: environment.label }}” will be removed from this account. ${{ product: CONNECT_NAME }} access will be revoked, any managed tunnel will be removed, and a host space will become available. Local connections on your devices are not changed.`,
+=======
+    msg`“${{ environment: environment.label }}” will be removed from this account. ${{ product: "Infinitus Connect" }} access will be revoked, any managed tunnel will be removed, and a host space will become available. Local connections on your devices are not changed.`,
+>>>>>>> upstream-sync-107a69e1c2-upstream-renamed
   );
   Dialog.confirm({
     title,
@@ -64,6 +70,7 @@ export function InfinitusConnectProfilePage() {
   const m = useMessages();
   const locale = useFormattingLocale();
   const environmentsState = useManagedRelayEnvironments();
+  const hostRequests = useManagedRelayHostRequests();
   const deregisterEnvironment = useAtomCommand(deregisterManagedRelayEnvironmentCommand, {
     reportFailure: false,
   });
@@ -163,16 +170,24 @@ Trace ID: ${{ traceId }}`
       refreshControl={
         <RefreshControl
           refreshing={environmentsState.isPending && environmentsState.data !== null}
-          onRefresh={environmentsState.refresh}
+          onRefresh={() => {
+            environmentsState.refresh();
+            hostRequests.refresh();
+          }}
         />
       }
     >
+      <HostRequestsSection />
       <ClerkSectionHeader>{gt`Registered servers`}</ClerkSectionHeader>
 
       {environmentsState.error ? (
         <>
           <ClerkRow
+<<<<<<< HEAD
             title={gt`Could not load ${{ product: CONNECT_NAME }} environments`}
+=======
+            title={gt`Could not load ${{ product: "Infinitus Connect" }} environments`}
+>>>>>>> upstream-sync-107a69e1c2-upstream-renamed
             subtitle={environmentsState.error}
           />
           {errorTraceId ? (
@@ -236,7 +251,11 @@ Trace ID: ${{ traceId }}`
       ) : (
         <ClerkRow
           title={gt`No servers registered`}
+<<<<<<< HEAD
           subtitle={gt`Link a server from its local Settings to reach it through ${{ product: CONNECT_NAME }}.`}
+=======
+          subtitle={gt`Link a server from its local Settings to reach it through ${{ product: "Infinitus Connect" }}.`}
+>>>>>>> upstream-sync-107a69e1c2-upstream-renamed
         />
       )}
 
