@@ -114,6 +114,10 @@ function McpServerForm({
   const [saving, setSaving] = useState(false);
   const [failure, setFailure] = useState<string | null>(null);
   const taken = new Set([...names].filter((name) => mode.kind !== "edit" || name !== mode.name));
+  // Another client or an agent can remove the server while this is open, and saving would add it
+  // back. Once gone it stays gone, so a replacement with the same name is never overwritten.
+  const [removed, setRemoved] = useState(false);
+  if (!removed && mode.kind === "edit" && !names.has(mode.name)) setRemoved(true);
   const problem = attempted ? draftProblem(draft, taken) : undefined;
 
   const update = (patch: Partial<McpServerDraft>) =>
@@ -127,7 +131,7 @@ function McpServerForm({
 
   const submit = async () => {
     setAttempted(true);
-    if (draftProblem(draft, taken) !== undefined) return;
+    if (removed || draftProblem(draft, taken) !== undefined) return;
     const name = draft.name.trim();
     const config = configOf(draft, mode.kind === "edit" ? mode.config : undefined);
     setSaving(true);
@@ -168,7 +172,7 @@ function McpServerForm({
             ? gt`Add an MCP server`
             : mode.kind === "edit"
               ? gt`Edit ${{ server: mode.name }}`
-              : gt`Add ${{ server: mode.name }} to T3 Code`}
+              : gt`Add ${{ server: mode.name }} to Infinitus`}
         </DialogTitle>
         <DialogDescription>
           {mode.kind === "import" ? (
@@ -200,7 +204,7 @@ function McpServerForm({
           </Field>
           {mode.kind === "add" ? (
             <ToggleGroup
-              aria-label={gt`How T3 Code reaches it`}
+              aria-label={gt`How Infinitus reaches it`}
               value={[draft.kind]}
               onValueChange={(values) => {
                 const kind = values[0];
@@ -395,7 +399,12 @@ function McpServerForm({
           ) : null}
           {mode.kind === "import" && mode.server.dropped.length > 0 ? (
             <p className="text-xs text-muted-foreground">
-              {gt`T3 Code doesn't keep these settings: ${{ settings: mode.server.dropped.join(", ") }}.`}
+              {gt`Infinitus doesn't keep these settings: ${{ settings: mode.server.dropped.join(", ") }}.`}
+            </p>
+          ) : null}
+          {removed ? (
+            <p role="alert" className="text-sm text-destructive-foreground">
+              <T>This MCP server no longer exists.</T>
             </p>
           ) : null}
           {failure !== null ? (
@@ -409,7 +418,7 @@ function McpServerForm({
         <Button variant="outline" onClick={onClose}>
           <T>Cancel</T>
         </Button>
-        <Button type="submit" form={formId} disabled={saving} aria-busy={saving}>
+        <Button type="submit" form={formId} disabled={saving || removed} aria-busy={saving}>
           {mode.kind === "edit" ? <T>Save</T> : <T>Add server</T>}
         </Button>
       </DialogFooter>
