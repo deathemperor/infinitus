@@ -1,12 +1,8 @@
 import { msg, T, useMessages } from "gt-react";
 import { useRef, useSyncExternalStore } from "react";
 
-import {
-  completeConfirmDialogClose,
-  readConfirmDialogState,
-  respondToConfirmDialog,
-  subscribeConfirmDialogHost,
-} from "../confirmDialog";
+import { confirmDialogsFor } from "../confirmDialog";
+import { useOwnerWindow } from "../lib/ownerWindow";
 import {
   AlertDialog,
   AlertDialogClose,
@@ -57,20 +53,23 @@ function resolveConfirmDialogCopy(message: string, resolve: MessageResolver): Co
 
 export function ConfirmDialogHost() {
   const m = useMessages();
-  const state = useSyncExternalStore(
-    subscribeConfirmDialogHost,
-    readConfirmDialogState,
-    readConfirmDialogState,
-  );
+  const queue = confirmDialogsFor(useOwnerWindow());
+  const state = useSyncExternalStore(queue.subscribe, queue.read, queue.read);
 
   const copy = resolveConfirmDialogCopy(state.status === "idle" ? "" : state.message, m);
   const confirmVariant = state.status === "idle" ? "default" : state.variant;
+<<<<<<< HEAD
   const onCancel = () => respondToConfirmDialog(false);
   const onConfirm = () => respondToConfirmDialog(true);
   // Fork (#826): Enter confirms, so initial focus lands on Confirm, except for a
   // destructive confirmation, which keeps upstream's Cancel. Escape still cancels.
   const confirmRef = useRef<HTMLButtonElement>(null);
   const focusConfirm = confirmVariant !== "destructive";
+=======
+  const focusConfirm = state.status !== "idle" && state.initialFocus === "confirm";
+  const onCancel = () => queue.respond(state, false);
+  const onConfirm = () => queue.respond(state, true);
+>>>>>>> upstream-sync-d264d9ce06-upstream-renamed
 
   return (
     <AlertDialog
@@ -79,7 +78,7 @@ export function ConfirmDialogHost() {
         if (!open) onCancel();
       }}
       onOpenChangeComplete={(open) => {
-        if (!open) completeConfirmDialogClose();
+        if (!open) queue.completeClose(state);
       }}
     >
       <AlertDialogPopup {...(focusConfirm ? { initialFocus: confirmRef } : {})}>
