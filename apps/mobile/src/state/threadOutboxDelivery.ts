@@ -1,4 +1,5 @@
 import { sourceControlClients } from "@infinitus/client-runtime/source-control-clients";
+import { trimMessageText } from "@infinitus/shared/model";
 import { changeRequestTermKind } from "../lib/changeRequestTerm";
 import { errorDisplayMessage } from "@infinitus/client-runtime/errors";
 import * as Dialog from "../components/ui/Dialog";
@@ -25,7 +26,6 @@ import {
   type EnvironmentId,
   type ThreadId,
 } from "@infinitus/contracts";
-import { buildTemporaryWorktreeBranchName } from "@infinitus/shared/git";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
@@ -43,9 +43,12 @@ import { scopedThreadKey } from "../lib/scopedEntities";
 import { buildProjectThreadStartTurnInput } from "../lib/projectThreadStartTurn";
 import { serializeComposerMessageForServer, uploadedComposerContext } from "../lib/composerContext";
 import { prepareTurnAttachments } from "../lib/attachmentUpload";
+<<<<<<< HEAD
 import { randomHex } from "../lib/uuid";
 import { pinAtCreationEnabled } from "../features/infinitus/pinAtCreation.logic";
 import { newPinOrderKey, pinningSupport } from "../features/infinitus/pinThread.logic";
+=======
+>>>>>>> upstream-sync-e74fe0786b-upstream-renamed
 import {
   describeUnavailableModelSelection,
   isModelSelectionUnavailable,
@@ -151,13 +154,7 @@ function logThreadOutboxDeliveryFailure(input: {
     interrupted: input.interrupted,
   });
   const details = { ...input.context, stage: input.stage, action };
-  const ordinaryTransportRetry =
-    action === "retry" &&
-    !isRpcClientDecodeDefect(input.error) &&
-    (input.interrupted ||
-      input.stage !== "settings-sync" ||
-      shouldRetryThreadOutboxDelivery(input.error));
-  if (ordinaryTransportRetry) {
+  if (action === "retry" && !isRpcClientDecodeDefect(input.error)) {
     threadOutboxDebug.log("queued message delivery failed", details);
   } else {
     console.warn("[thread-outbox] queued message delivery failed", details);
@@ -939,7 +936,7 @@ export function createThreadOutboxDelivery(): {
       );
       return yield* restoreQueuedMessage(queuedMessage, `${title}. ${detail}`);
     }
-    // The server would refuse this mode in settings sync, which retries forever; stop first.
+    // The server would refuse this mode in settings sync; stop before sending it.
     const runtimeModeDenial = managedRuntimeModeDenial(
       serverConfig.managedPolicy,
       settings.runtimeMode,
@@ -961,7 +958,11 @@ export function createThreadOutboxDelivery(): {
         },
       });
       if (AsyncResult.isFailure(runtimeResult)) {
-        reportCommandFailure(queuedMessage, runtimeResult, "settings-sync");
+        if (!hasAccess()) return;
+        const failure = reportCommandFailure(queuedMessage, runtimeResult, "settings-sync");
+        if (failure?.action === "restore") {
+          return yield* restoreQueuedMessage(queuedMessage, failure.message);
+        }
         return yield* retryDelivery;
       }
     }
@@ -978,7 +979,11 @@ export function createThreadOutboxDelivery(): {
         },
       });
       if (AsyncResult.isFailure(interactionResult)) {
-        reportCommandFailure(queuedMessage, interactionResult, "settings-sync");
+        if (!hasAccess()) return;
+        const failure = reportCommandFailure(queuedMessage, interactionResult, "settings-sync");
+        if (failure?.action === "restore") {
+          return yield* restoreQueuedMessage(queuedMessage, failure.message);
+        }
         return yield* retryDelivery;
       }
     }
@@ -1210,6 +1215,10 @@ export function createThreadOutboxDelivery(): {
       });
       if (!isQueuedMessagePayloadCurrent(persistedMessage, deliveryRevision) || !hasAccess())
         return;
+      if (isEditingQueuedMessage(queuedMessage.messageId)) {
+        yield* preserveUploadedAttachmentsForEditor(queuedMessage, persistedMessage);
+        return;
+      }
       const failure = reportCommandFailure(queuedMessage, checkout, "start-turn");
       if (failure?.action === "retry") return yield* retryDelivery;
       if (failure?.action === "restore")
@@ -1260,7 +1269,7 @@ export function createThreadOutboxDelivery(): {
         createdAt: queuedMessage.createdAt,
         titleText: queuedMessage.text,
         ...serializeComposerMessageForServer(
-          queuedMessage.text.trim(),
+          trimMessageText(queuedMessage.text),
           uploadedComposerContext(
             queuedMessage.context,
             queuedMessage.attachments,
@@ -1278,7 +1287,6 @@ export function createThreadOutboxDelivery(): {
         ...(workspace.repositories === undefined
           ? {}
           : { worktreeRepositories: workspace.repositories }),
-        worktreeBranchName: buildTemporaryWorktreeBranchName(randomHex),
       }),
     });
     if (AsyncResult.isFailure(deliveryResult) && !hasAccess()) return;
