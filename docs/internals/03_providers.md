@@ -88,7 +88,11 @@ in tests.
 
 Prove adapter behavior with replay fixtures recorded from the real provider and replayed through the
 real orchestrator, adapter, and projections. Hand-written protocol frames guess at wire behavior; use
-unit tests for pure logic and failure paths a real provider cannot trigger on demand.
+unit tests for pure logic and failure paths a real provider cannot trigger on demand. Drive new
+adapter tests through `@infinitus/provider-testing/adapterHarness`, wire every `ProviderAdapterV2`
+into `@infinitus/provider-testing/adapterContract` for shared lifecycle and fault conformance, and
+reuse `@infinitus/provider-acp/testing` (`makeAcpContractDriver`, `AcpScript`) across ACP flavors
+instead of copying runtime stubs or JSON-RPC frame builders.
 
 Traps that have broken multiple adapters:
 

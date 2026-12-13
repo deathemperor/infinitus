@@ -49,6 +49,7 @@ import {
   getAgentAwarenessRegistrationStatus,
   refreshAgentAwarenessRegistration,
   subscribeAgentAwarenessRegistrationStatus,
+  updateAgentAwarenessRegistrationPreferences,
 } from "../agent-awareness/remoteRegistration";
 import { connectionAtomRuntime } from "../../connection/runtime";
 import {
@@ -61,6 +62,7 @@ import { hasCloudPublicConfig, resolveRelayClerkTokenOptions } from "../cloud/pu
 import { makePermissionStatusAtom } from "../../lib/permissionStatusAtom";
 import { runtime } from "../../lib/runtime";
 import { mobilePreferencesAtom, saveMobilePreferences } from "../../state/preferences";
+import { useAtomCommand } from "../../state/use-atom-command";
 import { useSavedRemoteConnections } from "../../state/use-remote-environment-registry";
 import { SettingsRow } from "./components/SettingsRow";
 import { SettingsSection } from "./components/SettingsSection";
@@ -197,7 +199,7 @@ export function SettingsNotificationsRouteScreen() {
           contentContainerClassName="px-5 pt-4"
         >
           <Text className="text-base text-foreground-muted">
-            {gt`Notifications require ${{ product: "T3 Connect" }} in this app build.`}
+            {gt`Notifications require ${{ product: "Infinitus Connect" }} in this app build.`}
           </Text>
         </ScrollView>
       </SettingsScreen>
@@ -245,6 +247,12 @@ function ConfiguredSettingsNotificationsRouteScreen() {
   const liveActivitiesPreferenceEnabled = AsyncResult.isSuccess(preferencesResult)
     ? preferencesResult.value.liveActivitiesEnabled !== false
     : true;
+  const savePreferences = useAtomCommand(saveMobilePreferences);
+  const [savingOnlyWhenNeeded, setSavingOnlyWhenNeeded] = useState(false);
+  const preferencesReady = AsyncResult.isSuccess(preferencesResult) && !preferencesResult.waiting;
+  const notificationsOnlyWhenNeeded =
+    AsyncResult.isSuccess(preferencesResult) &&
+    preferencesResult.value.notificationsOnlyWhenNeeded === true;
   const canClearLiveActivitiesPreference =
     AsyncResult.isSuccess(preferencesResult) &&
     preferencesResult.value.liveActivitiesEnabled !== false;
@@ -279,7 +287,7 @@ function ConfiguredSettingsNotificationsRouteScreen() {
       if (!agentAwarenessNotificationsReady()) {
         Dialog.alert(
           gt`Couldn't finish enabling notifications`,
-          gt`Notification access was granted, but this device could not be registered with ${{ product: "T3 Connect" }}. Notifications will start once registration succeeds.`,
+          gt`Notification access was granted, but this device could not be registered with ${{ product: "Infinitus Connect" }}. Notifications will start once registration succeeds.`,
         );
       }
       return;
@@ -307,10 +315,27 @@ function ConfiguredSettingsNotificationsRouteScreen() {
     );
   };
 
+  const handleOnlyWhenNeededChange = async (value: boolean) => {
+    setSavingOnlyWhenNeeded(true);
+    const saved = await savePreferences({ notificationsOnlyWhenNeeded: value });
+    if (saved._tag === "Success") {
+      const registered = await runtime.runPromiseExit(
+        updateAgentAwarenessRegistrationPreferences({ notificationsOnlyWhenNeeded: value }),
+      );
+      if (Exit.isFailure(registered) && !Cause.hasInterruptsOnly(registered.cause)) {
+        Dialog.alert(
+          gt`Couldn't update notifications`,
+          gt`Your choice is saved, but this device could not reach ${{ product: "Infinitus Connect" }}. It will apply the next time you open the app.`,
+        );
+      }
+    }
+    setSavingOnlyWhenNeeded(false);
+  };
+
   const promptSignIn = () => {
     Dialog.alert(
-      gt`Sign in to ${{ product: "T3 Connect" }}`,
-      gt`Live Activity updates require ${{ product: "T3 Connect" }} so relay can deliver updates to this device.`,
+      gt`Sign in to ${{ product: "Infinitus Connect" }}`,
+      gt`Live Activity updates require ${{ product: "Infinitus Connect" }} so relay can deliver updates to this device.`,
       [
         { text: gt`Cancel`, style: "cancel" },
         {
@@ -429,7 +454,7 @@ function ConfiguredSettingsNotificationsRouteScreen() {
     } else {
       Dialog.alert(
         gt`Couldn't finish enabling activity updates`,
-        gt`This device could not be registered with ${{ product: "T3 Connect" }}, so activity updates won't appear yet. They'll start once registration succeeds.`,
+        gt`This device could not be registered with ${{ product: "Infinitus Connect" }}, so activity updates won't appear yet. They'll start once registration succeeds.`,
       );
     }
   };
@@ -446,7 +471,7 @@ function ConfiguredSettingsNotificationsRouteScreen() {
 
     Dialog.alert(
       gt`Disable notifications`,
-      gt`Open system Settings to disable notifications for ${{ product: "T3 Code" }}.`,
+      gt`Open system Settings to disable notifications for ${{ product: "Infinitus" }}.`,
       [
         { text: gt`Cancel`, style: "cancel" },
         { text: gt`Open Settings`, onPress: () => void Linking.openSettings() },
@@ -487,11 +512,18 @@ function ConfiguredSettingsNotificationsRouteScreen() {
     );
     if (updateResult._tag === "Failure") {
       setLiveActivityStatus(isSignedIn ? "enabled" : "signed-out");
-      if (!reportPartialEnvironmentUpdate(squashAtomCommandFailure(updateResult))) {
-        reportAtomCommandResult(updateResult, {
-          label: "live activity disable",
-        });
-      }
+      if (isAtomCommandInterrupted(updateResult)) return;
+      const error = squashAtomCommandFailure(updateResult);
+      if (reportPartialEnvironmentUpdate(error)) return;
+      reportAtomCommandResult(updateResult, { label: "live activity disable" });
+      Dialog.alert(
+        Platform.OS === "android"
+          ? gt`Ongoing activity unavailable`
+          : gt`Live Activities unavailable`,
+        error instanceof Error
+          ? (errorDisplayMessage(error, resolveMessage) ?? error.message)
+          : gt`Could not turn off agent activity updates.`,
+      );
       return;
     }
     refreshManagedRelayEnvironments();
@@ -563,6 +595,19 @@ function ConfiguredSettingsNotificationsRouteScreen() {
             onValueChange={handleDeviceNotificationsChange}
           />
           <SettingsSwitchRow
+            icon="person.badge.clock"
+            label={gt`Only when a thread needs you`}
+            subtitle={gt`Approvals, questions and failures. Finished turns stay quiet.`}
+            disabled={
+              !agentAwarenessPlatform.supported ||
+              !agentAwarenessPushAvailable ||
+              !preferencesReady ||
+              savingOnlyWhenNeeded
+            }
+            value={notificationsOnlyWhenNeeded}
+            onValueChange={(value) => void handleOnlyWhenNeededChange(value)}
+          />
+          <SettingsSwitchRow
             disabled={
               !agentAwarenessPlatform.supported ||
               !agentAwarenessPushAvailable ||
@@ -586,7 +631,10 @@ function ConfiguredSettingsNotificationsRouteScreen() {
             }
             onValueChange={(enabled) => void handleLiveActivitiesChange(enabled)}
           />
-          {liveActivityStatus === "signed-out" && canClearLiveActivitiesPreference ? (
+          {/* The switch reads off until this device registers, so it cannot turn a saved preference off. */}
+          {canClearLiveActivitiesPreference &&
+          (liveActivityStatus === "signed-out" ||
+            (liveActivityStatus === "enabled" && !deviceRegistered)) ? (
             <SettingsRow
               icon="bolt.circle"
               label={gt`Turn off Live Activity preference`}
@@ -601,7 +649,7 @@ function ConfiguredSettingsNotificationsRouteScreen() {
                 void openAndroidLiveUpdateSettings().catch(() => {
                   Dialog.alert(
                     gt`Couldn't open Settings`,
-                    gt`Open Android Settings, select ${{ product: "T3 Code" }}, then enable Live Updates in Notifications.`,
+                    gt`Open Android Settings, select ${{ product: "Infinitus" }}, then enable Live Updates in Notifications.`,
                   );
                 });
               }}

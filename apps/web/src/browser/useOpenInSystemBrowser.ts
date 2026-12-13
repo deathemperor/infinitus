@@ -1,4 +1,5 @@
 import { AuthTerminalOperateScope, type EnvironmentId } from "@infinitus/contracts";
+import { isWildcardHost } from "@infinitus/shared/hostClassification";
 import { isLoopbackHost } from "@infinitus/shared/preview";
 import { msg } from "gt-react";
 
@@ -19,12 +20,12 @@ import {
   tunnelsEnvironmentLoopback,
 } from "./browserTargetResolver";
 
-/** The port of an http(s) URL on localhost, 127.0.0.1 or ::1; null for any other URL. */
+/** The port of an http(s) URL on a loopback or wildcard host; null for any other URL. */
 export function loopbackWebPort(url: string): number | null {
   try {
     const parsed = new URL(url);
     if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return null;
-    if (!isLoopbackHost(parsed.hostname)) return null;
+    if (!isLoopbackHost(parsed.hostname) && !isWildcardHost(parsed.hostname)) return null;
     return Number(parsed.port || (parsed.protocol === "https:" ? 443 : 80));
   } catch {
     return null;
