@@ -8,7 +8,6 @@ import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
 import { Command, Flag, GlobalFlag, Prompt } from "effect/cli";
-import { FetchHttpClient } from "effect/http";
 
 import packageJson from "../../package.json" with { type: "json" };
 import * as BootService from "../cloud/bootService.ts";
@@ -24,7 +23,7 @@ export const layer = (config: ServerConfig.ServerConfig["Service"]) =>
     baseDir: config.baseDir,
     logsDir: config.logsDir,
     cliVersion: packageJson.version,
-  }).pipe(Layer.provide(ProcessRunner.layer), Layer.provide(FetchHttpClient.layer));
+  }).pipe(Layer.provide(ProcessRunner.layer));
 
 export type ServiceReconcileResult =
   | {
@@ -37,7 +36,9 @@ export type ServiceReconcileResult =
       readonly plan: BootService.BootServicePlan;
     };
 
-const SERVICE_ENV_KEY = /^\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=/u;
+// util.parseEnv takes any text before `=` as the key, so match it the same way
+// or a quoted multiline value under an unusual key is read as separate lines.
+const SERVICE_ENV_KEY = /^\s*(?:export\s+)?([^\s#=][^=]*)=/u;
 
 /**
  * Sets or removes (`undefined`) entries in `service.env` text and keeps every
@@ -69,7 +70,7 @@ export const upsertServiceEnv = (
     const span = source.slice(index, end);
     offset += span.reduce((length, part) => length + part.length + 1, 0);
     index = end;
-    const key = match?.[1];
+    const key = match?.[1]?.trimEnd();
     if (key === undefined || !Object.hasOwn(entries, key)) {
       lines.push(span.join("\n"));
       continue;

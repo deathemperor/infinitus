@@ -12,6 +12,7 @@ import * as ProjectSetupScriptRunner from "../project/ProjectSetupScriptRunner.t
 import * as ProviderRegistry from "../provider/ProviderRegistry.ts";
 import * as SourceControlProviderRegistry from "../sourceControl/SourceControlProviderRegistry.ts";
 import * as TextGeneration from "../textGeneration/TextGeneration.ts";
+import * as BackgroundCompactionService from "./BackgroundCompactionService.ts";
 import * as ProjectionStore from "./ProjectionStore.ts";
 import * as ProjectStore from "./ProjectStore.ts";
 import * as PullRequestService from "../pullRequest/PullRequestService.ts";
@@ -30,8 +31,12 @@ export const layerNoTaskFolders = Layer.mock(TaskFolders.TaskFolders)({
 });
 
 export const layer = Layer.mergeAll(
+<<<<<<< HEAD
   // Fork (#720, #1627): the turn-start gate the service requires; tests run every start at once.
   TurnStartGatePassthrough,
+=======
+  BackgroundCompactionService.layer,
+>>>>>>> upstream-sync-b3ecdeb7f1-upstream-renamed
   Layer.mock(ProjectSetupScriptRunner.ProjectSetupScriptRunner)({
     runForThread: () => Effect.succeed({ status: "no-script" }),
   }),
@@ -51,7 +56,7 @@ export const layerRealGit = GitWorkflow.layer.pipe(
   Layer.provide(
     Layer.mergeAll(
       Layer.mock(SourceControlProviderRegistry.SourceControlProviderRegistry)({
-        resolveLink: () => undefined,
+        resolveLink: () => Effect.undefined,
         resolve: ({ cwd }) =>
           Effect.fail(
             new SourceControlProviderError({
