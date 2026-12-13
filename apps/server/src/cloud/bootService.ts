@@ -18,7 +18,9 @@ import * as Schema from "effect/Schema";
 
 import { CLI_RELEASE_BASE_URL_ENV } from "@infinitus/shared/cliRelease";
 
+import * as ServerConfig from "../config.ts";
 import * as ProcessRunner from "../processRunner.ts";
+import { runStagedServicePreflight } from "./servicePreflight.ts";
 import { acquireServiceSelectionLock } from "./serviceSelectionLock.ts";
 import { RESTORE_OOMD_WATCH_SCRIPT } from "./userManagerOom.ts";
 import {
@@ -30,10 +32,9 @@ import {
 import {
   ensurePinnedRuntimeInstalled,
   launcherOwnsVersionsDir,
-  pinnedRuntimeCommand,
   pinnedRuntimePaths,
   pinnedRuntimeVersionsDir,
-  PinnedRuntimeInstallError,
+  type PinnedRuntimePreflightBlockedError,
 } from "./pinnedRuntime.ts";
 import {
   SERVICE_LAUNCHER_PROTOCOL,
@@ -767,7 +768,8 @@ export type BootServiceError =
   | BootServiceInstallError
   | BootServicePrerequisiteError
   | BootServiceUpdatePendingError
-  | BootServiceDowngradeRefusedError;
+  | BootServiceDowngradeRefusedError
+  | PinnedRuntimePreflightBlockedError;
 
 export interface BootServiceStatus {
   readonly supported: boolean;
@@ -860,6 +862,7 @@ export const make = Effect.fn("cloud.boot_service.make")(function* (input: {
         };
   const host = input.host ?? { execPath: hostExecPath };
   const runtimePaths = pinnedRuntimePaths(path, input.baseDir, input.cliVersion, platform);
+  const { dbPath } = yield* ServerConfig.deriveServerPaths(input.baseDir, undefined);
   const versionsDir = pinnedRuntimeVersionsDir(path, input.baseDir);
   const workingDirectory = yield* HostProcess.WorkingDirectory;
   const isInside = (parent: string, child: string) => {
@@ -869,6 +872,8 @@ export const make = Effect.fn("cloud.boot_service.make")(function* (input: {
       (relative !== ".." && !relative.startsWith(`..${path.sep}`) && !path.isAbsolute(relative))
     );
   };
+  const canonicalPath = (dir: string) =>
+    fs.realPath(dir).pipe(Effect.orElseSucceed(() => path.resolve(dir)));
   const isHomeOrAbove = (directory: string) => homeDir !== "" && isInside(directory, homeDir);
   // The nearest enclosing repository below home, else the directory itself.
   const projectRoot = Effect.fn("cloud.boot_service.projectRoot")(function* (directory: string) {
@@ -898,23 +903,35 @@ export const make = Effect.fn("cloud.boot_service.make")(function* (input: {
       }),
   );
   // During an update, the running CLI and a PATH inherited from the service name the runtime
-  // being replaced. The service and its agent shells should find the runtime it starts.
-  const environmentPath = Array.from(
-    new Set(
-      [
-        ...xmlSafeInstallerDirectories,
-        path.dirname(host.execPath),
-        "/opt/homebrew/bin",
-        "/usr/local/bin",
-        "/usr/bin",
-        "/bin",
-        "/usr/sbin",
-        "/sbin",
-      ].map((directory) =>
-        launcherOwnsVersionsDir(path, versionsDir, directory) ? runtimePaths.versionDir : directory,
+  // being replaced, possibly through another spelling of a symlinked T3 home. The service and
+  // its agent shells should find the runtime it starts.
+  const realVersionsDir = yield* canonicalPath(versionsDir);
+  // The npm launcher runs its default home's runtime even when installing for another home.
+  const hostDirectory = path.dirname(host.execPath);
+  const hostHome = path.dirname(path.dirname(path.dirname(hostDirectory)));
+  const hostIsPinnedRuntime =
+    pinnedRuntimePaths(path, hostHome, path.basename(hostDirectory), platform).entryPath ===
+    path.resolve(host.execPath);
+  const pathDirectories = yield* Effect.forEach(
+    [
+      ...xmlSafeInstallerDirectories,
+      hostIsPinnedRuntime ? runtimePaths.versionDir : hostDirectory,
+      "/opt/homebrew/bin",
+      "/usr/local/bin",
+      "/usr/bin",
+      "/bin",
+      "/usr/sbin",
+      "/sbin",
+    ],
+    (directory) =>
+      Effect.map(canonicalPath(directory), (realDirectory) =>
+        launcherOwnsVersionsDir(path, versionsDir, directory) ||
+        launcherOwnsVersionsDir(path, realVersionsDir, realDirectory)
+          ? runtimePaths.versionDir
+          : directory,
       ),
-    ),
-  ).join(":");
+  );
+  const environmentPath = Array.from(new Set(pathDirectories)).join(":");
 
   const windowsVariable = (name: string) =>
     platform === "win32" ? Config.String(name).pipe(Config.withDefault("")) : Config.succeed("");
@@ -1056,8 +1073,6 @@ export const make = Effect.fn("cloud.boot_service.make")(function* (input: {
   let { manager: detectedManager, unitPath, plan } = resolveTarget(systemdUnitDir);
   const statePath = path.join(input.baseDir, "runtime", SERVICE_STATE_FILE);
   const restartPendingPath = path.join(input.baseDir, "runtime", SERVICE_RESTART_PENDING_FILE);
-  const canonicalPath = (dir: string) =>
-    fs.realPath(dir).pipe(Effect.orElseSucceed(() => path.resolve(dir)));
   const isThisHome = (dir: string) =>
     Effect.zipWith(canonicalPath(dir), canonicalPath(input.baseDir), (a, b) => a === b);
   const otherBaseDirOf = (unit: string) => {
@@ -1355,6 +1370,7 @@ export const make = Effect.fn("cloud.boot_service.make")(function* (input: {
       arch,
       releaseBaseUrl,
       validate: (runtime) =>
+<<<<<<< HEAD
         runner
           .run({
             command: pinnedRuntimeCommand(runtime).command,
@@ -1383,6 +1399,14 @@ export const make = Effect.fn("cloud.boot_service.make")(function* (input: {
                   );
             }),
           ),
+=======
+        runStagedServicePreflight({
+          runner,
+          runtime,
+          targetVersion: input.cliVersion,
+          databasePath: dbPath,
+        }),
+>>>>>>> upstream-sync-f4f8eb90b8-upstream-renamed
     }).pipe(
       Effect.mapError((error) =>
         error._tag === "PinnedRuntimeInstallError"
@@ -1393,7 +1417,7 @@ export const make = Effect.fn("cloud.boot_service.make")(function* (input: {
               stderrLength: error.stderrLength,
               cause: error,
             })
-          : new BootServiceInstallError({ cause: error }),
+          : error,
       ),
     );
     const installed = yield* fs
@@ -1464,7 +1488,9 @@ export const make = Effect.fn("cloud.boot_service.make")(function* (input: {
               );
             }
             // Read the final version after stopping the launcher; a remote update may finish after the status check.
+            // Uninstall keeps the state file, so without a unit there is no service to downgrade.
             if (
+              currentlyInstalled &&
               installedVersion !== undefined &&
               options?.allowDowngrade !== true &&
               compareExactServiceVersions(input.cliVersion, installedVersion) < 0
@@ -1483,7 +1509,7 @@ export const make = Effect.fn("cloud.boot_service.make")(function* (input: {
           const plan = planForUnit(currentlyInstalled ? yield* readUnit() : "");
           yield* writeDurably(
             statePath,
-            // @effect-diagnostics-next-line globalJsonInEffect:off - fixed launcher-owned document.
+            // oxlint-disable-next-line effecttsgo/global-json-in-effect -- fixed launcher-owned document.
             `${JSON.stringify(
               {
                 protocol: SERVICE_LAUNCHER_PROTOCOL,

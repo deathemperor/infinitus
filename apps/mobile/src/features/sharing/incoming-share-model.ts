@@ -282,6 +282,7 @@ export async function buildIncomingShareDraft(input: {
   readonly fileReader: IncomingShareFileReader;
   readonly id: string;
   readonly createdAt: string;
+  readonly resizeImages?: boolean;
 }): Promise<IncomingShareDraft> {
   const attachments: DraftComposerAttachment[] = [];
   const warnings: string[] = [];
@@ -454,6 +455,7 @@ export async function buildIncomingShareDraft(input: {
     let persistedImageUri: string | undefined;
     let retainedImageUri: string | undefined;
     try {
+<<<<<<< HEAD
       let image: {
         readonly base64: string;
         readonly mimeType: string;
@@ -486,6 +488,19 @@ export async function buildIncomingShareDraft(input: {
           ? sourceBytes
           : estimateBase64ByteSize(image.base64);
       if (imageBytes <= 0) {
+=======
+      const sharedBase64 = await input.fileReader.readBase64(uri);
+      // Use already-read bytes because native image loaders may not read the provider's file.
+      const fitted = await fitComposerImage({
+        uri: `data:${mimeType};base64,${sharedBase64}`,
+        mimeType,
+        base64: sharedBase64,
+        resize: input.resizeImages,
+      });
+      const base64 = fitted?.base64 ?? sharedBase64;
+      const decodedSize = estimateBase64ByteSize(base64);
+      if (decodedSize <= 0) {
+>>>>>>> upstream-sync-f4f8eb90b8-upstream-renamed
         warnings.push(m(msg`'${{ name }}' is empty or could not be read.`));
         continue;
       }
