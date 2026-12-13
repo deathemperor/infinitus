@@ -115,8 +115,8 @@ function Chip(props: {
         borderWidth: 1,
       }}
       style={{
-        background: props.selected ? `${theme.primary}1a` : theme.inputBackground,
-        borderColor: props.selected ? theme.primary : theme.border,
+        background: props.selected ? theme.primary : theme.groupedCard,
+        borderColor: props.selected ? theme.primary : theme.groupedCard,
         cornerRadius: 16,
         opacity: props.disabled ? 0.5 : 1,
       }}
@@ -124,7 +124,7 @@ function Chip(props: {
       <Text
         fontSize={14}
         fontWeight="medium"
-        color={props.selected ? theme.foreground : theme.secondary}
+        color={props.selected ? theme.primaryForeground : theme.muted}
       >
         {props.label}
       </Text>
@@ -346,7 +346,7 @@ function PendingSecretRequest(props: {
   );
 }
 
-const FEEDBACK_TITLE = msg("Feedback for the T3 team");
+const FEEDBACK_TITLE = msg("Feedback for the Infinitus team");
 
 function FeedbackRequestCard(props: {
   readonly environmentId: EnvironmentId;
@@ -428,7 +428,7 @@ function PendingFeedbackRequest(props: {
     <Card>
       <View layout={{ gap: 4 }}>
         <Text fontSize={16} fontWeight="bold" color={theme.foreground}>
-          {m(msg("Send this report to the T3 team?"))}
+          {m(msg("Send this report to the Infinitus team?"))}
         </Text>
         <RequestNote>
           {m(
