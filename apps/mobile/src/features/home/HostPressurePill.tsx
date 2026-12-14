@@ -4,6 +4,7 @@ import {
   canHideHostPressureUntilClear,
   type HostPressureHide,
   hideHostPressure,
+  macOSMemoryMessage,
   shownHostPressureKinds,
 } from "@infinitus/client-runtime/host-pressure-dismissals";
 import { isAtomCommandInterrupted } from "@infinitus/client-runtime/state/runtime";
@@ -18,7 +19,7 @@ import {
 } from "@infinitus/contracts";
 import { formatBytes } from "@infinitus/shared/formatBytes";
 import { AsyncResult } from "effect/reactivity";
-import { useGT } from "gt-react-native";
+import { useGT, useMessages } from "gt-react-native";
 import { useState } from "react";
 import { Pressable, ScrollView, View, useWindowDimensions } from "react-native";
 
@@ -48,7 +49,6 @@ type Strained = {
 };
 
 /**
- * Only severe pressure earns a warning: a machine that is merely busy is working as intended.
  * One pill however many machines are strained. It expands in place to explain and offer hide
  * options; swiping it away hides it until the problem clears.
  */
@@ -228,7 +228,7 @@ function kindExplanation(gt: GT, kind: HostPressureKind, pressure: HostPressure 
     case "disk":
       return pressure === null || pressure.diskFreeBytes === null
         ? gt`Agents fail once the disk is full. Remove worktrees you no longer need.`
-        : gt`${{ free: formatBytes(pressure.diskFreeBytes) }} left where T3 Code keeps its data and worktrees. Agents fail once it is full. Remove worktrees you no longer need.`;
+        : gt`${{ free: formatBytes(pressure.diskFreeBytes) }} left where Infinitus keeps its data and worktrees. Agents fail once it is full. Remove worktrees you no longer need.`;
     case "cpu":
       return gt`Work waits for a free CPU most of the time, so agents and builds run slowly.`;
     case "io":
@@ -242,6 +242,7 @@ function SingleMachineDetails(props: {
   readonly onOpenThread: OpenThread;
 }) {
   const gt = useGT();
+  const m = useMessages();
   const { pressure } = props.entry;
   return (
     <>
@@ -253,7 +254,9 @@ function SingleMachineDetails(props: {
             </AppText>
           ) : null}
           <AppText textRole="footnote" className="text-foreground-muted">
-            {kindExplanation(gt, kind, pressure)}
+            {kind === "memory" && pressure?.macOSMemory
+              ? m(macOSMemoryMessage(pressure.macOSMemory, formatBytes))
+              : kindExplanation(gt, kind, pressure)}
           </AppText>
         </View>
       ))}
@@ -268,6 +271,7 @@ function MachinesDetails(props: {
   readonly onOpenThread: OpenThread;
 }) {
   const gt = useGT();
+  const m = useMessages();
   const kinds = HOST_PRESSURE_KINDS.filter((kind) =>
     props.strained.some((entry) => entry.kinds.includes(kind)),
   );
@@ -297,6 +301,11 @@ function MachinesDetails(props: {
               </AppText>
             ) : null}
           </View>
+          {entry.kinds.includes("memory") && entry.pressure.macOSMemory ? (
+            <AppText textRole="footnote" className="text-foreground-muted">
+              {m(macOSMemoryMessage(entry.pressure.macOSMemory, formatBytes))}
+            </AppText>
+          ) : null}
           <AgentRows entry={entry} onOpenThread={props.onOpenThread} />
         </View>
       ))}

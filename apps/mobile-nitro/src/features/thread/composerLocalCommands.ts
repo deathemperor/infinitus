@@ -1,8 +1,11 @@
 import { useAtomValue } from "@effect/atom-react";
+import { errorDisplayMessage } from "@infinitus/client-runtime/errors";
 import {
+  type AtomCommandResult,
   isAtomCommandInterrupted,
   isAtomCommandOutcomeUnknown,
   runAtomCommand,
+  squashAtomCommandFailure,
 } from "@infinitus/client-runtime/state/runtime";
 import { deriveThreadTitleSeed } from "@infinitus/client-runtime/operations";
 import {
@@ -23,6 +26,7 @@ import {
   type ScopedThreadRef,
   ThreadId,
 } from "@infinitus/contracts";
+import { stripAttachmentOnlyBootstrapPrompt } from "@infinitus/shared/composerContextReferences";
 import { orchestrationV2WorktreePending } from "@infinitus/shared/orchestrationV2ThreadError";
 import { hasProviderUsageLimits } from "@infinitus/shared/usageLimits";
 import { Atom } from "effect/reactivity";
@@ -75,7 +79,9 @@ export function useComposerLocalCommands(threadRef: ScopedThreadRef, hasThread: 
         : shell === null || config === null
           ? m(msg("Side chats are not ready yet. Try again in a moment."))
           : config.environment.capabilities.sideChats !== true
-            ? m(msg`Update this environment's ${{ product: "T3 Code" }} server to use side chats.`)
+            ? m(
+                msg`Update this environment's ${{ product: "Infinitus" }} server to use side chats.`,
+              )
             : worktreePending
               ? m(msg("Available once the thread's worktree is set up."))
               : null;
@@ -122,6 +128,15 @@ const unconfirmedForks = makeUnconfirmedSideChatForks(() => ({
   setItem: (key, value) => t3Platform().setSecureItem(key, value),
   removeItem: (key) => t3Platform().removeSecureItem(key),
 }));
+
+// An interrupted command squashes to Effect's own wording, so it keeps the fallback.
+function failureMessage(
+  failure: Extract<AtomCommandResult<unknown, unknown>, { readonly _tag: "Failure" }>,
+  fallback: string,
+): string {
+  if (isAtomCommandInterrupted(failure)) return fallback;
+  return errorDisplayMessage(squashAtomCommandFailure(failure), mNow) ?? fallback;
+}
 
 /**
  * apps/mobile's useStartSideChat: forks `source` into a side chat and sends `prompt` there with the
@@ -173,7 +188,9 @@ export async function startSideChat(
   if (fork._tag === "Failure") {
     return {
       _tag: "Failed",
-      message: isAtomCommandInterrupted(fork) ? null : mNow(msg("Could not start a side chat.")),
+      message: isAtomCommandInterrupted(fork)
+        ? null
+        : failureMessage(fork, mNow(msg("Could not start a side chat."))),
     };
   }
   const targetRef = { environmentId, threadId: targetThreadId };
@@ -221,7 +238,7 @@ export async function startSideChat(
       discard();
       return {
         _tag: "Failed",
-        message: mNow(msg("Could not set the side chat's permission mode.")),
+        message: failureMessage(mode, mNow(msg("Could not set the side chat's permission mode."))),
       };
     }
   }
@@ -240,23 +257,27 @@ export async function startSideChat(
           ...(input.context === undefined ? {} : { context: input.context }),
         },
         ...(input.modelSelection === null ? {} : { modelSelection: input.modelSelection }),
-        titleSeed: deriveThreadTitleSeed({
-          text: input.prompt,
-          attachments: input.attachments.map((attachment) => ({
-            type: attachment.type,
-            name: attachment.name,
-          })),
-        }),
+        titleSeed: deriveThreadTitleSeed(
+          {
+            text: stripAttachmentOnlyBootstrapPrompt(input.prompt),
+            attachments: input.attachments,
+          },
+          mNow,
+        ),
         runtimeMode: input.runtimeMode,
         interactionMode: "default",
         createdAt: new Date().toISOString(),
+        resendUntilAnswered: true,
       },
     },
     { reportFailure: false },
   );
   if (turn._tag === "Failure") {
     discard();
-    return { _tag: "Failed", message: mNow(msg("Could not send the side chat message.")) };
+    return {
+      _tag: "Failed",
+      message: failureMessage(turn, mNow(msg("Could not send the side chat message."))),
+    };
   }
   return { _tag: "Started", ref: targetRef };
 }

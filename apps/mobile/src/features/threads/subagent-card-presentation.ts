@@ -1,6 +1,6 @@
 import { isActiveSubagentStatus } from "@infinitus/client-runtime/state/subagentRuntime";
 import type { OrchestrationV2Subagent } from "@infinitus/contracts";
-import { formatDuration } from "@infinitus/shared/orchestrationTimingCopy";
+import { formatDuration, formatLiveDuration } from "@infinitus/shared/orchestrationTimingCopy";
 import * as DateTime from "effect/DateTime";
 
 import { m, type MessageResolver } from "../../i18n/messages";
@@ -20,5 +20,6 @@ export function subagentCardElapsed(
     agent.completedAt ? [DateTime.toEpochMillis(agent.completedAt)] : [],
   );
   const duration = (live ? nowMs : Math.max(...ends)) - Math.min(...starts);
+  if (live) return formatLiveDuration(duration, resolve);
   return duration > 0 ? formatDuration(duration, resolve) : null;
 }
