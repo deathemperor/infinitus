@@ -23,6 +23,7 @@ import type { M } from "gt-i18n";
 
 // Contracts decides each stage's English label; this table only makes that text translatable.
 const WORKTREE_SETUP_STAGE_LABELS: Readonly<Record<string, string>> = {
+  "Check project and base branch": msg("Check project and base branch"),
   "Fetch base branch": msg("Fetch base branch"),
   "Check out files": msg("Check out files"),
   "Init submodules": msg("Init submodules"),
@@ -75,13 +76,13 @@ export function projectCloneProgressSummary(
 
 /** @public */
 export function managedUpdatesMessage(organization: string, resolve: M = mFallback): string {
-  return resolve(msg`${{ organization }} manages T3 Code updates.`);
+  return resolve(msg`${{ organization }} manages Infinitus updates.`);
 }
 
 /** @public */
 export function managedNightlyDeniedMessage(organization: string, resolve: M = mFallback): string {
   return resolve(
-    msg`${{ organization }} manages T3 Code updates. Only stable releases can be installed.`,
+    msg`${{ organization }} manages Infinitus updates. Only stable releases can be installed.`,
   );
 }
 
@@ -165,7 +166,7 @@ function managedCapabilityDeniedMessage(
         msg`${{ organization }}'s policy does not allow connecting from other devices.`,
       );
     case "connect":
-      return resolve(msg`${{ organization }}'s policy does not allow T3 Connect.`);
+      return resolve(msg`${{ organization }}'s policy does not allow Infinitus Connect.`);
     case "webhookTasks":
       return resolve(msg`${{ organization }}'s policy does not allow webhook tasks.`);
     case "browserCookieImport":
@@ -192,6 +193,8 @@ export function managedCapabilityDenial(
     ? managedCapabilityDeniedMessage(summary.organization, capability, resolve)
     : undefined;
 }
+
+export const backgroundCompactionDescription = msg`Prepare context while the agent works with ${{ providers: "Codex, Claude, Pi, OpenCode 1.x" }}. For ${{ openCode: "OpenCode 2.3.1+" }}, changes apply the next time Infinitus starts the server. In Codex tests, pauses fell from 7–8 seconds to about 20 ms. Codex requires remote compaction v2 and applies changes on the next turn.`;
 
 const IDLE_COMPACTION_MODE_LABELS: Record<IdleCompactionMode | "default", string | Msg> = {
   default: msg("Use default"),
