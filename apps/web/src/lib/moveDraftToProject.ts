@@ -5,6 +5,7 @@ import {
 } from "@infinitus/client-runtime/state/project-grouping";
 import type { EnvironmentProject } from "@infinitus/client-runtime/state/shell";
 
+import { carryFanoutSelections } from "../components/chat/useDraftEnvironmentRouting";
 import {
   composerDraftHasUserContent,
   composerTargetKey,
@@ -34,6 +35,7 @@ export function moveDraftToProject(draftId: DraftId, project: EnvironmentProject
     return false;
   }
   const projectRef = scopeProjectRef(project.environmentId, project.id);
+  carryFanoutSelections(session, project.environmentId);
   store.setLogicalProjectDraftThreadId(
     deriveLogicalProjectKeyFromSettings(
       project,

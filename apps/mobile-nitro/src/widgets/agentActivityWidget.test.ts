@@ -19,6 +19,7 @@ function makeAggregate(
 }
 
 describe("agentActivityWidget", () => {
+<<<<<<< HEAD
   it("builds signed-out and loading empty states without expiries", () => {
     const now = Date.parse("2026-12-01T10:00:00.000Z");
     const signedOut = buildAgentActivityWidgetPayload({ kind: "signed-out" }, now);
@@ -30,6 +31,8 @@ describe("agentActivityWidget", () => {
     expect(loading.props.subtitle).toBe("Loading agents…");
   });
 
+=======
+>>>>>>> upstream-sync-1ad44f7020-upstream-renamed
   it("schedules a staleness expiry when in-flight rows exist", () => {
     const now = Date.parse("2026-12-01T10:00:00.000Z");
     const result = buildAgentActivityWidgetPayload(

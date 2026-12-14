@@ -1,4 +1,4 @@
-// @effect-diagnostics globalTimers:off -- A plain Node child; the poll runs outside any Effect fiber.
+// oxlint-disable effecttsgo/global-timers -- A plain Node child; the poll runs outside any Effect fiber.
 import { SNAP_SHOT_MODIFIERS, type SnapShotModifier } from "@infinitus/contracts";
 
 import { loadWindowsForegroundApi } from "../electron/WindowsForeground.ts";
