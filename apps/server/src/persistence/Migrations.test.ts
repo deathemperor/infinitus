@@ -17,11 +17,16 @@ import {
 } from "@infinitus/shared/databaseMigrationLog";
 import * as DatabaseMigrationProgress from "./DatabaseMigrationProgress.ts";
 
-import { migrationManifest, runMigrations } from "./Migrations.ts";
+import { BUILD_MIGRATION_HEAD, migrationManifest, runMigrations } from "./Migrations.ts";
 
+<<<<<<< HEAD
 // The fork's legacy ledger ends at 64 and V2 starts at 65 (INFINITUS.md).
 const v2Migrations = migrationManifest.filter(([id]) => id >= 65);
 const newerMigrationId = Math.max(...migrationManifest.map(([id]) => id)) + 1;
+=======
+const v2Migrations = migrationManifest.filter(([id]) => id >= 55);
+const newerMigrationId = BUILD_MIGRATION_HEAD + 1;
+>>>>>>> upstream-sync-d72d1eef16-upstream-renamed
 
 const history = Effect.gen(function* () {
   const sql = yield* SqlClient.SqlClient;
@@ -89,9 +94,10 @@ describe("runMigrations", () => {
         v2Migrations,
       );
       assert.deepStrictEqual(
-        steps,
+        steps.map((step) => step && { current: step.current, total: step.total }),
         v2Migrations.map((_, index) => ({ current: index + 1, total: v2Migrations.length })),
       );
+      assert.isTrue(steps.some((step) => step?.long));
       assert.deepStrictEqual(loggedSteps, steps);
       assert.isNull(yield* Ref.get(current));
       assert.deepStrictEqual(
@@ -133,16 +139,74 @@ describe("runMigrations", () => {
     }).pipe(Effect.provide(NodeSqliteClient.layer({ filename: ":memory:" }))),
   );
 
-  it.effect("still starts after a newer build recorded a later V2 migration", () =>
+  it.effect("rejects unknown migrations but permits a lower partial target", () =>
     Effect.gen(function* () {
       const sql = yield* SqlClient.SqlClient;
       yield* runMigrations();
+      assert.deepStrictEqual(yield* runMigrations({ toMigrationInclusive: 55 }), []);
       yield* sql`
         INSERT INTO effect_sql_migrations (migration_id, name)
         VALUES (${newerMigrationId}, 'NewerV2Migration')
       `;
 
-      assert.deepStrictEqual(yield* runMigrations(), []);
+      const failure = yield* Effect.flip(runMigrations());
+      assert.equal(failure._tag, "MigrationError");
+      assert.include(failure.message, `${newerMigrationId}_NewerV2Migration`);
+    }).pipe(Effect.provide(NodeSqliteClient.layer({ filename: ":memory:" }))),
+  );
+
+  it.effect("strips image bytes stored before #49136 from tool rows with a viewedImagePath", () =>
+    Effect.gen(function* () {
+      const sql = yield* SqlClient.SqlClient;
+      yield* runMigrations({ toMigrationInclusive: 131 });
+      const data = "iVBORw0KGgo".padEnd(4096, "A");
+      const payload = {
+        id: "item-read",
+        threadId: "thread-1",
+        type: "dynamic_tool",
+        status: "completed",
+        toolName: "Read",
+        viewedImagePath: "/repo/shot.png",
+        input: { file_path: "/repo/shot.png" },
+        output: {
+          content: [{ type: "image", source: { type: "base64", data, media_type: "image/png" } }],
+          structuredContent: { type: "image", file: { type: "image/png", sizeBytes: 3072 } },
+        },
+      };
+      yield* sql`
+        INSERT INTO orchestration_v2_projection_turn_items (
+          turn_item_id, thread_id, ordinal, type, status, updated_at, payload_json
+        )
+        VALUES (
+          'item-read', 'thread-1', 1, 'dynamic_tool', 'completed',
+          '2026-12-01T00:00:00.000Z', ${JSON.stringify(payload)}
+        )
+      `;
+      yield* sql`
+        INSERT INTO orchestration_events (
+          event_id, aggregate_kind, stream_id, stream_version, event_type, occurred_at,
+          command_id, causation_event_id, correlation_id, actor_kind, payload_json, metadata_json,
+          application_event_version
+        )
+        VALUES (
+          'event-read', 'thread', 'thread-1', 0, 'turn-item.updated', '2026-12-01T00:00:00.000Z',
+          NULL, NULL, NULL, 'provider', ${JSON.stringify(payload)}, '{}', 2
+        )
+      `;
+
+      yield* runMigrations();
+
+      const [row] = yield* sql<{ readonly payload_json: string }>`
+        SELECT payload_json FROM orchestration_v2_projection_turn_items
+        WHERE turn_item_id = 'item-read'
+      `;
+      const source = JSON.parse(row!.payload_json).output.content[0].source;
+      assert.isUndefined(source.data);
+      assert.strictEqual(source.sizeBytes, 3072);
+      const [event] = yield* sql<{ readonly payload_json: string }>`
+        SELECT payload_json FROM orchestration_events WHERE event_id = 'event-read'
+      `;
+      assert.deepStrictEqual(JSON.parse(event!.payload_json), JSON.parse(row!.payload_json));
     }).pipe(Effect.provide(NodeSqliteClient.layer({ filename: ":memory:" }))),
   );
 });

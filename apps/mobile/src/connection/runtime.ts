@@ -1,4 +1,5 @@
 import { Connection } from "@infinitus/client-runtime/connection";
+import { ClientCapabilities } from "@infinitus/client-runtime/platform";
 import { ShellSnapshotLoader } from "@infinitus/client-runtime/state/shell";
 import { PullRequestDiffLoader } from "@infinitus/client-runtime/state/pull-requests";
 import {
@@ -25,6 +26,7 @@ const layerSnapshotLoader = Layer.mergeAll(
   BoundedThreadSnapshotLoader.layer,
   ShellSnapshotLoader.layer,
   ThreadHistoryController.layer,
+  Layer.succeed(ClientCapabilities.TimelineHistoryGaps, true),
 );
 
 type ConnectionLayerSource =
@@ -40,6 +42,7 @@ const layerProvidedClientConnection = layerSnapshotLoader.pipe(
     Connection.layerWithOptions({
       routeOrder: Platform.OS === "android" ? "saved" : "responsive",
       omitKeybindings: true,
+      sparseSettings: true,
       usageLimitSources: true,
       hostPressure: true,
       usageLimitsCommand: true,

@@ -296,7 +296,7 @@ const config: ExpoConfig = {
   slug: "t3-code",
   platforms: ["ios", "android"],
   scheme: variant.scheme,
-  version: repoEnv.T3CODE_MOBILE_VERSION ?? "2.5.0",
+  version: repoEnv.T3CODE_MOBILE_VERSION ?? "2.6.1",
   runtimeVersion: {
     // Skip costly fingerprinting on dev launches; preview and production OTAs require matching native projects.
     policy: runtimeVersionPolicy,
@@ -477,14 +477,19 @@ const config: ExpoConfig = {
       {
         microphonePermission: `Allow ${variant.appName} to use your microphone for voice input.`,
         recordAudioAndroid: true,
-        enableBackgroundPlayback: false,
+        enableBackgroundPlayback: true,
         enableBackgroundRecording: false,
       },
     ],
     [
       "expo-camera",
       {
+<<<<<<< HEAD
         cameraPermission: `Allow ${variant.appName} to access your camera so you can scan pairing QR codes.`,
+=======
+        cameraPermission:
+          "Allow T3 Code to use your camera to scan pairing QR codes and take photos to attach.",
+>>>>>>> upstream-sync-d72d1eef16-upstream-renamed
         microphonePermission: false,
         barcodeScannerEnabled: true,
         recordAudioAndroid: false,
@@ -504,6 +509,17 @@ const config: ExpoConfig = {
         backgroundColor: "#ffffff",
         dark: {
           backgroundColor: "#0a0a0a",
+        },
+        // The welcome animation starts from this exact frame (WelcomeIntro). The legacy
+        // full-screen mode is the only way to fit it to the screen width.
+        ios: {
+          image: "./assets/splash/welcome-light.png",
+          resizeMode: "contain",
+          enableFullScreenImage_legacy: true,
+          dark: {
+            image: "./assets/splash/welcome-dark.png",
+            backgroundColor: "#000000",
+          },
         },
       },
     ],
@@ -542,6 +558,7 @@ const config: ExpoConfig = {
     // MainActivity mods run in reverse order; extend the tablet-orientation override.
     "./plugins/withAndroidWindowDisplayMetrics.cjs",
     "./plugins/withAndroidTabletOrientation.cjs",
+    "./plugins/withAndroidFreshLaunchIntent.cjs",
     ...(isIosPersonalTeamBuild ? ["./plugins/withoutIosPersonalTeamCapabilities.cjs"] : []),
   ],
   extra: {

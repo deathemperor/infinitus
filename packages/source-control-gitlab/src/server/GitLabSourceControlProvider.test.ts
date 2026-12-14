@@ -1,5 +1,6 @@
 import { SourceControlProviderKind } from "@infinitus/contracts";
 import { normalizeGitRemoteUrl } from "@infinitus/shared/git";
+import { SpawnExecutableResolution } from "@infinitus/shared/shell";
 import { refineUnknownRemoteProvider } from "@infinitus/source-control-core/server/discovery";
 import { processOutput } from "@infinitus/source-control-testing/TestSourceControlHost";
 import { assert, it } from "@effect/vitest";
@@ -120,7 +121,7 @@ it.effect.each([
         provider: SourceControlProviderKind.make(expectedProvider),
       });
       if (expectedProvider === "github") assert.strictEqual(authCalls, 0);
-    }),
+    }).pipe(Effect.provideService(SpawnExecutableResolution, (command) => `/usr/bin/${command}`)),
 );
 
 it.effect.each(["merge_requests"])(

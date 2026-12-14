@@ -40,10 +40,16 @@ const THREAD_KEYBINDING_COMMANDS = [
   "thread.editQueuedMessage",
   "thread.previous",
   "thread.next",
+<<<<<<< HEAD
   "thread.nextAttention",
+=======
+  "thread.recent.next",
+  "thread.recent.previous",
+>>>>>>> upstream-sync-d72d1eef16-upstream-renamed
   "thread.copyReference",
   "thread.settle",
   "thread.pin",
+  "thread.popout",
   "thread.regenerateTitle",
   "thread.undo",
   ...THREAD_JUMP_KEYBINDING_COMMANDS,
@@ -95,6 +101,7 @@ export const STATIC_KEYBINDING_COMMANDS = [
   "composer.sendAlternate",
   "composer.sendBackground",
   "composer.sendAndNewThread",
+  "composer.sendAndNextThread",
   "composer.dictation",
   "composer.host",
   "composer.cycleHost",
@@ -109,6 +116,7 @@ export const STATIC_KEYBINDING_COMMANDS = [
   "chat.newLocal",
   "chat.newWithoutProject",
   "chat.find",
+  "chat.citeSelection",
   "editor.openFavorite",
   "accounts.open",
   "captures.toggle",

@@ -37,6 +37,7 @@ import { makeIncomingShareImports } from "../threads/incomingShareImport";
 import { liveNewTaskFlowKeys, newTaskFlowKey } from "../threads/new-task-flow-state";
 import { isDraftThreadRoute } from "../threads/thread-route-state";
 import { appAtomRegistry } from "../../state/atom-registry";
+import { loadResizeImageAttachments } from "../../state/preferences";
 import { serverEnvironment } from "../../state/server";
 import {
   getComposerDraftSnapshot,
@@ -194,6 +195,7 @@ const incomingShareInbox = new IncomingShareInbox({
       },
       id,
       createdAt,
+      resizeImages: await loadResizeImageAttachments(),
     });
     return {
       draft,

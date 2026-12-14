@@ -1,107 +1,71 @@
-import { assert, it } from "@effect/vitest";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
+import { assert, describe, it } from "@effect/vitest";
 import {
-  CheckpointId,
-  CheckpointRef,
-  CheckpointScopeId,
-  MessageId,
-  GitCommandError,
-  type ModelSelection,
   NodeId,
-  type OrchestrationV2AppThread,
-  type OrchestrationV2DomainEvent,
-  type OrchestrationV2ExecutionNode,
-  type OrchestrationV2RuntimeRequest,
-  type OrchestrationV2ProviderThread,
-  type OrchestrationV2Run,
-  type OrchestrationV2TurnItem,
+  PlanId,
+  ProjectId,
   ProviderDriverKind,
   ProviderInstanceId,
-  ProviderThreadId,
-  ProviderTurnId,
-  RunAttemptId,
+  ProviderSessionId,
   RunId,
-  RuntimeRequestId,
-  TurnItemId,
+  ThreadId,
+  type OrchestrationV2PlanArtifact,
 } from "@infinitus/contracts";
+import * as IdAllocator from "@infinitus/provider-core/server/IdAllocator";
 import * as DateTime from "effect/DateTime";
-import * as Deferred from "effect/Deferred";
-import * as Fiber from "effect/Fiber";
 import * as Effect from "effect/Effect";
-import * as Exit from "effect/Exit";
-import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
-import * as SqlClient from "effect/sql/SqlClient";
-import * as SqlError from "effect/sql/SqlError";
-import * as Stream from "effect/Stream";
-import * as Tracer from "effect/Tracer";
 
-import { toolOutputImages } from "@infinitus/shared/toolOutput";
-import * as SqlitePersistence from "../persistence/Sqlite.ts";
 import * as ServerConfig from "../config.ts";
+import * as SqlitePersistence from "../persistence/Sqlite.ts";
+import * as ProviderInstanceRegistry from "../provider/ProviderInstanceRegistry.ts";
 import * as GitVcsDriver from "../vcs/GitVcsDriver.ts";
 import * as EventSink from "./EventSink.ts";
 import * as EventStore from "./EventStore.ts";
-import * as IdAllocator from "@infinitus/provider-core/server/IdAllocator";
 import * as ProjectionStore from "./ProjectionStore.ts";
 import * as ProviderEventIngestor from "./ProviderEventIngestor.ts";
 import * as ThreadCommandExecutor from "./ThreadCommandExecutor.ts";
-import * as ProviderInstanceRegistry from "../provider/ProviderInstanceRegistry.ts";
-import * as ProviderAdapter from "@infinitus/provider-core/server/ProviderAdapter";
-import { makeProviderFailure } from "@infinitus/provider-core/server/failure";
-import {
-  makeProviderEventRoutingState,
-  type ProviderEventRouteIdentity,
-  routeProviderEvent,
-  selectInheritedBackgroundTurnItems,
-} from "./RunExecutionService.ts";
 
-const layerTestDatabase = SqlitePersistence.layerMemory;
-const layerTestStores = Layer.merge(
-  EventStore.layer,
-  ProjectionStore.layer.pipe(Layer.provide(NodeCrypto.layer)),
-).pipe(Layer.provide(layerTestDatabase));
+const threadId = ThreadId.make("thread:ingest-plan");
+const instanceId = ProviderInstanceId.make("acp");
+const originRunId = RunId.make("run:ingest-plan:origin");
+const laterRunId = RunId.make("run:ingest-plan:later");
 
-const layerTestEventSink = EventSink.layer.pipe(
-  Layer.provide(Layer.mergeAll(layerTestStores, layerTestDatabase)),
-);
+const plan: OrchestrationV2PlanArtifact = {
+  id: PlanId.make("plan:ingest-plan"),
+  threadId,
+  runId: originRunId,
+  nodeId: NodeId.make("node:ingest-plan"),
+  status: "active",
+  kind: "todo_list",
+  steps: [{ id: "1", text: "Count to three", status: "running" }],
+};
 
-const layerGit = GitVcsDriver.layer.pipe(
-  Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "ingestor-git-" })),
-  Layer.provideMerge(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
-);
-
-const layerEmptyInstances = Layer.mock(ProviderInstanceRegistry.ProviderInstanceRegistry)({
-  getInstance: () => Effect.undefined,
-});
-const makeLayerTest = <E>(
-  ingestorEventSink: Layer.Layer<EventSink.EventSinkV2, E>,
-  instances = layerEmptyInstances,
-) =>
-  Layer.mergeAll(
-    instances,
-    layerTestDatabase,
-    layerTestStores,
-    layerTestEventSink,
-    IdAllocator.layer,
-    ThreadCommandExecutor.layer,
-    layerGit,
-    ProviderEventIngestor.layer.pipe(
-      Layer.provide(
-        Layer.mergeAll(
-          instances,
-          layerTestStores,
-          ingestorEventSink,
-          IdAllocator.layer,
-          ThreadCommandExecutor.layer,
-          layerGit,
-        ),
-      ),
+const layer = (() => {
+  const database = SqlitePersistence.layerMemory;
+  const stores = Layer.merge(
+    EventStore.layer,
+    ProjectionStore.layer.pipe(Layer.provide(NodeCrypto.layer)),
+  ).pipe(Layer.provide(database));
+  const git = GitVcsDriver.layer.pipe(
+    Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "ingest-plan-" })),
+    Layer.provideMerge(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
+  );
+  return ProviderEventIngestor.layer.pipe(
+    Layer.provideMerge(
+      Layer.mergeAll(
+        stores,
+        EventSink.layer.pipe(Layer.provide(Layer.mergeAll(stores, database))),
+        IdAllocator.layer,
+        ThreadCommandExecutor.layer,
+        ProviderInstanceRegistry.layerEmpty,
+      ).pipe(Layer.provideMerge(git)),
     ),
   );
-const layerTest = makeLayerTest(layerTestEventSink);
+})();
 
+<<<<<<< HEAD
 // EventSink reports a lock that outlasted busy_timeout at BEGIN IMMEDIATE this way.
 const lockTimeout = new EventSink.EventSinkWriteError({
   eventCount: 1,
@@ -2002,69 +1966,70 @@ const ingestCompletedProviderTurn = (
     "writeIfRunCurrent" | "writeIfProviderThreadOwner"
   >,
 ) =>
+=======
+const reportedBy = (runId: RunId) =>
+>>>>>>> upstream-sync-d72d1eef16-upstream-renamed
   Effect.gen(function* () {
-    const now = yield* DateTime.now;
-    const eventSink = yield* EventSink.EventSinkV2;
-    const projectionStore = yield* ProjectionStore.ProjectionStoreV2;
     const ingestor = yield* ProviderEventIngestor.ProviderEventIngestorV2;
-    const idAllocator = yield* IdAllocator.IdAllocatorV2;
-    const threadEvent = yield* threadCreatedEvent(now);
-    yield* eventSink.write({ events: [threadEvent] });
-    const providerTurnId = ProviderTurnId.make("provider-turn:locked");
-    const exit = yield* ingestor
-      .ingestNormalized({
-        providerSessionId: yield* idAllocator.allocate.providerSession({
-          providerInstanceId: modelSelection.instanceId,
-          threadId: threadEvent.threadId,
-        }),
-        providerInstanceId: modelSelection.instanceId,
-        threadId: threadEvent.threadId,
-        event: {
-          type: "provider_turn.updated",
-          driver: CODEX_DRIVER,
-          providerTurn: {
-            id: providerTurnId,
-            providerThreadId: ProviderThreadId.make("provider-thread:locked"),
-            nodeId: NodeId.make("node:locked-turn"),
-            runAttemptId: null,
-            nativeTurnRef: null,
-            ordinal: 1,
-            status: "completed",
-            startedAt: now,
-            completedAt: now,
-          },
-        },
-        ...guard,
-      })
-      .pipe(Effect.exit);
-    const projection = yield* projectionStore.getThreadProjection(threadEvent.threadId);
-    return { exit, providerTurnId, persisted: projection.providerTurns.map((turn) => turn.id) };
+    const [event] = yield* ingestor.normalize({
+      providerSessionId: ProviderSessionId.make("provider-session:ingest-plan"),
+      providerInstanceId: instanceId,
+      threadId,
+      runId,
+      event: { type: "plan.updated", driver: ProviderDriverKind.make("acp"), plan },
+    });
+    assert(event?.type === "plan.updated" && event.payload.kind === "todo_list");
+    assert.equal(event.payload.runId, originRunId);
+    return event.payload.reportedByRunId;
   });
 
-// Neither guard matches a stored run, so a guarded write correctly commits nothing.
-const runId = RunId.make("run:locked");
-const activeAttemptId = RunAttemptId.make("attempt:locked");
-it.effect.each([
-  { route: "write", guard: {} },
-  {
-    route: "writeIfRunCurrent",
-    guard: { writeIfRunCurrent: { runId, activeAttemptId, expectedStatus: "running" } },
-  },
-  {
-    route: "writeIfProviderThreadOwner",
-    guard: {
-      writeIfProviderThreadOwner: {
-        providerThreadId: ProviderThreadId.make("provider-thread:locked"),
-        runId,
-        activeAttemptId,
-        expectedLastRunOrdinal: 1,
+const createThread = Effect.gen(function* () {
+  const now = yield* DateTime.now;
+  const idAllocator = yield* IdAllocator.IdAllocatorV2;
+  const eventSink = yield* EventSink.EventSinkV2;
+  yield* eventSink.write({
+    events: [
+      {
+        id: yield* idAllocator.allocate.event({ threadId }),
+        type: "thread.created",
+        threadId,
+        occurredAt: now,
+        payload: {
+          createdBy: "user",
+          creationSource: "web",
+          id: threadId,
+          projectId: ProjectId.make("project:ingest-plan"),
+          title: "Plan",
+          providerInstanceId: instanceId,
+          modelSelection: { instanceId, model: "test" },
+          runtimeMode: "full-access",
+          interactionMode: "default",
+          branch: null,
+          worktreePath: null,
+          branchPullRequest: null,
+          activeOrderKey: null,
+          activeProviderThreadId: null,
+          lineage: { parentThreadId: null, relationshipToParent: null, rootThreadId: threadId },
+          forkedFrom: null,
+          createdAt: now,
+          updatedAt: now,
+          archivedAt: null,
+          settledOverride: null,
+          settledAt: null,
+          lastVisitedAt: null,
+          deletedAt: null,
+        },
       },
-    },
-  },
-] as const)("a provider event $route outlasts a brief database lock", ({ route, guard }) =>
-  Effect.gen(function* () {
-    const { exit, providerTurnId, persisted } = yield* ingestCompletedProviderTurn(guard);
-    assert.isTrue(Exit.isSuccess(exit));
-    assert.deepEqual(persisted, route === "write" ? [providerTurnId] : []);
-  }).pipe(Effect.provide(layerFailingWrites([lockTimeout, lockTimeout]))),
-);
+    ],
+  });
+});
+
+describe("ProviderEventIngestor plan updates", () => {
+  it.effect("records the run that reported each todo list update", () =>
+    Effect.gen(function* () {
+      yield* createThread;
+      assert.equal(yield* reportedBy(laterRunId), laterRunId);
+      assert.equal(yield* reportedBy(originRunId), originRunId);
+    }).pipe(Effect.provide(layer)),
+  );
+});

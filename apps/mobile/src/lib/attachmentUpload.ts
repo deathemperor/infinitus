@@ -1,3 +1,4 @@
+import { ConnectionTransientError } from "@infinitus/client-runtime/connection";
 import { resolveAssetUrl } from "@infinitus/client-runtime/state/assets";
 import {
   isAssetAttachmentNotFoundFailure,
@@ -213,6 +214,7 @@ async function composerImageAttachmentDataUrl(
 export const ATTACHMENT_UPLOAD_TIMEOUT_MS = 180_000;
 
 const UPLOAD_STALL_CHECK_MS = 10_000;
+const RETRYABLE_UPLOAD_STATUSES = new Set([408, 429, 500, 502, 503, 504]);
 
 async function uploadFileBytes(
   environmentId: EnvironmentId,
@@ -222,7 +224,7 @@ async function uploadFileBytes(
   onProgress?: (progress: number) => void,
   onTransportFailure?: () => void,
 ): Promise<void> {
-  const { File, Paths, UploadType } = await import("expo-file-system");
+  const { File, FileMode, Paths, UploadType } = await import("expo-file-system");
   if (signal.aborted) throw new Error("Upload cancelled.");
   if (!readEnvironmentScope(environmentId, AuthOrchestrationOperateScope)) {
     throw new Error(m(msg("This connection cannot upload attachments.")));
@@ -283,19 +285,34 @@ async function uploadFileBytes(
       upload.catch(() => undefined);
       result = await Promise.race([upload, timedOut.promise]);
     } catch (cause) {
-      if (!signal.aborted && file.exists) {
-        onTransportFailure?.();
+      if (signal.aborted || !file.exists) throw cause;
+      // A file that exists but cannot be read fails the same way on every attempt.
+      try {
+        file.open(FileMode.ReadOnly).close();
+      } catch {
+        throw cause;
       }
-      throw cause;
+      onTransportFailure?.();
+      // Expo reports network failures in localized text. Keep the send at the head of the outbox.
+      throw new ConnectionTransientError({
+        reason: "transport",
+        detail: cause instanceof Error ? cause.message : String(cause),
+      });
     } finally {
       clearTimeout(stallTimer);
     }
     if (result.status < 200 || result.status >= 300) {
-      throw new Error(
-        m(
-          msg`Upload failed for '${{ name: attachment.name }}' (${{ status: String(result.status) }}).`,
-        ),
+      const detail = m(
+        msg`Upload failed for '${{ name: attachment.name }}' (${{ status: String(result.status) }}).`,
       );
+      if (RETRYABLE_UPLOAD_STATUSES.has(result.status)) {
+        throw new ConnectionTransientError({
+          reason: "remote-unavailable",
+          httpStatus: result.status,
+          detail,
+        });
+      }
+      throw new Error(detail);
     }
   } finally {
     clearTimeout(timer);
