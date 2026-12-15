@@ -23,6 +23,7 @@ import {
   type ScopedThreadRef,
   ThreadId,
 } from "@infinitus/contracts";
+import { stripAttachmentOnlyBootstrapPrompt } from "@infinitus/shared/composerContextReferences";
 import { orchestrationV2WorktreePending } from "@infinitus/shared/orchestrationV2ThreadError";
 import { hasProviderUsageLimits } from "@infinitus/shared/usageLimits";
 import { Atom } from "effect/reactivity";
@@ -75,7 +76,9 @@ export function useComposerLocalCommands(threadRef: ScopedThreadRef, hasThread: 
         : shell === null || config === null
           ? m(msg("Side chats are not ready yet. Try again in a moment."))
           : config.environment.capabilities.sideChats !== true
-            ? m(msg`Update this environment's ${{ product: "T3 Code" }} server to use side chats.`)
+            ? m(
+                msg`Update this environment's ${{ product: "Infinitus" }} server to use side chats.`,
+              )
             : worktreePending
               ? m(msg("Available once the thread's worktree is set up."))
               : null;
@@ -240,16 +243,20 @@ export async function startSideChat(
           ...(input.context === undefined ? {} : { context: input.context }),
         },
         ...(input.modelSelection === null ? {} : { modelSelection: input.modelSelection }),
-        titleSeed: deriveThreadTitleSeed({
-          text: input.prompt,
-          attachments: input.attachments.map((attachment) => ({
-            type: attachment.type,
-            name: attachment.name,
-          })),
-        }),
+        titleSeed: deriveThreadTitleSeed(
+          {
+            text: stripAttachmentOnlyBootstrapPrompt(input.prompt),
+            attachments: input.attachments.map((attachment) => ({
+              type: attachment.type,
+              name: attachment.name,
+            })),
+          },
+          mNow,
+        ),
         runtimeMode: input.runtimeMode,
         interactionMode: "default",
         createdAt: new Date().toISOString(),
+        resendUntilAnswered: true,
       },
     },
     { reportFailure: false },

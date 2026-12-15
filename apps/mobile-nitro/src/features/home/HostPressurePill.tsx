@@ -173,6 +173,7 @@ export function HostPressurePill(props: {
             fontWeight="medium"
             color={theme.warningForeground}
             numberOfLines={1}
+            iosRenderer="label"
             layout={{ flex: 1, minWidth: 0 }}
           >
             {title}
@@ -307,7 +308,7 @@ function kindExplanation(
       return pressure === null || pressure.diskFreeBytes === null
         ? resolve(msg("Agents fail once the disk is full. Remove worktrees you no longer need."))
         : resolve(
-            msg`${{ free: formatBytes(pressure.diskFreeBytes) }} left where T3 Code keeps its data and worktrees. Agents fail once it is full. Remove worktrees you no longer need.`,
+            msg`${{ free: formatBytes(pressure.diskFreeBytes) }} left where Infinitus keeps its data and worktrees. Agents fail once it is full. Remove worktrees you no longer need.`,
           );
     case "cpu":
       return resolve(
@@ -463,7 +464,7 @@ function HostPressureAgentRow(props: {
         }}
         layout={{ flex: 1, minWidth: 0 }}
       >
-        <Text fontSize={13} color={theme.foreground} numberOfLines={1}>
+        <Text fontSize={13} color={theme.foreground} numberOfLines={1} iosRenderer="label">
           {name}
         </Text>
       </Pressable>
