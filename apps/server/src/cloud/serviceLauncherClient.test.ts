@@ -89,7 +89,7 @@ it.effect.each([
       const launcherTarget =
         launcherHome === "service spelling"
           ? exe("1.0.0")
-          : path.join(alias, "runtime/versions/1.0.0/t3");
+          : path.join(alias, "runtime/versions/1.0.0/infinitus");
       yield* fs.writeFileString(recordedLauncher, posixLauncherScript(launcherTarget), {
         mode: 0o755,
       });

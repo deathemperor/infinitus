@@ -245,6 +245,7 @@ export const resolveT3ToolName = (name: string, toolNames: ReadonlyArray<string>
  */
 export const resolveFeedbackSubject = (value: string, toolNames: ReadonlyArray<string>) => {
   const subject = value.trim();
-  if (T3_CLI_COMMANDS.includes(subject)) return subject;
+  // Fork: the CLI is `infinitus`; the list keeps upstream's `t3` spelling.
+  if (T3_CLI_COMMANDS.includes(subject.replace(/^infinitus(?= |$)/u, "t3"))) return subject;
   return resolveT3ToolName(subject, toolNames) ?? "general";
 };
