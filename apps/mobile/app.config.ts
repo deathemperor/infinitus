@@ -286,17 +286,22 @@ const sharingPlugin: NonNullable<ExpoConfig["plugins"]>[number] = [
 
 // Match iOS PostScript names on Android so RN and the native composer share fonts before runtime loading.
 
+<<<<<<< HEAD
 const PRODUCT_VERSION = NodeFS.readFileSync(
   NodePath.resolve(NodePath.dirname(NodeURL.fileURLToPath(import.meta.url)), "../../VERSION"),
   "utf8",
 ).trim();
+=======
+const microphonePermission =
+  "Allow T3 Code to use your microphone for voice input and video recording.";
+>>>>>>> upstream-sync-01e93d1221-upstream-renamed
 
 const config: ExpoConfig = {
   name: variant.appName,
   slug: "t3-code",
   platforms: ["ios", "android"],
   scheme: variant.scheme,
-  version: repoEnv.T3CODE_MOBILE_VERSION ?? "2.5.0",
+  version: repoEnv.T3CODE_MOBILE_VERSION ?? "2.6.2",
   runtimeVersion: {
     // Skip costly fingerprinting on dev launches; preview and production OTAs require matching native projects.
     policy: runtimeVersionPolicy,
@@ -475,7 +480,11 @@ const config: ExpoConfig = {
     [
       "expo-audio",
       {
+<<<<<<< HEAD
         microphonePermission: `Allow ${variant.appName} to use your microphone for voice input.`,
+=======
+        microphonePermission,
+>>>>>>> upstream-sync-01e93d1221-upstream-renamed
         recordAudioAndroid: true,
         enableBackgroundPlayback: true,
         enableBackgroundRecording: false,
@@ -484,10 +493,16 @@ const config: ExpoConfig = {
     [
       "expo-camera",
       {
+<<<<<<< HEAD
         cameraPermission: `Allow ${variant.appName} to use your camera to scan pairing QR codes and take photos to attach.`,
         microphonePermission: false,
+=======
+        cameraPermission:
+          "Allow T3 Code to use your camera to scan pairing QR codes and capture photos and videos to attach.",
+        microphonePermission,
+>>>>>>> upstream-sync-01e93d1221-upstream-renamed
         barcodeScannerEnabled: true,
-        recordAudioAndroid: false,
+        recordAudioAndroid: true,
       },
     ],
     [
@@ -495,7 +510,11 @@ const config: ExpoConfig = {
       {
         photosPermission: false,
         // `false` makes this plugin add RECORD_AUDIO to blockedPermissions, breaking Android dictation.
+<<<<<<< HEAD
         microphonePermission: `Allow ${variant.appName} to use your microphone for voice input.`,
+=======
+        microphonePermission,
+>>>>>>> upstream-sync-01e93d1221-upstream-renamed
       },
     ],
     [
@@ -504,6 +523,17 @@ const config: ExpoConfig = {
         backgroundColor: "#ffffff",
         dark: {
           backgroundColor: "#0a0a0a",
+        },
+        // The welcome animation starts from this exact frame (WelcomeIntro). The legacy
+        // full-screen mode is the only way to fit it to the screen width.
+        ios: {
+          image: "./assets/splash/welcome-light.png",
+          resizeMode: "contain",
+          enableFullScreenImage_legacy: true,
+          dark: {
+            image: "./assets/splash/welcome-dark.png",
+            backgroundColor: "#000000",
+          },
         },
       },
     ],

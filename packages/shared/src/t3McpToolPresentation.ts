@@ -58,6 +58,9 @@ export type T3McpToolSummaryAction =
   | "environment-update"
   | "theme-read"
   | "theme-set"
+  | "widget-set"
+  | "widget-list"
+  | "widget-delete"
   | "mcp-server-list"
   | "mcp-server-update"
   | "mcp-server-remove"
@@ -93,7 +96,9 @@ export type T3McpToolSummaryAction =
   | "device"
   | "html-preview"
   | "html-render"
-  | "send-to-user";
+  | "send-to-user"
+  | "feedback"
+  | "tool-search";
 
 export interface T3McpToolDefinition {
   readonly displayName: string;
@@ -135,7 +140,7 @@ const PULL_REQUEST_SEARCH = tool(
   "pull-request",
 );
 
-const T3_MCP_TOOLS: Readonly<Record<string, T3McpToolDefinition>> = {
+const T3_MCP_TOOL_DEFINITIONS = {
   link_pull_request: tool(
     ["Link", "Linking", "Linked", "a pull request"],
     "link-pr",
@@ -271,6 +276,10 @@ const T3_MCP_TOOLS: Readonly<Record<string, T3McpToolDefinition>> = {
   ),
   t3_thread_interrupt: tool(
     ["Interrupt", "Interrupting", "Requested an interrupt of", `an ${PRODUCT_NAME} thread`],
+    "thread-interrupt",
+  ),
+  t3_thread_force_stop: tool(
+    ["Interrupt", "Interrupting", "Requested an interrupt of", "a T3 thread"],
     "thread-interrupt",
   ),
   t3_worktree_handoff: tool(
@@ -425,10 +434,15 @@ const T3_MCP_TOOLS: Readonly<Record<string, T3McpToolDefinition>> = {
   t3_thread_search: tool(["Search", "Searching", "Searched", "thread content"], "thread-search"),
   t3_thread_transfers: tool(["Read", "Reading", "Read", "thread transfers"], "thread-transfers"),
   t3_thread_organize: tool(["Organize", "Organizing", "Organized", "a thread"], "thread-organize"),
+<<<<<<< HEAD
   t3_thread_update: tool(
     ["Update", "Updating", "Updated", `${PRODUCT_NAME} thread metadata`],
     "thread-update",
   ),
+=======
+  t3_thread_group: tool(["Organize", "Organizing", "Organized", "a thread"], "thread-organize"),
+  t3_thread_update: tool(["Update", "Updating", "Updated", "T3 thread metadata"], "thread-update"),
+>>>>>>> upstream-sync-01e93d1221-upstream-renamed
   t3_worktree_list: tool(["List", "Listing", "Listed", "workspace branches"], "worktree-list"),
   t3_preview_list: tool(["List", "Listing", "Listed", "preview tabs"], "browser", "browser"),
   t3_preview_close: tool(["Close", "Closing", "Closed", "a preview tab"], "browser", "browser"),
@@ -458,6 +472,12 @@ const T3_MCP_TOOLS: Readonly<Record<string, T3McpToolDefinition>> = {
   ),
   t3_theme_read: tool(["Read", "Reading", "Read", "themes"], "theme-read"),
   t3_theme_set: tool(["Set", "Setting", "Set", "the theme"], "theme-set"),
+  t3_widget_set: tool(["Set", "Setting", "Set", "a Home Screen widget"], "widget-set"),
+  t3_widget_list: tool(["List", "Listing", "Listed", "Home Screen widgets"], "widget-list"),
+  t3_widget_delete: tool(
+    ["Delete", "Deleting", "Deleted", "a Home Screen widget"],
+    "widget-delete",
+  ),
   t3_mcp_servers_read: tool(["List", "Listing", "Listed", "MCP servers"], "mcp-server-list"),
   t3_mcp_server_update: tool(
     ["Set up", "Setting up", "Set up", "an MCP server"],
@@ -486,7 +506,14 @@ const T3_MCP_TOOLS: Readonly<Record<string, T3McpToolDefinition>> = {
   html_preview: tool(["Preview", "Previewing", "Previewed", "an HTML page"], "html-preview"),
   html_render: tool(["Render", "Rendering", "Rendered", "an HTML page"], "html-render"),
   send_to_user: tool(["Send", "Sending", "Sent", "a message"], "send-to-user"),
-};
+  t3_feedback: tool(["Write", "Writing", "Wrote", "T3 feedback"], "feedback"),
+  tool_search: tool(["Search", "Searching", "Searched", "T3 tools"], "tool-search"),
+} satisfies Record<string, T3McpToolDefinition>;
+
+/** Every T3 MCP tool with row and summary copy; the server type-checks its toolkits against it. */
+export type T3McpToolId = keyof typeof T3_MCP_TOOL_DEFINITIONS;
+
+const T3_MCP_TOOLS: Readonly<Record<string, T3McpToolDefinition>> = T3_MCP_TOOL_DEFINITIONS;
 
 export const T3_MCP_TOOL_NAMES: ReadonlySet<string> = new Set(Object.keys(T3_MCP_TOOLS));
 
@@ -542,6 +569,10 @@ function parseT3McpToolName(value: string): string | null {
     if (label.endsWith(`_${tool}`) && tool.length > (longest?.length ?? 0)) longest = tool;
   }
   return longest;
+}
+
+export function isT3McpServerName(server: string): boolean {
+  return T3_MCP_SERVER_ALIASES.has(server.toLowerCase());
 }
 
 export function resolveT3McpToolId(toolName: string | null | undefined): string | null {

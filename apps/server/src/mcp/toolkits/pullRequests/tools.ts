@@ -198,6 +198,7 @@ const LOCAL_FAILURE_CODES = {
   host_key_unverified: "PullRequestGitHostKeyUnverified",
   not_a_repository: "PullRequestGitNotARepository",
   path_already_exists: "PullRequestGitPathAlreadyExists",
+  push_hook_failed: "PullRequestGitPushHookFailed",
   push_rejected_by_remote: "PullRequestGitPushRejectedByRemote",
   push_rejected_non_fast_forward: "PullRequestGitPushRejectedNonFastForward",
   ref_name_conflict: "PullRequestGitRefNameConflict",
@@ -600,6 +601,7 @@ const ReadComment = Schema.Struct({
   author: Schema.NullOr(Schema.String),
   body: Schema.String,
   createdAt: Schema.String,
+  editedAt: Schema.optional(Schema.String),
 });
 
 export const ReadPullRequestResult = Schema.Struct({

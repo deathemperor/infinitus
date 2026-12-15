@@ -42,7 +42,7 @@ import { isWindowsCommandNotFound } from "@infinitus/provider-core/server/snapsh
 import * as OpenCodeServerLedger from "./OpenCodeServerLedger.ts";
 import { collectStreamAsString } from "@infinitus/provider-core/server/snapshotProbe";
 import * as NetService from "@infinitus/shared/Net";
-import { AgentScope } from "@infinitus/shared/AgentScope";
+import { trackAgentProcess, AgentScope } from "@infinitus/shared/AgentScope";
 import { imageMimeTypeFromBytes } from "@infinitus/shared/image";
 import * as HostProcess from "@infinitus/shared/HostProcess";
 import {
@@ -698,6 +698,7 @@ const makeOpenCodeRuntime = Effect.gen(function* () {
     // Registered before recording, so an interrupt while the ledger writes
     // still stops the group.
     yield* Scope.addFinalizer(runtimeScope, terminateChild);
+    yield* trackAgentProcess(agentScope, runtimeScope, Number(child.pid), "opencode");
     if (launch.unit !== undefined) yield* agentScope.hold(launch.unit, Number(child.pid));
     const forgetServer = yield* serverLedger.track({ pid: Number(child.pid), port, args });
     yield* Scope.addFinalizer(ledgerScope, forgetServer);

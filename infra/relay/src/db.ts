@@ -56,6 +56,7 @@ export const NeonDatabase = Effect.gen(function* () {
   const orgId = yield* Config.NonEmptyString("NEON_ORG_ID").pipe(Config.option);
   const project =
     mode === "shared-database"
+<<<<<<< HEAD
       ? yield* Neon.Project("RelayNeonProject", {
           name: "infinitus-relay",
           region: "aws-ap-southeast-1",
@@ -66,6 +67,18 @@ export const NeonDatabase = Effect.gen(function* () {
           migrations,
         }).pipe(RemovalPolicy.retain())
       : yield* Neon.Project.ref("RelayNeonProject", { stage: "prod" });
+=======
+      ? yield* Planetscale.PostgresDatabase("RelayPostgresDatabase", {
+          name: "t3coderelay",
+          region: { slug: "us-west" },
+          clusterSize: "PS_640",
+          migrations: { dir: schema.out, table: "relay_migrations" },
+          replicas: 2,
+        }).pipe(RemovalPolicy.protect())
+      : yield* Planetscale.PostgresDatabase.ref("RelayPostgresDatabase", {
+          stage: "prod",
+        });
+>>>>>>> upstream-sync-01e93d1221-upstream-renamed
   const branch =
     mode === "stage-branch"
       ? yield* Neon.Branch("RelayNeonBranch", { project, migrations })
