@@ -55,10 +55,8 @@ it.layer(NodeServices.layer)("keybindings startup sync", (it) => {
         { key: "mod+alt+[", command: "thread.next" },
       ]);
 
-      yield* Effect.gen(function* () {
-        const keybindings = yield* Keybindings.Keybindings;
-        yield* keybindings.syncDefaultKeybindingsOnStartup;
-      });
+      const keybindings = yield* Keybindings.Keybindings;
+      yield* keybindings.syncDefaultKeybindingsOnStartup;
 
       const persisted = yield* readKeybindingsConfig(keybindingsConfigPath);
       const hasRule = (key: string, command: KeybindingCommand) =>
@@ -79,10 +77,8 @@ it.layer(NodeServices.layer)("keybindings startup sync", (it) => {
         { key: "mod+alt+p", command: "thread.previous" },
       ]);
 
-      yield* Effect.gen(function* () {
-        const keybindings = yield* Keybindings.Keybindings;
-        yield* keybindings.syncDefaultKeybindingsOnStartup;
-      });
+      const keybindings = yield* Keybindings.Keybindings;
+      yield* keybindings.syncDefaultKeybindingsOnStartup;
 
       const persisted = yield* readKeybindingsConfig(keybindingsConfigPath);
       const previousKeys = persisted

@@ -60,7 +60,7 @@ function harness(input: { readonly linked: boolean; readonly status?: number }) 
       : {},
   );
   const http = HttpClient.make((request) =>
-    Effect.gen(function* () {
+    Effect.sync(() => {
       const body =
         request.body._tag === "Uint8Array"
           ? decodeBody(new TextDecoder().decode(request.body.body))

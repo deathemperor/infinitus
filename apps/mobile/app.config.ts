@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off -- Expo evaluates this config in plain Node; it reads the root VERSION file.
+// oxlint-disable effecttsgo/node-builtin-import -- Expo evaluates this config in plain Node; it reads the root VERSION file.
 import type { ExpoConfig } from "expo/config";
 import * as NodeFS from "node:fs";
 import * as NodePath from "node:path";
@@ -477,14 +477,14 @@ const config: ExpoConfig = {
       {
         microphonePermission: `Allow ${variant.appName} to use your microphone for voice input.`,
         recordAudioAndroid: true,
-        enableBackgroundPlayback: false,
+        enableBackgroundPlayback: true,
         enableBackgroundRecording: false,
       },
     ],
     [
       "expo-camera",
       {
-        cameraPermission: `Allow ${variant.appName} to access your camera so you can scan pairing QR codes.`,
+        cameraPermission: `Allow ${variant.appName} to use your camera to scan pairing QR codes and take photos to attach.`,
         microphonePermission: false,
         barcodeScannerEnabled: true,
         recordAudioAndroid: false,
@@ -542,6 +542,7 @@ const config: ExpoConfig = {
     // MainActivity mods run in reverse order; extend the tablet-orientation override.
     "./plugins/withAndroidWindowDisplayMetrics.cjs",
     "./plugins/withAndroidTabletOrientation.cjs",
+    "./plugins/withAndroidFreshLaunchIntent.cjs",
     ...(isIosPersonalTeamBuild ? ["./plugins/withoutIosPersonalTeamCapabilities.cjs"] : []),
   ],
   extra: {

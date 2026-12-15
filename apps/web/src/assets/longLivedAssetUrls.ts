@@ -6,8 +6,7 @@ import {
   blockedAssetUrlState,
   EMPTY_ASSET_URL_ATOM,
 } from "@infinitus/client-runtime/state/assets";
-import { AssetResource, type AssetCreateUrlResult, EnvironmentId } from "@infinitus/contracts";
-import * as Schema from "effect/Schema";
+import type { AssetCreateUrlResult, AssetResource, EnvironmentId } from "@infinitus/contracts";
 import { AsyncResult, Atom } from "effect/reactivity";
 
 import { assetEnvironment } from "~/state/assets";
@@ -19,7 +18,9 @@ type AssetUrlTarget = {
   readonly input: { readonly resource: AssetResource };
 };
 
-const decodeAssetUrlKey = Schema.decodeUnknownSync(Schema.Tuple([EnvironmentId, AssetResource]));
+// The key is built below from typed values; the server, not a render, rejects an invalid resource.
+const parseAssetUrlKey = (key: string) =>
+  JSON.parse(key) as readonly [EnvironmentId, AssetResource];
 
 /**
  * Asset URLs for documents that cannot report a failed load, such as frames. A
@@ -34,7 +35,7 @@ export function makeLongLivedAssetUrlFamily(
 ) {
   const now = options.now ?? Date.now;
   const family = Atom.family((key: string) => {
-    const [environmentId, resource] = decodeAssetUrlKey(JSON.parse(key));
+    const [environmentId, resource] = parseAssetUrlKey(key);
     const query = createUrl({ environmentId, input: { resource } });
     return Atom.transform(
       query,

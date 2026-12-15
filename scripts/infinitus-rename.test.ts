@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off -- A guard test reading the repository's own files, not runtime code.
+// oxlint-disable effecttsgo/node-builtin-import -- A guard test reading the repository's own files, not runtime code.
 import * as NodeFS from "node:fs";
 import * as NodePath from "node:path";
 import * as NodeURL from "node:url";

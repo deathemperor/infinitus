@@ -49,6 +49,7 @@ const summary = (accounts: UsageSummary["accounts"]): UsageSummary => ({
 const environment = (id: string, accounts: UsageSummary["accounts"]) => ({
   environmentId: EnvironmentId.make(id),
   label: id,
+  pinned: false,
   isPending: false,
   canReadDiagnostics: true,
   isConnected: true,

@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off -- One guard reads the Mac app's own catalog source, not runtime code.
+// oxlint-disable effecttsgo/node-builtin-import -- One guard reads the Mac app's own catalog source, not runtime code.
 import * as NodeFS from "node:fs";
 import * as NodeURL from "node:url";
 import { EnvironmentId } from "@infinitus/contracts";

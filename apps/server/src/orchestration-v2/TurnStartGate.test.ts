@@ -1,3 +1,4 @@
+import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import { it } from "@effect/vitest";
 import { RunId, ThreadId } from "@infinitus/contracts";
 import * as FileSystem from "effect/FileSystem";
@@ -15,6 +16,7 @@ import * as ProviderAuthService from "../provider/ProviderAuthService.ts";
 import * as ServerSettings from "../serverSettings.ts";
 import * as TaskFolders from "../workspace/TaskFolders.ts";
 import { ThreadWorktreeRestore } from "../workspace/restoreMissingWorktree.ts";
+import * as BackgroundCompactionService from "./BackgroundCompactionService.ts";
 import * as ContextHandoffService from "./ContextHandoffService.ts";
 import * as EffectOutbox from "./EffectOutbox.ts";
 import * as EventSink from "./EventSink.ts";
@@ -57,9 +59,10 @@ describe("TurnStartGate (#720, #1627)", () => {
         Layer.provide(
           Layer.mergeAll(
             holdingGate,
+            Layer.mock(BackgroundCompactionService.BackgroundCompactions)({}),
             Layer.mock(ContextHandoffService.ContextHandoffServiceV2)({}),
             Layer.mock(EventSink.EventSinkV2)({}),
-            IdAllocator.layer,
+            IdAllocator.layer.pipe(Layer.provide(NodeCrypto.layer)),
             Layer.succeed(FileSystem.FileSystem, {} as never),
             Layer.mock(GitWorkflow.GitWorkflowService)({}),
             Layer.mock(ProjectService.ProjectService)({}),

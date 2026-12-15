@@ -56,6 +56,7 @@ function harness() {
           : null,
       ),
     revokeForUser: () => Effect.die("unused"),
+    pruneRevoked: Effect.die("unused"),
   });
   const service = Service.layer.pipe(
     Layer.provide(

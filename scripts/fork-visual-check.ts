@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off - A plain CLI over files the harness wrote; no Effect runtime here.
+// oxlint-disable effecttsgo/node-builtin-import -- A plain CLI over files the harness wrote; no Effect runtime here.
 /**
  * The visual pass's verdict: applies `fork-visual-routes.ts` to the captures
  * `fork-visual-pass.mjs` wrote and exits 1 on the first route that misses its

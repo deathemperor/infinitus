@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off - the suite seeds and grows real
+// oxlint-disable effecttsgo/node-builtin-import -- the suite seeds and grows real
 // The fork's UsageService cases (#779 account attribution, #659 the Stats
 // fold), beside upstream's `UsageService.test.ts` so that file stays theirs.
 // The fixture helpers are copies of that file's: a test file cannot import

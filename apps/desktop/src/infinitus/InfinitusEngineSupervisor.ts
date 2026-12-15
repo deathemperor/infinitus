@@ -1,6 +1,6 @@
-// @effect-diagnostics nodeBuiltinImport:off -- This platform boundary runs the proxy engines with Node.
-// @effect-diagnostics globalTimers:off -- The retry timer and clock are the spawner seam's own, so the supervisor's backoff is asserted against a fake rather than waited on; no Effect fiber is involved.
-// @effect-diagnostics globalDate:off -- Same seam: how long a run lasted is measured at the child-process callback boundary.
+// oxlint-disable effecttsgo/node-builtin-import -- This platform boundary runs the proxy engines with Node.
+// oxlint-disable effecttsgo/global-timers -- The retry timer and clock are the spawner seam's own, so the supervisor's backoff is asserted against a fake rather than waited on; no Effect fiber is involved.
+// oxlint-disable effecttsgo/global-date -- Same seam: how long a run lasted is measured at the child-process callback boundary.
 
 /**
  * Run the proxy engines for as long as this app does (#1177): start, restart on death,

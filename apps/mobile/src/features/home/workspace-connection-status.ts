@@ -11,10 +11,15 @@ export type { WorkspaceConnectionStatusPresentation } from "@infinitus/client-ru
  * recorded a failure. The wifi-slash icon is kept for labels that say we
  * cannot connect.
  */
-export function workspaceConnectionStatusPresentation(state: WorkspaceState, resolve = m) {
-  const presentation = Workspace.workspaceConnectionStatusPresentation(state, resolve);
+export function workspaceConnectionStatusPresentation(
+  state: WorkspaceState,
+  resolve = m,
+  syncingRows = false,
+) {
+  const presentation = Workspace.workspaceConnectionStatusPresentation(state, resolve, syncingRows);
   if (
     presentation === null ||
+    presentation.syncing ||
     state.networkStatus === "offline" ||
     state.connectingEnvironments.length === 0
   ) {

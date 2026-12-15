@@ -5,6 +5,7 @@ import type {
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 import {
+  agentActivityExpiresAt,
   isExpiredAgentActivityState,
   isTerminalPhase,
   MAX_ACTIVITY_ROWS,
@@ -48,7 +49,7 @@ function aggregateRowForState(state: RelayAgentActivityState) {
 
 function terminalAggregateState(state: RelayAgentActivityState): RelayAgentActivityAggregateState {
   return sanitizeAgentActivityAggregateState({
-    title: `${PRODUCT_NAME}`,
+    title: PRODUCT_NAME,
     subtitle: state.phase === "failed" ? "Agent work failed" : "Agent work completed",
     activeCount: 0,
     updatedAt: state.updatedAt,
@@ -72,6 +73,18 @@ function isRecentTerminalState(state: RelayAgentActivityState, nowMs: number): b
   return nowMs - updatedAtMs <= TERMINAL_AGENT_ACTIVITY_DISPLAY_TTL_MS;
 }
 
+/** When the relay stops showing every row of the aggregate, in epoch milliseconds. */
+export function aggregateExpiresAt(aggregate: RelayAgentActivityAggregateState): number {
+  return Math.max(
+    0,
+    ...aggregate.activities.map((row) =>
+      row.phase === "completed" || row.phase === "failed"
+        ? Date.parse(row.updatedAt) + TERMINAL_AGENT_ACTIVITY_DISPLAY_TTL_MS
+        : agentActivityExpiresAt(row),
+    ),
+  );
+}
+
 export function makeAggregateState(input: {
   readonly activeStates: ReadonlyArray<RelayAgentActivityState>;
   readonly terminalState: RelayAgentActivityState | null;
@@ -93,7 +106,7 @@ export function makeAggregateState(input: {
       return null;
     }
     return sanitizeAgentActivityAggregateState({
-      title: `${PRODUCT_NAME}`,
+      title: PRODUCT_NAME,
       subtitle: newest.phase === "failed" ? "Agent work failed" : "Agent work completed",
       activeCount: 0,
       updatedAt: newest.updatedAt,
@@ -113,7 +126,7 @@ export function makeAggregateState(input: {
     state.updatedAt.localeCompare(latest.updatedAt) > 0 ? state : latest,
   ).updatedAt;
   return sanitizeAgentActivityAggregateState({
-    title: `${PRODUCT_NAME}`,
+    title: PRODUCT_NAME,
     subtitle: "Agent work in progress",
     activeCount: activeStates.length,
     updatedAt,

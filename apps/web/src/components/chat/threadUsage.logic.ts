@@ -41,6 +41,7 @@ export interface ThreadUsageRow {
     out), then the models. A group with nothing to say is empty. */
 export function threadUsageRowGroups(
   usage: ThreadUsageRollup,
+  locale?: string,
 ): ReadonlyArray<ReadonlyArray<ThreadUsageRow>> {
   const turns =
     usage.subagentTurns > 0
@@ -62,7 +63,7 @@ export function threadUsageRowGroups(
   const tokens: ThreadUsageRow[] = [];
   if (threadUsageReported(usage)) {
     for (const [label, count] of counts) {
-      if (count > 0) tokens.push({ label, value: formatContextWindowTokens(count) });
+      if (count > 0) tokens.push({ label, value: formatContextWindowTokens(count, locale) });
     }
   }
   const models: ThreadUsageRow[] =

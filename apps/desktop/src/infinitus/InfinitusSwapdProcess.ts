@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off -- This platform boundary runs the account engine's CLI with Node.
+// oxlint-disable effecttsgo/node-builtin-import -- This platform boundary runs the account engine's CLI with Node.
 
 import * as NodeChildProcess from "node:child_process";
 import * as NodeFS from "node:fs";
