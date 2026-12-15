@@ -9,10 +9,10 @@ import { PRODUCT_NAME } from "@infinitus/shared/productName";
 
 const appVariant = Constants.expoConfig?.extra?.appVariant;
 const BRAND_MARK_SOURCES = {
-  infinitus: require("../../assets/infinitus-ios-1024.png"),
-  development: require("../../../../assets/dev/blueprint-ios-1024.png"),
-  preview: require("../../../../assets/nightly/nightly-ios-1024.png"),
-  prod: require("../../../../assets/prod/black-ios-1024.png"),
+  infinitus: require("../../../../assets/infinitus/infinitus-web-apple-touch-180.png"),
+  development: require("../../../../assets/dev/blueprint-web-apple-touch-180.png"),
+  preview: require("../../../../assets/nightly/nightly-web-apple-touch-180.png"),
+  prod: require("../../../../assets/prod/t3-black-web-apple-touch-180.png"),
 } as const;
 const BRAND_MARK_SOURCE = BRAND_MARK_SOURCES[resolveMobileBrandMarkVariant(appVariant)];
 const STAGE_LABELS = {
@@ -26,7 +26,7 @@ export function BrandMark(props: { readonly compact?: boolean; readonly stageLab
   const m = useMessages();
   const compact = props.compact ?? false;
   const iconSize = compact ? 32 : 44;
-  const stageLabel = props.stageLabel ?? m(DEFAULT_STAGE_LABEL);
+  const stageLabel = props.stageLabel ?? (DEFAULT_STAGE_LABEL ? m(DEFAULT_STAGE_LABEL) : null);
 
   return (
     <View className="flex-row items-center gap-3">
@@ -44,11 +44,13 @@ export function BrandMark(props: { readonly compact?: boolean; readonly stageLab
           <Text className="text-lg font-infinitus-bold tracking-[-0.4px] text-foreground">
             {PRODUCT_NAME}
           </Text>
-          <View className="rounded-full bg-subtle px-2 py-1">
-            <Text className="text-3xs font-infinitus-bold tracking-[1.1px] uppercase text-foreground-muted">
-              {stageLabel}
-            </Text>
-          </View>
+          {stageLabel ? (
+            <View className="rounded-full bg-subtle px-2 py-1">
+              <Text className="text-3xs font-infinitus-bold tracking-[1.1px] uppercase text-foreground-muted">
+                {stageLabel}
+              </Text>
+            </View>
+          ) : null}
         </View>
         {!compact ? (
           <Text className="text-xs font-medium text-foreground-muted">

@@ -1,10 +1,13 @@
 export type MobileStageLabel = "Alpha" | "Dev" | "Nightly";
 
 // The fork's line is versioned alpha (0.5.0-alpha.N), so its builds keep
-// "Alpha" where upstream's stable stage moved to "Beta".
+// "Alpha" where upstream's stable build shows no stage badge.
 export function resolveMobileStageLabel(appVariant: unknown): MobileStageLabel {
+  // oxlint-disable-next-line t3code/no-untranslated-copy -- release channel names
   if (appVariant === "development") return "Dev";
+  // oxlint-disable-next-line t3code/no-untranslated-copy -- release channel names
   if (appVariant === "preview") return "Nightly";
+  // oxlint-disable-next-line t3code/no-untranslated-copy -- release channel names
   return "Alpha";
 }
 
