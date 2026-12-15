@@ -98,14 +98,15 @@ it.layer(layerTest)("t3 uninstall command", (it) => {
         const path = yield* Path.Path;
         const home = yield* fs.makeTempDirectoryScoped({ prefix: "t3-uninstall-cli-test-" });
         const baseDir = path.join(home, ".t3");
-        const entry = (version: string) => path.join(baseDir, "runtime/versions", version, "t3");
+        const entry = (version: string) =>
+          path.join(baseDir, "runtime/versions", version, "infinitus");
         const installed = entry("0.1.0");
         for (const executable of [installed, entry(packageJson.version)]) {
           yield* fs.makeDirectory(path.dirname(executable), { recursive: true });
           yield* fs.writeFileString(executable, "", { mode: 0o755 });
         }
         const binDir = path.join(home, ".local/bin");
-        const launcher = path.join(binDir, "t3");
+        const launcher = path.join(binDir, "infinitus");
         yield* fs.makeDirectory(binDir, { recursive: true });
         yield* fs.symlink(installed, launcher);
         vi.spyOn(BootService, "layer").mockReturnValue(
@@ -256,7 +257,7 @@ it.layer(NodeServices.layer)("infinitus uninstall launcher", (it) => {
       const edited = path.join(root, "bin/edited.cmd");
       // A shim written through a junctioned home names the junction, not the real path.
       const cmdThroughAlias = path.join(root, "bin/t3-alias.cmd");
-      const aliasExe = path.join(root, "alias/runtime/versions/1.0.0/t3");
+      const aliasExe = path.join(root, "alias/runtime/versions/1.0.0/infinitus");
       yield* fs.writeFileString(cmd, `@echo off\r\n"${exe}" %*`);
       yield* fs.writeFileString(edited, `@echo off\r\nset "T3CODE_HOME=D:\\other"\r\n"${exe}" %*`);
       yield* fs.writeFileString(cmdThroughAlias, `@echo off\r\n"${aliasExe}" %*`);
