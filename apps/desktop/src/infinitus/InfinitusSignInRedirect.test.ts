@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off -- The stand-in listener is exercised over a real socket.
+// oxlint-disable effecttsgo/node-builtin-import -- The stand-in listener is exercised over a real socket.
 
 import * as NodeHttp from "node:http";
 import * as NodeNet from "node:net";

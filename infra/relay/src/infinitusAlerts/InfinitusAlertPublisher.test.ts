@@ -1,4 +1,4 @@
-// @effect-diagnostics-next-line nodeBuiltinImport:off -- Effect's Crypto has no generateKeyPairSync.
+// oxlint-disable-next-line effecttsgo/node-builtin-import -- Effect's Crypto has no generateKeyPairSync.
 import * as NodeCrypto from "node:crypto";
 import * as NodeCryptoLayer from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
@@ -158,13 +158,17 @@ function harness(input?: {
           listForUser: () => Effect.die("unused listForUser"),
           getForUser: () => Effect.die("unused getForUser"),
           revokeForUser: () => Effect.die("unused revokeForUser"),
+          pruneRevoked: Effect.succeed(0),
         }),
         Layer.succeed(LiveActivities.LiveActivities, {
           register: () => Effect.void,
           listTargets: ({ userId }) => Effect.succeed(targets[userId] ?? []),
+          listDeliveryTargetsForEnvironment: () =>
+            Effect.die("unused listDeliveryTargetsForEnvironment"),
           listIdleArmedTargets: () => Effect.succeed([]),
           markDelivery: () => Effect.void,
           invalidateDeliveryToken: () => Effect.void,
+          clearExpiredAggregates: Effect.void,
         }),
         Layer.succeed(ApnsDeliveryQueue.ApnsDeliveryQueue, {
           enqueueLiveActivity: () => Effect.die("unused enqueueLiveActivity"),

@@ -84,6 +84,8 @@ export interface ProviderEventRouteIdentity {
   // The run's ordinal, matched against a `turn.terminal`'s `runOrdinal` when
   // the terminal is for a turn other than the root (#1514).
   readonly runOrdinal?: number;
+  // The run's earlier attempts' provider turns: their late terminals share the ordinal, never the root.
+  readonly supersededProviderTurnIds?: ReadonlySet<ProviderTurnId>;
 }
 
 export interface InheritedBackgroundTurnItemRoute {
@@ -604,7 +606,8 @@ export function routeProviderEvent(
         event.providerTurnId === state.rootProviderTurnId ||
         (!state.rootTurnEnded &&
           event.providerThreadId === input.providerThreadId &&
-          (input.runOrdinal === undefined || event.runOrdinal === input.runOrdinal));
+          (input.runOrdinal === undefined || event.runOrdinal === input.runOrdinal) &&
+          input.supersededProviderTurnIds?.has(event.providerTurnId) !== true);
       return settlesRoot ? [true, { ...state, rootTurnEnded: true }] : [false, state];
     }
   }
@@ -677,6 +680,7 @@ export interface RunExecutionServiceV2StartRootRunInput {
   >;
   readonly relatedThreadIds?: ReadonlyArray<ThreadId>;
   readonly relatedProviderThreadIds?: ReadonlyArray<ProviderThreadId>;
+  readonly supersededProviderTurnIds?: ReadonlyArray<ProviderTurnId>;
   readonly readLatestProviderTurnOrdinal?: ProviderAdapter.ProviderAdapterV2TurnInput["readLatestProviderTurnOrdinal"];
   readonly shouldStartProviderTurn?: () => Effect.Effect<boolean, ProjectionStoreV2Error>;
   readonly shouldFinalizeRun?: () => Effect.Effect<boolean, ProjectionStoreV2Error>;
@@ -1274,6 +1278,9 @@ export const layer: Layer.Layer<
           attemptId: input.attempt.id,
           providerThreadId: input.providerThread.id,
           runOrdinal: input.run.ordinal,
+          ...(input.supersededProviderTurnIds === undefined
+            ? {}
+            : { supersededProviderTurnIds: new Set(input.supersededProviderTurnIds) }),
         };
         const eventSubscription =
           input.session.subscribeEvents === undefined

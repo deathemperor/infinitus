@@ -7,6 +7,7 @@ import {
 } from "@infinitus/client-runtime/read-aloud";
 import { speakSpeechMath } from "@infinitus/client-runtime/voice-input";
 import { markdownMathRanges } from "@infinitus/shared/markdownMath";
+import { PRODUCT_NAME } from "@infinitus/shared/productName";
 import { spokenWordAt, type SpeakMath } from "@infinitus/shared/read-aloud";
 import { getLocale } from "gt-react-native";
 import { AsyncResult } from "effect/reactivity";
@@ -224,7 +225,7 @@ export const readAloudController = createReadAloudController(
       play: async () => {
         if (pauseInBackground(settings)) return;
         if (settings.backgroundPlayback)
-          player.setActiveForLockScreen(true, { title: "T3 Code", artist: "Read aloud" });
+          player.setActiveForLockScreen(true, { title: PRODUCT_NAME, artist: "Read aloud" });
         if (!(await session.play())) throw new Error("Finish recording before reading aloud.");
       },
       pause: () => session.pause(),

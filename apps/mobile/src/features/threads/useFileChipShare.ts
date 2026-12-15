@@ -3,6 +3,7 @@ import { errorDisplayMessage } from "@infinitus/client-runtime/errors";
 import { resolveAssetUrl } from "@infinitus/client-runtime/state/assets";
 import { settlePromise, squashAtomCommandFailure } from "@infinitus/client-runtime/state/runtime";
 import type { EnvironmentId, ThreadId } from "@infinitus/contracts";
+import { PRODUCT_NAME } from "@infinitus/shared/productName";
 import * as Option from "effect/Option";
 import { AsyncResult } from "effect/reactivity";
 import * as Haptics from "expo-haptics";
@@ -70,7 +71,8 @@ export function useFileChipShare(
         if (AsyncResult.isFailure(saved)) throw squashAtomCommandFailure(saved);
         void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
         if (Platform.OS === "android") {
-          const folder = libraryKind === "video" ? "Movies/T3 Code" : "Pictures/T3 Code";
+          const folder =
+            libraryKind === "video" ? `Movies/${PRODUCT_NAME}` : `Pictures/${PRODUCT_NAME}`;
           ToastAndroid.show(gt`Saved to ${{ folder }}`, ToastAndroid.SHORT);
         } else if (Platform.OS === "ios") {
           if (onSavedToPhotos) onSavedToPhotos();

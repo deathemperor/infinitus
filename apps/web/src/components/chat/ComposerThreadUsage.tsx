@@ -2,6 +2,7 @@ import type { ThreadUsageRollup } from "@infinitus/contracts";
 import { CoinsIcon } from "lucide-react";
 
 import { usePrimarySettings } from "../../hooks/useSettings";
+import { useFormattingLocale } from "../../i18n/I18nProvider";
 import { formatDayAwareTimestamp } from "../../timestampFormat";
 import { Popover, PopoverPopup, PopoverTrigger } from "../ui/popover";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "../ui/tooltip";
@@ -25,7 +26,8 @@ import {
  */
 export function ComposerThreadUsage({ usage }: { usage: ThreadUsageRollup }) {
   const timestampFormat = usePrimarySettings((settings) => settings.timestampFormat);
-  const [work = [], tokens = [], models = []] = threadUsageRowGroups(usage);
+  const locale = useFormattingLocale();
+  const [work = [], tokens = [], models = []] = threadUsageRowGroups(usage, locale);
   const sourceLine = threadUsageSourceLine(usage);
   const sourceDetail = threadUsageSourceDetail(usage);
   const unreportedLine = threadUsageUnreportedLine(usage);

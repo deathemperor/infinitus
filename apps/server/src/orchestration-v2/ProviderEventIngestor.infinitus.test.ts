@@ -45,17 +45,19 @@ const layerGit = GitVcsDriver.layer.pipe(
   Layer.provideMerge(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
 );
 
+const layerIdAllocator = IdAllocator.layer.pipe(Layer.provide(NodeCrypto.layer));
+
 const layerTest = Layer.mergeAll(
   layerTestStores,
   layerTestEventSink,
-  IdAllocator.layer,
+  layerIdAllocator,
   ThreadCommandExecutor.layer,
   ProviderEventIngestor.layer.pipe(
     Layer.provide(
       Layer.mergeAll(
         layerTestStores,
         layerTestEventSink,
-        IdAllocator.layer,
+        layerIdAllocator,
         ThreadCommandExecutor.layer,
         layerGit,
         Layer.mock(ProviderInstanceRegistry.ProviderInstanceRegistry)({

@@ -11,6 +11,7 @@ import {
 } from "@infinitus/client-runtime/state/thread-list";
 import {
   hasUnseenCompletion,
+  resolveThreadListRowStatus,
   resolveThreadListStatus,
   shouldRecedeThreadListRow,
   type ThreadListRowStatusInput,

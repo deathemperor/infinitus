@@ -260,16 +260,20 @@ describe("extractKeybindingOverrides", () => {
       reorderedSteerWithOtherOverride,
     );
 
-    // Re-declaring only `mod+shift+enter` drops the `ctrl+enter` default, so it compacts to a single
-    // override whose merge preserves the reordered `mod+shift+enter` precedence and omits `ctrl+enter`.
+    // Fork: re-declaring only `mod+shift+enter` copies a shipped default, so the `ctrl+enter`
+    // default stays and runs first; the reordered pair falls back to the full list.
     const singleModShiftSteer = mergeWithDefaultKeybindings(
       compileResolvedKeybindingsConfig([
         { key: "mod+shift+enter", command: "thread.steerQueuedMessage", when: "!terminalFocus" },
       ]),
     );
+    expect(
+      singleModShiftSteer
+        .filter((binding) => binding.command === "thread.steerQueuedMessage")
+        .map((binding) => binding.shortcut.ctrlKey),
+    ).toEqual([true, false]);
     const compactSingleModShiftSteer = extractKeybindingOverrides(singleModShiftSteer);
-    expect(compactSingleModShiftSteer).toHaveLength(1);
-    expect(compactSingleModShiftSteer[0]?.command).toBe("thread.steerQueuedMessage");
+    expect(compactSingleModShiftSteer).toBe(singleModShiftSteer);
     expect(mergeWithDefaultKeybindings(compactSingleModShiftSteer)).toEqual(singleModShiftSteer);
 
     // A custom steer shortcut still compacts to a single override while preserving both modes.

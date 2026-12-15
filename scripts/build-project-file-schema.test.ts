@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off - Reads the checked-in asset the script writes.
+// oxlint-disable effecttsgo/node-builtin-import -- Reads the checked-in asset the script writes.
 import * as NodeFS from "node:fs";
 import { expect, it } from "vite-plus/test";
 

@@ -263,6 +263,7 @@ describe("searchSettings", () => {
       canManageLocalBackend: true,
       isWslSettingsRowVisible: true,
       hasThreadAutoSettlement: true,
+      hasInfinitusEnvironment: true,
       hasPrimaryEnvironment: true,
       managedTunnelActive: true,
       hasPeerLinkHost: true,

@@ -30,6 +30,7 @@ import {
 } from "@infinitus/provider-core/server/driver";
 import { codexContinuationIdentity } from "./CodexHomeLayout.ts";
 import { withInstanceIdentity } from "@infinitus/provider-core/server/instanceIdentity";
+import { PRODUCT_NAME } from "@infinitus/shared/productName";
 import { HttpClient } from "effect/http";
 const DRIVER = ProviderDriverKind.make("codex");
 
@@ -114,8 +115,7 @@ export const makeManagedCodexProvider = Effect.fn("makeManagedCodexProvider")(fu
       windows: [],
       unavailable: {
         reason: "unsupported" as const,
-        message:
-          "T3 Code cannot show limits for ChatGPT connections. View your usage in ChatGPT, or use a Codex CLI subscription login to see limits here.",
+        message: `${PRODUCT_NAME} cannot show limits for ChatGPT connections. View your usage in ChatGPT, or use a Codex CLI subscription login to see limits here.`,
       },
       externalUsage: { label: "ChatGPT usage", url: "https://chatgpt.com/#settings/Usage" },
     };

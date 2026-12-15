@@ -1,4 +1,5 @@
 import { hostRequestCode } from "@infinitus/shared/hostRequest";
+import { CONNECT_NAME, PRODUCT_NAME } from "@infinitus/shared/productName";
 import * as RelayClient from "@infinitus/shared/relayClient";
 import * as Console from "effect/Console";
 import * as DateTime from "effect/DateTime";
@@ -18,7 +19,7 @@ import { resolveHostCliHint } from "./invocation.ts";
 import * as CliService from "./service.ts";
 
 const ADDRESS_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/u;
-const ALREADY_LINKED = "This machine is already linked to T3 Connect. Nothing changed.";
+const ALREADY_LINKED = `This machine is already linked to ${CONNECT_NAME}. Nothing changed.`;
 const ALREADY_LINKED_JSON = JSON.stringify({ status: "already_linked", message: ALREADY_LINKED });
 
 const jsonFlag = Flag.Boolean("json").pipe(
@@ -29,7 +30,7 @@ const jsonFlag = Flag.Boolean("json").pipe(
 export const hostRequestFlags = {
   for: Flag.String("for").pipe(
     Flag.withDescription(
-      "Ask to add this machine to the T3 account with this verified email. Someone signed in to that account approves it from another device. This machine never receives the account's sign-in.",
+      `Ask to add this machine to the ${PRODUCT_NAME} account with this verified email. Someone signed in to that account approves it from another device. This machine never receives the account's sign-in.`,
     ),
     Flag.optional,
   ),
@@ -94,7 +95,7 @@ export const requestHostEnrollment = Effect.fn("cli.connect.request_host")(funct
   readonly address: string;
   readonly json: boolean;
 }) {
-  if (!hasCloudPublicConfig) return yield* fail("T3 Connect is unavailable in this build.");
+  if (!hasCloudPublicConfig) return yield* fail(`${CONNECT_NAME} is unavailable in this build.`);
   yield* requireConnectAllowed;
   const address = flags.address.trim();
   if (!ADDRESS_PATTERN.test(address)) return yield* fail("Enter a valid email address.");
@@ -108,7 +109,8 @@ export const requestHostEnrollment = Effect.fn("cli.connect.request_host")(funct
     () => Effect.succeed(true),
     () => Effect.void,
   );
-  if (Option.isNone(installed)) return yield* fail("Could not install the T3 relay client.");
+  if (Option.isNone(installed))
+    return yield* fail(`Could not install the ${PRODUCT_NAME} relay client.`);
 
   const record = yield* HostEnrollment.createHostRequest({
     relayUrl: yield* relayUrlConfig,
@@ -127,12 +129,12 @@ export const requestHostEnrollment = Effect.fn("cli.connect.request_host")(funct
     flags.json
       ? toJson(record, { service })
       : [
-          `Asked to add this machine to the T3 account for ${record.maskedAddress}.`,
+          `Asked to add this machine to the ${PRODUCT_NAME} account for ${record.maskedAddress}.`,
           "",
           `  Verification code  ${codeOf(record)}`,
           `  Expires            ${record.expiresAt}`,
           "",
-          "On a device signed in to that account, open T3 Connect, check that the code matches, and add the machine.",
+          `On a device signed in to that account, open ${CONNECT_NAME}, check that the code matches, and add the machine.`,
           "It connects by itself after approval, even after a restart. This command can exit now.",
           service,
           `Check: \`${statusCommand}\``,
@@ -143,7 +145,7 @@ export const requestHostEnrollment = Effect.fn("cli.connect.request_host")(funct
 const requireRecord = HostEnrollment.readLocalHostRequest.pipe(
   Effect.filterOrElse(
     (record): record is HostEnrollment.LocalHostRequest => record !== null,
-    () => fail("No T3 Connect request on this machine."),
+    () => fail(`No ${CONNECT_NAME} request on this machine.`),
   ),
 );
 
@@ -158,7 +160,7 @@ const describeStatus = (record: HostEnrollment.LocalHostRequest) => {
         ? `Approved. Linking failed and will retry: ${record.lastError}`
         : "Approved. Linking now.";
     case "linked":
-      return "Linked. This machine is on T3 Connect.";
+      return `Linked. This machine is on ${CONNECT_NAME}.`;
     case "cancelled":
       return record.lastError ? `Cancelled. ${record.lastError}` : "Cancelled.";
     case "rejected":
@@ -174,7 +176,7 @@ const requestStatusCommand = Command.make("status", {
   ...projectLocationFlags,
   json: jsonFlag,
 }).pipe(
-  Command.withDescription("Show this machine's T3 Connect request."),
+  Command.withDescription(`Show this machine's ${CONNECT_NAME} request.`),
   Command.withHandler((flags) =>
     runCloudCommand(
       flags,
@@ -189,7 +191,7 @@ const requestStatusCommand = Command.make("status", {
           flags.json
             ? toJson(record)
             : [
-                `T3 Connect request for ${record.maskedAddress}`,
+                `${CONNECT_NAME} request for ${record.maskedAddress}`,
                 `  Status             ${describeStatus(record)}`,
                 `  Verification code  ${codeOf(record)}`,
                 `  Expires            ${record.expiresAt}`,
@@ -205,7 +207,7 @@ const requestCancelCommand = Command.make("cancel", {
   ...projectLocationFlags,
   json: jsonFlag,
 }).pipe(
-  Command.withDescription("Cancel this machine's T3 Connect request."),
+  Command.withDescription(`Cancel this machine's ${CONNECT_NAME} request.`),
   Command.withHandler((flags) =>
     runCloudCommand(
       flags,

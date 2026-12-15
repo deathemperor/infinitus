@@ -1,5 +1,5 @@
-// @effect-diagnostics globalTimers:off -- The helper deadline runs at a child-process callback boundary outside any Effect fiber.
-// @effect-diagnostics nodeBuiltinImport:off -- This macOS platform boundary spawns the Accessibility reader with Node.
+// oxlint-disable effecttsgo/global-timers -- The helper deadline runs at a child-process callback boundary outside any Effect fiber.
+// oxlint-disable effecttsgo/node-builtin-import -- This macOS platform boundary spawns the Accessibility reader with Node.
 
 import type { DesktopCaptureGestureEvent } from "@infinitus/contracts";
 import { MAX_CAPTURE_TEXT_LENGTH } from "@infinitus/contracts/captures";

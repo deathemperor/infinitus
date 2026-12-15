@@ -216,6 +216,7 @@ import * as WorkspaceFileSystem from "../src/workspace/WorkspaceFileSystem.ts";
 import * as WorkspaceFolders from "../src/workspace/WorkspaceFolders.ts";
 import * as WorkspacePaths from "../src/workspace/WorkspacePaths.ts";
 import * as Ws from "../src/ws.ts";
+import { layerInfinitusWsRpcUnused } from "../src/infinitus/Layers/InfinitusWsRpc.testkit.ts";
 import {
   diffWebSocketTransferTotals,
   measureHttpGet,
@@ -1429,6 +1430,7 @@ const runModeBenchmark = Effect.fn("wireBench.runModeBenchmark")(function* (
 
       const layerAllServices = Layer.mergeAll(
         layerUnusedServices,
+        layerInfinitusWsRpcUnused,
         layerThreadManagement,
         layerGitWorkflow,
         layerVcs,

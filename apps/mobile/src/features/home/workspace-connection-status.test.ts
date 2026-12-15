@@ -42,6 +42,7 @@ describe("workspace connection status", () => {
                   displayUrl: "",
                   isRelayManaged: false,
                   isEnabled: true,
+                  isPinned: false,
                   connectionState,
                   connectionError,
                   connectionErrorTraceId: null,
@@ -66,6 +67,7 @@ describe("workspace connection status", () => {
           displayUrl: "",
           isRelayManaged: false,
           isEnabled: true,
+          isPinned: false,
           connectionState: "reconnecting",
           connectionError: "Could not reach sleeping laptop",
           connectionErrorTraceId: null,
@@ -76,6 +78,7 @@ describe("workspace connection status", () => {
     expect(workspaceConnectionStatusPresentation(state)).toEqual({
       label: "Syncing threads...",
       showsProgress: true,
+      syncing: false,
     });
   });
 
@@ -91,6 +94,7 @@ describe("workspace connection status", () => {
           displayUrl: "",
           isRelayManaged: false,
           isEnabled: true,
+          isPinned: false,
           connectionState: "reconnecting",
           connectionError: "Could not reach HyperNovae",
           connectionErrorTraceId: null,
@@ -101,6 +105,7 @@ describe("workspace connection status", () => {
     expect(workspaceConnectionStatusPresentation(state)).toEqual({
       label: "Reconnecting to HyperNovae",
       showsProgress: true,
+      syncing: false,
     });
   });
 });

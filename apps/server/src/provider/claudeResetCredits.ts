@@ -4,7 +4,7 @@
  * probe's `get_usage` runs first. Request shapes are read off the CLI binary.
  * @module provider/claudeResetCredits
  */
-// @effect-diagnostics-next-line nodeBuiltinImport:off -- Effect's Crypto has no sha256 digest.
+// oxlint-disable-next-line effecttsgo/node-builtin-import -- Effect's Crypto has no sha256 digest.
 import * as NodeCrypto from "node:crypto";
 
 import type {
@@ -315,19 +315,17 @@ const readKeychainItem = Effect.fn("readKeychainItem")(function* (service: strin
  * CLI's job, and the next probe leaves a fresh token behind.
  */
 const readAccessToken = Effect.fn("readClaudeAccessToken")(function* (login: ClaudeLoginLocation) {
+  const fs = yield* FileSystem.FileSystem;
+  const path = yield* Path.Path;
   const raw =
     (yield* HostProcess.Platform) === "darwin"
       ? yield* readKeychainItem(login.keychainService)
-      : yield* Effect.gen(function* () {
-          const fs = yield* FileSystem.FileSystem;
-          const path = yield* Path.Path;
-          return yield* fs.readFileString(path.join(login.configDir, ".credentials.json")).pipe(
-            Effect.catchTags({
-              PlatformError: (error) =>
-                error.reason._tag === "NotFound" ? Effect.void : Effect.fail(error),
-            }),
-          );
-        });
+      : yield* fs.readFileString(path.join(login.configDir, ".credentials.json")).pipe(
+          Effect.catchTags({
+            PlatformError: (error) =>
+              error.reason._tag === "NotFound" ? Effect.void : Effect.fail(error),
+          }),
+        );
   if (!raw) return undefined;
   const credentials = decodeCredentials(raw);
   if (Option.isNone(credentials)) return undefined;

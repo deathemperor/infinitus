@@ -9,6 +9,7 @@ import {
   ProviderInstanceId,
   ProviderTurnId,
   ThreadId,
+  type OrchestrationV2ProviderCapabilities,
 } from "@infinitus/contracts";
 import type { ProviderAdapterV2 } from "@infinitus/provider-core/server/ProviderAdapter";
 import * as DateTime from "effect/DateTime";
@@ -30,7 +31,7 @@ const codex = { instanceId: ProviderInstanceId.make("codex"), model: "gpt-5.4" }
 const adapter = (
   instanceId: ProviderInstanceId,
   driver: string,
-  capabilities: typeof CodexProviderCapabilitiesV2,
+  capabilities: OrchestrationV2ProviderCapabilities,
 ) =>
   ({
     instanceId,

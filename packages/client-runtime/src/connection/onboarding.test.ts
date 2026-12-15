@@ -716,7 +716,7 @@ describe("connection onboarding", () => {
       Effect.gen(function* () {
         const environmentId = EnvironmentId.make("environment-paired");
         const registration = yield* prepareBearerConnectionUpdate({
-          input: { environmentId, label: "Mac", httpBaseUrl: "http://192.168.1.9:3773" },
+          input: { environmentId, httpBaseUrl: "http://192.168.1.9:3773" },
           entry: Option.some({
             target: new BearerConnectionTarget({
               environmentId,

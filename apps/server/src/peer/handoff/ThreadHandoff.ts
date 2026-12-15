@@ -151,7 +151,7 @@ const fromRemote = (cause: OrchestratorMcpFailure) =>
   new ThreadHandoffError({
     reason: "failed",
     message: refusesArgument(cause, "subagentBranches")
-      ? "Update T3 Code on the other machine before moving a thread with subagent branches."
+      ? `Update ${PRODUCT_NAME} on the other machine before moving a thread with subagent branches.`
       : cause.message,
     cause,
   });

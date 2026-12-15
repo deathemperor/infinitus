@@ -1,4 +1,5 @@
 import * as NodeHttpServerRequest from "@effect/platform-node/NodeHttpServerRequest";
+import { PRODUCT_NAME } from "@infinitus/shared/productName";
 import {
   AuthOrchestrationReadScope,
   AuthPreviewOperateScope,
@@ -167,7 +168,7 @@ const makeHandler = Effect.fnUntraced(function* (browser: ServerBrowser.ServerBr
             PREVIEW_STREAM_UNAVAILABLE_CLOSE_CODE,
             Buffer.byteLength(attached.message) <= 123
               ? attached.message
-              : "T3's headless browser is not available.",
+              : `${PRODUCT_NAME}'s headless browser is not available.`,
           ),
         );
         return HttpServerResponse.empty();

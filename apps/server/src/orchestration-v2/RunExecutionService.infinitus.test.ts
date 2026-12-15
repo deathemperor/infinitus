@@ -64,6 +64,14 @@ describe("a run settles when its agent finishes under another turn id (#1668)", 
         initial,
       )[0],
     );
+    // A restarted run's earlier attempt shares its ordinal; that turn's late terminal is not the root's.
+    assert.isFalse(
+      RunExecutionService.routeProviderEvent(
+        terminal({ providerTurnId: otherTurnId }),
+        { ...identity, supersededProviderTurnIds: new Set([otherTurnId]) },
+        initial,
+      )[0],
+    );
     const [accepted, ended] = RunExecutionService.routeProviderEvent(
       terminal({ providerTurnId: otherTurnId }),
       identity,

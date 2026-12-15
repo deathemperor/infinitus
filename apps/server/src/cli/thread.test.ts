@@ -7,6 +7,7 @@ import { assert, it } from "@effect/vitest";
 import { AuthSessionId, ProjectId, RunId, ThreadId } from "@infinitus/contracts";
 import * as HostProcess from "@infinitus/shared/HostProcess";
 import * as NetService from "@infinitus/shared/Net";
+import { PRODUCT_NAME } from "@infinitus/shared/productName";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -296,7 +297,7 @@ it.effect("send answers the question a thread waits on instead of queuing behind
     );
     assert.strictEqual(
       error.message,
-      `Thread ${threadId} is waiting on 2 questions. Answer them in T3 Code.`,
+      `Thread ${threadId} is waiting on 2 questions. Answer them in ${PRODUCT_NAME}.`,
     );
     assert.deepStrictEqual(calls.at(-1)?.args, {
       action: "read",

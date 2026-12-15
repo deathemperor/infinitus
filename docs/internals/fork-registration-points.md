@@ -71,7 +71,8 @@ pages under `docs/internals/` keep taking narratives out of these bullets.
   (`fork-only-files.md`). Rules and traps: `docs/internals/update-idle-gate.md`.
 - `apps/web/src/components/sidebar/mainAppLocation.ts` — `isSidebarUtilityPage`
   also answers for `/accounts`, `/stats` and `/utilization`, the fork's pages
-  in the sidebar's utility row, so their Back returns to the main app (#1601).
+  in the sidebar's utility row, so their Back returns to the main app (#1601),
+  as a second regex beside upstream's.
 - `apps/desktop/src/updates/updatesTestHarness.ts` — the `resourcesPath`
   option (#1042); under upstream's no-op file system, reads below it go to
   the real disk so the feed-swap test's own `app-update.yml` is found.
@@ -98,7 +99,7 @@ pages under `docs/internals/` keep taking narratives out of these bullets.
   object over every RPC exceeds TypeScript's instantiation limit, and the
   `any` it then infers reaches `runServer`; `vcs.removeWorktree` answers
   `VcsRemoveWorktreeResult` (#270 A).
-- `packages/contracts/src/git.ts`, `apps/server/src/vcs/GitVcsDriverCore.ts`, `apps/web/src/hooks/useThreadActions.ts` (+ `apps/web/src/worktreeCleanup.ts`: `branchDeletionPrompt`, `describeSavedWorktreeWork`) — worktree cleanup and seeding (#270 A): `VcsRemoveWorktreeInput.keepWork` / `deleteBranch`, `VcsRemoveWorktreeResult`, `createWorktree`'s `.worktreeinclude` seeding; the `removeWorktree` mocks in `apps/server/src/mcp/WorktreeMcpService.test.ts` and `apps/server/src/orchestration-v2/ThreadLaunchService.test.ts` answer that result shape. Rules and traps: `docs/internals/worktree-cleanup.md`.
+- `packages/contracts/src/git.ts`, `apps/server/src/vcs/GitVcsDriverCore.ts`, `apps/web/src/hooks/useThreadActions.ts` (+ `apps/web/src/worktreeCleanup.ts`: `branchDeletionPrompt`, `describeSavedWorktreeWork`) — worktree cleanup and seeding (#270 A): `VcsRemoveWorktreeInput.keepWork` / `deleteBranch`, `VcsRemoveWorktreeResult`, `createWorktree`'s `.worktreeinclude` seeding; `apps/server/src/workspace/TaskFolders.ts`'s `removeWorktree` (upstream's route for `vcs.removeWorktree` since v0.1.16) forwards both flags for a plain worktree and answers the all-null result for a task folder; the `removeWorktree` mocks in `apps/server/src/mcp/WorktreeMcpService.test.ts` and `apps/server/src/orchestration-v2/ThreadLaunchService.test.ts` answer that result shape. Rules and traps: `docs/internals/worktree-cleanup.md`.
 - `packages/contracts/src/environmentHttp.ts` — `EnvironmentHttpApi` adds
   `InfinitusPairingHttpApi`: the phone's two unauthenticated pairing-approval
   routes (#710), so the typed HTTP clients carry them (the git-store team's
@@ -569,7 +570,7 @@ pages under `docs/internals/` keep taking narratives out of these bullets.
   `getDesktopScheme`.
 - `apps/server/src/httpCors.ts` — `DESKTOP_RENDERER_ORIGINS` built from the
   same two scheme constants.
-- `vite.config.ts` — one lint block after upstream's `t3code/no-untranslated-copy` block turns it into a warning, because the fork's own copy is not wrapped yet (#1796). Remove the block when `vp run i18n:untranslated` reaches zero.
+- `vite.config.ts` — one lint block after upstream's `t3code/no-untranslated-copy` block turns it into a warning, because the fork's own copy is not wrapped yet (#1796). Remove the block when `vp run i18n:untranslated` reaches zero. The `t3code/no-mock-soup-in-tests` block's `excludeFiles` also spreads `oxlint-plugin-t3code/infinitus-mock-soup-allowlist.json`, the fork's suites that predate the rule (v0.1.16); ratchet it down like upstream's list.
 - `scripts/build-desktop-artifact.ts` — the mac and Linux `protocols` blocks
   (name `Infinitus`, schemes `infinitus` / `infinitus-dev`);
   `resolveDesktopBuildIconAssets` / `resolveDesktopWebAssetBrand` return the
@@ -798,7 +799,7 @@ pages under `docs/internals/` keep taking narratives out of these bullets.
 - `apps/mobile/src/components/BrandMark.tsx` and
   `apps/mobile/src/lib/mobileBranding.ts` — the brand lockup's icon is
   chosen through `resolveMobileBrandMarkVariant`, which maps the fork's
-  `infinitus` variant to `apps/mobile/assets/infinitus-ios-1024.png`.
+  `infinitus` variant to `apps/mobile/assets/infinitus/infinitus-web-apple-touch-180.png` (the same artwork; upstream moved its loading icons to 180 px in v0.1.16).
   Upstream's chain knows only `development` / `preview` / `prod`, so the
   fork's build fell through to upstream's T3 mark and drew the T3 logo
   beside the Infinitus wordmark on every loading screen. Any new
@@ -968,7 +969,7 @@ pages under `docs/internals/` keep taking narratives out of these bullets.
 - `apps/server/src/vcs/GitVcsDriverCore.test.ts` — the "keeps complete stats for files beyond the combined patch limit" fixture rewrites `a-large.txt` to a different byte length (#1517): upstream's same-size rewrite in the same second as its commit intermittently read as unchanged through the index stat cache and dropped the file from the working-tree stats on CI.
 - `apps/server/src/ws.test.ts` — the compression test that builds `Ws.layer` adds `layerInfinitusWsRpcUnused` (`infinitus/Layers/InfinitusWsRpc.testkit.ts`) to its services, since the fork's RPC layer reads seven fork services.
 - `apps/server/src/cli/invocation.test.ts` — the "manual server installation ownership" prefix fixtures realpath their temp root (#1661): the resolver reports the realpath'd prefix, which on macOS is `/private/var/…`, not `/var/…`.
-- `apps/server/src/orchestration-v2/RunExecutionService.ts` — the run's event filter takes a `turn.terminal` for another turn of its own provider thread and run ordinal as the root's while the root turn is open, and the ingest loop logs the mismatch (#1514, `ProviderEventRouteIdentity.runOrdinal`); the "auxiliary or stale provider terminals" test models those as a child provider thread's and another ordinal's.
+- `apps/server/src/orchestration-v2/RunExecutionService.ts` — the run's event filter takes a `turn.terminal` for another turn of its own provider thread and run ordinal as the root's while the root turn is open, and the ingest loop logs the mismatch (#1514, `ProviderEventRouteIdentity.runOrdinal`), except a turn of an earlier attempt (`supersededProviderTurnIds`, passed by `ProviderTurnStartService.ts`), whose late terminal shares the ordinal; the "auxiliary or stale provider terminals" test models those as a child provider thread's and another ordinal's.
 - `apps/server/src/orchestration-v2/ProviderSessionManager.ts` — `markIdle` also clears the provider thread's busy turns of earlier run ordinals, so a stopped run's turn no longer holds the idle release (#1514).
 - `packages/contracts/src/orchestrationV2.ts` — turn usage (#834, #1627): `OrchestrationV2ProviderTurn`'s optional `turnCostUsd`, `turnModels` and `toolCalls`; `OrchestrationV2AppThread.usageBaseline` and the same field on the `thread.metadata.update` command (`ThreadUsageRollup`, `threadUsage.ts`). `docs/internals/turn-usage.md`.
 - `apps/server/src/orchestration-v2/Orchestrator.ts` — `thread.metadata.update` copies `usageBaseline` onto the thread when the command carries it (#834).
@@ -1010,3 +1011,6 @@ pages under `docs/internals/` keep taking narratives out of these bullets.
 - `apps/web/package.json` — `react-test-renderer` and `@types/react-test-renderer` as devDependencies: upstream moved every React test into a real browser and dropped them (#20944), while the fork's component tests (`AccountsPage`, `StatsPage`, `ComposerCapturesMenu`, `InfinitusEventToasts`, `settings/infinitus/*`) still render with them.
 - `packages/source-control-forgejo/src/server/ForgejoSourceControlProvider.test.ts` — "reads Forgejo jobs that did not run as finished checks" (#16668) mocks `branches/main` as `{}`: upstream wrote it before its checks read began fetching the base branch's protection, so on upstream's own `main` the mock answers that read with `[]` and the test fails. Take upstream's version once it fixes the test.
 - `oxlint-plugin-t3code/rules/no-low-value-comments.ts` — `CHECK_BARE_ISSUE_REFS = false`: upstream's rule (#21514) rejects a bare `#123` in a comment as history git already keeps, but the fork's comments cite this repository's issues as the design record (INFINITUS.md), so that one check is off and the rule's others stand.
+- `apps/desktop/src/window/DesktopFrontendPages.ts` — the footer's liability line drops upstream's company name and links `https://infinitus.run/terms-of-service#liability`.
+- `packages/shared/src/keybindings.test.ts` — the override-compaction case asserts the fork's merge rule: a saved shortcut matching one default keeps the command's other defaults, so extraction falls back to the full list.
+- `apps/server/integration/wireTransferBenchmark.integration.test.ts` — its services add `layerInfinitusWsRpcUnused`, as `ws.test.ts` does.

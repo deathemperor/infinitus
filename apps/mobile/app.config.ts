@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off -- Expo evaluates this config in plain Node; it reads the root VERSION file.
+// oxlint-disable effecttsgo/node-builtin-import -- Expo evaluates this config in plain Node; it reads the root VERSION file.
 import type { ExpoConfig } from "expo/config";
 import * as NodeFS from "node:fs";
 import * as NodePath from "node:path";

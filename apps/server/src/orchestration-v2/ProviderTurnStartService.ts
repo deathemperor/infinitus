@@ -3279,6 +3279,14 @@ export const layer: Layer.Layer<
         relatedProviderThreadIds: routableSubagents.flatMap((subagent) =>
           subagent.providerThreadId === null ? [] : [subagent.providerThreadId],
         ),
+        // Fork (#1514): turns of earlier attempts, which the run's other-turn-id terminal rule skips.
+        supersededProviderTurnIds: projection.providerTurns.flatMap((turn) =>
+          turn.providerThreadId === providerThread.id &&
+          turn.runAttemptId !== null &&
+          turn.runAttemptId !== attempt.id
+            ? [turn.id]
+            : [],
+        ),
         providerTurnOrdinal: nextProviderTurnOrdinal(projection, providerThread.id, attempt.id),
         resume: manualResume && unsentResumeMessage === undefined,
         nativeThreadHasTurns:

@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off -- This platform boundary binds the loopback port the OAuth redirect names.
+// oxlint-disable effecttsgo/node-builtin-import -- This platform boundary binds the loopback port the OAuth redirect names.
 
 /**
  * The engine's loopback listener, stood in for on this machine. When this desktop looks at

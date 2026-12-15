@@ -1345,7 +1345,7 @@ const layerMakeServer = Layer.unwrap(
                     Effect.tapError(() => registerAfterLink),
                     Effect.tap((linked) =>
                       linked
-                        ? Effect.logInfo("T3 Connect host request linked").pipe(
+                        ? Effect.logInfo(`${CONNECT_NAME} host request linked`).pipe(
                             Effect.andThen(registerAfterLink),
                           )
                         : Effect.void,

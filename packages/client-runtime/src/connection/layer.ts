@@ -1,4 +1,5 @@
 import type { RelayEnvironmentStatusResponse } from "@infinitus/contracts/relay";
+import { CONNECT_NAME } from "@infinitus/shared/productName";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -176,7 +177,7 @@ export const adoptDiscoveredEnvironments = Effect.fn("connection.adoptDiscovered
               )
               .pipe(
                 Effect.catch((error) =>
-                  Effect.logWarning("Could not save a discovered T3 Connect environment.", {
+                  Effect.logWarning(`Could not save a discovered ${CONNECT_NAME} environment.`, {
                     environmentId,
                     error,
                   }),

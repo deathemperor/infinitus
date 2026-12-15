@@ -242,6 +242,7 @@ const normalizeTargetRows = <
 function groupDeliveryTargetsByUser(
   rows: ReadonlyArray<
     TargetRow & {
+      readonly environment_label: string;
       readonly notifications_enabled: boolean;
       readonly live_activities_enabled: boolean;
     }
@@ -251,12 +252,18 @@ function groupDeliveryTargetsByUser(
     string,
     { deliveryUser: EnvironmentLinks.AgentAwarenessDeliveryUserRecord; targets: Array<TargetRow> }
   >();
-  for (const { notifications_enabled, live_activities_enabled, ...target } of rows) {
+  for (const {
+    environment_label,
+    notifications_enabled,
+    live_activities_enabled,
+    ...target
+  } of rows) {
     let entry = byUser.get(target.user_id);
     if (entry === undefined) {
       entry = {
         deliveryUser: {
           userId: target.user_id,
+          environmentLabel: environment_label.trim(),
           notificationsEnabled: notifications_enabled,
           liveActivitiesEnabled: live_activities_enabled,
         },
@@ -399,6 +406,7 @@ const make = Effect.gen(function* () {
       return yield* db
         .select({
           ...targetColumns,
+          environment_label: relayEnvironmentLinks.environmentLabel,
           notifications_enabled: relayEnvironmentLinks.notificationsEnabled,
           live_activities_enabled: relayEnvironmentLinks.liveActivitiesEnabled,
         })

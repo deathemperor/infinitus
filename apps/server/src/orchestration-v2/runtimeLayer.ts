@@ -392,12 +392,9 @@ const layerMcpSignInProvided = McpSignIn.layer.pipe(
 );
 
 /**
- * The orchestration graph over the services it reads and drives but does not own: provider
- * adapters and their continuation queue, runtime policy, projections, command output, text
- * generation, and worktree restore.
- * Production provides them with `layerLeaves`; tests provide their own, so both run this graph.
- * Fork (#720, #1627): production also chooses the turn-start gate (`TurnStartGate.ts`) in
- * `server.ts`; `layerCore` (tests and live probes) runs every start at once.
+ * The orchestration graph over the services it does not own. Production provides them with
+ * `layerLeaves`; tests provide their own. Fork (#720, #1627): production chooses the
+ * turn-start gate (`TurnStartGate.ts`) in `server.ts`; `layerCore` runs every start at once.
  */
 const layerRequiringTurnStartGate = Layer.mergeAll(
   BackgroundCompactionService.layer,

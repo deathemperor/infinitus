@@ -157,6 +157,7 @@ export const requestInfinitusControl = Effect.fn("requestInfinitusControl")(func
   );
 
   const parsed = yield* decodeReplyJson(line).pipe(
+    Effect.tapError((cause) => Effect.logDebug("Infinitus control reply is not JSON", { cause })),
     Effect.mapError(() => new InfinitusProtocolError({ detail: "reply line is not valid JSON" })),
   );
 

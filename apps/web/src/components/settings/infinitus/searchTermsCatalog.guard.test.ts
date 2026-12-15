@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off -- A guard test reading the Mac app's own source file, not runtime code.
+// oxlint-disable effecttsgo/node-builtin-import -- A guard test reading the Mac app's own source file, not runtime code.
 import * as NodeFS from "node:fs";
 import * as NodeURL from "node:url";
 import { describe, expect, it } from "vite-plus/test";
@@ -159,7 +159,7 @@ describe("Infinitus settings-search terms against the native catalog", () => {
       const vocabulary = pageVocabulary(source, slugs, m(item.title));
       const allowed = new Set((ALIASES[id] ?? []).map(stem));
       return (item.searchTerms ?? [])
-        .flatMap((terms) => terms.split(/\s+/))
+        .flatMap((terms) => m(terms).split(/\s+/))
         .filter((word) => word.length > 0)
         .filter((word) => !vocabulary.has(stem(word)) && !allowed.has(stem(word)))
         .map((word) => `${id}: ${word}`);

@@ -17,7 +17,7 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Stream from "effect/Stream";
 import * as SubscriptionRef from "effect/SubscriptionRef";
-// @effect-diagnostics-next-line nodeBuiltinImport:off -- the secret hash is synchronous; Effect's Digest is a service.
+// oxlint-disable-next-line effecttsgo/node-builtin-import -- the secret hash is synchronous; Effect's Digest is a service.
 import * as NodeCrypto from "node:crypto";
 
 import * as EnvironmentAuth from "../../auth/EnvironmentAuth.ts";

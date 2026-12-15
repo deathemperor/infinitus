@@ -22,6 +22,7 @@ import {
 } from "@infinitus/contracts";
 import * as HostProcess from "@infinitus/shared/HostProcess";
 import { AgentScope } from "@infinitus/shared/AgentScope";
+import { PRODUCT_NAME } from "@infinitus/shared/productName";
 import { MuseSettings } from "../settings.ts";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -418,7 +419,10 @@ describe("MuseAdapterV2", () => {
         });
         const turn = yield* fake.takeCall("turn/start");
         assert.match(JSON.stringify(turn.params.input), /t3_feedback/);
-        assert.equal(JSON.stringify(turn.params.input).includes("## T3 Code browser"), browser);
+        assert.equal(
+          JSON.stringify(turn.params.input).includes(`## ${PRODUCT_NAME} browser`),
+          browser,
+        );
       }
     }).pipe(Effect.scoped, Effect.provide(testLayer)),
   );

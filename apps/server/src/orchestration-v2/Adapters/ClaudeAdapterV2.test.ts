@@ -812,15 +812,15 @@ describe("ClaudeAdapterV2 T3 tool instructions", () => {
 
   it("leaves the device and browser blocks out without that access or without T3 tools", () => {
     const withoutAccess = append({ mcp: true, deviceToolsAvailable: false });
-    assert.notInclude(withoutAccess, "## T3 Code devices");
-    assert.notInclude(withoutAccess, "## T3 Code browser");
+    assert.notInclude(withoutAccess, `## ${PRODUCT_NAME} devices`);
+    assert.notInclude(withoutAccess, `## ${PRODUCT_NAME} browser`);
     const withoutMcp = append({
       mcp: false,
       deviceToolsAvailable: true,
       browserToolsAvailable: true,
     });
-    assert.notInclude(withoutMcp, "## T3 Code devices");
-    assert.notInclude(withoutMcp, "## T3 Code browser");
+    assert.notInclude(withoutMcp, `## ${PRODUCT_NAME} devices`);
+    assert.notInclude(withoutMcp, `## ${PRODUCT_NAME} browser`);
   });
 
   it("gives native subagents browser and device blocks only with the corresponding access", async () => {
@@ -8306,17 +8306,7 @@ describe("ClaudeAdapterV2 background wake turns", () => {
         assert.deepEqual(completed.providerTurn.turnModels, ["claude-opus-4-7"]);
         assert.equal(completed.providerTurn.turnTokenUsage?.cacheTtlSeconds, 3600);
       }
-    }).pipe(
-      Effect.scoped,
-      Effect.provide(
-        Layer.mergeAll(
-          NodeServices.layer,
-          IdAllocator.layer,
-          McpProviderSessions.layer,
-          NodeCrypto.layer,
-        ),
-      ),
-    ),
+    }).pipe(Effect.scoped, Effect.provide(layerAdapterTest)),
   );
 
   it.effect("names an expired Claude login instead of the terminal API error", () =>
@@ -13166,16 +13156,7 @@ describe("ClaudeAdapterV2 background wake turns", () => {
             resetsAt: 1790298600_000,
           },
         ]);
-      }).pipe(
-        Effect.provide(
-          Layer.mergeAll(
-            IdAllocator.layer,
-            McpProviderSessions.layer,
-            NodeServices.layer,
-            NodeCrypto.layer,
-          ),
-        ),
-      ),
+      }).pipe(Effect.provide(layerAdapterTest)),
     ),
   );
 
@@ -13230,16 +13211,7 @@ describe("ClaudeAdapterV2 background wake turns", () => {
               (event.type === "turn_item.updated" && event.turnItem.type === "assistant_message"),
           ),
         );
-      }).pipe(
-        Effect.provide(
-          Layer.mergeAll(
-            IdAllocator.layer,
-            McpProviderSessions.layer,
-            NodeServices.layer,
-            NodeCrypto.layer,
-          ),
-        ),
-      ),
+      }).pipe(Effect.provide(layerAdapterTest)),
     ),
   );
 
@@ -13295,16 +13267,7 @@ describe("ClaudeAdapterV2 background wake turns", () => {
           }),
         );
         assert.lengthOf(harness.processQueues, 2, "the continuation must not reuse the spent CLI");
-      }).pipe(
-        Effect.provide(
-          Layer.mergeAll(
-            IdAllocator.layer,
-            McpProviderSessions.layer,
-            NodeServices.layer,
-            NodeCrypto.layer,
-          ),
-        ),
-      ),
+      }).pipe(Effect.provide(layerAdapterTest)),
     ),
   );
 

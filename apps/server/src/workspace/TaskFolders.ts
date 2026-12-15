@@ -16,6 +16,7 @@ import {
   type ThreadId,
   type VcsCreateWorktreeInput,
   type VcsCreateWorktreeResult,
+  type VcsRemoveWorktreeResult,
   type WorkspaceLayoutCommandsResult,
   type WorktreeLayoutCommandKind,
   T3_PROJECT_FILE_NAME,
@@ -238,8 +239,10 @@ export class TaskFolders extends Context.Service<
       readonly cwd: string;
       readonly path: string;
       readonly force: boolean;
+      readonly keepWork?: boolean;
+      readonly deleteBranch?: boolean;
       readonly projectCommands: ProjectCommandsNow;
-    }) => Effect.Effect<void, TaskFolderError | GitCommandError>;
+    }) => Effect.Effect<VcsRemoveWorktreeResult, TaskFolderError | GitCommandError>;
     /**
      * Threads using the worktree at `worktreePath`, archived ones included: at it or in a folder
      * inside it, as written or once symbolic links are resolved.
@@ -1810,7 +1813,14 @@ const make = Effect.gen(function* () {
       }
     }
     if (taskFolder === null) {
-      return yield* git.removeWorktree({ cwd: input.cwd, path: input.path, force: input.force });
+      // Fork (#270 A): a plain worktree saves its work and may drop its branch.
+      return yield* git.removeWorktree({
+        cwd: input.cwd,
+        path: input.path,
+        force: input.force,
+        ...(input.keepWork === undefined ? {} : { keepWork: input.keepWork }),
+        ...(input.deleteBranch === undefined ? {} : { deleteBranch: input.deleteBranch }),
+      });
     }
     const { kept } = yield* removeLocked(taskFolder, {
       force: input.force,
@@ -1823,6 +1833,8 @@ const make = Effect.gen(function* () {
         detail: `Kept ${kept.map((entry) => `${entry.path} (${entry.reason})`).join(", ")}.`,
       });
     }
+    // A task folder's removal saves no work and deletes no branch (#270 A).
+    return { branch: null, savedWorkCommit: null, branchDeleted: false };
   });
 
   const renameBranch: TaskFolders["Service"]["renameBranch"] = Effect.fn(
