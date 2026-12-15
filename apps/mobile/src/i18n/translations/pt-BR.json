@@ -1,4 +1,8 @@
 {
+  "50b334d6f70f8d11": "Áudio original",
+  "e5b62c3f63ffccc9": "Anexe a gravação sem transcrevê-la quando o modelo aceitar áudio.",
+  "a412efdadf33bfca": "Este modelo aceita áudio. Você pode ativar o áudio original nas configurações de voz.",
+  "86e2b95d33827ca8": "Configurações de voz",
   "20bcb51b72f81d18": "Carregar mesmo assim",
   "ff043b6f11a3c75e": "Este arquivo é grande demais para a prévia.",
   "1cddd78588e82fc5": "Chats",
@@ -85,6 +89,7 @@
   "35325225704f953e": "Tente novamente ou remova o anexo com falha",
   "3b7e9f240a52a34f": "Este servidor não aceita envio de imagens.",
   "e2255e49d1938b75": "Este servidor não aceita anexos de arquivo.",
+  "f18e7c514079a1a3": "Toque para tirar uma foto ou mantenha pressionado para gravar um vídeo com som",
   "a8f24103897e078c": ["Você pode anexar até ", ["max"], " arquivos por mensagem."],
   "646d46d0975c2a7b": "Não foi possível colar as imagens",
   "988da29897defaed": "Tente novamente.",
@@ -188,6 +193,7 @@
   "f5d52ecc6e4e824d": ["Entre no ", ["product"], " para ver os agentes"],
   "48e19f09d546191b": ["Não foi possível acessar o ", ["product"]],
   "46031a631d8ffd36": "Carregando agentes…",
+  "2bde195877e9ff11": "Peça a um agente no Infinitus para criar um widget",
   "715f10c75e69c6df": "Conta",
   "018f9e5edf0f7b0a": ["Abra o ", ["app"], " para atualizar"],
   "b41df0905d0e909e": "Nenhum limite de sessão informado",
@@ -273,10 +279,10 @@
   "82bcca755b3375da": "O túnel de pré-visualização está desativado lá, então seus servidores locais só abrem no navegador transmitido.",
   "02149a5e94cf92b9": "Este dispositivo não consegue abrir páginas de localhost",
   "01e9eeba94f16e47": [["reason"], " Você ainda pode usar o navegador transmitido para esta aba."],
-  "dfeb121b3d5b58c6": ["Atualize o Infinitus em ", ["environment"]],
+  "c364d535f8116cf0": ["Atualize o Infinitus em ", ["environment"]],
   "75468727bc97f171": ["Sem conexão com ", ["environment"]],
   "ef0966762e0bc8a2": ["Não é possível acessar ", ["host"]],
-  "af5b12bdf2165f3d": [
+  "32818a21328e18e1": [
     ["environment"],
     " executa uma versão do Infinitus que não consegue abrir as páginas de localhost dele neste dispositivo. Atualize-o lá e tente novamente."
   ],
@@ -335,13 +341,13 @@
       }
     ]
   ],
-  "dc169b011b0738a6": [
+  "67318358a13ef142": [
     ["device"],
     " se conectou pelo ",
     ["product"],
     ". Se não foi você, remova-o em Configurações → Acesso no Infinitus desse computador."
   ],
-  "c8b9648b261cadc6": [
+  "b92701905e42a9f9": [
     [
       "count",
       "plural",
@@ -354,13 +360,13 @@
     ["product"],
     ". Se não foi você, remova-os em Configurações → Acesso no Infinitus desse computador."
   ],
-  "264a434905bff2fe": [
+  "223b829673626076": [
     ["device"],
     " se conectou pelo ",
     ["product"],
     ". Se não foi você, remova-o em Configurações → Acesso no Infinitus de cada computador."
   ],
-  "6d9f3fb9c7f97392": [
+  "4ca8c653a149868b": [
     [
       "count",
       "plural",
@@ -448,6 +454,7 @@
   "803b8be95bc84f86": ["Salvo em ", ["folder"]],
   "adf5b34fa8c2558e": "Não foi possível salvar o vídeo",
   "5d9ec13a4496fad2": "Não foi possível salvar a imagem",
+  "74773e339799460a": "Permita que o Infinitus adicione fotos nos Ajustes.",
   "02a856cd05be1a3a": "Compartilhar",
   "a2abf7c762846f68": "Imagem",
   "0b303b3ba7026e1f": "Arquivos",
@@ -629,7 +636,7 @@
   "20de429f218cecde": [["name"], " está sobrecarregado"],
   "cc68f10e6c5a1150": "Os agentes ficam esperando enquanto o sistema libera memória, então podem parar de responder. Parar o maior agente ajuda os demais.",
   "86bfd4007360f1b2": "Os agentes falham quando o disco enche. Remova os worktrees de que você não precisa mais.",
-  "54088d2b7b56b87b": [
+  "003ec3f658c63c87": [
     "Restam ",
     ["free"],
     " onde o Infinitus guarda seus dados e worktrees. Os agentes falham quando ele enche. Remova os worktrees de que você não precisa mais."
@@ -813,6 +820,7 @@
   "a8fc51f0b2663813": "Thread adiada",
   "01d4c303ea0528cd": "Thread desafixada",
   "c9d86f68f5e2e61f": "Desfazer",
+  "e5bfc0f524fff896": "Demorou demais, então o Infinitus não fez isso. Tente de novo.",
   "dd633616606eb095": "Pesquisar rótulos",
   "fc859072a76ba3d6": "Pesquisar pessoas",
   "07c70cd83e3aa30c": "Não foi possível carregar os rótulos",
@@ -890,7 +898,7 @@
   "06f372b474ad4cc7": "Ambiente offline",
   "d499607681259951": "Reconecte para carregar as issues.",
   "9d4dd7d1d3c2c1bf": "Issues indisponíveis",
-  "129754340233135d": "Atualize o servidor do Infinitus do ambiente para navegar pelas issues.",
+  "a02fea087b7787f3": "Atualize o servidor do Infinitus do ambiente para navegar pelas issues.",
   "a20baba0c6f9c47f": "Conectar um ambiente",
   "6302509a41c43566": "Adicione um ambiente em Configurações para navegar pelas issues dele.",
   "ee07a37a7d4fa36f": "Falha ao carregar a próxima página.",
@@ -927,8 +935,8 @@
   "4e5476e3ca5fb3ab": ["Nova thread · ", ["environment"]],
   "02158996aa76f7f1": "Pesquisando…",
   "df1e5baf4cfc5d73": "Não foi possível pesquisar nas mensagens",
-  "12f9d264060c664a": "In messages",
-  "97d101d919c70e1e": "Searching messages…",
+  "12f9d264060c664a": "Nas mensagens",
+  "97d101d919c70e1e": "Pesquisando mensagens…",
   "6e8122bde65de7f1": "Pesquisar comandos, projetos e threads…",
   "80cd3498537b75c5": "Command palette",
   "a480b18658a30b68": "Abrir link",
@@ -2190,9 +2198,9 @@
   "811c1bfb99017709": "Toque novamente para limpar o cache de todos os ambientes",
   "e6a12b29a5c2e085": "Pesquisar pacotes",
   "d284f7d1d22fd454": "This app's direct dependencies, bundled native libraries, and fonts. Select any package to read its license notice.",
-  "79c64e09a4ca4087": "No licenses match that search.",
-  "d9eefb80ec6ca9b2": "This license notice is unavailable.",
-  "4fa0e35cea153c02": "Project source",
+  "79c64e09a4ca4087": "Nenhuma licença corresponde a essa pesquisa.",
+  "d9eefb80ec6ca9b2": "Este aviso de licença não está disponível.",
+  "4fa0e35cea153c02": "Código-fonte do projeto",
   "e2b627ac127b8f23": ["O servidor retornou o status ", ["status"], "."],
   "f1717c61ed32a017": "Não foi possível carregar a página.",
   "c6b699978e3dfc11": "Não foi possível carregar os documentos jurídicos",
@@ -2205,7 +2213,7 @@
   ],
   "ae81653f020635c8": "Enviar traces de conexão",
   "16f7045d6e848fd9": "Falhas na inicialização",
-  "f10fcce752292110": "Reading crash log…",
+  "f10fcce752292110": "Lendo log de falhas…",
   "02a6498aa557646c": "Nenhuma falha na inicialização",
   "551565c1486bab13": "Nada derrubou o app durante a inicialização nos últimos 7 dias.",
   "21909c9df33e218b": "Ações",
@@ -2224,6 +2232,7 @@
   "3ec5fb24a1d31358": "Limpar",
   "2175b734b4bd7172": "Relatório",
   "8250168b4848d840": "É necessário acesso à câmera",
+  "48a6fa34da982072": "Permita o acesso ao microfone nos ajustes para gravar vídeos com som.",
   "9d66c6d090b00f0d": "O acesso à câmera foi negado para este app. Abra os Ajustes para permitir.",
   "82d9625338708d43": "Abrir Ajustes",
   "01b45ad6a6f25940": "QR code inválido",
@@ -2269,7 +2278,7 @@
   "f9881573052f2f43": "Navegação flutuante com um botão de escrever separado.",
   "ca84d713416648b5": "Barra de navegação e barra lateral padrão do Android.",
   "9ef3a733ac26bb62": "Chamadas de ferramentas no chat",
-  "f81a46ae2bdf1781": "Hide the commands, edits, and searches agents run. Hide successful keeps failures. Zen shows only final answers. Approvals, questions, and errors always show.",
+  "f81a46ae2bdf1781": "Oculta os comandos, edições e pesquisas que os agentes executam. \"Ocultar bem-sucedidas\" mantém as falhas. Zen mostra só as respostas finais. Aprovações, perguntas e erros sempre aparecem.",
   "55aec29d7cfee3b8": "Texto",
   "f4ae9e9654a0e0dc": "Tamanho do texto",
   "0fd6203341cdd1b0": [["size"], " pt"],
@@ -2331,7 +2340,7 @@
   "4453bd64f3953ed4": ["Pasta de configuração, ex.: ", ["path"]],
   "200b118f02777c45": "Adicionar",
   "a7ddc2e3231f2462": "Atualizar ambientes",
-  "b7a9f45c51f95881": ["Entre na sua conta Infinitus para configurar o ", ["product"], "."],
+  "d829b402eade78f7": ["Entre na sua conta Infinitus para configurar o ", ["product"], "."],
   "ec88a8212d95fe67": "Não mostrar novamente",
   "f340e3b7ed882d90": [
     "Ele continua na sua conta ",
@@ -2428,17 +2437,18 @@
   "8a8ff278f0e01f14": "Atualizar ambientes na nuvem",
   "27c4ea0622dd8d08": "Nenhum ambiente conectado ainda.",
   "20fb17df3ae85930": "Toque em + para adicionar um.",
+  "231116d51901b4d0": "Peça um widget a um agente, como “um widget com meus PRs abertos”. Depois, adicione o widget do Infinitus à sua Tela de Início e selecione-o.",
   "30744965b7824336": "Desativado",
-  "a0027242afc82925": "Os agentes não enviam feedback para a equipe do Infinitus.",
+  "1888884a3adf70a0": "Os agentes não enviam feedback para a equipe do Infinitus.",
   "67b629d0f2dcabdb": "Quando eu pedir",
   "0c642bfe7530bfda": "Quando você pede, vê um breve relatório e o envia se aprovar.",
   "7649181bd2173f19": "Automático",
-  "1c3550ca6f3e631a": "Os agentes também relatam por conta própria os problemas que encontram no Infinitus.",
+  "7c0eba1a2b9b94ce": "Os agentes também relatam por conta própria os problemas que encontram no Infinitus.",
   "7f4410b72f4ab572": ["Beta: ", ["feature"]],
   "eaa192350a5a77de": "Checkout rápido de worktree",
-  "852caba091be79ab": "No Mac, clona novos worktrees a partir de um checkout em cache na pasta Infinitus home em vez de gravar cada arquivo. Usa o checkout normal do Git quando não consegue. Desativar exclui o cache.",
+  "b7f284188c72c58f": "No Mac, clona novos worktrees a partir de um checkout em cache na pasta Infinitus home em vez de gravar cada arquivo. Usa o checkout normal do Git quando não consegue. Desativar exclui o cache.",
   "bfe8496c33b2169d": "Compactação em segundo plano",
-  "6bcab932555ed08c": "Os relatórios vão para a equipe do Infinitus. Um relatório que você pede é mostrado primeiro para você em um cartão, com um resumo dos turnos recentes. Ative \"Incluir a conversa\" nele para adicionar as mensagens dos turnos de que o relatório trata.",
+  "a60e450fd15059f9": "Os relatórios vão para a equipe do Infinitus. Um relatório que você pede é mostrado primeiro para você em um cartão, com um resumo dos turnos recentes. Ative \"Incluir a conversa\" nele para adicionar as mensagens dos turnos de que o relatório trata.",
   "e16a9dad2a2b646f": "Conecte um ambiente para experimentar os betas dele.",
   "115808deb6cce3ae": "Beta: Feedback dos agentes",
   "0679c5c182b11ff5": ["Beta: Feedback dos agentes · ", ["label"]],
@@ -2548,7 +2558,7 @@
   "dc07aa37cbf0c321": "Agrupamento de projetos",
   "8350874538c8d96b": "Usado por Configurações → Projetos.",
   "6274c9c302ffafc6": "Barra lateral",
-  "b7b0662e634f2b0f": "Fold working and monitoring threads into a Working section. They return to the top of the list when they need you. While this is on, active threads are ordered by time and cannot be moved.",
+  "b7b0662e634f2b0f": "Agrupa as threads em andamento e em monitoramento em uma seção Trabalhando. Elas voltam ao topo da lista quando precisam de você. Enquanto isso estiver ativado, as threads ativas são ordenadas por tempo e não podem ser movidas.",
   "557a6e22489fb58d": "Seção Trabalhando",
   "bd96d1be6b0a3e4e": "Novas threads",
   "9b342b6e545956b2": "Usar o último projeto",
@@ -2634,7 +2644,7 @@
   "d2c60c72dce56502": "Entrar",
   "e0aa6fd386bfdbbc": "Nova thread a cada execução",
   "8ff45796457632f4": ["Thread ", ["id"]],
-  "5d6900d755d9f5f0": "Open a scheduled task form first.",
+  "5d6900d755d9f5f0": "Abra um formulário de tarefa agendada primeiro.",
   "d29e9f753448b92b": "Busca o branch base e inicia o worktree a partir do remoto.",
   "1d682d16a7fd7437": "Este projeto não está mais disponível.",
   "715e17fded39a77a": "No branches found",
@@ -2687,7 +2697,7 @@
   "73c678900f43eb97": "As execuções compartilham uma thread, cada uma em uma sessão nova sem o contexto das execuções anteriores. A primeira execução inicia a thread. Excluí-la também exclui esta tarefa.",
   "5e40373706a2f8cd": "As execuções compartilham uma thread, cada uma em uma sessão nova sem o contexto das execuções anteriores. Excluí-la também exclui esta tarefa.",
   "fddf6f29e93f6aaa": "Esta conexão pode ver as tarefas agendadas, mas não pode alterá-las.",
-  "dd1bbc8d91f28cf0": "This environment is disconnected. Reconnect before saving.",
+  "dd1bbc8d91f28cf0": "Este ambiente está desconectado. Reconecte antes de salvar.",
   "54a91ff60df73f67": "Executa em",
   "d4edf5fdae30568c": "Tarefa",
   "1381f649a54865d2": "Nome",
@@ -2806,7 +2816,7 @@
   ],
   "b61b6fd318d4cd4c": "Sem prefixo",
   "ac0bb99e78eb6a77": "Save prefix",
-  "6694fc0d5c150db5": "Append instructions to the naming prompt.",
+  "6694fc0d5c150db5": "Acrescenta instruções ao prompt de nomenclatura.",
   "b8a24f3edd6bceda": "Misto. Informe instruções para todos os destinos selecionados.",
   "44ee1be42114cad0": ["Use ", ["prefix"], " seguido do ID da issue e de uma descrição curta."],
   "4852645639b5285a": "Save instructions",
@@ -2840,10 +2850,13 @@
   "c3f360650bc87130": "Concluir automaticamente",
   "b30df6c651944a20": "Concluir automaticamente threads mescladas",
   "2cbe9321e5d8acd4": "Concluir automaticamente threads inativas",
-  "0aa9a814847ee5cd": "Inactive days",
+  "0aa9a814847ee5cd": "Dias inativos",
   "330452831840724c": "Entre ambientes",
-  "3a974b8cdd5bd597": "Auto-settle defaults differ",
+  "3a974b8cdd5bd597": "Os padrões de conclusão automática diferem",
   "5c596848e31e0797": "Aplicar padrões de conclusão automática",
+  "c3634a39f8c033a6": "Revogar",
+  "fffe0c4762768026": "Redefinir tudo",
+  "87fb3f6be3f8e816": ["Revogar a aprovação de ", ["tool"]],
   "e2c145d54ad3df58": "Remover créditos de agentes ao mesclar",
   "a3fb8ed4e97fd182": "Remove os créditos de agentes reconhecidos das mensagens de merge e squash nos hosts que oferecem suporte, mantendo os coautores humanos. Inclui o auto-merge. Exclui merge queues, merges de stack e commits existentes.",
   "35aeafc51ae40ad1": "Branch padrão",
@@ -2870,7 +2883,7 @@
   "ed2b58aa84b4ca1c": "Manter ativo enquanto os agentes trabalham",
   "6422aaf10e826a7a": "Impede que o computador entre em repouso enquanto os agentes trabalham. Fechar a tampa do notebook ainda o coloca em repouso.",
   "b35682794f0edef1": "Conexões",
-  "e629567149ce1724": "Conta Infinitus",
+  "20834fea563bd34b": "Conta Infinitus",
   "d29aa6295b2ed960": "entrar",
   "15368ca423bc9cd5": "sair",
   "d84e696bb1658803": "login",
@@ -3112,8 +3125,8 @@
   "531e92cd18322177": "Cancelando o registro…",
   "ccea560ea29dcb76": "Servidores registrados",
   "42ab8bd084473b95": "As conexões deste dispositivo são gerenciadas em Configurações.",
-  "a7a73f7a39f6790a": "One line",
-  "68a4c492229c25be": "Wrap to two lines",
+  "a7a73f7a39f6790a": "Uma linha",
+  "68a4c492229c25be": "Quebrar em duas linhas",
   "410063bc7b926619": "Ícone e nome",
   "195f45e34fcbb18e": "Só ícone",
   "b647f53a6b1b9128": "Icon",
@@ -3128,18 +3141,18 @@
   "fd3cae74f96bbb15": "Move right",
   "5494c0c76b288c83": ["Move to ", ["line"]],
   "a5c5e9a93731c110": "Remove spacer",
-  "6f46d1e4a4a928c3": "Hide",
+  "6f46d1e4a4a928c3": "Ocultar",
   "a13bc493a12e15a3": "Prévia",
   "5ad5aa4104cfe16f": "Vários ambientes",
   "0d53796ea75b937d": "Um ambiente",
-  "c68cec0232ee1b47": "Layout",
+  "c68cec0232ee1b47": "Disposição",
   "3148c58704cd8838": "Tap any item to move it between lines, reorder it, or change its style.",
   "847b42ce4976b73a": "No hidden items",
   "041fe556d6c3aed9": "Empty",
   "fd31bcfde2acb452": "Adicionar espaçador",
   "3d34e58fcc4397f3": "Altura da linha",
   "51b6768e2444e508": "Ajustar a cada thread",
-  "52d8225fa570dd7e": "Same height",
+  "52d8225fa570dd7e": "Mesma altura",
   "1ae0f59f32d82ff4": "Redefinir para o padrão",
   "808b3a9d2407bcf3": "Com fio",
   "d9c969ed5c516772": "Outros com fio",
@@ -3180,6 +3193,7 @@
   "c067130b3f0daf9d": ["Esquecer ", ["title"]],
   "7fd64dbb5d3ef423": "Provedor na nuvem",
   "bd9f90b23eb90dc2": "Usar sua própria chave de API",
+  "3d73d849ff490318": "Ativar ditado",
   "f524249a7d244eac": "Transcrever em",
   "d794ec1b0592d85a": "Este dispositivo",
   "b9ae8ebd3b9b0fa2": "O áudio fica neste dispositivo e é transcrito aqui.",
@@ -3217,7 +3231,7 @@
     ". O ditado fica desativado até você escolher outro modelo."
   ],
   "3dd684fce2f7fd48": "Pesquisar modelos de transcrição",
-  "03d9a1d805e28e75": "No transcription model matches.",
+  "03d9a1d805e28e75": "Nenhum modelo de transcrição corresponde.",
   "7a656abfe379ae42": [
     [
       "count",
@@ -3299,6 +3313,27 @@
   "fafccd7fbcb05edd": ["Baixar ", ["size"], " e usá-lo para transcrição?"],
   "44efb3045fac788d": "Cancelar download",
   "ebaeeffa8f5c215f": "Usar este modelo",
+  "bb69bfede12c1c8b": "Excluir",
+  "52326d7a70b668ee": ["Excluir ", ["model"], "?"],
+  "601c3677eaed3bf5": [
+    "O modelo será removido de ",
+    ["environment"],
+    ". Se estiver vinculado, o arquivo original permanecerá no disco."
+  ],
+  "2d3af88fb4399ee0": [
+    ["environment"],
+    " deixará de usar ",
+    ["path"],
+    ". O arquivo permanecerá no disco."
+  ],
+  "17fa7b92208c0ff6": [
+    "A exclusão liberará ",
+    ["size"],
+    " em ",
+    ["environment"],
+    ". Para usar o modelo novamente, será preciso baixá-lo de novo."
+  ],
+  "3a77f85dc1edd82f": ["Excluir ", ["model"]],
   "1fb72ef67210fc7b": "Informe um nome para esta conta.",
   "a51bc05af73b61af": [
     "Informe a pasta de configuração do ",
@@ -3465,8 +3500,8 @@
   "334d39ccc4da3883": "Inserir valores com segurança",
   "60bdf5a1798475b3": "Inserir com segurança",
   "11635de46626cc0f": "Recusar",
-  "40a7e6fe2f6fce24": "Feedback para a equipe do Infinitus",
-  "04c01f2b2fd9f85e": "Enviar este relatório para a equipe do Infinitus?",
+  "e499e650f399aa2e": "Feedback para a equipe do Infinitus",
+  "d6f5f2c58d7e4d67": "Enviar este relatório para a equipe do Infinitus?",
   "b8cf226928423636": "Isto é tudo o que sai da sua máquina. Nada é enviado até você tocar em Enviar.",
   "840a2c62208b6191": "Incluir a conversa",
   "3edaf4f782a485b3": "Somente quem pode executar agentes nesta máquina pode enviar ou recusar o relatório.",
@@ -3493,6 +3528,7 @@
   "9291d0f6e8eeb956": "Biblioteca de Fotos",
   "bff221736dc3a885": "Escolher arquivos",
   "cfa7bb72203c70a8": "Adicionar anexo",
+  "d6515e16e908a762": "Tirar foto ou gravar vídeo",
   "a1aa5adb2216d8b8": ["Aprovação de ", ["title"]],
   "fe3bfcfb45f5b2b3": "Escolha como enviar esta mensagem",
   "58340a699c9ec941": "Chat paralelo",
@@ -3503,7 +3539,6 @@
   "63fb55da2b0d1aa9": "Editando mensagem da fila",
   "13f7bdd4cffdd47c": "Modelo indisponível. Abra as configurações de modelo.",
   "d718fdf33b5ef28a": "Sua próxima mensagem inicia uma sessão nova. O agente não verá as mensagens anteriores desta thread.",
-  "4fd2650e76e97386": "Transcrevendo",
   "771962ef67527f6f": "Espaço para usar",
   "59d08d0655f9c685": "Esta conexão não pode controlar esta tarefa. Você ainda pode editar seu rascunho.",
   "0fd616f271df36e3": "aberto",
@@ -3630,7 +3665,6 @@
   "08ace06c89b1257e": "Concluir login",
   "702686f194689cec": "Não perguntar novamente",
   "688280f8a1e75025": "Desativar",
-  "6a8ce5846e51d3bd": ["Desativar ", ["server"], " para os agentes no Infinitus"],
   "2f534072153fe558": "Desativado",
   "a10f79215faceff5": [["preview"], ", desativado"],
   "9fe86c1eda93d28b": ["Imagem indisponível. ", ["detail"]],
@@ -3642,7 +3676,7 @@
   "c2c58c0234355f79": "Subagente",
   "19706e06b349f9c3": "As etapas anteriores não são mostradas.",
   "31534e5a9b2104e4": "Nenhuma transcrição ainda.",
-  "13ab80ef96f9c2ad": [["statusLabel"], " · Executa por conta própria"],
+  "80495e728ff94d05": [["statusLabel"], ". Ele roda por conta própria e não aceita mensagens."],
   "5de8bd442d1af980": "Trabalho",
   "43d4ed1d0f0b2b36": "Abrir thread pai",
   "79439ef13d052933": "Fila pausada",
@@ -3651,7 +3685,7 @@
   "6d49600afc9dede2": "Nenhuma mensagem aguardando nesta fila.",
   "509a461bc24d0107": "Anexos",
   "7ac271fd763812bc": "Mensagem na fila",
-  "202218c66cf95127": "Enviado pelo Infinitus",
+  "76a7cafbcb3fafe2": "Enviado pelo Infinitus",
   "79dc8f0e03d92a29": "Editando",
   "a4a5a4c55a65e00d": ["Ações da mensagem da fila ", ["number"]],
   "30acc752519ca54c": "Enviar agora",
@@ -3685,7 +3719,6 @@
     " O texto termina com:"
   ],
   "1da0581ed9634ac7": "Esta conexão não pode responder a aprovações.",
-  "c7fbdfe4a3bb4ac9": "Resposta do usuário necessária",
   "a42873ec14e92426": [
     [
       "count",
@@ -3954,6 +3987,7 @@
   "a6fa2e924e9b2ab2": "Retomar na renovação",
   "f10b3c4292c41962": "Despertar agora",
   "ed41217140d59b44": "Adiar até a renovação",
+  "d168aa43f84324d6": "Verificar o projeto e a branch base",
   "246f4ced8ab2303e": "Buscar o branch base",
   "3086508951da85a5": "Fazer checkout dos arquivos",
   "fcf990eb937638a9": "Inicializar submódulos",
@@ -4104,6 +4138,7 @@
   "5012753505e77a68": "Entrada",
   "28b61d66af6934a2": "Leitura de cache",
   "8a51da6d48b38844": "Gravação de cache",
+  "df402692553d8fd4": "Outras saídas",
   "06a7fffc198abffc": "Outros",
   "3c3cbf29e6cffcaa": "Por velocidade",
   "482bf515e244b65c": [["cost"], " de adicional"],
@@ -4480,8 +4515,8 @@
   "ece7c59acc26a52f": "Resolvendo deltas",
   "72ff7998c0bc5796": "Fazendo checkout dos arquivos",
   "f999afca00c8768e": "Travado",
-  "1c0b60942485e277": [["organization"], " gerencia as atualizações do Infinitus."],
-  "3790963245580be2": [
+  "127863a62ccf11ef": [["organization"], " gerencia as atualizações do Infinitus."],
+  "fe8823b442baecce": [
     ["organization"],
     " gerencia as atualizações do Infinitus. Só é possível instalar versões estáveis."
   ],
@@ -4498,7 +4533,7 @@
     ["organization"],
     " não permite conexões de outros dispositivos."
   ],
-  "9f63780fba436eaf": ["A política de ", ["organization"], " não permite o Infinitus Connect."],
+  "68bdcc302d655107": ["A política de ", ["organization"], " não permite o Infinitus Connect."],
   "ce3cd163937e0408": ["A política de ", ["organization"], " não permite tarefas de webhook."],
   "dd55ffa14363ed2b": [
     "A política de ",
@@ -4515,10 +4550,12 @@
     ["organization"],
     " não permite comandos de layout de worktree de projetos."
   ],
-  "7f077a6f7a5a8548": [
+  "1d90e80f2d193a68": [
     "Prepara o contexto enquanto o agente trabalha com ",
     ["providers"],
-    ". Nos testes com o Codex, as pausas caíram de 7–8 segundos para cerca de 20 ms. O Codex requer compactação remota v2 e aplica as alterações no próximo turno."
+    ". No ",
+    ["openCode"],
+    ", as alterações entram em vigor na próxima vez que o Infinitus iniciar o servidor. Nos testes com o Codex, as pausas caíram de 7–8 segundos para cerca de 20 ms. O Codex requer compactação remota v2 e aplica as alterações no próximo turno."
   ],
   "5d32a2f2dc3fa825": "Usar padrão",
   "9166fb07e13f1ba7": "Quando você voltar",
@@ -4527,7 +4564,7 @@
   "173fdc5b4643db9d": "Não instalado nesta máquina.",
   "844111bf06abda7b": "Precisa de acesso ao Keychain para ler os cookies.",
   "5200d1e06ba2b6af": "Não há chave de criptografia no seu Keychain. Entre nesse navegador uma vez e tente novamente.",
-  "5ca851d41763ed6e": "Dê ao Infinitus Acesso Total ao Disco em Ajustes do Sistema → Privacidade e Segurança e tente novamente.",
+  "43879c86133db942": "Dê ao Infinitus Acesso Total ao Disco em Ajustes do Sistema → Privacidade e Segurança e tente novamente.",
   "0014fd338f658c7e": "Feche o navegador primeiro para que o banco de dados de cookies possa ser lido.",
   "a9c9b92f663fa340": "Não é possível importar deste navegador nesta plataforma.",
   "d8429a8868b599d8": "Não foi possível acessar o keyring do sistema. Verifique se o keyring da área de trabalho está em execução e desbloqueado e tente novamente.",
@@ -4673,6 +4710,12 @@
   "883d489d2c10e9c0": ["Aceito para ", ["machine"]],
   "9438f05ee269d191": "Recusado",
   "d507ee6caf81d7fd": "Fechado",
+  "3ff5d6a689b839a9": "O macOS pode incluir os agentes locais e suas ferramentas no uso de memória do Infinitus.",
+  "f8f33c02d24d3c6a": [
+    "Os agentes locais e suas ferramentas usam cerca de ",
+    ["usage"],
+    ". O macOS pode incluir essa memória no total do Infinitus."
+  ],
   "cd1f04ec5213bc69": ["fechou esta issue como ", ["reason"]],
   "37e7b53aa3d58048": "fechou esta issue",
   "1dde5015333c008e": "reabriu esta issue",
@@ -4922,6 +4965,8 @@
     " precisa de um caminho em body, headers ou query e de um valor."
   ],
   "56bee13ecd65205d": "Armazenado com segurança, nunca mostrado ao agente",
+  "ae5217891f33d8de": "Acesso do agente 24 h",
+  "e2e8254c030c566c": "Oculto para o agente",
   "8e204ff0a93b163a": "Fora do chat, em um arquivo privado que os comandos deste agente podem ler por 24 horas",
   "a378af4be3c2c500": "Fora do chat, em arquivos privados que os comandos deste agente podem ler por 24 horas",
   "a5d0450a81e31cfa": "Cole o segredo",
@@ -5799,6 +5844,46 @@
       {
         "one": ["Tentou enviar ", ["count"], " mensagem"],
         "other": ["Tentou enviar ", ["count"], " mensagens"]
+      }
+    ]
+  ],
+  "d3c68f46bc968e96": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Escreveu ", ["count"], " relatório de feedback do Infinitus"],
+        "other": ["Escreveu ", ["count"], " relatórios de feedback do Infinitus"]
+      }
+    ]
+  ],
+  "51583c70fdf4adf3": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentou escrever ", ["count"], " relatório de feedback do Infinitus"],
+        "other": ["Tentou escrever ", ["count"], " relatórios de feedback do Infinitus"]
+      }
+    ]
+  ],
+  "0058622ae4464b6c": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Pesquisou ferramentas do Infinitus ", ["count"], " vez"],
+        "other": ["Pesquisou ferramentas do Infinitus ", ["count"], " vezes"]
+      }
+    ]
+  ],
+  "885c34114d91c4ce": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentou pesquisar ferramentas do Infinitus ", ["count"], " vez"],
+        "other": ["Tentou pesquisar ferramentas do Infinitus ", ["count"], " vezes"]
       }
     ]
   ],
@@ -7104,9 +7189,9 @@
   "01072a167f10eb08": "Compactando…",
   "cd7b04b6cf312a8e": "Compactado automaticamente antes de o cache expirar",
   "29996e99c60908c9": "Contexto compactado antes do envio",
-  "b4dc01021faf4127": "Vincule este ambiente ao Infinitus Connect para ter uma URL pública.",
-  "c197c95f5ed66584": "Só este computador pode acessar este endereço. Vincule o Infinitus Connect para ter uma URL pública.",
-  "656bc2938fa43ab7": "Funciona onde o endereço deste ambiente for acessível, por exemplo pelo Tailscale ou pelo seu próprio proxy. Vincule o Infinitus Connect para ter uma URL pública.",
+  "0a9df035045718e8": "Vincule este ambiente ao Infinitus Connect para ter uma URL pública.",
+  "46fa97b6a1bc874a": "Só este computador pode acessar este endereço. Vincule o Infinitus Connect para ter uma URL pública.",
+  "9aa196d87c9faeb9": "Funciona onde o endereço deste ambiente for acessível, por exemplo pelo Tailscale ou pelo seu próprio proxy. Vincule o Infinitus Connect para ter uma URL pública.",
   "50bf2c8a1914d74d": "Não está mais registrado neste servidor",
   "ff740b9a85183f7a": "Executa como parte de outros workflows",
   "3a22d6e521b377c5": "Iniciado manualmente",
@@ -7142,7 +7227,7 @@
   ],
   "f2364cf2e915fb11": "Não foi possível criar a prova de autorização do websocket.",
   "fa218ed09d743bea": "Seu login na nuvem mudou. Entre novamente para autorizar o ambiente.",
-  "b333695edbedd54d": "Aguardando o login do Infinitus Connect carregar.",
+  "739ac3956d0d18e9": "Aguardando o login do Infinitus Connect carregar.",
   "84d2e00915e85ac4": "Não foi possível criar a prova de autorização do ambiente.",
   "bb92b468263bf828": "Não foi possível carregar a chave de autorização do ambiente.",
   "10a08bee0ec77b65": "Tempo esgotado ao renovar a credencial do ambiente.",
@@ -7151,42 +7236,38 @@
     ["host"],
     "."
   ],
-  "c74f5d4944999841": [
+  "89415121e049e484": [
     "Este cliente exige um servidor mais recente. Atualize o Infinitus em ",
     ["host"],
     " para se conectar."
   ],
   "061db4286660c980": "Este dispositivo está offline",
-  "7ada273df5553bca": "Este dispositivo ainda está carregando o login do Infinitus Connect",
+  "a0997c55dd7f9461": "Este dispositivo ainda está carregando o login do Infinitus Connect",
   "bc1e9f13486ec3a5": [["host"], " está aguardando alguém aprovar este dispositivo"],
-  "48914c27b7c236c1": [["host"], " usa uma versão antiga do Infinitus"],
+  "f70f2e3cb670bf5a": [["host"], " usa uma versão antiga do Infinitus"],
   "1264a8595d7f54c0": "O relógio deste dispositivo está errado",
-  "7f1fbbeca06af652": [["host"], " não está vinculado à sua conta do Infinitus Connect"],
-  "a74cb03733de05dd": "O Infinitus Connect retornou um erro",
   "9cb566bb725d2984": ["O túnel de ", ["host"], " ainda está sendo configurado"],
-  "57dea97fc7fb406f": ["O Infinitus Connect não está ativado em ", ["host"]],
+  "414299cf8fa69da3": ["O Infinitus Connect não está ativado em ", ["host"]],
   "ec84381209552a7a": ["O túnel de ", ["host"], " está offline"],
-  "ff7dd3aab2eb7853": ["O túnel funciona, mas o Infinitus em ", ["host"], " não respondeu"],
-  "d5e292bd317ce0f5": ["O Infinitus em ", ["host"], " enviou uma resposta inesperada"],
+  "d837fa3a60706af4": ["O túnel funciona, mas o Infinitus em ", ["host"], " não respondeu"],
+  "2768e4edcbc65274": ["O Infinitus em ", ["host"], " enviou uma resposta inesperada"],
   "1eaee247ae41504e": ["O endereço do túnel de ", ["host"], " não foi resolvido"],
   "e10f24b8aaffb6cc": ["A conexão segura com o túnel de ", ["host"], " falhou"],
   "89afd6fd3f7e1da0": ["O túnel de ", ["host"], " recusou a conexão"],
   "b55a208cde6310e5": [["host"], " não respondeu a tempo"],
   "0e7c41f9168ff3d4": "Este dispositivo não conseguiu preparar a conexão",
-  "232d79ff914c910d": "O Infinitus Connect não aceitou o login deste dispositivo",
-  "c987a6d0235cc6c4": "Este dispositivo não consegue acessar o Infinitus Connect",
+  "3f6cb56f26c51e3a": "O Infinitus Connect não aceitou o login deste dispositivo",
+  "1a27563feed87f3a": "Este dispositivo não consegue acessar o Infinitus Connect",
   "8f820ec6dbabefd2": ["Este dispositivo não consegue acessar o túnel de ", ["host"]],
-  "5ec39810fe974f5c": ["O Infinitus Connect não conseguiu acessar o túnel de ", ["host"]],
-  "51ae508ed80acee6": ["O Infinitus em ", ["host"], " não aceitou este dispositivo"],
-  "0bdc021cb93821d7": ["O Infinitus em ", ["host"], " não respondeu"],
+  "21e8c87ecc5c7e89": ["O Infinitus Connect não conseguiu acessar o túnel de ", ["host"]],
   "bb54c41bcdcd711b": [
     "Em ",
     ["host"],
     ", verifique Configurações > Compartilhamento e acesso ou execute `t3 connect status`."
   ],
-  "b3fb340aca1c3cf1": "Conecte este dispositivo à internet. O Infinitus se reconecta sozinho.",
-  "6c121f1343c70355": "Aguarde um momento. O Infinitus tenta novamente sozinho.",
-  "50aa3d832d08ed63": "Se continuar aguardando, recarregue ou reinicie o Infinitus neste dispositivo.",
+  "8bb6006cee128d8a": "Conecte este dispositivo à internet. O Infinitus se reconecta sozinho.",
+  "567b87db8865a2fa": "Aguarde um momento. O Infinitus tenta novamente sozinho.",
+  "d46e17ed5b6f18b0": "Se continuar aguardando, recarregue ou reinicie o Infinitus neste dispositivo.",
   "d8acbd125d2486c5": [
     "Em um dispositivo já conectado a ",
     ["host"],
@@ -7206,40 +7287,42 @@
     ["host"],
     "."
   ],
-  "2cdb53a074eaf3e2": ["Atualize o Infinitus em ", ["host"], "."],
+  "6e147ab04eb866a6": ["Atualize o Infinitus em ", ["host"], "."],
   "1bac9f2b328d0f1a": [
     "Ative data e hora automáticas neste dispositivo e em ",
     ["host"],
     " e tente novamente."
   ],
-  "959db46811a67482": "Verifique se este dispositivo está conectado à mesma conta do Infinitus Connect que o host.",
-  "08623649139481e8": [
-    "Em ",
+  "2cb37d6da86f2a98": [
+    "A sessão deste dispositivo em ",
     ["host"],
-    ", abra Configurações > Compartilhamento e acesso e ative o Infinitus Connect."
+    " expirou. Tente novamente ou saia do Infinitus Connect e faça login novamente."
   ],
-  "5aa542d96a0586e4": "Aguarde um minuto. O Infinitus tenta novamente sozinho.",
-  "da20a85d67fc4a71": "Aguarde alguns minutos. O Infinitus tenta novamente sozinho.",
   "e3f82d69d5f4af68": "Se continuar falhando, copie o diagnóstico e relate o problema.",
-  "22c061bbf746d551": ["Verifique se ", ["host"], " está ativo e com o Infinitus em execução."],
+  "6b8c614b6b170bfd": ["Verifique se ", ["host"], " está ativo e com o Infinitus em execução."],
   "39eb7a38b5f05efa": [
     "Uma VPN ou um exit node do Tailscale em ",
     ["host"],
     " pode bloquear o túnel (porta 7844). Desative-o ou libere o túnel."
   ],
-  "3819e28f9f4791d8": ["Abra ou reinicie o Infinitus em ", ["host"], "."],
+  "167168ec39941e63": ["Abra ou reinicie o Infinitus em ", ["host"], "."],
   "9bf7e48e6694d2cf": ["Verifique se ", ["host"], " está ativo e online."],
-  "66be29976146fa46": "Reinicie o Infinitus neste dispositivo.",
+  "aa031d5e8ed5f5e8": "Reinicie o Infinitus neste dispositivo.",
   "a06bdd94d9a766d7": [
     "Se continuar falhando, remova ",
     ["host"],
     " deste dispositivo e adicione-o novamente."
   ],
-  "a300aff809415eee": "Saia do Infinitus Connect e entre novamente.",
+  "1f2d154ce2b9c9e2": "Saia do Infinitus Connect e entre novamente.",
   "e074b845dd506894": "Verifique a conexão com a internet deste dispositivo.",
-  "886730f4461ac81a": "Uma VPN, um firewall ou um bloqueador de anúncios neste dispositivo pode bloquear o Infinitus Connect.",
+  "997a024c8f848b67": "Uma VPN, um firewall ou um bloqueador de anúncios neste dispositivo pode bloquear o Infinitus Connect.",
   "78e71c35396e1200": "Uma VPN, um firewall ou um filtro de DNS neste dispositivo pode bloquear o túnel.",
   "1a91e028fcc66d25": "Tente outra rede ou adicione uma rota direta, como um endereço do Tailscale.",
+  "a880dcaa9aec8bad": [
+    "O login deste dispositivo em ",
+    ["host"],
+    " não concede o acesso necessário. Tente novamente ou saia do Infinitus Connect e faça login novamente."
+  ],
   "a13e24621d73dee1": [
     "O login deste dispositivo em ",
     ["host"],
@@ -7247,10 +7330,10 @@
     ["host"],
     "."
   ],
-  "af6e26f55b8534f4": ["Verifique se o Infinitus está em execução em ", ["host"], "."],
+  "5cd9b41387098e36": ["Verifique se o Infinitus está em execução em ", ["host"], "."],
   "908211dc25baaa25": "Tente novamente. Se continuar falhando, copie o diagnóstico.",
   "febd60fc49e52e52": ["Túnel de ", ["host"]],
-  "77cf0dd437e97fc8": ["Infinitus em ", ["host"]],
+  "9060fd77edbd35d6": ["Infinitus em ", ["host"]],
   "19525502f7f9d83d": "Causa",
   "142615b813f083e3": "Status HTTP",
   "5097e97ca9105f0b": "Tentativas",
@@ -7264,7 +7347,7 @@
   "1a0b465bc6ae14a6": [["host"], " não respondeu em nenhuma rota salva."],
   "f5ab5f07f6647836": ["O perfil de conexão ", ["connectionId"], " não está disponível."],
   "1b71a62f4551088c": ["A credencial de conexão ", ["connectionId"], " não está disponível."],
-  "14c3786a3f156c23": [
+  "4446488861e2175b": [
     "Este endereço agora executa outra instalação do Infinitus (",
     ["actual"],
     ", não ",
@@ -7292,22 +7375,23 @@
     ],
     ")."
   ],
-  "c8b5aa11f271a13f": ["O Infinitus em ", ["host"], " estava ocupado demais para responder."],
+  "7edb802af791731e": ["O Infinitus em ", ["host"], " estava ocupado demais para responder."],
   "8abbb805af80b2a5": "Os detalhes de pareamento são inválidos.",
   "f0d1a3ad1f6a872f": [
     "Esse endereço leva a ",
     ["host"],
     ", outra máquina. Adicione-a como um ambiente próprio."
   ],
+  "7a7015ef34bf4bc4": "Só é possível parear diretamente um endereço encontrado pelo Infinitus Connect.",
   "9e0bfb0117e752dd": "A URL do ambiente é inválida.",
   "78b74c9039fcde9a": "Só é possível editar ambientes bearer salvos.",
   "3aebd53b885b54da": "A credencial bearer salva não está disponível.",
-  "b621c5f18bf15dbe": [
+  "e808a8195b0c868c": [
     "Atualize o Infinitus em ",
     ["host"],
     " manualmente; ele não consegue se atualizar sozinho."
   ],
-  "eb5348123c451d7e": [["host"], " não voltou em uma versão compatível do Infinitus."],
+  "6453b25dc04dbe17": [["host"], " não voltou em uma versão compatível do Infinitus."],
   "967e098b5f1cd486": "Disponível",
   "e5178e2feb17b236": "Conectando...",
   "fc6c336587b4276a": "Aguardando aprovação no host",
@@ -7371,7 +7455,7 @@
   "4f334daae8d6f5fd": "Este navegador não consegue receber o stream WebRTC do dispositivo.",
   "f1b60a28c714227b": "Este navegador não consegue decodificar o stream do Android (WebCodecs indisponível).",
   "65dacd78e64ee408": "Este navegador não consegue decodificar o stream deste dispositivo (WebCodecs indisponível).",
-  "d3136d981487784d": "Seu DNS ou firewall pode estar bloqueando o Infinitus Connect. Tente outra rede, como outro Wi-Fi ou dados móveis.",
+  "d54d2dc7fb7aabb5": "Seu DNS ou firewall pode estar bloqueando o Infinitus Connect. Tente outra rede, como outro Wi-Fi ou dados móveis.",
   "6fe2a1d2cdd2b639": "Ele pode estar sobrecarregado, em repouso ou fora da rede.",
   "94bf1f38fc8b649e": [["host"], " não confirmou a mensagem em 60 segundos."],
   "43f8b64a91308514": "URL do Git",
@@ -7406,9 +7490,9 @@
   "c0f95819f7b40c4a": "O relay rejeitou a solicitação autenticada.",
   "d97bd3895f42af39": "O relay rejeitou uma prova de vínculo de ambiente expirada.",
   "ef1c3cc4ca798ef0": ["O relay rejeitou a prova de vínculo do ambiente (", ["reason"], ")."],
-  "f1d9007e232392b0": "O relay não tem vínculo ativo para este ambiente. Se ele foi removido do Infinitus Connect, vincule-o novamente naquela máquina.",
-  "8589743dd6d95593": "O túnel do Infinitus Connect do ambiente ainda está sendo configurado.",
-  "7ce2293d65777d54": "Este ambiente está vinculado apenas para publicar a atividade dos agentes, então não aceita conexões. Naquele computador, abra Configurações > Compartilhamento e acesso e ative o Infinitus Connect.",
+  "62ad40fe80dcc1e2": "O relay não tem vínculo ativo para este ambiente. Se ele foi removido do Infinitus Connect, vincule-o novamente naquela máquina.",
+  "0b1e55b823d4a946": "O túnel do Infinitus Connect do ambiente ainda está sendo configurado.",
+  "894b9116271adab9": "Este ambiente está vinculado apenas para publicar a atividade dos agentes, então não aceita conexões. Naquele computador, abra Configurações > Compartilhamento e acesso e ative o Infinitus Connect.",
   "0185144978496216": ["O relay rejeitou a solicitação de conexão do ambiente (", ["reason"], ")."],
   "7862e9408c2e2094": "O relay rejeitou a solicitação de conexão do ambiente.",
   "a7ae4d73f8f95762": ["O relay não conseguiu acessar o endpoint do ambiente (", ["reason"], ")."],
@@ -7426,7 +7510,7 @@
     ["reason"],
     ")."
   ],
-  "9d908d3bc33e3492": [
+  "0fff2bdb01819263": [
     "O relay recusou o vínculo: esta conta já atingiu o máximo de ",
     ["maxTunnels"],
     " túneis gerenciados. Desvincule um ambiente ou vincule uma conta paga do T3 Chat nas configurações da sua conta do Infinitus Connect na web ou no desktop. O Pro aumenta o limite padrão para ",
@@ -7449,7 +7533,7 @@
   "95690dfe04bff138": ["O relay encontrou um erro interno (", ["reason"], ")."],
   "451052f59781a678": "O relay atingiu o tempo limite antes de concluir a solicitação (HTTP 504). Tente novamente em alguns minutos. Se continuar falhando, copie o ID de rastreamento ao relatar o problema.",
   "cd1b7f7fe4209f60": ["O relay retornou um HTTP ", ["status"], " inesperado."],
-  "9aaa21da01497d8d": "Ficou offline por um tempo, então o túnel do Infinitus Connect foi removido. Inicie o Infinitus naquele computador e atualize-o para a versão mais recente para reconectar.",
+  "60cc6d8c6aaf2ca8": "Ficou offline por um tempo, então o túnel do Infinitus Connect foi removido. Inicie o Infinitus naquele computador e atualize-o para a versão mais recente para reconectar.",
   "2047a3b7ca77f365": "Não foi possível carregar a chave de prova DPoP do relay.",
   "9516251633488486": "A troca do token de acesso DPoP do relay atingiu o tempo limite.",
   "1860144bdea16f13": "A listagem de ambientes do relay atingiu o tempo limite.",
@@ -7500,14 +7584,15 @@
   "732a89aba392f0e2": "O relay concedeu escopos inesperados ao token de acesso DPoP.",
   "5f452876d6f22e93": "Não foi possível criar a prova DPoP do token do relay.",
   "5ccb5d6ac62fb4c4": "Não foi possível criar a prova DPoP da solicitação ao relay.",
-  "6901989f53524711": "Não foi possível obter o token de sessão do Infinitus Connect.",
-  "33a1468c910c1c59": "Tempo esgotado ao obter o token de sessão do Infinitus Connect.",
-  "8d8c6560ae7c6983": "O token de sessão do Infinitus Connect não está disponível.",
-  "5dcd1920bf4390e5": "Entre no Infinitus Connect antes de cancelar o registro de um ambiente.",
-  "90eecee7de5a621f": "Entre no Infinitus Connect antes de vincular o T3 Chat.",
-  "165d0f587b040a74": "Entre no Infinitus Connect antes de desvincular o T3 Chat.",
-  "4ab74e5b04bcbbdb": "Entre no Infinitus Connect antes de carregar os dados do relay.",
-  "f50c2c167df8c59e": "Não foi possível carregar os dados do Infinitus Connect.",
+  "621b511a5af70b67": "Não foi possível obter o token de sessão do Infinitus Connect.",
+  "a4b3ed3b8b1f6e6e": "Tempo esgotado ao obter o token de sessão do Infinitus Connect.",
+  "08b776c989c33e46": "O token de sessão do Infinitus Connect não está disponível.",
+  "5e1aa99739452095": "Entre no Infinitus Connect antes de cancelar o registro de um ambiente.",
+  "5ac2be6e8137233d": "Entre no Infinitus Connect antes de vincular o T3 Chat.",
+  "fa756d14d82888c3": "Entre no Infinitus Connect antes de desvincular o T3 Chat.",
+  "5a547347e55dda30": "Entre no Infinitus Connect antes de adicionar ou rejeitar uma máquina.",
+  "c13c5505a7d317a5": "Entre no Infinitus Connect antes de carregar os dados do relay.",
+  "0fc6fd7400ebd2e8": "Não foi possível carregar os dados do Infinitus Connect.",
   "3d04fa76db44a4c8": ["Esta conexão exige ", ["scope"], "."],
   "849d98121b8e81c5": [["host"], " não está conectado."],
   "0521142bfed308ba": [
@@ -7562,7 +7647,7 @@
     ]
   ],
   "5906e2d9c2a37c35": ["'", ["name"], "' excede o limite de anexo de ", ["size"], "."],
-  "7a852a806bf97a90": "Não foi possível acessar esse ambiente pelo Infinitus Connect com esta conta.",
+  "3533ace53ec0c20f": "Não foi possível acessar esse ambiente pelo Infinitus Connect com esta conta.",
   "2cab5cc58b8bf952": "As versões das ferramentas de dispositivo não foram verificadas.",
   "faf9a54c3da0cfa0": "Hub de dispositivos",
   "dd60f32ec278b01d": "Ferramentas do agente",
@@ -7581,7 +7666,7 @@
   "805d4132c9755233": "As versões não foram verificadas. Reconecte o host e verifique as versões.",
   "ee8f10f9673d9aa2": "Atualização pendente. As ferramentas necessárias serão instaladas automaticamente no próximo uso. O host precisa de acesso à rede; uma instalação antiga não é usada como alternativa.",
   "97ecf466ac79272d": "As ferramentas necessárias são instaladas automaticamente quando preciso. Verificar as versões não instala nem inicia nada.",
-  "6f99299bcc321604": "O servidor Infinitus deste ambiente escolhe as versões das ferramentas de dispositivo para si e para seus hosts SSH. Atualize esse servidor para receber versões mais novas; atualizar só o navegador ou o app móvel não atualiza um servidor remoto.",
+  "9280d6758e26142e": "O servidor Infinitus deste ambiente escolhe as versões das ferramentas de dispositivo para si e para seus hosts SSH. Atualize esse servidor para receber versões mais novas; atualizar só o navegador ou o app móvel não atualiza um servidor remoto.",
   "eb6ece736b73c30b": "Não há um assinante DPoP disponível para autorizar a solicitação ao ambiente.",
   "1cc3606699b32265": "Não foi possível criar a prova de autorização da solicitação ao ambiente.",
   "b99d23b1147d1483": "Não há um serviço de autorização do relay disponível para a solicitação ao ambiente.",
@@ -7847,12 +7932,11 @@
   "94e485621988ab44": ["Caminho: ", ["path"]],
   "ff56417bdb195448": ["Ambiente: ", ["environment"]],
   "d4c2ae84e841347e": ["Isto remove ", ["count"], " entradas de projeto agrupadas."],
-  "883dcb0264d65bf1": "Essas threads e as threads arquivadas são excluídas do Infinitus. As sessões do provedor são mantidas.",
-  "f8991a490732b907": "As threads arquivadas são excluídas do Infinitus. As sessões do provedor são mantidas.",
+  "36d8ee573e0c38ae": "Essas threads e as threads arquivadas são excluídas do Infinitus. As sessões do provedor são mantidas.",
+  "cfa076de7fc1dd58": "As threads arquivadas são excluídas do Infinitus. As sessões do provedor são mantidas.",
   "bebcd316dae945d9": "Isto remove apenas as entradas do projeto, não os arquivos no disco.",
   "35dbd4fa0d95b57e": "As outras entradas deste projeto agrupado não são afetadas.",
   "0e54bead1984a4c7": "Esta ação não pode ser desfeita.",
-  "fc2ffe5f298d89fa": "Esta sessão do ambiente não é mais válida (invalid_credential). Atualize a página ou feche e reabra o Infinitus.",
   "f35ed412353e4761": "O ambiente não respondeu à solicitação do PR.",
   "fbd8f6c6e68baa18": "O ambiente foi removido.",
   "d08ccb18ce9f350f": "A conexão HTTP do ambiente não está pronta.",
@@ -7914,6 +7998,8 @@
     "."
   ],
   "bea831d808c58a30": "Falha ao atualizar o servidor:",
+  "5821842be29f8f49": "Ferramentas do Infinitus",
+  "4794fd5ae2302a97": ["Sempre permitidas: ", ["count"]],
   "7d58eea9b7b3617b": "Não foi possível sincronizar os dados do ambiente.",
   "1f18ce565b54190e": [
     [
@@ -7954,6 +8040,7 @@
       }
     ]
   ],
+  "cb0cedce492117a7": "Em cache",
   "37c2334897cd002b": ["Fase ", ["number"]],
   "8d8b53f61fcb4f53": [
     [
@@ -8025,6 +8112,16 @@
   "d6e16bc660376879": ["Executando · ", ["label"]],
   "82aeb2358dc16045": ["Aguardando ", ["groups"]],
   "1bd9dfcadea4c554": ["Executando ", ["groups"]],
+  "5caab9cd43475707": ["Aguardando você · ", ["kind"]],
+  "ece450a743ee54dc": [
+    "Aguardando você · ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "3e1325a7c4923f84": "Precisa de você",
+  "94d9357656f20c22": ["Aguardando você · ", ["tasks"]],
   "d0a56145cb89b208": "Aguardando um subagente",
   "b20c254fc4f4c948": "Executando um subagente",
   "70e182db5b885c48": "Aguardando um comando",
@@ -8077,12 +8174,13 @@
     ]
   ],
   "a413c99814db28ad": "Aprovação de hooks de push",
+  "c28f422543af48ca": "Sempre permitir neste projeto",
   "a27e1df3756e7612": "Executar os hooks de push deste repositório?",
   "cd0fd292769f4198": "Arquivo de hook",
   "86fd5e56fce46f08": "Hook configurado",
   "983f531acc51c3c2": "Por que estou recebendo esta pergunta?",
   "2f74dfe54d8347e3": "O acesso total ignora as aprovações, mas uma regra de pergunta nas configurações do próprio agente corresponde a esta ação, então ele ainda pergunta. Remova ou restrinja essa regra para parar esses pedidos.",
-  "ec72bcb7a2beb08b": "O acesso total ignora as aprovações, mas o agente ainda para em algumas verificações de segurança próprias que nenhuma configuração ignora, como uma exclusão cujo caminho ele não consegue verificar. O Infinitus não consegue desativá-las, então confira a solicitação e aprove se for o que você espera.",
+  "cf4e58d644eb1060": "O acesso total ignora as aprovações, mas o agente ainda para em algumas verificações de segurança próprias que nenhuma configuração ignora, como uma exclusão cujo caminho ele não consegue verificar. O Infinitus não consegue desativá-las, então confira a solicitação e aprove se for o que você espera.",
   "1c7d050a23500052": [
     [
       "count",
@@ -8863,7 +8961,7 @@
       }
     ]
   ],
-  "f07ed192005ff2e7": [
+  "d8ae100f4e5a9208": [
     [
       "status",
       "select",
@@ -8877,7 +8975,7 @@
       }
     ]
   ],
-  "8cba2374c6af2325": [
+  "b6c8bb23b45ffd5c": [
     [
       "status",
       "select",
@@ -8891,7 +8989,7 @@
       }
     ]
   ],
-  "7143e444132a8d5a": [
+  "b3823433e25499b8": [
     [
       "status",
       "select",
@@ -8905,7 +9003,7 @@
       }
     ]
   ],
-  "9361a5a94ab1a281": [
+  "ff7f775d4597423b": [
     [
       "status",
       "select",
@@ -8919,7 +9017,7 @@
       }
     ]
   ],
-  "6a0a61799496d235": [
+  "d8acee550ec04de9": [
     [
       "status",
       "select",
@@ -8933,7 +9031,7 @@
       }
     ]
   ],
-  "3632732db1ce1416": [
+  "139a76c6a1ede21e": [
     [
       "status",
       "select",
@@ -8975,7 +9073,7 @@
       }
     ]
   ],
-  "0f51af35ebc9e0b0": [
+  "d8e9313609cd70cb": [
     [
       "status",
       "select",
@@ -9633,7 +9731,7 @@
       }
     ]
   ],
-  "8b317df13b514c87": [
+  "b90d98655b18fd1a": [
     [
       "status",
       "select",
@@ -10011,6 +10109,34 @@
       }
     ]
   ],
+  "28fa11be09f74333": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Escreveu feedback do Infinitus",
+        "declined": "Recusou-se a escrever feedback do Infinitus",
+        "failed": "Falha ao escrever feedback do Infinitus",
+        "inProgress": "Escrevendo feedback do Infinitus",
+        "other": "Escrevendo feedback do Infinitus",
+        "stopped": "Parou de escrever feedback do Infinitus"
+      }
+    ]
+  ],
+  "648296ad7316c966": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Pesquisou ferramentas do Infinitus",
+        "declined": "Recusou-se a pesquisar ferramentas do Infinitus",
+        "failed": "Falha ao pesquisar ferramentas do Infinitus",
+        "inProgress": "Pesquisando ferramentas do Infinitus",
+        "other": "Pesquisando ferramentas do Infinitus",
+        "stopped": "Parou de pesquisar ferramentas do Infinitus"
+      }
+    ]
+  ],
   "e9425ec49c42b470": "Raciocínio",
   "547f96861c267f10": "Leu o arquivo",
   "7e2c9d593ebbeb07": [["path"], " e mais ", ["count"]],
@@ -10090,9 +10216,9 @@
   "db5c97ba37b447fc": "Ver relay",
   "ab1791be94df42b5": "Inspecionar a conectividade do relay gerenciado.",
   "c4753af3e09f2b90": "Gerenciar relay",
-  "33b60e0f1fb5dd0a": "Atualize as preferências do relay ou desvincule o Infinitus Connect.",
+  "449988c8a4cfed91": "Atualize as preferências do relay ou desvincule o Infinitus Connect.",
   "131302c65dab486f": "Configurar relay (admin)",
-  "e1b7c11173f4c01a": "Configure ou substitua o Infinitus Connect, incluindo o emissor confiável de credenciais de pareamento.",
+  "8eae179bdc4f0a82": "Configure ou substitua o Infinitus Connect, incluindo o emissor confiável de credenciais de pareamento.",
   "b71c623f6b725126": "Conecte-se a este ambiente para ver as permissões desta sessão.",
   "e15223b5e89cdd51": "Este ambiente não aceitou sua sessão. Reconecte para tentar novamente.",
   "599f8a0035749616": "Não foi possível verificar suas permissões. Tentando novamente automaticamente.",
@@ -10117,16 +10243,16 @@
   "b6696b946a92478c": [["name"], " (setup, ao concluir)"],
   "28876a1af0f91aaf": [["name"], " (setup)"],
   "88cabe9d3d76aa3c": [["name"], " (ao concluir)"],
-  "1d532ae8b2574e59": [
+  "16f66dc2e59f5bd8": [
     "Este prompt tem mais de ",
     ["maxLength"],
     " caracteres, então o Infinitus não o abriu."
   ],
-  "6c259b0d84925fb1": "Este prompt tinha apenas caracteres ocultos e pode ser malicioso. O Infinitus não o abriu.",
-  "5ce2e1997e265e92": "Este link aponta para um pull request que o Infinitus não consegue ler.",
+  "827a3d6645971526": "Este prompt tinha apenas caracteres ocultos e pode ser malicioso. O Infinitus não o abriu.",
+  "b9cb3f9d8535779b": "Este link aponta para um pull request que o Infinitus não consegue ler.",
   "7e2a2a42f64ae9aa": "Este link não tem prompt.",
-  "a1c2c8fb58478ef7": "Este link aponta para um repositório que o Infinitus não consegue ler.",
-  "f6dd82054d2c8b75": [
+  "eef89243c662cc2d": "Este link aponta para um repositório que o Infinitus não consegue ler.",
+  "b62d4628ce836cb9": [
     "Depois que você parar, ",
     ["environment"],
     " envia a gravação para o OpenRouter. O OpenRouter escolhe quem executa seu modelo. O Infinitus solicita retenção zero de dados; sua conta do OpenRouter pode permitir retenção por segurança."
@@ -10174,15 +10300,15 @@
   "40c8e225eed10ca7": "Atualizar uma tarefa agendada",
   "0e50139ae52e8574": "Excluir uma tarefa agendada",
   "426e688beafeafb5": "Pedir um segredo",
-  "65c6ae1b8c479bd9": "Criar threads do Infinitus",
-  "0bf893cf81f4d690": "Iniciar uma thread do Infinitus",
-  "991645bf3b64de7e": "Listar threads do Infinitus",
-  "fd3ad10da61be23e": "Ler uma thread do Infinitus",
-  "a4ec28193a956093": "Enviar para uma thread do Infinitus",
-  "aff5dac41c1f2c66": "Aguardar uma thread do Infinitus",
+  "5036a25b423753a2": "Criar threads do Infinitus",
+  "19f103302d9f6d52": "Iniciar uma thread do Infinitus",
+  "60a23fcc52ca7740": "Listar threads do Infinitus",
+  "34fc2c980765384b": "Ler uma thread do Infinitus",
+  "04a0ebeb15503ddf": "Enviar para uma thread do Infinitus",
+  "2af1b818c97d558c": "Aguardar uma thread do Infinitus",
   "6c0f36e93d8e8707": "Parar um workflow",
   "ad9eee7524568002": "Atualizar esperas em segundo plano",
-  "19b48fcc52328f1a": "Interromper uma thread do Infinitus",
+  "287a09a687d47c9b": "Interromper uma thread do Infinitus",
   "c2df5bdda884d8bc": "Transferir a thread para um worktree do git",
   "d27ed5407327d529": "Obter o status do worktree da thread",
   "fc504215ae399b8d": "Obter o status do navegador de pré-visualização",
@@ -10229,7 +10355,7 @@
   "b8f026420851a65e": "Pesquisar o conteúdo das threads",
   "5f92fd5ae0997594": "Ler transferências de threads",
   "51dba0dc3fafe4af": "Organizar uma thread",
-  "aabc7679b1936396": "Atualizar os metadados da thread do Infinitus",
+  "373962f76a41a600": "Atualizar os metadados da thread do Infinitus",
   "bfe15d7f26aa7012": "Listar os branches do workspace",
   "509b376752a0aaac": "Listar as abas de pré-visualização",
   "289a225a6b746ff3": "Fechar uma aba de pré-visualização",
@@ -10377,9 +10503,9 @@
   "398d542a78877bd4": "Comentar citação",
   "cf063d4a1ffd5c6e": "Este comentário deixa a mensagem longa demais para enviar. Encurte-o para salvar e fechar.",
   "359a378d204fef31": "Dev",
-  "5d4dcc8a1fbee6bf": "Preview",
+  "5d4dcc8a1fbee6bf": "Pré-visualização",
   "72204cfcf2944f48": "Controle móvel dos seus ambientes de programação ativos",
-  "4dff75c6cde64b6e": "Infinitus, Threads",
+  "f70be96330e939c6": "Infinitus, Threads",
   "fef8fba3d31d6e90": ["Tentar enviar ", ["name"], " novamente"],
   "c487d01b5d9e8bf4": ["Enviando ", ["name"], ", ", ["percent"], "%"],
   "b7fc3c8b11777d62": ["Abrir ", ["name"]],
@@ -10560,6 +10686,7 @@
   "1650e6f8bef29cb7": ["Copiar ", ["count"], " URLs de imagens"],
   "0ace4a65809cf492": "Copiar referência do modelo",
   "9b718218125680d9": "Compartilhar referência do modelo",
+  "9fe5d463353fda2c": "Copiar raciocínio",
   "a4551afb9f8ca5db": "Citar",
   "121f65863c7ba81c": "Copiar",
   "7e1af7e45a4afe12": "Copiar código",
@@ -11066,7 +11193,7 @@
       "t": "s"
     }
   },
-  "bb42e5259b4a0da4": "Ajuda a equipe do Infinitus a corrigir problemas de conexão. Os traces incluem tempos, tipos de erro, um ID desta sessão do app e a versão do app, nunca suas conversas, prompts ou código. Você pode mudar isso em Configurações > Sobre o Infinitus > Diagnóstico.",
+  "2e796ee1bd9002c7": "Ajuda a equipe do Infinitus a corrigir problemas de conexão. Os traces incluem tempos, tipos de erro, um ID desta sessão do app e a versão do app, nunca suas conversas, prompts ou código. Você pode mudar isso em Configurações > Sobre o Infinitus > Diagnóstico.",
   "303f9e0e53a6ce33": ["Ações de ", ["environment"]],
   "380ac33a4ff9f22e": "Carregando ambientes",
   "5db99c0d6e154509": "As conexões deste dispositivo são gerenciadas em Configurações.",
@@ -11229,14 +11356,14 @@
   "7464b878a45eda77": "Os registros de falhas na inicialização só são mantidos nas builds da loja e do TestFlight.",
   "b769ecfb64585798": "Relatórios de falhas",
   "dc7bb245682702c3": "Enviar relatórios de falhas",
-  "e98d7b1583b5057c": [
+  "d82077bc4cfee0af": [
     "Quando o app se conecta a um computador pelo ",
     ["product"],
     ", ele envia à equipe do Infinitus quanto tempo cada etapa levou, o tipo de erro, um ID desta sessão do app e a versão do app. Os traces nunca incluem suas conversas, prompts ou código."
   ],
   "93eb8ae0bf209025": "Lendo log de falhas…",
   "4429ccae147b2b2f": "Cole o relatório em uma issue do GitHub. Ele contém a versão do app, a mensagem de erro do JavaScript e a pilha de componentes. As mensagens de erro podem citar valores do app, então revise antes de compartilhar.",
-  "58df920ec2681250": "Quando o app falha ou encontra um erro, ele envia a mensagem de erro, o stack trace, a versão do app e o modelo e a versão do sistema do dispositivo à equipe do Infinitus. Cada inicialização também envia os tempos de inicialização. Os relatórios levam um ID aleatório desta instalação.",
+  "4d70de5a7f079454": "Quando o app falha ou encontra um erro, ele envia a mensagem de erro, o stack trace, a versão do app e o modelo e a versão do sistema do dispositivo à equipe do Infinitus. Cada inicialização também envia os tempos de inicialização. Os relatórios levam um ID aleatório desta instalação.",
   "1dd993097b000338": "Não foi possível exibir o diff",
   "9f5803fbf9c4c9f2": "Tente carregar a visualização do diff novamente.",
   "6303d25312581389": "Tentar o diff novamente",
@@ -11479,7 +11606,7 @@
   "25aabb11cf5057a7": "Testes",
   "5adf6b20efd9050f": "Mocks",
   "a797a614624e676b": "Gerados",
-  "287c3a4af473530e": "Docs",
+  "287c3a4af473530e": "Documentação",
   "9813ea2974604fdf": [
     [
       "count",
@@ -12181,7 +12308,7 @@
   "c8c52fccfab3ed12": "Dias inativos",
   "bd1801b4c1402c9f": "Os padrões de conclusão automática diferem",
   "a39859173ceced06": "Agrupa as threads em andamento e em monitoramento em uma seção Trabalhando. Elas voltam ao topo da lista quando precisam de você. Enquanto isso estiver ativado, as threads ativas são ordenadas por tempo e não podem ser movidas.",
-  "3a260203f2c67208": "Os relatórios vão para a equipe do Infinitus. Um relatório que você pede é mostrado primeiro para você em um cartão, com um resumo dos turnos recentes. Ative \"Incluir a conversa\" nele para adicionar as mensagens dos turnos de que o relatório trata.",
+  "6482b24a469ae8bf": "Os relatórios vão para a equipe do Infinitus. Um relatório que você pede é mostrado primeiro para você em um cartão, com um resumo dos turnos recentes. Ative \"Incluir a conversa\" nele para adicionar as mensagens dos turnos de que o relatório trata.",
   "dd96626316161779": ["Baixar ", ["model"], "?"],
   "99efdf5c165f63db": [
     ["environment"],
@@ -12351,7 +12478,7 @@
   ],
   "cd33167e7c49cac0": "Esta ação precisa de uma thread salva.",
   "bd011a70a5d3a000": "Não foi possível fazer pull",
-  "4e0710d19dfc2e7e": "Enviar este relatório para a equipe do Infinitus?",
+  "1773c668a718d36e": "Enviar este relatório para a equipe do Infinitus?",
   "bddfc683c21e1362": "Isto é tudo o que sai da sua máquina. Nada é enviado até você tocar em Enviar.",
   "bf19826f81484328": "Incluir a conversa",
   "ddb7e6f8ce99e657": "Somente quem pode executar agentes nesta máquina pode enviar ou recusar o relatório.",
@@ -12497,6 +12624,7 @@
     }
   ],
   "22061afc7cad5f74": "Endereço da página que o navegador abriu",
+  "2d54b02c820a8280": ["Desativar ", ["server"], " para os agentes no Infinitus"],
   "8aecbd38f1facf71": "Aprove o acesso no navegador. Depois ele abre uma página que pode não carregar: copie o endereço dessa página e cole aqui.",
   "4740c38b2edd194d": "Somente leitura. Estes subagentes não aceitam mensagens.",
   "5a0125dd9241cdec": "Carregando…",
@@ -12599,34 +12727,6 @@
     ]
   ],
   "14e81fc5c0d311d9": "Recolher entrada do usuário",
-  "4a498d0b15b91d52": "Resposta do usuário necessária",
-  "c13b0dcd28ab3056": {
-    "t": "Plural",
-    "i": 1,
-    "d": {
-      "b": {
-        "one": {
-          "t": "C2",
-          "i": 2,
-          "c": [
-            {
-              "i": 3,
-              "v": "v"
-            },
-            " pergunta"
-          ]
-        },
-        "other": [
-          {
-            "i": 2,
-            "v": "v"
-          },
-          " perguntas"
-        ]
-      },
-      "t": "p"
-    }
-  },
   "d6b5637818cf8693": "Selecione todas as opções aplicáveis",
   "545e67cafc32dc6b": "Esta conexão não pode enviar respostas.",
   "24072b0c95f5549b": [
@@ -12644,13 +12744,6 @@
     ", ",
     ["statusLabel"],
     ". Ele roda por conta própria e não aceita mensagens."
-  ],
-  "438a7cae358e3219": [
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " · Roda por conta própria"
   ],
   "3c7d6219554ab7dc": "Anexos demais.",
   "7a107d22578ec4fd": ["Referência de ", ["label"], " em ", ["source"]],
@@ -12670,7 +12763,10 @@
   "7f26d39b2e4645a9": "Carregando",
   "b655b62eded46c1a": "Não foi possível carregar threads mais antigas. Tentar novamente",
   "aa485acaeb072b16": "Arraste para reordenar, fixar ou concluir. As alterações são salvas quando você solta.",
-  "f23bdd9e60895d3b": ["Abrir subagente ", ["label"]],
+  "9a471246c0b75e69": "Subagentes",
+  "9aea90dd2673afd1": "Ajustar a altura da saída do comando",
+  "a97a2bca7216d622": "Abrir aprovação",
+  "820ab9da43259b4a": "Abrir pergunta",
   "c3ae82e703d6e80b": "Nada em execução em segundo plano.",
   "67fcf7c0cfe9aba4": "Limites de uso indisponíveis",
   "a4e5eb542d6e1711": "Anexando texto colado",
@@ -12818,8 +12914,6 @@
   "d775066d1e25943a": "Não foi possível restaurar o rascunho",
   "d034ec1ac1e1d7ae": "Oculto",
   "d4c37d2d4ca7393d": "Indisponível",
-  "ec8d146a2c411dc1": ["Mostrar modelo: ", ["provider"], ", ", ["model"]],
-  "b574088365d63a31": ["Ocultar modelo: ", ["provider"], ", ", ["model"]],
   "228a4d50a9bcd113": ["Remover dos favoritos: ", ["provider"], ", ", ["model"]],
   "aa1e4aeb8bc13a5c": ["Adicionar aos favoritos: ", ["provider"], ", ", ["model"]],
   "fefa1d0b02f85541": [
@@ -12836,21 +12930,10 @@
   ],
   "de533f3b7a625f7b": "Modelo indisponível",
   "a7a253c5faa4cd0d": "Configure este provedor pela web ou pelo desktop, ou selecione outro modelo.",
-  "eb063890f20c2cbb": "Catálogo",
-  "a146ee1d9ef69ff7": "Gerenciar modelos ocultos",
   "645c4ef157beeaf7": "Não foi possível atualizar os modelos",
   "8f650c2c0ab967fd": "Raciocínio controlado pelo prompt",
   "0492d000917ad57f": "Seu prompt contém \"ultrathink\" no texto. Remova para mudar esta opção.",
   "cd31d4062208981f": "Todos os provedores",
-  "fd0e3dabf28f6c06": "Configurações da thread",
-  "92482884b20a2264": "Cancelar configurações da thread",
-  "686ff5c5493e3e5b": "Filtros de modelos",
-  "056a7d2d40da10d3": "Somente favoritos",
-  "c1899370994a56c8": "Provedor",
-  "3810eda57e4cf9bb": "Mostrar modelos legados",
-  "6981a79a41fb2188": "Salvar",
-  "58ca2fa0558f5710": "Concluído",
-  "44e006e05711cd76": "Opção",
   "7e1628e78b2e4870": "Opções",
   "33b3a991b631fde5": ["Abrir chat paralelo ", ["title"]],
   "fb66d39aaa1fec32": ["Abrir chat paralelo ", ["title"], ", precisa de aprovação"],
@@ -13021,7 +13104,6 @@
   "a94f4f487f873c7c": "Rascunho",
   "79e1c2414afe8ab5": "Envia ao reconectar",
   "b0ee53f27b5d15c8": ["Nova thread em ", ["branch"]],
-  "e42976095384db57": [["label"], ", ", ["summary"]],
   "ae34c537dfc5679e": "Agente gerenciado pelo provedor",
   "dcdf040dcbb09692": "Tentar preparar o workspace novamente",
   "63023e9894d35df8": [["summary"], ": ", ["message"]],
@@ -13138,7 +13220,7 @@
   ],
   "1f8486f9b5a75976": "Não foi possível salvar o acesso ao uso",
   "411d9136c9e0dae3": "Mostrar o uso dos agentes?",
-  "b8621dc367f22530": "O Infinitus lê isso de cada agente em todo o sistema. Escolha quais agentes permitir.",
+  "9453d2a84eb9f715": "O Infinitus lê isso de cada agente em todo o sistema. Escolha quais agentes permitir.",
   "16d1331d666983ae": "Você pode mudar isso para cada agente em Configurações → Provedores, na web ou no desktop.",
   "20b2af0ee024aed5": [["environment"], " · ", ["detail"]],
   "a4620bf76d66be52": "Permitir",
@@ -13298,7 +13380,7 @@
   "7b24d6356be51736": "Iniciar ditado",
   "6cd19936ba9f9f89": "Tentar o ditado novamente",
   "136e886dfbe5951a": "O gravador de voz não está pronto. Tente novamente.",
-  "8aa3e3ac3bbc5255": "Atualize o Infinitus para transcrever em um ambiente.",
+  "5052a70c9dc18302": "Atualize o Infinitus para transcrever em um ambiente.",
   "60fbd9ca94b40a70": ["Motivo para ", ["title"]],
   "5609160185fd6322": [
     "perguntou",
@@ -13579,13 +13661,53 @@
   "d94081fe7365f85b": "Não foi possível adicionar a máquina:",
   "a91876ba6f77c9da": "Não foi possível rejeitar a máquina.",
   "9d4f6d521e23b390": "Não foi possível rejeitar a máquina:",
-  "92ec6fee3f2afee1": "Entre no Infinitus Connect antes de adicionar ou rejeitar uma máquina.",
   "53d86c6c1d6bd54c": "Adicione-a apenas se a máquina mostrar este código.",
   "ed5a32eddd489a9d": "Aguardando a máquina se conectar",
   "60886391b6fa0380": "A chave desta solicitação não corresponde. Rejeite-a.",
   "305873990baf4738": "Agrupa as threads da barra lateral em pastas de projeto. As threads fixadas ficam no topo, e Adiadas e Concluídas ficam abaixo das pastas.",
+  "36cb362e5532a52c": "Desativar a barra lateral sem graça",
+  "2538540e3b2f58ed": "Ativar a barra lateral sem graça",
   "ccc1e5c173b087a2": "Barra lateral sem graça (agrupar por projeto)",
-  "af6b4f3907152a1f": "Mantém threads relacionadas de uma máquina juntas na lista de threads, com threads de outros projetos e máquinas. Os agentes dela podem ler e alterar grupos. Ative em cada máquina. Crie e edite grupos na web ou no desktop.",
+  "e383e5fef833243b": "Renomear grupo",
+  "016a8894ec3445da": "Desagrupar threads",
+  "0d3c18666db35887": ["Ações do grupo ", ["name"]],
+  "f5deed8066f7edd5": "Mover para o grupo",
+  "56b266bf0bdd0a1c": "Adicionar ao grupo",
+  "f5abe37d221769d7": "Novo grupo…",
+  "78b96e6088c4cb45": "Remover do grupo",
+  "e94e473de6830d10": "Grupo",
+  "a65290b28738cfdc": "Não foi possível atualizar o grupo",
+  "fd27cb192580730f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " thread não pôde ser atualizada"],
+        "other": [["count"], " threads não puderam ser atualizadas"]
+      }
+    ]
+  ],
+  "c2cb29128044e0d2": "Novo grupo",
+  "2cec26b48868bb17": "Criar",
+  "24f4b84c739c460f": ["Desagrupar ", ["name"], "?"],
+  "3399ff8d8652ca56": "As threads continuam nas listas atuais.",
+  "9f93cd2411723c4a": "Toque e segure uma thread. Escolha “Mais” → “Adicionar ao grupo” ou, se já estiver em um grupo, “Mais” → “Grupo”. Forks e threads iniciadas pelo agente entram automaticamente. Os subagentes ficam separados.",
+  "3842b7c563d94e76": "Toque e segure uma thread. Em “Mais” e depois “Organizar”, se aparecer, escolha “Adicionar ao grupo” ou “Mover para o grupo”. Forks e threads iniciadas pelo agente entram automaticamente. Os subagentes ficam separados.",
+  "47cd1f3aafc890ef": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["shown"], " thread"],
+        "other": [["shown"], " threads"]
+      }
+    ]
+  ],
+  "5ca008b1629ffacb": ["Pull requests: ", ["count"]],
+  "3e9a8eef15d24479": "Mostra as threads do grupo.",
+  "5de57696f3ecc2e5": "Oculta as threads do grupo.",
+  "1055bdbfa8f7525f": "As threads de um grupo aparecem juntas, também entre projetos e máquinas.",
+  "1d712cbfb1c36bc6": "Nome do grupo",
   "2f50aa20dc2b1bf0": "Grupos de threads",
   "d8869422c5aa73ba": "barra lateral sem graça",
   "389e6062b31e2e28": "agrupar por projeto",
@@ -13606,15 +13728,14 @@
   "d026e4c5624bd14c": ["Fixar ", ["title"]],
   "4b3c32488aeb6888": ["A sessão deste dispositivo em ", ["host"], " expirou"],
   "4f999b756625e3c9": ["O acesso deste dispositivo a ", ["host"], " foi revogado"],
-  "2c0262f6931c8c4d": ["O Infinitus em ", ["host"], " não recebeu o login deste dispositivo"],
-  "96b19540d3b0d48b": "O Infinitus Connect rejeitou a prova de login deste dispositivo",
-  "133b5b6c6db541b9": ["O Infinitus em ", ["host"], " rejeitou a prova de login deste dispositivo"],
+  "a9f4f91a064c1d39": ["O Infinitus em ", ["host"], " não recebeu o login deste dispositivo"],
+  "f1d10ce33b7966ab": "O Infinitus Connect rejeitou a prova de login deste dispositivo",
+  "15def1fc6dee9503": ["O Infinitus em ", ["host"], " rejeitou a prova de login deste dispositivo"],
+  "39a97219f6ac1d4c": [["host"], " não está vinculado à sua conta do Infinitus Connect"],
+  "d2348cdbc88483c1": "O Infinitus Connect retornou um erro",
   "99764ff16fb386f2": ["Este dispositivo não tem permissão para acessar ", ["host"]],
-  "f121312ffb55e385": [
-    "A sessão deste dispositivo em ",
-    ["host"],
-    " expirou. Tente novamente ou saia do Infinitus Connect e faça login novamente."
-  ],
+  "4b99a1585a26aee5": ["O Infinitus em ", ["host"], " não aceitou este dispositivo"],
+  "a1997f0fe5d1939e": ["O Infinitus em ", ["host"], " não respondeu"],
   "296de0abdaad2844": [
     "A sessão deste dispositivo em ",
     ["host"],
@@ -13636,6 +13757,7 @@
     ["host"],
     "."
   ],
+  "1922be8988238b95": "Tente novamente. Se continuar falhando, saia do Infinitus Connect e faça login novamente.",
   "16c7db717f07a9cc": [
     "Verifique se um proxy reverso na frente de ",
     ["host"],
@@ -13643,17 +13765,19 @@
     ["host"],
     "."
   ],
-  "2e7dc4607c528a79": "Tente novamente. Se continuar falhando, saia do Infinitus Connect e faça login novamente.",
   "f6b8265f592c9ff9": [
     "Tente novamente. Se continuar falhando, verifique qualquer proxy entre este dispositivo e ",
     ["host"],
     " ou pareie este dispositivo novamente."
   ],
-  "cfce15ec99663778": [
-    "O login deste dispositivo em ",
+  "4e77c3f8f065edbf": "Verifique se este dispositivo está conectado à mesma conta do Infinitus Connect que o host.",
+  "c4b95e3f9ae25b71": [
+    "Em ",
     ["host"],
-    " não concede o acesso necessário. Tente novamente ou saia do Infinitus Connect e faça login novamente."
+    ", abra Configurações > Compartilhamento e acesso e ative o Infinitus Connect."
   ],
+  "e00bc2ad7b871db9": "Aguarde um minuto. O Infinitus tenta novamente sozinho.",
+  "ee54b9752806a1aa": "Aguarde alguns minutos. O Infinitus tenta novamente sozinho.",
   "be9c037310085460": [
     "O login deste dispositivo em ",
     ["host"],
@@ -13661,7 +13785,7 @@
     ["host"],
     " que conceda as permissões necessárias."
   ],
-  "a424fe10a4cfed9d": [
+  "e5da41a21a7e8aca": [
     "O Infinitus em ",
     ["host"],
     " não aceitou o login deste dispositivo. Tente novamente ou saia do Infinitus Connect e faça login novamente."
@@ -13671,6 +13795,7 @@
   "3db2fe8775c0c11c": "A sessão do ambiente foi revogada.",
   "dfed99393c514126": "Esta sessão do ambiente expirou. Atualize a página ou pareie este dispositivo novamente.",
   "e86e515f1ecc08b7": "Esta sessão do ambiente foi revogada. Pareie este dispositivo novamente para restaurar o acesso.",
+  "009524a542824e13": "Esta sessão do ambiente não é mais válida (invalid_credential). Atualize a página ou feche e reabra o Infinitus.",
   "efe351f7ec99eea8": "Não foi possível ler esta resposta.",
   "15dd6ee655517763": "Não foi possível retomar a leitura.",
   "a64fc1719e73c34e": "Ler a partir daqui",
@@ -13739,7 +13864,7 @@
   "06159fe223ae0433": "Pular blocos de código",
   "95be9183d2878d55": "Parar prévia",
   "92d17671e6a4dff8": "Reproduzir prévia",
-  "184c28e16922152d": "Este é o Infinitus. A resposta do seu agente está pronta para ser lida em voz alta.",
+  "50341741f680911f": "Este é o Infinitus. A resposta do seu agente está pronta para ser lida em voz alta.",
   "8ed56457c94b3078": "É executado no ambiente selecionado, então as respostas são lidas sem sair dele.",
   "635dac88b4f0e978": ["Cancelar o download de ", ["name"]],
   "f3df412f1662e110": [["percent"], "% baixado"],
@@ -13972,25 +14097,26 @@
   "aee6ee218f9a6d73": "Desmarca esta thread.",
   "7e2ae05570ad9a39": "Seleciona esta thread.",
   "56ef974c72b05473": "Tirar foto",
+  "140118abcfb24271": "Gravando vídeo",
+  "551ac50634a4b00e": "Gravar vídeo",
+  "3191668c53a48a74": "Parar de gravar vídeo",
   "b3e9819921187846": "Não foi possível abrir a câmera.",
   "ee904ce2d9eb12e8": "Não foi possível carregar esta imagem.",
-  "3b4425712658dc07": "Permita que o Infinitus adicione fotos nos Ajustes.",
   "9cbfb8fc9be6b579": ["Monitorando os pull requests ", ["references"]],
   "8aa9ad39cfb09049": "O relay está limitando as atualizações de atividade do agente deste ambiente.",
-  "a00650204a67f954": "Só é possível parear diretamente um endereço encontrado pelo Infinitus Connect.",
   "3706b4712aa54731": "Conecte-se a este ambiente antes de parear diretamente.",
-  "19ec7f443ee94399": "Atualize o Infinitus neste ambiente para parear diretamente.",
+  "842786768159717a": "Conecte-se a este ambiente pelo Infinitus Connect antes de parear diretamente.",
+  "4ef8350ae9813a2d": "Atualize o Infinitus neste ambiente para parear diretamente.",
   "2f27f3ecb9bf8c15": ["O ambiente não conseguiu emitir um código de pareamento: ", ["cause"]],
   "fdf05ae83a79abfe": "Este ambiente não está mais salvo.",
   "515cd49a93147b17": "Este dispositivo não conseguiu assinar a solicitação de pareamento.",
+  "af77e240097c94a5": "Você saiu do Infinitus Connect durante o pareamento.",
   "e0714695efb14842": "encontrado automaticamente",
   "ef47854ab3206640": "Pareando…",
   "38d7dab5d4d934bd": "Parear diretamente",
-  "4d46008614db6682": "Conecte-se a este ambiente pelo Infinitus Connect antes de parear diretamente.",
-  "392aee0f679754d8": "Você saiu do Infinitus Connect durante o pareamento.",
   "7277ba8fdbec9bf4": "pareado diretamente",
   "e5b172ccc7d67441": "Pareado diretamente",
-  "58e50732a57c3e94": "Removido quando você sai do Infinitus Connect ou troca de conta.",
+  "2b8b0142c2e313bb": "Removido quando você sai do Infinitus Connect ou troca de conta.",
   "5a6ecd53c23f1ef1": [["address"], " · pareado diretamente"],
   "d26940b4c84bc412": "Não foi possível parear diretamente",
   "cf60d69dc03bf548": "Esta rota foi alterada ou removida durante o pareamento.",
@@ -14080,6 +14206,15 @@
     "% usado até agora"
   ],
   "675ace56292fd9f2": "Filtrar por projeto",
+  "291741e84bb0c0fd": "Redimensionar imagens anexadas",
+  "602d54948e55dfc7": "Redimensiona imagens anexadas para no máximo 2000px no lado maior. Desative para manter as dimensões originais até 10 MB; alguns provedores rejeitam imagens grandes em threads longas.",
+  "4daec1de835dc173": "anexos",
+  "5af6e43fb2e80520": "redimensionar imagens anexadas",
+  "5875fe560386f2e8": "redimensionamento de imagem",
+  "dc0b6c3b3e9d9c2c": "reduzir",
+  "b871ee0fa3883270": "2000px",
+  "ff76abc4460e9be7": "resolução total",
+  "d54b1c23533a3a4c": "tamanho original",
   "7a101aceb8045610": [
     [
       "count",
@@ -14090,6 +14225,11 @@
       }
     ]
   ],
+  "bbf04c5214fca9bb": "Entrega",
+  "cb6e80b32c4159b4": "Enfileirar",
+  "a49146194dd37d55": "Espera o turno atual terminar e então inicia um novo turno.",
+  "db00c929f2ff47c0": "Direcionar ou iniciar",
+  "8f978068b714399f": "Direciona o turno atual quando ele pode receber novas instruções. Caso contrário, funciona como “Enfileirar”, que inicia um novo turno quando a thread está ociosa.",
   "ed38905fcb789a13": ["Sua sessão em ", ["targetName"], " não pode criar códigos de pareamento."],
   "1ea17acfdb86b419": "Usar um código de pareamento em vez disso",
   "0f383e3376d7de0b": ["Verificando o acesso em ", ["target"], "…"],
@@ -14098,8 +14238,16 @@
   "36f90da0385c22bf": ["Conectando a ", ["target"], "…"],
   "a225a064cdcfc41a": [["target"], " ainda não aprovou este dispositivo."],
   "9a0dec0467a9d35e": ["Não foi possível conectar a ", ["target"], "."],
-  "308d0f4d21435be5": [["target"], " não está online no Infinitus."],
-  "8b02d3cdb4d6ac64": "Inicie o Infinitus lá e reconecte para vincular sem um código de pareamento.",
+  "3427bde6863862e5": [["target"], " não está online no Infinitus."],
+  "933722163ea396a5": "Inicie o Infinitus lá e reconecte para vincular sem um código de pareamento.",
+  "652e3e4292197762": "Só quando uma thread precisar de você",
+  "c484a6192b725afd": "Aprovações, perguntas e falhas. Turnos concluídos ficam em silêncio.",
+  "733b1f24386eec96": "Não foi possível atualizar as notificações",
+  "4c4d9a8e710982ea": [
+    "Sua escolha foi salva, mas este dispositivo não conseguiu acessar o ",
+    ["product"],
+    ". Ela será aplicada na próxima vez que você abrir o app."
+  ],
   "c582e63ceef6b938": "Script de verificação (opcional)",
   "88ce790ab2ad728f": "Executa antes de cada execução agendada. O agente só começa se o script terminar com 0.",
   "b751a2090c6d9411": "Executa antes de cada execução agendada. O agente só começa se o script terminar com 0.",
@@ -14123,5 +14271,130 @@
     ")"
   ],
   "c868b348e6b2f4b0": "Remover da fila",
-  "a8edc9a3b31cf829": "Remover da fila?"
+  "a8edc9a3b31cf829": "Remover da fila?",
+  "eaf3beb8101eccd9": "Nenhuma opção selecionada",
+  "dea49c81fa97b424": "Os recursos do Labs não são estáveis",
+  "1e238b283c385d38": "Ative apenas o que você quiser testar. Você pode desativar qualquer um deles aqui depois.",
+  "2d4a87c5a5983b82": "Entendi",
+  "73620f3c287e81a6": "Ainda em desenvolvimento",
+  "0c4be7438a3bdded": "Estes recursos podem mudar ou sumir em qualquer atualização.",
+  "7d2f836f6eff012a": "Algo pode quebrar",
+  "a5c40a364c408a84": "Alguns agem sobre suas threads e máquinas, então espere algumas arestas.",
+  "d0a912f64f4ba86f": "Você está no controle",
+  "a6a0b3a2fd82fcfe": "Deslizar até o fim",
+  "53e02d9eaab60f5a": "Segundo botão",
+  "d3ce7a072d357cf3": "Ações ao deslizar",
+  "86542df2932ed704": "Deslizar até o fim aciona o primeiro botão. Adiar abre o seletor de horário.",
+  "a244ed9424fae977": "Redefinir ações ao deslizar",
+  "2e7e31ce49484ffa": [
+    "Abre a thread. Deslize para a esquerda para ver as ações ",
+    ["actions"],
+    "."
+  ],
+  "21b356f469c39669": "Não lida",
+  "32f0cde520fa2f89": "Abrir automação",
+  "280f5129804c69ed": [["label"], " (opcional)"],
+  "025dcc42eb22e58a": "Abrir conversas na sua última mensagem",
+  "3b2d9ef9d4799c03": "Abrir conversas",
+  "a4b4399b75cd2179": "Mostra sua última mensagem no topo com a resposta abaixo, em vez de pular para o fim.",
+  "16c8e9fab922a117": "Este widget foi excluído",
+  "78ec8705c8d14b46": "Atualizado {time}",
+  "90edb9eecfedfd91": "Widgets da Tela de Início",
+  "c543325e531ea56f": "A conexão caiu antes de os widgets carregarem.",
+  "4d7489f5c0d58939": "O servidor deste ambiente ainda não oferece suporte a widgets da Tela de Início.",
+  "1a6d5148c6afc7b2": "Carregando widgets…",
+  "ddec2a75ea2105f3": "Nenhum widget ainda.",
+  "872dfeaefa15511e": "Excluir widget?",
+  "d0851f9b44862d3e": "Não foi possível excluir o widget",
+  "e4d992a3791defa9": "widget",
+  "b4ed5e8267765416": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Definiu um widget da Tela de Início ", ["count"], " vez"],
+        "other": ["Definiu widgets da Tela de Início ", ["count"], " vezes"]
+      }
+    ]
+  ],
+  "47aa325158f38dbc": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentou definir um widget da Tela de Início ", ["count"], " vez"],
+        "other": ["Tentou definir widgets da Tela de Início ", ["count"], " vezes"]
+      }
+    ]
+  ],
+  "b987a78de71290c0": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Listou os widgets da Tela de Início ", ["count"], " vez"],
+        "other": ["Listou os widgets da Tela de Início ", ["count"], " vezes"]
+      }
+    ]
+  ],
+  "a08fea400d088350": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentou listar os widgets da Tela de Início ", ["count"], " vez"],
+        "other": ["Tentou listar os widgets da Tela de Início ", ["count"], " vezes"]
+      }
+    ]
+  ],
+  "08021c171417a26b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Excluiu um widget da Tela de Início ", ["count"], " vez"],
+        "other": ["Excluiu widgets da Tela de Início ", ["count"], " vezes"]
+      }
+    ]
+  ],
+  "e80093ecda79faa5": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentou excluir um widget da Tela de Início ", ["count"], " vez"],
+        "other": ["Tentou excluir widgets da Tela de Início ", ["count"], " vezes"]
+      }
+    ]
+  ],
+  "c2b9464a71145c2c": "Escolha um widget",
+  "25bccb6a4e3571f5": "Essa conversa não carregou. Verifique se o ambiente dela está conectado.",
+  "159da61a487ae4d0": ["Enviado para ", ["title"], "."],
+  "200b4b8a0e780bff": "Esse projeto não carregou. Verifique se o ambiente dele está conectado.",
+  "cfd6f9959a5f7835": "O Infinitus não conseguiu ler as branches do projeto. Tente de novo.",
+  "bde35a67a94a3e42": [
+    "Chat salvo em ",
+    ["project"],
+    ". Ele começa quando o ambiente se conectar."
+  ],
+  "6310de4b0aa9e385": ["Chat iniciado em ", ["project"], "."],
+  "af14d98ea14638ce": [["title"], " iniciado."],
+  "972f4a275c4f2704": "O Infinitus não conseguiu fazer isso.",
+  "f4b11cba3f95acdb": "Widget da Tela de Início",
+  "3de27c47288a73e8": "Carregando widget…",
+  "79660b93d914e497": "Este widget foi excluído.",
+  "c9dfe145a351c5d0": "Widget da Tela de Início",
+  "2c8c9a369371dbc7": "Widgets da Tela de Início não são compatíveis com este app.",
+  "6759f4c70136add9": "Adicionar à Tela de Início",
+  "5f9a3492569bdc5c": [
+    "Toque e segure um espaço vazio da tela inicial, toque em Widgets e adicione o Custom Widget do Infinitus. Depois, escolha “",
+    ["title"],
+    "”."
+  ],
+  "fca6ae95754344cc": [
+    "Toque e segure um espaço vazio da Tela de Início, toque em Editar e depois em Adicionar Widget. Busque Infinitus e adicione Custom Widget. Depois, toque e segure o widget, toque em Editar Widget e escolha “",
+    ["title"],
+    "”."
+  ],
+  "4db0f99622091c2c": "Não foi possível carregar este widget. Verifique se o ambiente dele está conectado."
 }

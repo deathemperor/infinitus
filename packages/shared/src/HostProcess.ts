@@ -26,19 +26,32 @@ export const KernelRelease = Context.Reference<string>(
   },
 );
 
+// Both defaults need the same process report. A failed read can be transient.
+let cachedGlibcVersionRuntime: string | undefined;
+
+// Without excludeNetwork, getReport() does a synchronous reverse DNS lookup per open socket.
+function readGlibcVersionRuntime(): string | undefined {
+  if (cachedGlibcVersionRuntime !== undefined) return cachedGlibcVersionRuntime;
+  const report = process.report as (NodeJS.ProcessReport & { excludeNetwork: boolean }) | undefined;
+  if (!report) return undefined;
+  const excludeNetwork = report.excludeNetwork;
+  try {
+    report.excludeNetwork = true;
+    const header = (report.getReport() as { header?: { glibcVersionRuntime?: unknown } }).header;
+    if (typeof header?.glibcVersionRuntime !== "string") return undefined;
+    cachedGlibcVersionRuntime = header.glibcVersionRuntime;
+    return cachedGlibcVersionRuntime;
+  } catch {
+    return undefined;
+  } finally {
+    report.excludeNetwork = excludeNetwork;
+  }
+}
+
 export const LinuxLibc = Context.Reference<"gnu" | "musl">(
   "@infinitus/shared/HostProcess/LinuxLibc",
   {
-    defaultValue: () => {
-      try {
-        const report = process.report?.getReport() as
-          | { header?: { glibcVersionRuntime?: unknown } }
-          | undefined;
-        return typeof report?.header?.glibcVersionRuntime === "string" ? "gnu" : "musl";
-      } catch {
-        return "musl";
-      }
-    },
+    defaultValue: () => (readGlibcVersionRuntime() === undefined ? "musl" : "gnu"),
   },
 );
 
@@ -46,17 +59,7 @@ export const LinuxLibc = Context.Reference<"gnu" | "musl">(
 export const GlibcVersion = Context.Reference<string | undefined>(
   "@infinitus/shared/HostProcess/GlibcVersion",
   {
-    defaultValue: () => {
-      try {
-        const report = process.report?.getReport() as
-          | { header?: { glibcVersionRuntime?: unknown } }
-          | undefined;
-        const version = report?.header?.glibcVersionRuntime;
-        return typeof version === "string" ? version : undefined;
-      } catch {
-        return undefined;
-      }
-    },
+    defaultValue: readGlibcVersionRuntime,
   },
 );
 
@@ -149,6 +152,40 @@ export const Addresses = Context.Reference<Effect.Effect<ReadonlySet<string>>>(
       );
       return new Set([...interfaces, ...resolved]);
     }),
+  },
+);
+
+/**
+ * Addresses on interfaces with no link-layer address: VPN and other tunnels
+ * (macOS utun, WireGuard, tun), which no LAN peer reaches.
+ */
+export const TunnelAddresses = Context.Reference<Effect.Effect<ReadonlySet<string>>>(
+  "@infinitus/shared/HostProcess/TunnelAddresses",
+  {
+    defaultValue: () =>
+      Effect.sync(
+        () =>
+          new Set(
+            Object.values(NodeOS.networkInterfaces())
+              .flat()
+              .flatMap((entry) =>
+                entry && entry.mac === "00:00:00:00:00:00" ? [entry.address] : [],
+              ),
+          ),
+      ),
+  },
+);
+
+export const NetworkInterfaces = Context.Reference<
+  () => ReturnType<typeof NodeOS.networkInterfaces>
+>("@infinitus/shared/HostProcess/NetworkInterfaces", {
+  defaultValue: () => NodeOS.networkInterfaces,
+});
+
+export const TotalMemoryBytes = Context.Reference<() => number>(
+  "@infinitus/shared/HostProcess/TotalMemoryBytes",
+  {
+    defaultValue: () => NodeOS.totalmem,
   },
 );
 
