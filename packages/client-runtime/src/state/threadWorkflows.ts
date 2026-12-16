@@ -6,7 +6,7 @@ import {
 } from "@infinitus/contracts";
 import { copySorted } from "@infinitus/shared/Array";
 import { isSlashCommand } from "@infinitus/shared/composerTrigger";
-import { mFallback, msg } from "gt-i18n";
+import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 
 import { compactionBlocksSteering } from "./composerDispatch.ts";
@@ -188,7 +188,7 @@ export function getUserQueuedThreadRuns(
 
 export function deriveThreadQueueWorkflowState(
   projection: Projection,
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ): ThreadQueueWorkflowState {
   const activeRun = resolveActiveThreadRun(projection);
   const session = resolveThreadProviderSession(projection);
@@ -247,7 +247,7 @@ export function deriveThreadQueueWorkflowState(
 export function queuedRunMoves(
   queued: ReadonlyArray<{ readonly run: Pick<Run, "id"> }>,
   index: number,
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ) {
   if (queued.length < 2 || !queued[index]) return [];
   return [

@@ -9,8 +9,8 @@ import {
   managedRelaySessionAtom,
 } from "@infinitus/client-runtime/relay";
 import * as Clock from "effect/Clock";
+import { translatableDetail } from "@infinitus/client-runtime/errors";
 import { msg } from "gt-react-native";
-import { m } from "../i18n/messages";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -86,7 +86,13 @@ const layerCapabilities = Layer.effectContext(
           if (session === null) {
             return yield* new ConnectionBlockedError({
               reason: "authentication",
+<<<<<<< HEAD
               detail: m(msg`Sign in to ${{ product: CONNECT_NAME }} to connect this environment.`),
+=======
+              ...translatableDetail(
+                msg`Sign in to ${{ product: "Infinitus Connect" }} to connect this environment.`,
+              ),
+>>>>>>> upstream-sync-3882b93fc7-upstream-renamed
             });
           }
           const token = yield* session.readClerkToken().pipe(
@@ -101,7 +107,13 @@ const layerCapabilities = Layer.effectContext(
           if (token === null) {
             return yield* new ConnectionBlockedError({
               reason: "authentication",
+<<<<<<< HEAD
               detail: m(msg`The ${{ product: CONNECT_NAME }} session is unavailable.`),
+=======
+              ...translatableDetail(
+                msg`The ${{ product: "Infinitus Connect" }} session is unavailable.`,
+              ),
+>>>>>>> upstream-sync-3882b93fc7-upstream-renamed
             });
           }
           return token;
@@ -125,7 +137,7 @@ const layerCapabilities = Layer.effectContext(
               (cause) =>
                 new ConnectionTransientError({
                   reason: "remote-unavailable",
-                  detail: m(
+                  ...translatableDetail(
                     msg`Could not load the mobile device identity: ${{ cause: String(cause) }}`,
                   ),
                 }),
@@ -147,7 +159,7 @@ const layerCapabilities = Layer.effectContext(
             Effect.fail(
               new ConnectionBlockedError({
                 reason: "unsupported",
-                detail: m(
+                ...translatableDetail(
                   msg`${{ feature: "SSH" }} environments are only available in the desktop app.`,
                 ),
               }),
@@ -157,7 +169,7 @@ const layerCapabilities = Layer.effectContext(
             Effect.fail(
               new ConnectionBlockedError({
                 reason: "unsupported",
-                detail: m(
+                ...translatableDetail(
                   msg`${{ feature: "SSH" }} environments are only available in the desktop app.`,
                 ),
               }),

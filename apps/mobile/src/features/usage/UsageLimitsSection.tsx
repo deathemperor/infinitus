@@ -29,7 +29,7 @@ import { tryOpenExternalUrl } from "../../lib/openExternalUrl";
 
 import { AppText as Text } from "../../components/ui/AppText";
 import { ProviderIcon } from "../../components/ProviderIcon";
-import { m as resolveNow, type MessageResolver } from "../../i18n/messages";
+import { type MessageResolver } from "../../i18n/messages";
 import { environmentPresentations } from "../../state/presentation";
 import { serverEnvironment } from "../../state/server";
 import { readEnvironmentScope, useEnvironmentScope } from "../../state/session";
@@ -356,19 +356,24 @@ function ResetCreditLine(props: {
     const result = await consume({ environmentId, input });
     setBusy(false);
     if (result._tag === "Success") {
+<<<<<<< HEAD
       setStatus(
         result.value.warning ??
           (kind === "fable" && result.value.outcome === "reset"
             ? resolveNow(msg("Reset applied. What Fable used is back in your weekly limit."))
             : resolveNow(OUTCOME_TEXT[result.value.outcome])),
       );
+=======
+      setStatus(result.value.warning ?? m(OUTCOME_TEXT[result.value.outcome]));
+>>>>>>> upstream-sync-3882b93fc7-upstream-renamed
       return;
     }
-    setStatus(resetCreditFailureText(result, resolveNow));
+    setStatus(resetCreditFailureText(result, m));
   };
 
   const confirm = () => {
     if (!readEnvironmentScope(environmentId, AuthProvidersManageScope)) return;
+<<<<<<< HEAD
     Dialog.alert(
       kind
         ? resolveNow(msg`Use a ${{ kind: resetKindTitle(kind) }} reset?`)
@@ -389,6 +394,12 @@ function ResetCreditLine(props: {
         { text: resolveNow(msg("Use credit")), onPress: () => void redeem() },
       ],
     );
+=======
+    Dialog.alert(m(msg("Use a reset credit?")), choice.confirmDescription, [
+      { text: m(msg("Cancel")), style: "cancel" },
+      { text: m(msg("Use credit")), onPress: () => void redeem(choice) },
+    ]);
+>>>>>>> upstream-sync-3882b93fc7-upstream-renamed
   };
 
   return (

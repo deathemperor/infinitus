@@ -128,7 +128,7 @@ vi.mock("./git", async () => ({
 }));
 vi.mock("./orchestration", () => ({ orchestrationEnvironment: {} }));
 vi.mock("../lib/modelOptions", () => ({ isModelSelectionUnavailable: state.modelUnavailable }));
-vi.mock("../lib/uuid", () => ({ uuidv4: () => "uuid", randomHex: () => "abcd" }));
+vi.mock("../lib/uuid", () => ({ uuidv4: () => "uuid" }));
 vi.mock("../lib/attachmentUpload", () => ({ prepareTurnAttachments: state.prepare }));
 // Infinitus (fork, #742): the delivery's pin-on-create reads the preferences atom, whose
 // real module loads `expo`; a never-loaded store means "off", so nothing here is pinned.

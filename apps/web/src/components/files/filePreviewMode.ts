@@ -1,9 +1,9 @@
 import type { AssetResource, ProjectReadFileError, ScopedThreadRef } from "@infinitus/contracts";
 import { mediaFileReference } from "@infinitus/client-runtime/media-reference";
 import { isHostPath, workspaceRelativeFilePath } from "@infinitus/shared/path";
-import { msg } from "gt-react";
+import { mSource, msg } from "gt-react";
 
-import { m, type MessageResolver } from "~/i18n/messages";
+import type { MessageResolver } from "~/i18n/messages";
 
 export function resolveFilePreviewPath(path: string | null, cwd: string): string | null {
   if (path === null) return null;
@@ -15,7 +15,7 @@ export const isMarkdownPreviewFile = (path: string): boolean =>
 
 export function filePreviewReadErrorMessage(
   error: ProjectReadFileError,
-  resolve: MessageResolver = m,
+  resolve: MessageResolver = mSource,
 ): string {
   switch (error.failure) {
     case "path_not_file":

@@ -1,6 +1,7 @@
 import type { OrchestrationV2ProviderFailure } from "@infinitus/contracts";
 import { makeProviderFailure } from "@infinitus/provider-core/server/failure";
 import * as HostProcess from "@infinitus/shared/HostProcess";
+import { directoryCandidateNames } from "@infinitus/shared/directoryEntries";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";
@@ -69,7 +70,8 @@ export const makeKimiPromptOutcomeWatch = Effect.fn("KimiTurnOutcome.make")(func
     if (!NATIVE_SESSION_ID.test(sessionId)) return noOutcome;
     const wirePath = (workspace: string) =>
       path.join(sessionsDirectory, workspace, sessionId, "agents", "main", "wire.jsonl");
-    const findWire = fileSystem.readDirectory(sessionsDirectory).pipe(
+    const findWire = fileSystem.readDirectoryEntries(sessionsDirectory).pipe(
+      Effect.map(directoryCandidateNames),
       Effect.flatMap((workspaces) =>
         Effect.findFirst(workspaces, (workspace) => fileSystem.exists(wirePath(workspace))),
       ),
