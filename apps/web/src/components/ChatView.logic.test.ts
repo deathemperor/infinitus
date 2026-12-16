@@ -690,6 +690,9 @@ describe("planComposerTurn", () => {
       planComposerTurn({ ...base, activeThreadBranch: null, projectIsGitRepo: false }),
     ).toMatchObject({ missingWorktreeBaseBranch: false, baseBranchForWorktree: "HEAD" });
     expect(
+      planComposerTurn({ ...base, activeThreadBranch: null, projectIsGitRepo: undefined }),
+    ).toMatchObject({ missingWorktreeBaseBranch: false, baseBranchForWorktree: undefined });
+    expect(
       planComposerTurn({ ...base, activeThreadBranch: null, isScratchProject: true }),
     ).toMatchObject({
       missingWorktreeBaseBranch: false,
@@ -725,7 +728,14 @@ describe("planComposerTurn", () => {
     expect(planComposerTurn({ ...running, dispatchMode: "queue" }).shouldQueueBehindActiveRun).toBe(
       true,
     );
+<<<<<<< HEAD
     // Fork (#1318): the server holds a steer until the turn's next step.
+=======
+    expect(
+      planComposerTurn({ ...running, phase: "connecting", dispatchMode: "queue" })
+        .shouldQueueBehindActiveRun,
+    ).toBe(true);
+>>>>>>> upstream-sync-b0300e44e9-upstream-renamed
     expect(planComposerTurn({ ...running, dispatchMode: "steer" })).toMatchObject({
       shouldQueueBehindActiveRun: true,
       baseBranchForWorktree: null,

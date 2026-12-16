@@ -20,7 +20,7 @@ import {
   RelayConnectionTarget,
   SshConnectionTarget,
 } from "./model.ts";
-import { mFallback, msg } from "gt-i18n";
+import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 import { CONNECT_NAME } from "@infinitus/shared/productName";
 
@@ -250,7 +250,7 @@ function routeAddressKey(route: ConnectionRoute): string | null {
 const T3_CONNECT_NAME = CONNECT_NAME;
 
 /** @public */
-export function connectionRouteLabelText(route: ConnectionRoute, resolve: M = mFallback): string {
+export function connectionRouteLabelText(route: ConnectionRoute, resolve: M = mSource): string {
   switch (connectionRouteKind(route)) {
     case "relay":
       return T3_CONNECT_NAME;

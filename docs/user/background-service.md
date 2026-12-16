@@ -106,9 +106,15 @@ If the file contains credentials, restrict access to that file with `chmod 600`
 
 ## Platform support
 
+<<<<<<< HEAD
 Linux needs systemd user services. Setup enables lingering so the server starts
 at boot and keeps running after logout. If this needs administrator permission,
 setup prints a recovery command before changing the service.
+=======
+- **Linux**: Requires systemd user services with lingering enabled so Infinitus starts at boot and survives logout.
+- **macOS**: Starts at login, stops at logout. Keep the Mac logged in and awake for unattended access. If agents can't read Desktop/Documents/Downloads, grant Full Disk Access to the `t3` path in `~/Library/LaunchAgents/com.t3tools.t3code.service.plist`. That path stays the same across updates, so the grant carries over; a service installed by an older version moves to it on its next update and needs the grant once more.
+- **Windows**: Runs windowless via Task Scheduler (`t3code-<domain>-<user>`) while signed in and auto-restarts on exit. Lock the screen instead of signing out for unattended access.
+>>>>>>> upstream-sync-b0300e44e9-upstream-renamed
 
 macOS: the service commands exist, but no macOS server archive is published
 yet (the install script says so and stops), so there is nothing to install

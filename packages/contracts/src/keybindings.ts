@@ -40,8 +40,14 @@ const THREAD_KEYBINDING_COMMANDS = [
   "thread.editQueuedMessage",
   "thread.previous",
   "thread.next",
+<<<<<<< HEAD
   "thread.nextAttention",
+=======
+  "thread.recent.next",
+  "thread.recent.previous",
+>>>>>>> upstream-sync-b0300e44e9-upstream-renamed
   "thread.copyReference",
+  "thread.toggleRead",
   "thread.settle",
   "thread.pin",
   "thread.popout",
