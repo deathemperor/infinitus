@@ -2,9 +2,10 @@ import { useAtomValue } from "@effect/atom-react";
 import { scopeThreadRef } from "@infinitus/client-runtime/environment";
 import { resolveProviderInstanceDisplayName } from "@infinitus/client-runtime/state/provider-instance-display";
 import type { EnvironmentThreadShell } from "@infinitus/client-runtime/state/shell";
-import type {
-  RuntimeSubagent,
-  SubagentWorkflowGroup,
+import {
+  workflowMemberCachedLabel,
+  type RuntimeSubagent,
+  type SubagentWorkflowGroup,
 } from "@infinitus/client-runtime/state/subagentRuntime";
 import type { ThreadSubagentOverviewRow } from "@infinitus/client-runtime/state/thread-subagents";
 import { ThreadId, type EnvironmentId, type OrchestrationV2Subagent } from "@infinitus/contracts";
@@ -239,7 +240,14 @@ function WorkflowMemberRow(props: {
           <MetaText medium color={toneColor(theme, presentation.tone)}>
             {presentation.statusLabel}
           </MetaText>
-          <MetaElapsed timing={member} />
+          {member.cached ? (
+            <>
+              <MetaSeparator />
+              <MetaText>{workflowMemberCachedLabel(m)}</MetaText>
+            </>
+          ) : (
+            <MetaElapsed timing={member} />
+          )}
           {providerName !== null || labels.length > 0 ? (
             <>
               <MetaSeparator />
