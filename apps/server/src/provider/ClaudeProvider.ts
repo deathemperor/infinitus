@@ -58,7 +58,7 @@ import {
   discoverClaudeSkills,
   readClaudeSettingsEnv,
 } from "./Drivers/ClaudeSkills.ts";
-import { readClaudeLaunchArgSettings } from "../orchestration-v2/Adapters/ClaudeAdapterV2.ts";
+import { readClaudeLaunchArgSettings } from "../orchestration-v2/Adapters/ClaudeAdapter.ts";
 import type { ProviderWorkspaceSnapshot } from "@infinitus/provider-core/server/driver";
 import { makeUnavailableUsageLimits } from "@infinitus/provider-core/server/usageLimits";
 import {
