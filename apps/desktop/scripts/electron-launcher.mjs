@@ -17,11 +17,16 @@ const APP_DISPLAY_NAME = isDevelopment ? "Infinitus (Dev)" : "Infinitus";
 const APP_BUNDLE_ID = isDevelopment
   ? `com.t3tools.t3code.dev.${devBundleIdSuffix || "local"}`
   : "com.t3tools.t3code";
+<<<<<<< HEAD
 // Mirrors DESKTOP_URL_SCHEME / DESKTOP_DEV_URL_SCHEME in
 // packages/shared/src/desktopIdentity.ts — a plain node script cannot import
 // the workspace's TypeScript. Keep the two in step.
 const APP_PROTOCOL_SCHEMES = isDevelopment ? ["infinitus-dev"] : ["infinitus"];
 const LAUNCHER_VERSION = 20;
+=======
+const APP_PROTOCOL_SCHEMES = isDevelopment ? ["t3code-dev"] : ["t3code"];
+const LAUNCHER_VERSION = 21;
+>>>>>>> upstream-sync-87fb78b5da-upstream-renamed
 const developmentMacIconPngPath = NodePath.join(
   repoRoot,
   "assets",
@@ -271,8 +276,15 @@ function resolveMacBundleInfoPlistStrings(executableName) {
     CFBundleExecutable: executableName,
     CFBundleIconFile: "icon.icns",
     NSScreenCaptureUsageDescription:
+<<<<<<< HEAD
       "Infinitus captures the active window when you use the snapshot shortcut.",
     NSDocumentsFolderUsageDescription: "Infinitus reads project files you open in the desktop app.",
+=======
+      "T3 Code uses screen access for window snapshots and to start chat minimap audio sync. Sync stops video immediately.",
+    NSAudioCaptureUsageDescription:
+      "The chat minimap reacts to system audio, including calls and alerts. Audio stays on this Mac and is never saved.",
+    NSDocumentsFolderUsageDescription: "T3 Code reads project files you open in the desktop app.",
+>>>>>>> upstream-sync-87fb78b5da-upstream-renamed
   };
 }
 

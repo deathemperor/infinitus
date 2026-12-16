@@ -1,4 +1,5 @@
 import { Connection, type ConnectionTarget } from "@infinitus/client-runtime/connection";
+import { ClientCapabilities } from "@infinitus/client-runtime/platform";
 import type { ServerConfigSubscriptionOptions } from "@infinitus/client-runtime/state/server";
 import { ShellSnapshotLoader } from "@infinitus/client-runtime/state/shell";
 import {
@@ -42,6 +43,7 @@ const layerSnapshotLoader = Layer.mergeAll(
   ShellSnapshotLoader.layer,
   ThreadHistoryController.layer,
   PullRequestDiffLoader.layer,
+  Layer.succeed(ClientCapabilities.TimelineHistoryGaps, true),
 );
 
 type ConnectionLayerSource =
