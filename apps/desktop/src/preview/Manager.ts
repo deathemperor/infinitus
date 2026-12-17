@@ -28,7 +28,7 @@ import type {
   PreviewAutomationLoadError,
 } from "@infinitus/contracts";
 import * as HostProcess from "@infinitus/shared/HostProcess";
-import { matchesKeybindingShortcut } from "@infinitus/shared/keybindings";
+import { matchesKeybindingShortcut, resolveEventKeys } from "@infinitus/shared/keybindings";
 import { normalizePreviewUrl } from "@infinitus/shared/preview";
 import {
   BrowserWindow,
@@ -530,10 +530,18 @@ export const previewWindowOpenAction = (details: {
 
 const isPreviewRefreshShortcut = (input: Electron.Input, platform: NodeJS.Platform): boolean =>
   input.type === "keyDown" &&
-  input.key.toLowerCase() === "r" &&
   (platform === "darwin" ? input.meta && !input.control : input.control && !input.meta) &&
   !input.shift &&
-  !input.alt;
+  !input.alt &&
+  /^\p{L}$/u.test(input.key) &&
+  resolveEventKeys({
+    key: input.key,
+    code: input.code,
+    metaKey: input.meta,
+    ctrlKey: input.control,
+    shiftKey: input.shift,
+    altKey: input.alt,
+  }).has("r");
 
 const isPreviewEditingShortcut = (input: Electron.Input, platform: NodeJS.Platform): boolean => {
   const isMac = platform === "darwin";
