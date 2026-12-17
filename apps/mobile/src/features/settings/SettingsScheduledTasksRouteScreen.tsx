@@ -1,11 +1,13 @@
 import { msg, T, useGT, useLocale, useMessages, Var } from "gt-react-native";
 import { managedCapabilityDenial } from "@infinitus/client-runtime/contract-labels";
+import { weekdayShortLabel } from "@infinitus/client-runtime/weekday-label";
 import * as Dialog from "../../components/ui/Dialog";
 import { useAtomValue } from "@effect/atom-react";
 import {
   AuthOrchestrationOperateScope,
   clampManagedRuntimeMode,
   resolveProjectProviderInstanceEnabled,
+  resolveReportedProviderEnabled,
 } from "@infinitus/contracts";
 import { readEnvironmentScope } from "../../state/session";
 import type {
@@ -66,6 +68,10 @@ import { ScreenScrollView as ScrollView } from "../../components/ui/ScreenScroll
 import { SegmentedControl } from "../../components/ui/SegmentedControl";
 import { ThemedSwitch } from "../../components/ui/ThemedSwitch";
 import { webhookAddress } from "@infinitus/client-runtime/webhook-address";
+import {
+  SCHEDULED_TASK_SEND_MODE_COPY,
+  SCHEDULED_TASK_SEND_MODES,
+} from "@infinitus/client-runtime/scheduled-task-send-mode";
 import { tryCopyTextWithHaptic } from "../../lib/copyTextWithHaptic";
 import { usePreparedConnection } from "../../state/session";
 import { buildModelOptions } from "../../lib/modelOptions";
@@ -115,13 +121,6 @@ type ScheduledTaskRoutes = {
 };
 
 const DAYS = [1, 2, 3, 4, 5, 6, 0].map((index) => ({ index }));
-
-// 2024-01-07 was a Sunday, so day index 0 to 6 maps onto Sunday to Saturday.
-function weekdayLabel(index: number, locale: string): string {
-  return new Intl.DateTimeFormat(locale, { weekday: "short", timeZone: "UTC" }).format(
-    Date.UTC(2024, 0, 7 + index),
-  );
-}
 
 const THREAD_MODE_LABELS: Record<ScheduledTaskThreadMode, string> = {
   new_thread: msg("New thread each run"),
@@ -201,7 +200,7 @@ function repeatLabel(
   if (isWeekdays(weekdays)) return resolve(msg("Weekdays"));
   return (
     DAYS.filter((day) => days.has(day.index))
-      .map((day) => weekdayLabel(day.index, locale))
+      .map((day) => weekdayShortLabel(day.index, locale))
       .join(", ") || resolve(msg("Choose days"))
   );
 }
@@ -890,6 +889,7 @@ function TaskForm({
       threadId: draft.threadId,
       ...(draft.threadId === null && draft.task?.threadId != null ? { unbindThread: true } : {}),
       ...(offersThreadModes ? { threadMode: draft.threadMode } : {}),
+      ...(draft.sendMode === (draft.task?.sendMode ?? "queue") ? {} : { sendMode: draft.sendMode }),
       workspaceStrategy:
         draft.workspace === "root"
           ? { type: "root" }
@@ -995,15 +995,24 @@ function TaskForm({
               const project = projects.find((item) => item.id === id);
               if (!project) return;
               setEnvironmentDraft((current) => {
+                const selectedProvider = config?.providers.find(
+                  (provider) => provider.instanceId === current.modelSelection?.instanceId,
+                );
                 const keepsExplicitModel =
                   current.modelSelectionIsExplicit &&
                   (current.modelSelection === null ||
                     !config?.settings ||
-                    resolveProjectProviderInstanceEnabled(
-                      config.settings,
-                      project.id,
-                      current.modelSelection.instanceId,
-                    ));
+                    (selectedProvider
+                      ? resolveReportedProviderEnabled(
+                          config.settings,
+                          project.id,
+                          selectedProvider,
+                        )
+                      : resolveProjectProviderInstanceEnabled(
+                          config.settings,
+                          project.id,
+                          current.modelSelection.instanceId,
+                        )));
                 return {
                   ...changeDraftProject(current, project.id),
                   modelSelection: keepsExplicitModel
@@ -1084,6 +1093,32 @@ function TaskForm({
                 }
               />
             ) : null}
+          </SettingsSection>
+        ) : null}
+
+        {draft.threadMode === "continue" &&
+        config?.environment.capabilities.scheduledTaskSendMode === true ? (
+          <SettingsSection
+            title={gt`Thread`}
+            footer={m(SCHEDULED_TASK_SEND_MODE_COPY[draft.sendMode].description)}
+          >
+            <SelectRow
+              label={gt({ context: "how a scheduled task sends its prompt" })`Delivery`}
+              value={m(SCHEDULED_TASK_SEND_MODE_COPY[draft.sendMode].label)}
+              actions={
+                saving || dictationPending
+                  ? []
+                  : SCHEDULED_TASK_SEND_MODES.map((mode) => ({
+                      id: mode,
+                      title: m(SCHEDULED_TASK_SEND_MODE_COPY[mode].label),
+                      state: mode === draft.sendMode ? "on" : undefined,
+                    }))
+              }
+              onSelect={(id) => {
+                const mode = SCHEDULED_TASK_SEND_MODES.find((candidate) => candidate === id);
+                if (mode) setDraft((current) => ({ ...current, sendMode: mode }));
+              }}
+            />
           </SettingsSection>
         ) : null}
 
@@ -1255,7 +1290,7 @@ function TaskForm({
                   },
                   ...DAYS.map((day) => ({
                     id: String(day.index),
-                    title: weekdayLabel(day.index, locale),
+                    title: weekdayShortLabel(day.index, locale),
                     attributes: { keepsMenuPresented: true },
                     state: draft.schedule.weekdays.includes(day.index)
                       ? ("on" as const)

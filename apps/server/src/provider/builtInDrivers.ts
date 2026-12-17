@@ -1,15 +1,15 @@
 import {
   AcpRegistryDriver,
   type AcpRegistryDriverEnv,
-} from "@infinitus/provider-acp-registry/server";
+} from "@infinitus/provider-acp-registry/server/driver";
 import { AntigravityDriver, type AntigravityDriverEnv } from "./Drivers/AntigravityDriver.ts";
 import { ClaudeDriver, type ClaudeDriverEnv } from "./Drivers/ClaudeDriver.ts";
 import { CodexDriver, type CodexDriverEnv } from "./Drivers/CodexDriver.ts";
 import { CursorDriver, type CursorDriverEnv } from "@infinitus/provider-cursor/server";
 import { FxDriver, type FxDriverEnv } from "@infinitus/provider-fx/server";
-import { OpenCodeDriver, type OpenCodeDriverEnv } from "@infinitus/provider-opencode/server";
-import { MuseDriver, type MuseDriverEnv } from "@infinitus/provider-muse/server";
-import { PiDriver, type PiDriverEnv } from "@infinitus/provider-pi/server";
+import { OpenCodeDriver, type OpenCodeDriverEnv } from "@infinitus/provider-opencode/server/driver";
+import { MuseDriver, type MuseDriverEnv } from "@infinitus/provider-muse/server/driver";
+import { PiDriver, type PiDriverEnv } from "@infinitus/provider-pi/server/driver";
 import type {
   AnyProviderDriver,
   ProviderUsageReaderEnv,
