@@ -224,14 +224,26 @@ export const awaitHomeAvailable = Effect.fn("DesktopHomeOwner.awaitHomeAvailable
   return true;
 });
 
-export const homeOwnedMessage = (owner: Option.Option<HomeOwner>): string =>
-  Option.match(owner, {
-    onNone: () =>
-      m(
+/**
+ * For a home whose owner is unknown. `baseDir` is the T3 home itself (not its `userdata`), or null
+ * when the backend's home is not known here, as for a WSL distro without an absolute T3CODE_HOME.
+ */
+export const unknownHomeOwnerMessage = (baseDir: string | null): string =>
+  baseDir === null
+    ? m(
         msg(
           "Another Infinitus server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `infinitus update`. If the older launcher cannot update, run `infinitus service uninstall` and optionally reinstall with `t3 service install` from a current CLI. Use `npx t3@latest` if `t3` is missing or outdated, and pass `--base-dir` with the service's Infinitus home to each command. Then reopen Infinitus. You can also set a separate T3CODE_HOME and pair with the running server.",
         ),
-      ),
+      )
+    : m(
+        msg`Another Infinitus server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try \`t3 update\`. If the older launcher cannot update, run \`t3 service uninstall\` and optionally reinstall with \`t3 service install\` from a current CLI. Use \`npx t3@latest\` if \`t3\` is missing or outdated, and pass \`${{ flag: `--base-dir "${baseDir}"` }}\` to each command. Then reopen Infinitus. You can also set a separate T3CODE_HOME and pair with the running server.`,
+      );
+
+/** `baseDir` is the T3 home itself, not its `userdata` state directory. */
+export const homeOwnedMessage = (owner: Option.Option<HomeOwner>, baseDir: string): string => {
+  const uninstallCommand = `t3 service uninstall --base-dir "${baseDir}"`;
+  return Option.match(owner, {
+    onNone: () => unknownHomeOwnerMessage(baseDir),
     onSome: (owner) => {
       const variables = {
         pid: String(owner.pid),
@@ -241,10 +253,17 @@ export const homeOwnedMessage = (owner: Option.Option<HomeOwner>): string =>
       if (owner.serviceManaged) {
         return owner.serverVersion
           ? m(
+<<<<<<< HEAD
               msg`The Infinitus background service is using this Infinitus home (PID ${{ pid: variables.pid }}, port ${{ port: variables.port }}, version ${{ version: variables.version }}). Stop it with \`infinitus service uninstall\`, passing \`--base-dir\` with this Infinitus home, and reopen Infinitus. You can also set a separate T3CODE_HOME and pair with the running server.`,
             )
           : m(
               msg`The Infinitus background service is using this Infinitus home (PID ${{ pid: variables.pid }}, port ${{ port: variables.port }}). Stop it with \`infinitus service uninstall\`, passing \`--base-dir\` with this Infinitus home, and reopen Infinitus. You can also set a separate T3CODE_HOME and pair with the running server.`,
+=======
+              msg`The Infinitus background service is using this Infinitus home (PID ${{ pid: variables.pid }}, port ${{ port: variables.port }}, version ${{ version: variables.version }}). Stop it with \`${{ command: uninstallCommand }}\` and reopen Infinitus. You can also set a separate T3CODE_HOME and pair with the running server.`,
+            )
+          : m(
+              msg`The Infinitus background service is using this Infinitus home (PID ${{ pid: variables.pid }}, port ${{ port: variables.port }}). Stop it with \`${{ command: uninstallCommand }}\` and reopen Infinitus. You can also set a separate T3CODE_HOME and pair with the running server.`,
+>>>>>>> upstream-sync-9870fc8e53-upstream-renamed
             );
       }
       return owner.serverVersion
@@ -256,3 +275,4 @@ export const homeOwnedMessage = (owner: Option.Option<HomeOwner>): string =>
           );
     },
   });
+};
