@@ -1,10 +1,13 @@
 import { toServerClock } from "@infinitus/client-runtime/clock";
 import type { EnvironmentId } from "@infinitus/contracts";
 import { formatDuration } from "@infinitus/shared/orchestrationTimingCopy";
-import { msg } from "gt-react";
-import { m } from "~/i18n/messages";
+import { type M, msg } from "gt-react";
 
-export function formatWorkingTimerNow(startIso: string, environmentId: EnvironmentId): string {
+export function formatWorkingTimerNow(
+  startIso: string,
+  environmentId: EnvironmentId,
+  m: M,
+): string {
   const startedAtMs = Date.parse(startIso);
   if (!Number.isFinite(startedAtMs)) {
     return m(msg`${{ seconds: 0 }}s`);

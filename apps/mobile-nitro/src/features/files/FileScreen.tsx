@@ -6,7 +6,12 @@ import {
 } from "@infinitus/contracts";
 import { filePreviewDelimiter, parseDelimitedPreview } from "@infinitus/shared/delimitedPreview";
 import { filePreviewKind, isWorkspaceImagePreviewPath } from "@infinitus/shared/filePreview";
-import { fileBasename, isAbsolutePath, resolveWorkspaceFilePath } from "@infinitus/shared/path";
+import {
+  fileBasename,
+  isAbsolutePath,
+  isWindowsAbsolutePath,
+  resolveWorkspaceFilePath,
+} from "@infinitus/shared/path";
 import {
   buildReviewCommentTarget,
   FILE_COMMENT_SECTION_TITLE,
@@ -409,7 +414,10 @@ function TextFile(props: FileProps & { readonly kind: TextView; readonly line?: 
   };
   const quoteIcon = Platform.OS === "ios" ? "quote.bubble" : "text.bubble";
   const absolutePath = resolveWorkspaceFilePath(path, cwd);
-  const separator = Math.max(absolutePath.lastIndexOf("/"), absolutePath.lastIndexOf("\\"));
+  const slash = absolutePath.lastIndexOf("/");
+  const separator = isWindowsAbsolutePath(absolutePath)
+    ? Math.max(slash, absolutePath.lastIndexOf("\\"))
+    : slash;
   const fileDirectory = separator > 0 ? absolutePath.slice(0, separator) : cwd;
 
   const fileError =
