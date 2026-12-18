@@ -30,7 +30,7 @@ import {
   ClerkUserProfileRefreshButton,
   ClerkUserProfileRow,
 } from "./ClerkUserProfilePage";
-import { m, type MessageResolver } from "../../i18n/messages";
+import { type MessageResolver } from "../../i18n/messages";
 import { useFormattingLocale } from "../../i18n/I18nProvider";
 import { useT3ChatLink } from "./useT3ChatLink";
 import { CONNECT_NAME } from "@infinitus/shared/productName";
@@ -187,6 +187,7 @@ function InfinitusConnectTunnelUsage() {
 }
 
 export function InfinitusConnectUserProfilePage() {
+  const m = useMessages();
   const environmentsState = useManagedRelayEnvironments();
   const gt = useGT();
   const deregisterEnvironment = useAtomCommand(deregisterManagedRelayEnvironmentCommand, {
@@ -252,7 +253,7 @@ export function InfinitusConnectUserProfilePage() {
       stackedThreadToast({
         type: "error",
         title: gt`Could not deregister server`,
-        description: relayFailureReason(cause) ?? message,
+        description: relayFailureReason(cause, m) ?? message,
         ...(traceId
           ? {
               actionProps: {
