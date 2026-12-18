@@ -1,5 +1,9 @@
+<<<<<<< HEAD
 import { CONNECT_NAME } from "@infinitus/shared/productName";
 import { msg, plural, part } from "gt-react-native";
+=======
+import { useMessages, getMessages, msg, plural, part, type M } from "gt-react-native";
+>>>>>>> upstream-sync-16aad1d166-upstream-renamed
 import {
   mergeUnseenConnectDevices,
   unseenConnectDevices,
@@ -13,7 +17,6 @@ import {
 import { Fragment, useEffect, useEffectEvent } from "react";
 
 import * as Dialog from "../../components/ui/Dialog";
-import { m } from "../../i18n/messages";
 import { loadPreferences, updatePreferences } from "../../persistence/imperative";
 import { authEnvironment } from "../../state/auth";
 import { useEnvironments } from "../../state/environments";
@@ -105,6 +108,7 @@ const markConnectDevicesSeen = (
 // The notices still queued behind it then find nothing unseen and end without an alert.
 const newDeviceNotices = createApprovalPromptQueue<NewDeviceNotice>((_notice, answer) => {
   void (async () => {
+    const m = await getMessages();
     const seen = await loadSeenThrough();
     if (seen === null) return answer("done");
     const notice = mergeUnseenConnectDevices(
@@ -121,7 +125,9 @@ const newDeviceNotices = createApprovalPromptQueue<NewDeviceNotice>((_notice, an
       ),
     );
     const [firstHost] = notice.hosts;
-    const [firstDevice] = notice.devices.map(({ client: device }) => describeConnectDevice(device));
+    const [firstDevice] = notice.devices.map(({ client: device }) =>
+      describeConnectDevice(device, m),
+    );
     if (!firstHost || firstDevice === undefined) return answer("done");
     Dialog.alert(
       notice.hosts.length === 1
@@ -229,6 +235,7 @@ function NewConnectDeviceWatcher(props: {
 type ApprovalAnswer = "done" | "failed" | "gone";
 
 interface QueuedApprovalPrompt extends ConnectDeviceApprovalPrompt {
+  readonly resolve: M;
   readonly environmentId: EnvironmentId;
   readonly approve: () => Promise<ApprovalAnswer>;
   readonly deny: () => Promise<ApprovalAnswer>;
@@ -238,6 +245,7 @@ const watchedEnvironments = new Set<EnvironmentId>();
 
 // One queue for every host: a second Android alert would replace an unanswered first one.
 const approvalPrompts = createApprovalPromptQueue<QueuedApprovalPrompt>((prompt, answer) => {
+  const m = prompt.resolve;
   const respond = (action: () => Promise<ApprovalAnswer>, failure: string) => () =>
     void action().then((outcome) => {
       // A host that went away or lost access cannot be retried; let the next prompt show.
@@ -284,6 +292,7 @@ function EnvironmentApprovalWatcher(props: {
   readonly environmentId: EnvironmentId;
   readonly environmentLabel: string;
 }) {
+  const m = useMessages();
   const access = useEnvironmentQuery(
     authEnvironment.accessChanges({ environmentId: props.environmentId, input: null }),
   );
@@ -293,14 +302,18 @@ function EnvironmentApprovalWatcher(props: {
     access.data?.type === "snapshot" ? access.data.payload.pairingLinks : undefined;
 
   const offerPrompts = useEffectEvent((links: ReadonlyArray<AuthPairingLink>) => {
-    const prompts = connectDeviceApprovalPrompts({
-      environmentLabel: props.environmentLabel,
-      pairingLinks: links,
-      shownIds: approvalPrompts.known,
-    });
+    const prompts = connectDeviceApprovalPrompts(
+      {
+        environmentLabel: props.environmentLabel,
+        pairingLinks: links,
+        shownIds: approvalPrompts.known,
+      },
+      m,
+    );
     approvalPrompts.offer(
       prompts.map((prompt) => ({
         ...prompt,
+        resolve: m,
         environmentId: props.environmentId,
         approve: () =>
           approve({

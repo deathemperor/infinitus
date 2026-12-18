@@ -1,4 +1,6 @@
+import * as ClientState from "@infinitus/client-runtime/state/client-state";
 import { Connection, type ConnectionTarget } from "@infinitus/client-runtime/connection";
+import { ClientCapabilities } from "@infinitus/client-runtime/platform";
 import type { ServerConfigSubscriptionOptions } from "@infinitus/client-runtime/state/server";
 import { ShellSnapshotLoader } from "@infinitus/client-runtime/state/shell";
 import {
@@ -42,9 +44,13 @@ const layerSnapshotLoader = Layer.mergeAll(
   ShellSnapshotLoader.layer,
   ThreadHistoryController.layer,
   PullRequestDiffLoader.layer,
+  Layer.succeed(ClientCapabilities.TimelineHistoryGaps, true),
 );
 
+const layerClientState = ClientState.layer();
+
 type ConnectionLayerSource =
+  | typeof layerClientState
   | typeof Connection.layer
   | typeof layerSnapshotLoader
   | typeof Runtime.layer
@@ -52,7 +58,8 @@ type ConnectionLayerSource =
   | typeof BackgroundActivityReporter.layerObserver
   | typeof BackgroundActivityReporter.layer;
 
-const layerProvidedClientConnection = layerSnapshotLoader.pipe(
+const layerProvidedClientConnection = layerClientState.pipe(
+  Layer.provideMerge(layerSnapshotLoader),
   Layer.provideMerge(
     Connection.layerWithOptions({
       ...WEB_SERVER_CONFIG_SUBSCRIPTION_OPTIONS,

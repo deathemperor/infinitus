@@ -13,8 +13,12 @@ import { Menu, MenuPopup, MenuTrigger } from "../ui/menu";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "../ui/tooltip";
 import { ComposerControl, ComposerControlIcon } from "./ComposerControl";
 import { focusRequestedPermission, useComposerMenuProps } from "./composerEventScope";
+<<<<<<< HEAD
 import { ComposerPrimaryActions } from "./ComposerPrimaryActions";
 import { ComposerThreadUsage } from "./ComposerThreadUsage";
+=======
+import { ComposerPrimaryActions, type ComposerStopHandle } from "./ComposerPrimaryActions";
+>>>>>>> upstream-sync-16aad1d166-upstream-renamed
 import { resolveModelPickerSelectedModel } from "./ModelPickerContent";
 import { ProviderModelPicker } from "./ProviderModelPicker";
 import { resolveRuntimeModeOption } from "./runtimeModeConfig";
@@ -142,7 +146,9 @@ export function ComposerPermissionsSection(props: {
           const items = Array.from(
             event.currentTarget.querySelectorAll<HTMLElement>('[role="menuitemradio"]'),
           );
-          const index = items.findIndex((item) => item === document.activeElement);
+          const index = items.findIndex(
+            (item) => item === event.currentTarget.ownerDocument.activeElement,
+          );
           const next = items[index + (event.key === "ArrowRight" ? 1 : -1)];
           if (index < 0 || !next) return;
           event.preventDefault();
@@ -230,6 +236,7 @@ export const ComposerFooterPrimaryActions = memo(function ComposerFooterPrimaryA
   onResume: () => void;
   onPreviousPendingQuestion: () => void;
   onInterrupt: () => void;
+  stopRef: React.Ref<ComposerStopHandle | null>;
   compactBeforeSendTokens: number | null;
   hideCompactToggle: boolean;
   keepFullHistory: boolean;
@@ -263,6 +270,7 @@ export const ComposerFooterPrimaryActions = memo(function ComposerFooterPrimaryA
         onResume={props.onResume}
         onPreviousPendingQuestion={props.onPreviousPendingQuestion}
         onInterrupt={props.onInterrupt}
+        stopRef={props.stopRef}
         compactBeforeSendTokens={props.compactBeforeSendTokens}
         hideCompactToggle={props.hideCompactToggle}
         keepFullHistory={props.keepFullHistory}
