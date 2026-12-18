@@ -3,6 +3,7 @@ import type {
   PullRequestSummary,
   ScopedThreadRef,
 } from "@infinitus/contracts";
+import { textDirection } from "~/textDirection";
 import {
   ArrowLeftIcon,
   ChevronRightIcon,
@@ -21,6 +22,7 @@ import {
 } from "@infinitus/client-runtime/source-control-clients";
 
 import { useOpenLink } from "~/browser/useOpenLink";
+import { useFormattingLocale } from "~/i18n/I18nProvider";
 import { cn } from "~/lib/utils";
 import { RelativeTime } from "~/components/RelativeTime";
 
@@ -112,6 +114,7 @@ export function PullRequestDetailGhost({
   threadRef?: ScopedThreadRef | null | undefined;
 }) {
   const gt = useGT();
+  const formatCount = new Intl.NumberFormat(useFormattingLocale()).format;
   const resolve = useMessages();
   const openLink = useOpenLink(threadRef);
   const tabs = requestedTabs ?? resolveFilterOptions(DEFAULT_DETAIL_TABS, resolve);
@@ -243,7 +246,12 @@ export function PullRequestDetailGhost({
               title={
                 <PullRequestDetailTitleRow>
                   {seed ? (
-                    <h1 className="truncate text-base font-semibold leading-snug">{seed.title}</h1>
+                    <h1
+                      className="line-clamp-2 min-w-0 flex-1 wrap-anywhere text-base font-semibold leading-snug"
+                      dir={textDirection(seed.title)}
+                    >
+                      {seed.title}
+                    </h1>
                   ) : (
                     <GhostBar className="h-5 w-4/5 max-w-md" />
                   )}
@@ -350,8 +358,8 @@ export function PullRequestDetailGhost({
                   gt`${plural(
                     { count: changedFiles },
                     {
-                      one: part`${{ formatted: changedFiles.toLocaleString() }} file`,
-                      other: part`${{ formatted: changedFiles.toLocaleString() }} files`,
+                      one: part`${{ formatted: formatCount(changedFiles) }} file`,
+                      other: part`${{ formatted: formatCount(changedFiles) }} files`,
                     },
                   )}`
                 )
@@ -359,6 +367,7 @@ export function PullRequestDetailGhost({
               diffStat={
                 seed ? (
                   <PullRequestDiffStat
+                    formatCount={formatCount}
                     additions={seed.additions ?? 0}
                     deletions={seed.deletions ?? 0}
                     className="shrink-0 font-mono text-xs"
