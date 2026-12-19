@@ -1,6 +1,6 @@
 import { EnvironmentId, ThreadId } from "@infinitus/contracts";
 import { describe, expect, it } from "vite-plus/test";
-import { formatInlineContextReference } from "./lib/composerContextReferences";
+import { formatInlineContextReference } from "@infinitus/client-runtime/composer-editor/inline-context-references";
 import { threadContextRecord } from "@infinitus/shared/composerContextReferences";
 
 import {

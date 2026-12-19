@@ -9,8 +9,8 @@ import {
   ComposerCodeBlockExtension,
   ComposerCodeExtension,
   ComposerListExtensions,
-} from "./composer-rich-text-doc";
-import { composerTextDirections } from "./composer-text-direction";
+} from "@infinitus/client-runtime/composer-editor/rich-text-doc";
+import { composerTextDirections } from "@infinitus/client-runtime/composer-editor/text-direction";
 
 const schema = getSchemaByResolvedExtensions(
   resolveExtensions([
