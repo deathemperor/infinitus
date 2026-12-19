@@ -2,6 +2,7 @@ import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import type { DesktopUpdateState } from "@infinitus/contracts";
 import * as Effect from "effect/Effect";
+import * as HostProcess from "@infinitus/shared/HostProcess";
 import * as FileSystem from "effect/FileSystem";
 import * as PlatformError from "effect/PlatformError";
 import * as Layer from "effect/Layer";
@@ -30,6 +31,7 @@ export interface UpdatesHarnessOptions {
   readonly setUpdateChannelError?: DesktopAppSettings.DesktopSettingsWriteError;
   readonly setDisableDifferentialDownload?: Effect.Effect<void>;
   readonly downloadUpdate?: Effect.Effect<void, ElectronUpdater.ElectronUpdaterDownloadUpdateError>;
+  readonly prepareInstall?: Effect.Effect<void, ElectronUpdater.ElectronUpdaterQuitAndInstallError>;
   readonly quitAndInstall?: Effect.Effect<void, ElectronUpdater.ElectronUpdaterQuitAndInstallError>;
   readonly stopBackend?: Effect.Effect<void>;
   readonly startBackend?: Effect.Effect<void>;
@@ -42,6 +44,7 @@ export interface UpdatesHarnessOptions {
   readonly resourcesPath?: string;
   readonly platform?: NodeJS.Platform;
   readonly packageType?: string | undefined;
+  readonly extractedAppImage?: boolean;
   readonly installRecord?: string | undefined;
   readonly policy?: DesktopUpdatePolicy.UpdatePolicy;
   /** Starts from in-memory settings with this track saved, as after a restart. */
@@ -106,13 +109,15 @@ export function makeHarness(options: UpdatesHarnessOptions = {}) {
         fullChangelog = value;
       }),
     setDisableDifferentialDownload: () => options.setDisableDifferentialDownload ?? Effect.void,
-    checkForUpdates: Effect.sync(() => {
-      checkCount += 1;
-      checkAllowedDowngrade.push(allowDowngrade);
-    }).pipe(Effect.andThen(options.checkForUpdates ?? Effect.void)),
+    checkForUpdates: () =>
+      Effect.sync(() => {
+        checkCount += 1;
+        checkAllowedDowngrade.push(allowDowngrade);
+      }).pipe(Effect.andThen(options.checkForUpdates ?? Effect.void)),
     downloadUpdate: Effect.sync(() => {
       downloadCount += 1;
     }).pipe(Effect.andThen(options.downloadUpdate ?? Effect.void)),
+    prepareInstall: options.prepareInstall ?? Effect.void,
     quitAndInstall: () =>
       Effect.sync(() => {
         quitAndInstallCount += 1;
@@ -276,6 +281,7 @@ export function makeHarness(options: UpdatesHarnessOptions = {}) {
   let previousInstallRecord = options.installRecord;
   const isInstallRecord = (path: string) =>
     path.endsWith(DesktopUpdates.DESKTOP_UPDATE_INSTALL_RECORD_FILE);
+<<<<<<< HEAD
   // Fork (#1042): a test that names `resourcesPath` writes its own
   // `app-update.yml` there, so reads under it go to the real disk.
   const realResourcesPath = options.resourcesPath;
@@ -327,8 +333,68 @@ export function makeHarness(options: UpdatesHarnessOptions = {}) {
       });
     }),
   ).pipe(Layer.provide(NodeServices.layer));
+=======
+  const layerFileSystem = FileSystem.layerNoop({
+    stat: (path) =>
+      path === "/missing/AppRun"
+        ? Effect.succeed({
+            type: "File",
+            uid: Option.some(options.extractedAppImage ? 1000 : 0),
+          } as FileSystem.File.Info)
+        : Effect.fail(
+            PlatformError.systemError({
+              module: "FileSystem",
+              method: "stat",
+              _tag: "NotFound",
+              pathOrDescriptor: path,
+            }),
+          ),
+    readFileString: (path) => {
+      const marker = updateMarkerContents.get(path);
+      if (marker !== undefined) return Effect.succeed(marker);
+      const installRecord = isInstallRecord(path)
+        ? (installRecords.get(path) ?? previousInstallRecord)
+        : undefined;
+      if (installRecord !== undefined) return Effect.succeed(installRecord);
+      return path === "/missing/resources/package-type" && options.packageType !== undefined
+        ? Effect.succeed(options.packageType)
+        : Effect.fail(
+            PlatformError.systemError({
+              module: "FileSystem",
+              method: "readFileString",
+              _tag: "NotFound",
+              pathOrDescriptor: path,
+            }),
+          );
+    },
+    exists: (path) => Effect.succeed(!deletedFiles.has(path)),
+    makeDirectory: () => Effect.void,
+    writeFileString: (path, data) =>
+      Effect.sync(() => {
+        if (isInstallRecord(path)) installRecords.set(path, data);
+        else {
+          if (path.endsWith("/desktop-update-restart")) updateRestartMarkers.add(path);
+          updateMarkerContents.set(path, data);
+        }
+      }),
+    rename: (from, to) =>
+      Effect.sync(() => {
+        const contents = updateMarkerContents.get(from);
+        if (contents !== undefined) updateMarkerContents.set(to, contents);
+        updateMarkerContents.delete(from);
+      }),
+    remove: (path) =>
+      Effect.sync(() => {
+        updateRestartMarkers.delete(path);
+        updateMarkerContents.delete(path);
+        installRecords.delete(path);
+        if (isInstallRecord(path)) previousInstallRecord = undefined;
+      }),
+  });
+>>>>>>> upstream-sync-6bd2189cd3-upstream-renamed
 
   const layer = DesktopUpdates.layer.pipe(
+    Layer.provide(Layer.succeed(HostProcess.UserId, 1000)),
     Layer.provide(layerFileSystem),
     Layer.provide(DesktopUpdatePolicy.layerTest(options.policy)),
     Layer.provideMerge(layerUpdater),

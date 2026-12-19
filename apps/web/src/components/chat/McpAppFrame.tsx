@@ -22,7 +22,7 @@ import {
 } from "@infinitus/shared/mcpApp";
 import { parseThreadLinkHref, threadLinkCandidates } from "@infinitus/shared/threadLinks";
 import { useNavigate } from "@tanstack/react-router";
-import { msg, T, useGT, Var } from "gt-react";
+import { useMessages, msg, T, useGT, Var } from "gt-react";
 import { Minimize2Icon } from "lucide-react";
 import { useEffect, useRef, useState, type FocusEvent, type ToggleEvent } from "react";
 import { flushSync } from "react-dom";
@@ -34,7 +34,7 @@ import { useHtmlRenderTheme } from "~/hooks/useHtmlRenderTheme";
 import { useStableCallback } from "~/hooks/useStableCallback";
 import { Button } from "~/components/ui/button";
 import { isElectron } from "~/env";
-import { m } from "~/i18n/messages";
+
 import { cn, randomUUID } from "~/lib/utils";
 import { useOwnerWindow } from "~/lib/ownerWindow";
 import { resolveThreadOpenRoute } from "~/lib/sideChatPane";
@@ -99,6 +99,7 @@ export function McpAppFrame(props: {
   readonly awaitingUser?: boolean;
   readonly onFullscreenChange?: (fullscreen: boolean) => void;
 }) {
+  const m = useMessages();
   const { app } = props;
   const gt = useGT();
   const theme = useHtmlRenderTheme();

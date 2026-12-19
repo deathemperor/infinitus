@@ -1,3 +1,4 @@
+import { ConnectionTransientError } from "@infinitus/client-runtime/connection";
 import { resolveAssetUrl } from "@infinitus/client-runtime/state/assets";
 import {
   isAssetAttachmentNotFoundFailure,
@@ -6,7 +7,7 @@ import {
 } from "@infinitus/client-runtime/state/attachments";
 import { runAtomCommand, squashAtomCommandFailure } from "@infinitus/client-runtime/state/runtime";
 import { msg } from "gt-react-native";
-import { m } from "../i18n/messages";
+import { translatableDetail, translatableError } from "@infinitus/client-runtime/errors";
 import type {
   ChatFileAttachment,
   ChatImageAttachment,
@@ -139,7 +140,7 @@ function supportedImageWireMimeType(
     (type) => type === attachment.mimeType.toLowerCase() || type === inferred,
   );
   if (!mimeType) {
-    throw new Error(m(msg`Unsupported image type for '${{ name: attachment.name }}'.`));
+    throw translatableError(msg`Unsupported image type for '${{ name: attachment.name }}'.`);
   }
   return mimeType;
 }
@@ -213,6 +214,7 @@ async function composerImageAttachmentDataUrl(
 export const ATTACHMENT_UPLOAD_TIMEOUT_MS = 180_000;
 
 const UPLOAD_STALL_CHECK_MS = 10_000;
+const RETRYABLE_UPLOAD_STATUSES = new Set([408, 429, 500, 502, 503, 504]);
 
 async function uploadFileBytes(
   environmentId: EnvironmentId,
@@ -222,10 +224,10 @@ async function uploadFileBytes(
   onProgress?: (progress: number) => void,
   onTransportFailure?: () => void,
 ): Promise<void> {
-  const { File, Paths, UploadType } = await import("expo-file-system");
+  const { File, FileMode, Paths, UploadType } = await import("expo-file-system");
   if (signal.aborted) throw new Error("Upload cancelled.");
   if (!readEnvironmentScope(environmentId, AuthOrchestrationOperateScope)) {
-    throw new Error(m(msg("This connection cannot upload attachments.")));
+    throw translatableError(msg("This connection cannot upload attachments."));
   }
   const fileUri = attachment.fileUri;
   const inlineDataUrl = attachment.type === "image" ? attachment.dataUrl : undefined;
@@ -283,19 +285,32 @@ async function uploadFileBytes(
       upload.catch(() => undefined);
       result = await Promise.race([upload, timedOut.promise]);
     } catch (cause) {
-      if (!signal.aborted && file.exists) {
-        onTransportFailure?.();
+      if (signal.aborted || !file.exists) throw cause;
+      // A file that exists but cannot be read fails the same way on every attempt.
+      try {
+        file.open(FileMode.ReadOnly).close();
+      } catch {
+        throw cause;
       }
-      throw cause;
+      onTransportFailure?.();
+      // Expo reports network failures in localized text. Keep the send at the head of the outbox.
+      throw new ConnectionTransientError({
+        reason: "transport",
+        detail: cause instanceof Error ? cause.message : String(cause),
+      });
     } finally {
       clearTimeout(stallTimer);
     }
     if (result.status < 200 || result.status >= 300) {
-      throw new Error(
-        m(
-          msg`Upload failed for '${{ name: attachment.name }}' (${{ status: String(result.status) }}).`,
-        ),
-      );
+      const detail = msg`Upload failed for '${{ name: attachment.name }}' (${{ status: String(result.status) }}).`;
+      if (RETRYABLE_UPLOAD_STATUSES.has(result.status)) {
+        throw new ConnectionTransientError({
+          reason: "remote-unavailable",
+          httpStatus: result.status,
+          ...translatableDetail(detail),
+        });
+      }
+      throw translatableError(detail);
     }
   } finally {
     clearTimeout(timer);
@@ -306,7 +321,7 @@ async function uploadFileBytes(
 
 function requireUploadAccess(environmentId: EnvironmentId): void {
   if (!readEnvironmentScope(environmentId, AuthOrchestrationOperateScope)) {
-    throw new Error(m(msg("This connection cannot upload attachments.")));
+    throw translatableError(msg("This connection cannot upload attachments."));
   }
 }
 
@@ -348,7 +363,9 @@ export const uploadComposerAttachment = Effect.fn("uploadComposerAttachment")(fu
       appAtomRegistry.get(environmentSession.preparedConnectionValueAtom(environmentId)),
     )
   ) {
-    return yield* attachmentUploadError(new Error(m(msg("The environment is not connected."))));
+    return yield* attachmentUploadError(
+      translatableError(msg("The environment is not connected.")),
+    );
   }
   const checkHttpOrigin = () => {
     void runAtomCommand(appAtomRegistry, attachmentEnvironment.checkHttpOrigin, environmentId, {
@@ -388,10 +405,10 @@ export const uploadComposerAttachment = Effect.fn("uploadComposerAttachment")(fu
   return yield* attachmentUploadError(
     result.step === "resolve-url" &&
       !readEnvironmentScope(environmentId, AuthOrchestrationOperateScope)
-      ? new Error(m(msg("This connection cannot upload attachments.")))
+      ? translatableError(msg("This connection cannot upload attachments."))
       : result.error instanceof Error
         ? result.error
-        : new Error(m(msg`Upload failed for '${{ name: attachment.name }}'.`)),
+        : translatableError(msg`Upload failed for '${{ name: attachment.name }}'.`),
   );
 });
 
