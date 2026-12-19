@@ -1,4 +1,5 @@
 import { findSearchTokenRanges, splitSearchText } from "@infinitus/shared/paletteSearch";
+import { POP_DIRECTIONAL_ISOLATE, textDirectionIsolate } from "@infinitus/shared/textDirection";
 import type { EnvironmentThreadSearchMatch } from "@infinitus/client-runtime/state/thread-search";
 
 import { useGT } from "gt-react-native";
@@ -47,6 +48,7 @@ export function ThreadSearchMatchExcerpt(props: {
           ? gt({ context: "label before a search snippet the user wrote" })`You:`
           : gt({ context: "label before a search snippet the agent wrote" })`Agent:`}{" "}
       </Text>
+      {textDirectionIsolate(props.match.snippet)}
       {parts.map((part) => (
         <Text
           className={cn(
@@ -67,6 +69,7 @@ export function ThreadSearchMatchExcerpt(props: {
           {part.text}
         </Text>
       ))}
+      {POP_DIRECTIONAL_ISOLATE}
     </Text>
   );
 }

@@ -1,6 +1,6 @@
-import { msg } from "gt-react";
+import { useMessages, msg } from "gt-react";
 import { thrownErrorMessage } from "@infinitus/client-runtime/errors";
-import { m } from "~/i18n/messages";
+
 import type {
   EnvironmentThreadShell,
   ThreadStructure,
@@ -64,6 +64,7 @@ interface TimelineRewindInput {
  * the composer) and forking a new thread from a run.
  */
 export function useTimelineRewind(input: TimelineRewindInput) {
+  const m = useMessages();
   const {
     environmentId,
     routeThreadRef,
