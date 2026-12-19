@@ -1,6 +1,6 @@
 import * as Workspace from "@infinitus/client-runtime/state/workspace";
 
-import { m } from "../../i18n/messages";
+import { mSource } from "gt-react-native";
 import type { WorkspaceState } from "../../state/workspaceModel";
 
 export type { WorkspaceConnectionStatusPresentation } from "@infinitus/client-runtime/state/workspace";
@@ -13,7 +13,7 @@ export type { WorkspaceConnectionStatusPresentation } from "@infinitus/client-ru
  */
 export function workspaceConnectionStatusPresentation(
   state: WorkspaceState,
-  resolve = m,
+  resolve = mSource,
   syncingRows = false,
 ) {
   const presentation = Workspace.workspaceConnectionStatusPresentation(state, resolve, syncingRows);
