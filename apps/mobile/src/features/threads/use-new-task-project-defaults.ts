@@ -6,10 +6,15 @@ import { DEFAULT_SERVER_SETTINGS } from "@infinitus/contracts";
 import { resolveNewThreadEnvMode, resolveProjectSettings } from "@infinitus/shared/projectSettings";
 import { parseT3ProjectFile } from "@infinitus/shared/t3ProjectFile";
 
+<<<<<<< HEAD
 import { useProjectFileRead } from "../infinitus/useProjectFileRead";
 import { m } from "../../i18n/messages";
+=======
+import { useMessages } from "gt-react-native";
+
+>>>>>>> upstream-sync-5d4d629267-upstream-renamed
 import { useEnvironmentServerConfig } from "../../state/entities";
-import { useEnvironmentPresentation } from "../../state/presentation";
+import { useEnvironmentConnection } from "../../state/presentation";
 import { useProjectHasThreads } from "../../state/project-has-threads";
 import { useEnvironmentQuery } from "../../state/query";
 import { environmentSession } from "../../state/session";
@@ -21,6 +26,7 @@ import { environmentSession } from "../../state/session";
  * Every read is a shared per-environment or per-project atom.
  */
 export function useNewTaskProjectDefaults(project: EnvironmentProject | null) {
+  const m = useMessages();
   const serverConfig = useEnvironmentServerConfig(project?.environmentId ?? null);
   const isScratch =
     project !== null && isScratchProject(project, serverConfig?.scratchWorkspaceRoot);
@@ -28,11 +34,11 @@ export function useNewTaskProjectDefaults(project: EnvironmentProject | null) {
   const fileAccessSession = useEnvironmentQuery(
     hasWorkspace ? environmentSession.sessionStateAtom(project.environmentId) : null,
   );
-  const fileEnvironment = useEnvironmentPresentation(project?.environmentId ?? null);
+  const fileEnvironment = useEnvironmentConnection(project?.environmentId ?? null);
   const fileAccess = resolveFilesystemReadAccess(
     {
       isCatalogReady: fileEnvironment.isReady,
-      connection: fileEnvironment.presentation?.connection ?? null,
+      connection: fileEnvironment.connection,
       session: fileAccessSession.data,
       sessionError: fileAccessSession.error,
     },

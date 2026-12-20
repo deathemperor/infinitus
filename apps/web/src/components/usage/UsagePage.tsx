@@ -46,7 +46,8 @@ import { primaryServerKeybindingsAtom, serverEnvironment } from "../../state/ser
 import { isCommandPaletteOpen } from "../../commandPaletteBus";
 import { isModelPickerOpen } from "../../modelPickerVisibility";
 import { shortcutLabelForCommand } from "../../keybindings";
-import { useUsage, type EnvironmentUsageStatus } from "../../state/usage";
+import type { EnvironmentUsageStatus } from "@infinitus/client-runtime/state/usage-selection";
+import { useUsage } from "../../state/usage";
 import { useAtomCommand } from "../../state/use-atom-command";
 import {
   enumerateDays,
@@ -61,6 +62,7 @@ import {
 } from "@infinitus/shared/usageFormat";
 import {
   formatUsageContractMismatch,
+  formatCacheSavings,
   usageSourceMessages,
 } from "@infinitus/shared/usageFormatCopy";
 import { Button, InlineButton } from "../ui/button";
@@ -885,7 +887,7 @@ function UsageOverview({
           <Metric
             loading={loadingPartial}
             label={gt`Cache savings`}
-            value={formatUsd(merged.costQuality.cacheSavingsUsd, locale)}
+            value={formatCacheSavings(merged.costQuality, m, locale)}
           />
         </dl>
       </section>

@@ -7,8 +7,8 @@ import { PRODUCT_NAME } from "@infinitus/shared/productName";
 import * as Option from "effect/Option";
 import { AsyncResult } from "effect/reactivity";
 import * as Haptics from "expo-haptics";
-import { msg, useGT } from "gt-react-native";
-import { m } from "../../i18n/messages";
+import { useMessages, msg, useGT } from "gt-react-native";
+
 import { useEffect, useRef } from "react";
 import { AccessibilityInfo, Platform, ToastAndroid } from "react-native";
 
@@ -28,6 +28,7 @@ export function useFileChipShare(
   sourceIdentifier: string,
   onSavedToPhotos?: () => void,
 ) {
+  const m = useMessages();
   const gt = useGT();
   const connection = usePreparedConnection(environmentId);
   const httpBaseUrl = Option.isSome(connection) ? connection.value.httpBaseUrl : null;

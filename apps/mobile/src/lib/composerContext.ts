@@ -5,8 +5,7 @@ import {
 import { isProviderSkillUserInvocable } from "@infinitus/client-runtime/providerSkills";
 import { filePreviewKind } from "@infinitus/shared/filePreview";
 import { videoMimeType } from "@infinitus/shared/video";
-import { msg } from "gt-react-native";
-import { m } from "../i18n/messages";
+import { type M, mSource, msg } from "gt-react-native";
 import {
   assistantCitationLabel,
   collectAssistantCitations,
@@ -50,6 +49,7 @@ export function assistantCitationDraftWithinLimit(text: string): boolean {
 
 export function composerContextSendBlockReason(
   context?: OrchestrationMessageContext,
+  m: M = mSource,
 ): string | null {
   if (!context) return null;
   if (context.records.length > COMPOSER_CONTEXT_MAX_RECORDS) {
