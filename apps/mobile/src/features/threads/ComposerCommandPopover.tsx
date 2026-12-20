@@ -13,7 +13,7 @@ import type {
 } from "@infinitus/contracts";
 import type { ComposerTriggerKind } from "@infinitus/shared/composerTrigger";
 import { formatProviderSkillDisplayName } from "@infinitus/shared/inlineSkills";
-import { msg, useMessages } from "gt-react-native";
+import { type M, msg, useMessages } from "gt-react-native";
 import { memo } from "react";
 import { Pressable, ScrollView, StyleSheet, View, type ViewStyle } from "react-native";
 
@@ -21,6 +21,7 @@ import { SymbolView, type AppSymbolName } from "../../components/ui/AppSymbol";
 import { AppText as Text } from "../../components/ui/AppText";
 import { ENVIRONMENT_MACHINE_SYMBOLS } from "../../components/EnvironmentMachineSymbol";
 import { GlassSurface } from "../../components/ui/GlassSurface";
+import { usePreventHeaderMinimization } from "../../components/ui/useBarInset";
 import { PierreEntryIcon } from "../../components/PierreEntryIcon";
 import { ProviderIcon } from "../../components/ProviderIcon";
 import type { MessageResolver } from "../../i18n/messages";
@@ -106,6 +107,7 @@ interface ComposerCommandPopoverProps {
 
 function PopoverSurface(props: { readonly children: React.ReactNode; readonly style?: ViewStyle }) {
   const baseStyle: ViewStyle = {
+    flexShrink: 1,
     borderRadius: 16,
     overflow: "hidden",
     ...props.style,
@@ -131,10 +133,10 @@ const SKILL_SOURCE_SYMBOL_BY_KIND: Record<ProviderSkillSourceKind, AppSymbolName
   other: "cube",
 };
 
-function itemIcon(item: ComposerCommandItem): AppSymbolName | null {
+function itemIcon(item: ComposerCommandItem, m: M): AppSymbolName | null {
   switch (item.type) {
     case "pull-request":
-      return pullRequestStatus(item.pullRequest).icon;
+      return pullRequestStatus(item.pullRequest, m).icon;
     case "slash-command":
     case "provider-slash-command":
       return "terminal";
@@ -201,7 +203,8 @@ const CommandRow = memo(function CommandRow(props: {
   readonly isLast: boolean;
   readonly isSlashSkill: boolean;
 }) {
-  const iconName = itemIcon(props.item);
+  const m = useMessages();
+  const iconName = itemIcon(props.item, m);
 
   return (
     <Pressable
@@ -224,7 +227,7 @@ const CommandRow = memo(function CommandRow(props: {
           size={14}
           tintColorClassName={
             props.item.type === "pull-request"
-              ? pullRequestStatus(props.item.pullRequest).tint
+              ? pullRequestStatus(props.item.pullRequest, m).tint
               : "accent-icon-subtle"
           }
           type="monochrome"
@@ -259,6 +262,8 @@ export const ComposerCommandPopover = memo(function ComposerCommandPopover(
   props: ComposerCommandPopoverProps,
 ) {
   const m = useMessages();
+  // UIKit can treat the results as the screen's main scroll view and resize the menu mid-swipe.
+  usePreventHeaderMinimization();
   const label = groupLabel(props.triggerKind, props.items, m);
 
   return (

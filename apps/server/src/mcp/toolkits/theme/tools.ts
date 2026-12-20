@@ -13,6 +13,7 @@ import * as ThreadManagementService from "../../../orchestration-v2/ThreadManage
 import { PRODUCT_NAME } from "@infinitus/shared/productName";
 
 const Appearance = Schema.Literals(["light", "dark", "system"]);
+const SidebarRowLayout = Schema.Record(Schema.String, Schema.Array(Schema.String));
 
 const shared = {
   failure: OrchestratorMcpFailure,
@@ -27,7 +28,12 @@ const shared = {
 
 const ThemeReadTool = Tool.make("t3_theme_read", {
   ...shared,
+<<<<<<< HEAD
   description: `Read ${PRODUCT_NAME}'s own themes and the guide to restyle it: color roles and CSS selectors. Call before \`t3_theme_set\`.`,
+=======
+  description:
+    "Read T3 Code's own themes, sidebar row layout, and the guide to change them: color roles, CSS selectors, row items. Call before `t3_theme_set`.",
+>>>>>>> upstream-sync-5e4f37aa06-upstream-renamed
   parameters: Schema.Struct({
     themeId: Schema.optionalKey(
       EnvironmentThemeId.annotate({ description: "Also return this published theme's file." }),
@@ -35,6 +41,7 @@ const ThemeReadTool = Tool.make("t3_theme_read", {
   }),
   success: Schema.Struct({
     current: DefaultThemePreference,
+    sidebarRowLayout: SidebarRowLayout,
     builtIn: Schema.Array(Schema.String),
     published: Schema.Array(
       Schema.Struct({
@@ -54,11 +61,17 @@ const ThemeReadTool = Tool.make("t3_theme_read", {
 
 const ThemeSetTool = Tool.make("t3_theme_set", {
   ...shared,
+<<<<<<< HEAD
   description: `Restyle ${PRODUCT_NAME} itself, only when the user asks. With \`theme\`, publish it as \`themeId\` (same id updates it) and switch this server's web app and this machine's desktop app to it, not remote desktop apps. Without \`theme\`, switch to a built-in or published \`themeId\`. \`appearance\` sets light, dark, or system mode. Live full-access or default caller thread only.`,
+=======
+  description:
+    "Restyle T3 Code itself, only when the user asks. With `theme`, publish it as `themeId` (same id updates it) and switch this server's web app and this machine's desktop app to it, not remote desktop apps. Without `theme`, switch to a built-in or published `themeId`. `appearance` sets light, dark, or system mode. `sidebarRowLayout` arranges thread rows in the sidebar and mobile list; see `t3_theme_read`'s guide. Live full-access or default caller thread only.",
+>>>>>>> upstream-sync-5e4f37aa06-upstream-renamed
   parameters: Schema.Struct({
     themeId: Schema.optionalKey(EnvironmentThemeId),
     theme: Schema.optionalKey(EnvironmentThemeFile),
     appearance: Schema.optionalKey(Appearance),
+    sidebarRowLayout: Schema.optionalKey(SidebarRowLayout),
   }),
   success: Schema.Struct({
     themeId: Schema.optionalKey(EnvironmentThemeId),
