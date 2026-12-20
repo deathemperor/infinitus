@@ -36,7 +36,7 @@ jobs:
       )
     permissions:
       actions: write
-    runs-on: blacksmith-8vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - name: Cancel waiting Deploy relay preview runs for PR
@@ -159,7 +159,7 @@ jobs:
       actions: write
       issues: read
       pull-requests: read
-    runs-on: blacksmith-8vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
 >>>>>>> upstream-sync-5e4f37aa06-upstream-renamed
     timeout-minutes: 10
     outputs:
