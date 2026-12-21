@@ -1,6 +1,25 @@
 {
   "677fb82e5defc97a": "O Infinitus não conseguiu iniciar",
   "260cc100b137681f": "Este Infinitus home não está disponível",
+<<<<<<< HEAD
+=======
+  "a296e790f9a214aa": ["Mudar para ", ["requestedApp"], "?"],
+  "0ce4afa127b42905": [
+    "Ao mudar, ",
+    ["runningApp"],
+    " será fechado. Os comandos nos terminais locais vão parar, e os agentes em execução podem ser interrompidos."
+  ],
+  "ca6445ddae9080f7": ["Mudar para ", ["requestedApp"]],
+  "a1f25b9eb19f653d": ["Não é possível mudar para ", ["requestedApp"]],
+  "e596d72661bcd5cc": "Verifique se o aplicativo ainda está instalado e se você tem permissão para abri-lo.",
+  "bc6141a0927f0417": [
+    "Depois desta mensagem, ",
+    ["runningApp"],
+    " será fechado. Abra ",
+    ["requestedApp"],
+    " manualmente para continuar."
+  ],
+>>>>>>> upstream-sync-d8e63ce349-upstream-renamed
   "25002513620c32a7": "Digite a URL raiz de um servidor de desenvolvimento do Infinitus ativo neste dispositivo, na sua rede local ou na sua tailnet.",
   "be9c862bf6362cf6": "Digite o caminho completo de uma pasta de compilação com index.html.",
   "2fcf62b16083c240": "Não foi possível salvar a preferência da interface",
@@ -8,6 +27,7 @@
   "0d4569fb5cff90e0": "Verificando se há uma versão mais recente…",
   "be924a534cb8ecc5": ["A versão ", ["version"], " está disponível. Ela pode conter uma correção."],
   "72dea87608e4858d": ["Atualizar para ", ["version"]],
+<<<<<<< HEAD
   "5f0124086aff4eaf": [
     "Baixando ",
     ["version"],
@@ -33,35 +53,77 @@
   "2a1bb6d6e945a5e9": "Copiar detalhes",
   "36376190a4b2e0fa": "Sair",
   "8ac85f6f6b935f15": "O servidor não gerou saída.",
+=======
+  "6c20f0e321c37953": ["Baixando ", ["version"], "."],
+  "c94fd55a1205c79a": ["Baixando ", ["version"], " (", ["percent"], "%)."],
+  "542df728e6d87def": "Confira se há atualizações na página de versões.",
+  "c53bda742e62e95f": "Abrir versões",
+  "c49c5a2c2c4386c9": "A política gerenciada da sua organização impediu o Infinitus de iniciar. Envie os detalhes abaixo para o administrador de TI.",
+  "2a1bb6d6e945a5e9": "Copiar detalhes",
+  "36376190a4b2e0fa": "Sair",
+  "8ac85f6f6b935f15": "O servidor não gerou saída.",
+  "6202ca36df8e380a": "Esta versão do Infinitus não é compatível com o histórico de migrações do banco de dados. Use a versão que gravou dados nele pela última vez ou instale uma atualização compatível.",
+  "4b99117c06a10209": ["Versão ", ["version"], ". Logs: ", ["logDir"]],
+>>>>>>> upstream-sync-d8e63ce349-upstream-renamed
   "fb59780ade21f789": [
     "Versão ",
     ["version"],
     ". O Infinitus tenta novamente em segundo plano. Logs: ",
     ["logDir"]
   ],
+  "79d3b51704a51c15": "O Infinitus não pôde iniciar",
   "4f12f349194f1c68": "O backend do WSL continua indisponível",
   "b5716de795a380ee": "O Infinitus vai usar o backend do Windows nesta execução e tentar o WSL de novo na próxima vez que o app iniciar.",
   "1d2cdba7f33a334f": "O backend do WSL não pôde iniciar",
   "8ecc611ee8a72f38": "Usando o backend do Windows para que o Infinitus possa abrir. Reative o backend do WSL em Configurações > Compartilhamento e acesso quando a distro do WSL for corrigida.",
+<<<<<<< HEAD
   "a4951a06d2891096": "Another Infinitus server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `infinitus update`. If the older launcher cannot update, run `infinitus service uninstall` and optionally reinstall with `t3 service install` from a current CLI. Use `npx t3@latest` if `t3` is missing or outdated, and pass `--base-dir` with the service's Infinitus home to each command. Then reopen Infinitus. You can also set a separate T3CODE_HOME and pair with the running server.",
   "f5efb74b93e4717b": [
     "The Infinitus background service is using this Infinitus home (PID ",
+=======
+  "a0f3db04ab73708f": "Outro servidor do Infinitus, como o serviço em segundo plano, está usando este diretório de dados, ou um serviço em segundo plano mais antigo está configurado para ele. Pare esse servidor ou tente `t3 update`. Se o inicializador mais antigo não conseguir atualizar, execute `t3 service uninstall` e, se quiser, reinstale com `t3 service install` a partir de uma CLI atual. Use `npx t3@latest` se o `t3` estiver ausente ou desatualizado e passe `--base-dir` com o Infinitus home do serviço em cada comando. Depois, reabra o Infinitus. Você também pode definir um T3CODE_HOME separado e parear com o servidor em execução.",
+  "2928c6f0f3fe74b0": [
+    "Outro servidor do Infinitus, como o serviço em segundo plano, está usando este diretório de dados, ou um serviço em segundo plano mais antigo está configurado para ele. Pare esse servidor ou tente `t3 update`. Se o inicializador mais antigo não conseguir atualizar, execute `t3 service uninstall` e, se quiser, reinstale com `t3 service install` a partir de uma CLI atual. Use `npx t3@latest` se o `t3` estiver ausente ou desatualizado e passe `",
+    ["flag"],
+    "` em cada comando. Depois, reabra o Infinitus. Você também pode definir um T3CODE_HOME separado e parear com o servidor em execução."
+  ],
+  "b82ba1c61d7512bb": [
+    "O serviço em segundo plano do Infinitus está usando este Infinitus home (PID ",
+>>>>>>> upstream-sync-d8e63ce349-upstream-renamed
     ["pid"],
     ", port ",
     ["port"],
     ", version ",
     ["version"],
+<<<<<<< HEAD
     "). Stop it with `infinitus service uninstall`, passing `--base-dir` with this Infinitus home, and reopen Infinitus. You can also set a separate T3CODE_HOME and pair with the running server."
   ],
   "d7cbb63121c7a226": [
     "The Infinitus background service is using this Infinitus home (PID ",
+=======
+    "). Pare-o com `",
+    ["command"],
+    "` e reabra o Infinitus. Você também pode definir um T3CODE_HOME separado e parear com o servidor em execução."
+  ],
+  "25e05d557895b414": [
+    "O serviço em segundo plano do Infinitus está usando este Infinitus home (PID ",
+>>>>>>> upstream-sync-d8e63ce349-upstream-renamed
     ["pid"],
     ", port ",
     ["port"],
+<<<<<<< HEAD
     "). Stop it with `infinitus service uninstall`, passing `--base-dir` with this Infinitus home, and reopen Infinitus. You can also set a separate T3CODE_HOME and pair with the running server."
   ],
   "e88c5911f47e5faa": [
     "Another Infinitus server (for example `infinitus serve`, or one started over SSH) is using this Infinitus home (PID ",
+=======
+    "). Pare-o com `",
+    ["command"],
+    "` e reabra o Infinitus. Você também pode definir um T3CODE_HOME separado e parear com o servidor em execução."
+  ],
+  "3633117f7de9e202": [
+    "Outro servidor do Infinitus (por exemplo, `t3 serve` ou um iniciado por SSH) está usando este Infinitus home (PID ",
+>>>>>>> upstream-sync-d8e63ce349-upstream-renamed
     ["pid"],
     ", port ",
     ["port"],
@@ -69,8 +131,13 @@
     ["version"],
     "). If an Infinitus app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Infinitus. You can also set a separate T3CODE_HOME and pair with the running server."
   ],
+<<<<<<< HEAD
   "ca5be20be2a359bf": [
     "Another Infinitus server (for example `infinitus serve`, or one started over SSH) is using this Infinitus home (PID ",
+=======
+  "cd59b38365cb0c45": [
+    "Outro servidor do Infinitus (por exemplo, `t3 serve` ou um iniciado por SSH) está usando este Infinitus home (PID ",
+>>>>>>> upstream-sync-d8e63ce349-upstream-renamed
     ["pid"],
     ", port ",
     ["port"],
@@ -120,13 +187,17 @@
   "5fc83e63e028cfed": "Pré-visualização do navegador",
   "9a977b37cce7d9ea": "Chave de acesso sem nome",
   "8cfcc2b2943aae3e": "Escolha uma chave de acesso",
+  "1cf3eda3c00343a1": "Se você extraiu um AppImage, altere o atalho para abrir o AppImage original ou instale o pacote .deb no Ubuntu ou Debian. Se usou um gerenciador de pacotes, atualize por ele.",
   "936b24e87270b744": "Nightly",
   "e0b83984bb26f730": "Estável",
   "401d077e95c45668": "Você está atualizado!",
   "dc762d77a6d321bb": ["O Infinitus ", ["version"], " é a versão mais recente disponível."],
   "bc180ba81f137d59": "Atualização disponível",
   "5bb4cbec222203da": "Há uma nova versão do Infinitus disponível.",
+<<<<<<< HEAD
   "36761ce85e56b6b8": ["O Infinitus ", ["version"], " está disponível."],
+=======
+>>>>>>> upstream-sync-d8e63ce349-upstream-renamed
   "6607c565e7315fa1": ["Você está usando o Infinitus ", ["version"], "."],
   "716c7a6c7bba40ad": "Baixar",
   "e821adbeb7085e2f": "Depois",
@@ -220,5 +291,9 @@
   "699e785bd8e7ccee": "Copiar endereço de e-mail",
   "7b82ecc522028dbb": "Copiar imagem",
   "a99041bf11de0677": "Configuração do desktop",
-  "4188ef53a7b02ef1": "Imagens"
+  "4188ef53a7b02ef1": "Imagens",
+  "c38ec1ad5100c82e": "Atualização manual necessária",
+  "36761ce85e56b6b8": ["O Infinitus ", ["version"], " está disponível."],
+  "50423d47fe8e463f": "Esta cópia não pode instalar atualizações. Execute o AppImage diretamente ou instale o pacote .deb no Ubuntu ou Debian.",
+  "9836bb67559ddebc": "Abrir página de downloads"
 }

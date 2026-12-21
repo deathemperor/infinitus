@@ -1,9 +1,9 @@
 import type { RunId, ScreenReaderAnnouncements } from "@infinitus/contracts";
 import * as DateTime from "effect/DateTime";
+import { workEntryFileAction } from "@infinitus/client-runtime/work-log/presentation";
 import { searchToolLabelParts } from "@infinitus/shared/toolActivity";
-import { msg } from "gt-react";
+import { type M, mSource, msg } from "gt-react";
 
-import { m } from "../../i18n/messages";
 import type { TimelineEntry, WorkLogEntry } from "../../session-logic";
 import {
   liveWorkEntryLabel,
@@ -66,8 +66,9 @@ function appLabelledSearch(work: WorkLogEntry): boolean {
 }
 
 // On screen these labels are a path or a query beside an icon.
-function withVerb(work: WorkLogEntry, label: string) {
-  if (work.itemType === "file_change") return m(msg`Editing ${{ label }}`);
+function withVerb(work: WorkLogEntry, label: string, m: M) {
+  if (work.itemType === "file_change" && !workEntryFileAction(work))
+    return m(msg`Editing ${{ label }}`);
   if (work.itemType !== "file_search" && work.itemType !== "web_search") return label;
   if (appLabelledSearch(work)) return label;
   // Labels that did not come from the search parts are provider text, which stays English.
@@ -97,6 +98,7 @@ function stepLabel(
   work: WorkLogEntry,
   workspaceRoot: string | undefined,
   windowsHost: boolean,
+  m: M,
 ): string | null {
   // Reasoning text is never read out.
   if (work.itemType === "reasoning") return m(msg("Thinking"));
@@ -106,7 +108,7 @@ function stepLabel(
     .replace(/\s+/g, " ")
     .trim();
   if (label === "") return null;
-  const spoken = withVerb(work, label);
+  const spoken = withVerb(work, label, m);
   const cut = cutText(spoken, ACTIVITY_MAX_LENGTH);
   return cut === null ? spoken : `${cut.trimEnd()}…`;
 }
@@ -121,6 +123,7 @@ export function turnDetail(
   workspaceRoot: string | undefined,
   knownTailId: string | null,
   windowsHost = false,
+  m: M = mSource,
 ): TurnDetail {
   const messages: TurnMessage[] = [];
   // Runs and attempts the agent kept working in after the entry being looked at.
@@ -149,7 +152,7 @@ export function turnDetail(
       markContinued(entry, work.runId ?? null);
       // A request is spoken as the thread's status; once answered, the step it was for goes on.
       if (work.itemType === "approval_request" || work.itemType === "user_input_request") continue;
-      if (activity === undefined) activity = stepLabel(work, workspaceRoot, windowsHost);
+      if (activity === undefined) activity = stepLabel(work, workspaceRoot, windowsHost, m);
       continue;
     }
     if (entry.kind === "message" && entry.message.role !== "assistant") continue;
@@ -208,6 +211,7 @@ const MESSAGE_AUTHOR = PRODUCT_NAME;
 export function nextTurnDetailAnnouncement(
   previous: TurnDetailMemory | null,
   next: TurnDetailSnapshot,
+  m: M = mSource,
 ): {
   readonly memory: TurnDetailMemory;
   readonly messages: ReadonlyArray<string>;

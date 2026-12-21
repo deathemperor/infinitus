@@ -1,9 +1,11 @@
+import { ensureDeviceDirectory } from "./DeviceDirectory.ts";
 import * as HostProcess from "@infinitus/shared/HostProcess";
 import { resolveNodeExecutable } from "@infinitus/shared/nodeRuntime";
 import { PRODUCT_NAME } from "@infinitus/shared/productName";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
+import { rawAsset } from "../rawAsset.ts";
 
 const SHIM_DIR = "device/bin";
 const TARGETS_DIR = "device/targets";
@@ -165,11 +167,14 @@ const VALUE_FLAGS: ReadonlyArray<string> = [
   "--wait",
 ];
 
+const launcherTemplate = rawAsset("device/agentDeviceLauncher.raw.mjs");
+
 // Help gets no bound flags (agent-device reads --config even for help); only args before `--` are flags.
 // agent-device 0.21.31 refuses some bound flags per command; connect/disconnect/auth/daemon would
 // replace T3's connection; device status reads this machine's claims. It reports a sandboxed shell and a
 // dropped tunnel alike, so check first, at --daemon-base-url if given, as agent-device prefers it.
 const launcherSource = (node: string, entryPath: string, boundArgs: ReadonlyArray<string>) =>
+<<<<<<< HEAD
   `import { spawn } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { connect } from "node:net";
@@ -236,9 +241,21 @@ const child = spawn(${JSON.stringify(node)}, [entry, ...command], { stdio: "inhe
 child.on("error", error => { console.error(error.message); process.exitCode = 1; });
 child.on("exit", code => { process.exitCode = code ?? 1; });
 `;
+=======
+  launcherTemplate.replace("__options__", () =>
+    JSON.stringify({
+      entry: entryPath,
+      bound: boundArgs,
+      valueFlags: VALUE_FLAGS,
+      staleRuntime: STALE_RUNTIME,
+      node,
+    }),
+  );
+>>>>>>> upstream-sync-d8e63ce349-upstream-renamed
 
 /** Writes a launcher into `dir` and returns the executable agents run. */
 const writeLauncher = Effect.fn("AgentDeviceShim.writeLauncher")(function* (input: {
+  readonly stateDir: string;
   readonly dir: string;
   readonly entryPath: string;
   readonly boundArgs: ReadonlyArray<string>;
@@ -247,7 +264,7 @@ const writeLauncher = Effect.fn("AgentDeviceShim.writeLauncher")(function* (inpu
   const path = yield* Path.Path;
   const platform = yield* HostProcess.Platform;
   const node = yield* resolveNodeExecutable("Device automation");
-  yield* fs.makeDirectory(input.dir, { recursive: true });
+  yield* ensureDeviceDirectory(input.stateDir, input.dir);
   const launcherPath = path.join(input.dir, "agent-device-launcher.mjs");
   yield* fs.writeFileString(launcherPath, launcherSource(node, input.entryPath, input.boundArgs));
   if (platform === "win32") {
@@ -270,7 +287,12 @@ export const ensureAgentDeviceShim = Effect.fn("AgentDeviceShim.ensure")(functio
 }) {
   const path = yield* Path.Path;
   const shimDir = path.join(input.stateDir, SHIM_DIR);
-  yield* writeLauncher({ dir: shimDir, entryPath: input.entryPath, boundArgs: [] });
+  yield* writeLauncher({
+    stateDir: input.stateDir,
+    dir: shimDir,
+    entryPath: input.entryPath,
+    boundArgs: [],
+  });
   return shimDir;
 });
 
@@ -286,6 +308,7 @@ export const bindAgentDeviceLauncher = Effect.fn("AgentDeviceShim.bind")(functio
 }) {
   const path = yield* Path.Path;
   return yield* writeLauncher({
+    stateDir: input.stateDir,
     dir: path.join(input.stateDir, TARGETS_DIR, input.session),
     entryPath: input.entryPath,
     boundArgs: input.targetArgs,

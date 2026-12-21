@@ -72,9 +72,30 @@ cd infinitus && vp i && vp run build:desktop
 node apps/server/dist/bin.mjs
 ```
 
+<<<<<<< HEAD
 A server run this way is a plain Node program: the background service does not
 apply, so update it with `git pull` and a rebuild, and start it however you run
 other Node processes.
+=======
+## Desktop app
+
+Choose your installer on the [download page](https://t3.codes/download) or install via a package manager:
+
+| Platform                | Command                                                          |
+| ----------------------- | ---------------------------------------------------------------- |
+| macOS                   | `brew install --cask t3-code`                                    |
+| Windows                 | `winget install T3Tools.T3Code` or `scoop install extras/t3code` |
+| Debian / Ubuntu         | `sudo apt install ./T3-Code-*.deb`                               |
+| Arch Linux              | `yay -S t3code-bin` (or `yay -S t3code-nightly-bin`)             |
+| Nix (flakes, Nix 2.30+) | `nix profile add github:NixOS/nixpkgs/nixos-unstable#t3code`     |
+
+If you haven't added the Extras bucket, run `scoop bucket add extras` before installing with Scoop.
+
+- **Ubuntu and Debian**: Install the `.deb` package. Infinitus asks for your password when it installs an update.
+- **Linux AppImage**: Make the file executable and run it directly (`chmod +x ./T3-Code-*.AppImage && ./T3-Code-*.AppImage`). Extracted copies cannot update themselves. If you already extracted the app, point your shortcut to the original AppImage. On Ubuntu or Debian, you can also install the `.deb` and use its launcher.
+- **Arch Linux**: Update AUR packages with your AUR helper (`yay -Syu`).
+- **NixOS / Home Manager**: Add `pkgs.t3code` to `environment.systemPackages` or `home.packages` (`t3code-desktop` launches the app; `t3` is included). Update via Nix rather than the in-app updater.
+>>>>>>> upstream-sync-d8e63ce349-upstream-renamed
 
 ### The `t3` command
 
@@ -84,7 +105,11 @@ The desktop app bundles `t3` and sets it up on first launch (manage anytime unde
 
 ### Windows Subsystem for Linux
 
+<<<<<<< HEAD
 Select a WSL distro in **Settings → Sharing & access** to run agents and projects inside WSL (install Node.js and provider CLIs inside that distro). Infinitus manages its own server runtime inside WSL automatically.
+=======
+Select a WSL distro in **Settings → Sharing & access** to run agents and projects inside WSL (install provider CLIs inside that distro). Infinitus manages its own server runtime inside WSL automatically. With **WSL only** on, the `t3` command installs inside that distro, where it uses the same server and data as the app.
+>>>>>>> upstream-sync-d8e63ce349-upstream-renamed
 
 ## Mobile app
 

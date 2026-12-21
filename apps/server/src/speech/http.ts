@@ -1,6 +1,11 @@
 import { SpeechSynthesisError } from "@infinitus/contracts";
+<<<<<<< HEAD
 import { decodeSpeechPcmRequest } from "@infinitus/shared/speech";
 import { PRODUCT_NAME } from "@infinitus/shared/productName";
+=======
+import { hasM4aHeader } from "@infinitus/shared/m4a";
+import { decodeSpeechUpload } from "@infinitus/shared/speech";
+>>>>>>> upstream-sync-d8e63ce349-upstream-renamed
 import {
   AuthFilesystemReadScope,
   AuthOrchestrationOperateScope,
@@ -35,11 +40,13 @@ import * as CloudSpeech from "./CloudSpeech.ts";
 import * as OpenRouterSignIn from "./OpenRouterSignIn.ts";
 import * as ServerEnvironment from "../environment/ServerEnvironment.ts";
 import * as LocalSpeechSynthesis from "./LocalSpeechSynthesis.ts";
+import * as SpeechModelStore from "./SpeechModelStore.ts";
 import * as SpeechService from "./SpeechService.ts";
 import * as MathSpeech from "./MathSpeech.ts";
 import * as SpeechSynthesisStreams from "./synthesisStreams.ts";
+import { rawAsset } from "../rawAsset.ts";
 
-const parseAudio = Option.liftThrowable(decodeSpeechPcmRequest);
+const parseAudio = Option.liftThrowable(decodeSpeechUpload);
 const isTextGenerationError = Schema.is(TextGenerationError);
 
 // The body is buffered in memory, so it keeps a bound: about 4.6 hours of 16 kHz Float32 PCM,
@@ -68,7 +75,14 @@ const mapSpeechError = <A, R>(effect: Effect.Effect<A, SpeechService.SpeechError
       SpeechBusyError: () => failEnvironmentInvalidRequest("speech_busy"),
       SpeechDownloadCancelledError: () => failEnvironmentInvalidRequest("speech_busy"),
       SpeechModelNotFoundError: () => failEnvironmentInvalidRequest("invalid_command"),
-      SpeechOperationError: (error) => failEnvironmentInternal("internal_error", error),
+      SpeechOperationError: (error) =>
+        failEnvironmentInternal(
+          "internal_error",
+          error,
+          error.operation === "model download"
+            ? SpeechModelStore.describeSpeechModelDownloadFailure(error.cause)
+            : undefined,
+        ),
     }),
   );
 
@@ -129,8 +143,16 @@ const SIGN_IN_PAGE_HEADERS = {
 const escapeHtml = (text: string) =>
   text.replace(/[&<>"']/g, (character) => `&#${character.charCodeAt(0)};`);
 
+const signInTemplate = rawAsset("speech/signIn.raw.html");
+
 function signInPage(title: string, detail: string) {
+<<<<<<< HEAD
   return `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>${PRODUCT_NAME}</title><style>body{font-family:system-ui;display:grid;place-items:center;min-height:90vh;margin:0}main{max-width:360px;padding:32px}h1{font-size:24px}p{line-height:1.6;opacity:.7}</style></head><body><main><h1>${escapeHtml(title)}</h1><p>${escapeHtml(detail)}</p></main></body></html>`;
+=======
+  return signInTemplate.replace(/__(title|detail)__/g, (_, key) =>
+    escapeHtml(key === "title" ? title : detail),
+  );
+>>>>>>> upstream-sync-d8e63ce349-upstream-renamed
 }
 
 export const speechHttpApiLayer = HttpApiBuilder.group(
@@ -150,19 +172,26 @@ export const speechHttpApiLayer = HttpApiBuilder.group(
     });
     const synthesisStreams = yield* SpeechSynthesisStreams.SpeechSynthesisStreams;
     const mathSpeech = yield* MathSpeech.MathSpeech;
-    const mapInstallError = <A, R>(
-      effect: Effect.Effect<A, LocalSpeechSynthesis.LocalSynthesisInstallError, R>,
-    ) =>
-      effect.pipe(
-        Effect.catchTags({
-          LocalSynthesisUnknownModel: () => failEnvironmentInvalidRequest("invalid_command"),
-          LocalSynthesisModelNotFound: () => failEnvironmentInvalidRequest("invalid_command"),
-          LocalSynthesisBusy: () => failEnvironmentInvalidRequest("speech_busy"),
-          LocalSynthesisUnsupportedPlatform: () =>
-            failEnvironmentInvalidRequest("speech_unavailable"),
-          LocalSynthesisInstallFailed: (error) => failEnvironmentInternal("internal_error", error),
-        }),
-      );
+    const mapInstallError =
+      (includeDownloadDetail = false) =>
+      <A, R>(effect: Effect.Effect<A, LocalSpeechSynthesis.LocalSynthesisInstallError, R>) =>
+        effect.pipe(
+          Effect.catchTags({
+            LocalSynthesisUnknownModel: () => failEnvironmentInvalidRequest("invalid_command"),
+            LocalSynthesisModelNotFound: () => failEnvironmentInvalidRequest("invalid_command"),
+            LocalSynthesisBusy: () => failEnvironmentInvalidRequest("speech_busy"),
+            LocalSynthesisUnsupportedPlatform: () =>
+              failEnvironmentInvalidRequest("speech_unavailable"),
+            LocalSynthesisInstallFailed: (error) =>
+              failEnvironmentInternal(
+                "internal_error",
+                error,
+                includeDownloadDetail
+                  ? SpeechModelStore.describeSpeechModelDownloadFailure(error.cause)
+                  : undefined,
+              ),
+          }),
+        );
     const postProcessing = yield* SpeechPostProcessing.SpeechPostProcessing;
     const guard = Effect.fnUntraced(function* (
       endpoint: string,
@@ -245,7 +274,7 @@ export const speechHttpApiLayer = HttpApiBuilder.group(
           return yield* local
             .download(args.payload.modelId)
             .pipe(
-              mapInstallError,
+              mapInstallError(true),
               Effect.flatMap(withoutCatalogHostPaths),
               Effect.flatMap(withWordTiming),
             );
@@ -267,7 +296,7 @@ export const speechHttpApiLayer = HttpApiBuilder.group(
           return yield* local
             .remove(args.payload.modelId)
             .pipe(
-              mapInstallError,
+              mapInstallError(),
               Effect.flatMap(withoutCatalogHostPaths),
               Effect.flatMap(withWordTiming),
             );
@@ -279,16 +308,16 @@ export const speechHttpApiLayer = HttpApiBuilder.group(
           yield* guard(args.endpoint.identifier, AuthSettingsWriteScope);
           // The request names a path on this machine and the result reveals what is there.
           yield* requireEnvironmentScope(AuthFilesystemReadScope);
-          return yield* local.link(args.payload.path).pipe(mapInstallError);
+          return yield* local.link(args.payload.path).pipe(mapInstallError(true));
         }),
       )
       .handle(
         "cloudKeys",
         Effect.fn("environment.voice.cloudKeys")(function* (args) {
           yield* guard(args.endpoint.identifier);
-          return yield* cloud.configured.pipe(
-            Effect.catch((error) => failEnvironmentInternal("internal_error", error)),
-          );
+          return yield* cloud
+            .configured(args.query.warm)
+            .pipe(Effect.catch((error) => failEnvironmentInternal("internal_error", error)));
         }),
       )
       .handle(
@@ -377,12 +406,15 @@ export const speechHttpApiLayer = HttpApiBuilder.group(
           yield* guard(args.endpoint.identifier);
           const decoded = parseAudio(args.payload);
           if (Option.isNone(decoded)) return yield* failEnvironmentInvalidRequest("invalid_audio");
+          if (decoded.value.encoding === "m4a" && !hasM4aHeader(decoded.value.audio))
+            return yield* failEnvironmentInvalidRequest("invalid_audio");
           const text = yield* cloud
             .transcribe(
               args.params.provider,
-              decoded.value.pcm,
+              decoded.value.audio,
               decoded.value.options,
               args.query.model,
+              decoded.value.encoding,
             )
             .pipe(
               Effect.catchTags({
@@ -488,9 +520,8 @@ export const speechHttpApiLayer = HttpApiBuilder.group(
           yield* guard(args.endpoint.identifier);
           const decoded = parseAudio(args.payload);
           if (Option.isNone(decoded)) return yield* failEnvironmentInvalidRequest("invalid_audio");
-          const text = yield* speech
-            .transcribe(decoded.value.pcm, decoded.value.options)
-            .pipe(mapSpeechError);
+          const { audio, encoding, options } = decoded.value;
+          const text = yield* speech.transcribe(audio, options, encoding).pipe(mapSpeechError);
           return { text };
         }),
       )

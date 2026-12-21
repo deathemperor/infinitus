@@ -8,7 +8,7 @@ import { RowPressable } from "../../../components/ui/RowPressable";
 import { cn } from "../../../lib/cn";
 import type { SettingsLegalDocumentTarget, SettingsPageTarget } from "./settings-page-targets";
 import { SettingsSidebarContext } from "./SettingsSection";
-import { openSettings } from "../settings-navigation";
+import { openSettings, pushSettingsPage } from "../settings-navigation";
 
 export function SettingsRow(props: {
   readonly disabled?: boolean;
@@ -37,8 +37,12 @@ export function SettingsRow(props: {
   const onPress = () => {
     if (props.target) {
       if (inList) openSettings(navigation, props.target);
+<<<<<<< HEAD
       // Fork: a plain `navigate` stops type-checking past 25 targets (the fork adds two).
       else navigation.dispatch(CommonActions.navigate({ name: props.target }));
+=======
+      else pushSettingsPage(navigation, props.target);
+>>>>>>> upstream-sync-d8e63ce349-upstream-renamed
     } else if (props.fullScreenTarget) {
       navigation.navigate(props.fullScreenTarget);
     } else {
