@@ -2,16 +2,16 @@ import type { PullRequestAgentTask } from "@infinitus/client-runtime/pull-reques
 import { sourceControlClients } from "@infinitus/client-runtime/source-control-clients";
 import type { MenuAction } from "@react-native-menu/menu";
 import type { PullRequestDetail, PullRequestLinkedThreadsResult } from "@infinitus/contracts";
-import { msg, select } from "gt-react-native";
+import { mSource, msg, select } from "gt-react-native";
 
-import { m, type MessageResolver } from "../../i18n/messages";
+import type { MessageResolver } from "../../i18n/messages";
 import { changeRequestTermKind } from "../../lib/changeRequestTerm";
 
 export function pullRequestAgentThreadActions(
   threads: PullRequestLinkedThreadsResult["threads"],
   task: PullRequestAgentTask,
   canAsk: boolean,
-  resolve: MessageResolver = m,
+  resolve: MessageResolver = mSource,
 ): MenuAction[] {
   const active: MenuAction[] = [];
   const settled: MenuAction[] = [];
@@ -43,7 +43,7 @@ export function pullRequestAgentThreadActions(
 export function pullRequestAgentActions(
   pr: PullRequestDetail,
   canWatch: boolean,
-  resolve: MessageResolver = m,
+  resolve: MessageResolver = mSource,
 ) {
   const term = changeRequestTermKind(sourceControlClients.get(pr.provider).changeRequest);
   return [

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vite-plus/test";
 
-import type { OpenVsxThemeExtension, OpenVsxThemeSort } from "../../openVsxThemes";
+import type { OpenVsxThemeExtension, OpenVsxThemeSort } from "@infinitus/shared/openVsxThemes";
 import { createThemeSearch, type ThemeSearchView } from "./ThemeSearchSection";
 
 interface Request {

@@ -32,11 +32,14 @@ export function ReadAloudButton({
   text,
   buttonSize,
   iconSize,
+  windowsDrivePaths,
 }: {
   id: string;
   text: string;
   buttonSize: number;
   iconSize: number;
+  /** The reply's host's `windowsDrivePaths` capability. */
+  windowsDrivePaths: boolean | undefined;
 }) {
   const settings = useReadAloudSettings();
   const state = useSyncExternalStore(
@@ -65,7 +68,7 @@ export function ReadAloudButton({
       className="items-center justify-center"
       style={{ width: buttonSize, height: buttonSize }}
       onPress={async () => {
-        await readAloudController.toggle(id, text, settings);
+        await readAloudController.toggle(id, text, settings, { windowsDrivePaths });
         alertReadAloudError(id, gt`Could not read aloud`);
       }}
     >

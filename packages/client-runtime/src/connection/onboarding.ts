@@ -148,6 +148,7 @@ function differentMachineError(label: string) {
   });
 }
 
+<<<<<<< HEAD
 /** The alternates worth keeping, in the profile's normalized shape: never the
     paired host itself, absent when there are none (an absent key, the
     catalog's shape for "no alternates"). */
@@ -160,6 +161,9 @@ function pairingAlternates(
 }
 
 export const preparePairingRegistration = Effect.fn(
+=======
+const preparePairingRegistration = Effect.fn(
+>>>>>>> upstream-sync-39a7cbc07e-upstream-renamed
   "clientRuntime.connection.onboarding.preparePairingRegistration",
 )(function* (input: PairingConnectionInput) {
   const target = yield* resolvePairingTarget(input);
