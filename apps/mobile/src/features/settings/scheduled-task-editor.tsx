@@ -1,13 +1,14 @@
 import { msg, useMessages } from "gt-react-native";
 import { useAtomValue } from "@effect/atom-react";
 import { scopeThreadRef } from "@infinitus/client-runtime/environment";
+import { scheduledTaskDefaultModel } from "@infinitus/client-runtime/scheduled-task-model";
 import type { EnvironmentId, ThreadId } from "@infinitus/contracts";
 import { useMemo, useCallback, type Dispatch, type SetStateAction } from "react";
 
-import { useProjects, useServerConfigs, useThreadShell } from "../../state/entities";
+import { useProjects, useQuietThreadShell, useServerConfigs } from "../../state/entities";
 import { useEnvironmentQuery } from "../../state/query";
 import { threadFamilies } from "../../state/threads";
-import { createDraft, scheduledTaskDefaultModel } from "./scheduledTaskDraft";
+import { createDraft } from "./scheduledTaskDraft";
 import { useSettingsEnvironmentFilter } from "./settings-environment-filter";
 import { settingsTargetsForProject } from "./settings-environment-filter.logic";
 
@@ -27,7 +28,7 @@ export function useScheduledTaskThread(
 ) {
   const ref =
     environmentId === null || threadId === null ? null : scopeThreadRef(environmentId, threadId);
-  const shell = useThreadShell(ref);
+  const shell = useQuietThreadShell(ref);
   // The shell can omit older settled threads; their family read still carries the row.
   const family = useEnvironmentQuery(
     ref !== null && shell === null

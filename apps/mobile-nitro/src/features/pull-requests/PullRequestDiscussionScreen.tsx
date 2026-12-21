@@ -8,7 +8,7 @@ import { AsyncResult } from "effect/reactivity";
 import { msg } from "gt-i18n";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { type StackNavigationProp, useNavigation, useRoute } from "nitro-ui-navigation";
-import { createListDataSource, List, type ListRenderers, Text, View } from "nitro-ui-renderer";
+import { ListDataSource, List, type ListRenderers, Text, View } from "nitro-ui-renderer";
 
 import { m as mNow, useMessages } from "../../i18n/messages.ts";
 import type { DetailRoutes } from "../../routes.ts";
@@ -16,10 +16,11 @@ import { commandError, formatQueryError, pullRequests } from "../../state/forge.
 import { appAtomRegistry } from "../../state/registry.ts";
 import { KeyboardInset } from "../../ui/KeyboardInset.tsx";
 import { NavigationBar } from "../../ui/NavigationBar.tsx";
+import { useBottomInset } from "../../ui/bottomInsets.ts";
 import { useSafeArea } from "../../ui/safeArea.ts";
 import { useTheme } from "../../ui/theme.ts";
 import { CommentComposer, ListMessage, TextButton } from "../forge/ForgeUI.tsx";
-import { relativeTime } from "../home/threadRowStatus.ts";
+import { formatCompactRelativeTime } from "@infinitus/client-runtime/relative-time";
 import { ForgeMarkdown } from "../forge/ForgeMarkdown.tsx";
 import { pullRequestTarget } from "./pullRequestDiff.ts";
 import { usePullRequestPermissions } from "./pullRequestPermissions.ts";
@@ -38,7 +39,8 @@ const discussionRenderers: ListRenderers<DiscussionRows> = {
 export function PullRequestDiscussionScreen() {
   const theme = useTheme();
   const m = useMessages();
-  const insets = useSafeArea("left", "right", "bottom");
+  const insets = useSafeArea("left", "right");
+  const bottomInset = useBottomInset();
   const navigation = useNavigation<StackNavigationProp<DetailRoutes>>();
   const params = useRoute().params as DetailRoutes["PullRequestDiscussion"];
   const target = pullRequestTarget(params);
@@ -133,10 +135,11 @@ export function PullRequestDiscussionScreen() {
     ? m(msg({ context: "review thread" })`Unresolve`)
     : m(msg({ context: "review thread" })`Resolve`);
 
-  const [rows] = useState(() =>
-    createListDataSource<DiscussionRows>({
-      isContentEqualByType: { block: (left, right) => left.data.node === right.data.node },
-    }),
+  const [rows] = useState(
+    () =>
+      new ListDataSource<DiscussionRows>({
+        isContentEqualByType: { block: (left, right) => left.data.node === right.data.node },
+      }),
   );
 
   const blocks: Array<{ readonly key: string; readonly node: ReactNode }> = [];
@@ -204,7 +207,7 @@ export function PullRequestDiscussionScreen() {
               {comment.author?.login ?? m(msg("Unknown author"))}
             </Text>
             <Text fontSize={11} color={theme.secondary}>
-              {relativeTime(comment.createdAt, nowMs)}
+              {formatCompactRelativeTime(comment.createdAt, m, nowMs)}
             </Text>
           </View>
           <ForgeMarkdown text={comment.body} />
@@ -290,7 +293,7 @@ export function PullRequestDiscussionScreen() {
           {list}
           <CommentComposer
             placeholder={m(msg("Reply…"))}
-            bottomInset={insets.bottom}
+            bottomInset={bottomInset}
             onSend={reply}
           />
         </KeyboardInset>
