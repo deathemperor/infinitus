@@ -17,7 +17,7 @@ release cut folds the fragments and `## Unreleased` into the new section.
 - Record voice notes in the composer for models that can hear them, and fork a thread with `/fork`.
 - Pages opened by terminal commands open in the thread's Browser, on remote machines too.
 - Choose the GitHub account by owner or repository, and secure several pasted API keys together before sending.
-- Broadcast mode (beta) masks sensitive information while you share your screen.
+- Broadcast mode (beta) hides the emails, IP addresses, keys, passwords and amounts it detects while you share your screen; other details can still show.
 - The first start after this update upgrades the thread database, which can take a few minutes on a large one.
 
 ### Phone
