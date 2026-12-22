@@ -218,7 +218,7 @@ pages under `docs/internals/` keep taking narratives out of these bullets.
 - `packages/contracts/src/settings.ts` — `advisorModel` on `ClaudeSettings`
   (#1232: the SDK's `advisorModel` setting, folded into the query's
   `settings` by `makeClaudeQueryOptions` in
-  `apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts` beside
+  `apps/server/src/orchestration-v2/Adapters/ClaudeAdapter.ts` beside
   `autoCompactWindow` when the instance names one, left to Claude Code's own
   setting when empty), with the `customOption` hook on
   `ProviderSettingsFormAnnotation` that
@@ -287,12 +287,12 @@ pages under `docs/internals/` keep taking narratives out of these bullets.
   usage, message context, title state, PR files viewed, auto-settle; their
   features left with #1627, but existing fork databases recorded them, so
   they are schema history, not live code) and upstream's `055`–`080`
-  (OrchestrationV2 onward) are renumbered `065`–`090` on every sync
+  (OrchestrationV2 onward) are renumbered ten higher (`055` is `065`, `164` is `174`) on every sync
   (INFINITUS.md). Upstream's `assertV2MigrationsCanRun` guard (#15925) is
   carried with `FIRST_V2_MIGRATION_ID = 65`, and `Migrations.test.ts`'s
   legacy/V2 boundary ids are the fork's, as are the `toMigrationInclusive` ids in
   `Migrations/079_ThreadMessageSearch.test.ts`. Upstream's `reconcileV2PreviewMigration` is not carried: no
-  fork database recorded its preview numbers, and 53 and 54 are taken here. Nor is `scripts/migrate-dev-db.ts`'s peer-links preview repair (its 68–70), for the same reason.
+  fork database recorded its preview numbers, and 53 and 54 are taken here. Nor is `apps/server/scripts/migrate-dev-db.ts`'s peer-links preview repair (its 68–70), for the same reason.
 - `apps/server/src/usage/UsageService.ts` — `readStats` (#659, the Stats
   page's fold over the transcript and repository scanners in
   `apps/server/src/stats/`), the `UsageAttribution` hook (#779), and
@@ -339,7 +339,7 @@ pages under `docs/internals/` keep taking narratives out of these bullets.
 - Resume-on-limit (#648, #1486, #1107, #1627; `docs/internals/resume-on-limit.md`):
   `orchestration-v2/Orchestrator.ts` — `message.dispatch` lets a server-created
   `system` notification start immediately, not only a restart continuation;
-  `orchestration-v2/Adapters/ClaudeAdapterV2.ts` — `ClaudeUsageLimitRefusal`
+  `orchestration-v2/Adapters/ClaudeAdapter.ts` — `ClaudeUsageLimitRefusal`
   and the `onUsageLimitRefusal` option (called on a rejected
   `rate_limit_event` with an active turn, through `createClaudeAdapterV2`'s
   hooks; #1107's `blocking_limit` rule is upstream's own now: `usage_limit`
@@ -350,20 +350,20 @@ pages under `docs/internals/` keep taking narratives out of these bullets.
   work pins it); `provider/Drivers/ClaudeDriver.ts` — hands the adapter
   `InfinitusLimitStops.reportRefusal` when the service is in context;
   `apps/web/src/components/Sidebar.logic.ts` / `sidebar/SidebarThreadRow.tsx` and
-  `apps/mobile/src/features/threads/threadListV2.ts` /
-  `thread-list-v2-items.tsx` — `resolveSidebarThreadStatus` /
-  `resolveThreadListV2Status` take `limitStopped`; the web row's reads are
+  `apps/mobile/src/features/threads/threadList.ts` /
+  `thread-list-items.tsx` — `resolveSidebarThreadStatus` /
+  `resolveThreadListStatus` take `limitStopped`; the web row's reads are
   `sidebar/InfinitusLimitStop.tsx`'s (`useThreadLimitStop`,
   `limitStopTooltip`, the `InfinitusLimitStopPill` branch before upstream's
   plain status span), the phone's
   `apps/mobile/src/features/infinitus/threadLimitStop.ts` (`useThreadLimitStop`,
   `limitStopDetailLine` over `limitStopLine`);
   `SettingsPanels.tsx` mounts `InfinitusResumeOnLimitSetting` and
-  `apps/mobile/src/features/settings/SettingsThreadsRouteScreen.tsx` the
+  `apps/mobile/src/features/settings/SettingsServerControlsRouteScreen.tsx` the
   `infinitusResumeOnLimit` switch, beside upstream's auto-resume row; the
   `infinitus-resume-on-limit` search item is in `settingsSearchItems.ts`.
 - The MCP server the agents see is named `infinitus` (#1368 E): the
-  registration sites are `orchestration-v2/Adapters/ClaudeAdapterV2.ts`
+  registration sites are `orchestration-v2/Adapters/ClaudeAdapter.ts`
   (the `mcpServers` key, `CLAUDE_T3_MCP_TOOL_WILDCARD` and the read-only
   `mcp__infinitus__*` list), `CodexAdapterV2.ts` (the `-c` override keys, `infinitus` and the
   direct-only `infinitus-direct`, which `t3McpToolPresentation.ts` reads too),
@@ -461,9 +461,6 @@ pages under `docs/internals/` keep taking narratives out of these bullets.
   `t3McpToolPresentation.ts` also accepts the fork's `infinitus` MCP server
   name beside upstream's aliases; `packages/client-runtime/src/connection/routes.test.ts`
   and `packages/shared/src/t3McpToolPresentation.test.ts` assert the same).
-- `apps/web/src/components/settings/ProjectSettingsPanel.test.tsx` — the
-  `useEnvironmentSettings` mock applies the selector, which the mounted
-  `ProjectPromptSnippetsSection` (#270 G) passes.
 - `apps/web/vite.config.ts` — `productNamePlugin` rewrites index.html's
   boot-shell title and splash labels, and `src/lib/bootError.ts`'s copy, to
   `PRODUCT_NAME` (that module is copied standalone by `bundledDev.test.ts`
@@ -553,7 +550,7 @@ pages under `docs/internals/` keep taking narratives out of these bullets.
   initial focus lands on Confirm unless the confirmation is destructive, which
   keeps upstream's Cancel; upstream's `initialFocus` option is otherwise unused.
   `components/ui/dialog.browser.test.tsx`'s generic row expects Confirm.
-- `apps/desktop/src/app/DesktopHomeOwner.ts` — `homeOwnedMessage` names
+- `apps/desktop/src/backend/DesktopHomeOwner.ts` — `homeOwnedMessage` names
   `PRODUCT_NAME` and the `infinitus` commands.
 - `apps/mobile/src/features/settings/components/SettingsRow.tsx` — a row's
   page opens through `CommonActions.navigate`: with the fork's two Settings
@@ -823,7 +820,7 @@ pages under `docs/internals/` keep taking narratives out of these bullets.
 - `apps/mobile/modules/t3-agent-notifications/android/.../AgentNotifications.kt`
   — `contentIntent` takes `/settings/accounts` beside `/threads/…` for the
   same alert (#1375).
-- `apps/mobile/src/components/FilePreviewModal.tsx` (+ `FilePreviewModal.types.ts`, where the source types moved) — the optional `cachedUrl` on an environment-hosted source, and the one retry with a fresh URL when a reused one is refused (`previewUrlReuse.logic.ts`). Why: `docs/internals/12_mobile-navigation.md`.
+- `apps/mobile/src/components/ui/FilePreviewModal.tsx` (+ `FilePreviewModal.types.ts`, where the source types moved) — the optional `cachedUrl` on an environment-hosted source, and the one retry with a fresh URL when a reused one is refused (`previewUrlReuse.logic.ts`). Why: `docs/internals/12_mobile-navigation.md`.
 - `packages/client-runtime/package.json` — the fork's `./state/infinitus*` subpath exports (`infinitusAccounts`, `infinitusUtilization`, `infinitusQuotaTimeline` and the rest), one entry per fork-owned model file, and `./relay/infinitusTeam` + `./relay/infinitusTeamLogic` (#1592).
 - `apps/web/src/timestampFormat.ts` — `timestampLocale` exported, so the Accounts page's quota timeline (`QuotaTimeline.tsx`) writes its day labels in the same locale as every other timestamp.
 - `apps/mobile/src/features/threads/ThreadFeed.tsx` — `MessageAttachmentImage`: a haptic on press, and the thumbnail's URL handed to the preview as `cachedUrl` (`previewUrlReuse.logic.ts`). The trash beside a queued reply's pencil (`confirmDeletePendingMessage.ts`, #1501); both hide on `sendingMessageId`, the prop that replaced `dispatchingMessageId` here and in `ThreadDetailScreen.tsx` / `ThreadRouteScreen.tsx`, fed by `use-thread-composer-state.ts`'s `sendingQueuedMessageId`.
@@ -844,9 +841,9 @@ pages under `docs/internals/` keep taking narratives out of these bullets.
   "Paused" with no icon (`TopStatusIcon` takes `null`), and
   `resolveSidebarFolderDot` calls the resolver through a lambda so `map`'s
   index never reaches its options parameter. Upstream's row resolvers
-  (`resolveSidebarRowStatus`, `resolveThreadListV2RowStatus`) take the same
-  options and pass them through. The phone's twin: `apps/mobile/src/features/threads/threadListV2.ts`,
-  `thread-list-v2-items.tsx` and `thread-row-emphasis.ts`, through
+  (`resolveSidebarRowStatus`, `resolveThreadListRowStatus`) take the same
+  options and pass them through. The phone's twin: `apps/mobile/src/features/threads/threadList.ts`,
+  `thread-list-items.tsx` and `thread-row-emphasis.ts`, through
   `features/infinitus/useThreadHeldEntry.ts`. `makeInfinitusServerLayers`
   (`InfinitusServerLayers.ts`) provides `InfinitusSessionHoldsIdle` until the policies land.
 - `apps/web/src/components/settings/settingsSearch.ts` — three spreads from
@@ -967,14 +964,13 @@ pages under `docs/internals/` keep taking narratives out of these bullets.
 - Upstream's deploy and publish workflows — disabled in the repository's Actions settings, never deleted; `deploy-relay.yml` is the one enabled (#1322). Rules and traps: `docs/internals/release-and-updates.md`.
 - `infra/relay/migrations/postgres/20261005232034_managed_endpoint_tunnel_released_at/snapshot.json` — its `prevIds` also names the fork's Team snapshot, so the chain has one head that includes the Team tables. Procedure: `docs/internals/release-and-updates.md`.
 - `apps/server/src/vcs/GitVcsDriverCore.test.ts` — the "keeps complete stats for files beyond the combined patch limit" fixture rewrites `a-large.txt` to a different byte length (#1517): upstream's same-size rewrite in the same second as its commit intermittently read as unchanged through the index stat cache and dropped the file from the working-tree stats on CI.
-- `apps/server/src/ws.test.ts` — the compression test that builds `Ws.layer` adds `layerInfinitusWsRpcUnused` (`infinitus/Layers/InfinitusWsRpc.testkit.ts`) to its services, since the fork's RPC layer reads seven fork services.
 - `apps/server/src/cli/invocation.test.ts` — the "manual server installation ownership" prefix fixtures realpath their temp root (#1661): the resolver reports the realpath'd prefix, which on macOS is `/private/var/…`, not `/var/…`.
 - `apps/server/src/orchestration-v2/RunExecutionService.ts` — the run's event filter takes a `turn.terminal` for another turn of its own provider thread and run ordinal as the root's while the root turn is open, and the ingest loop logs the mismatch (#1514, `ProviderEventRouteIdentity.runOrdinal`), except a turn of an earlier attempt (`supersededProviderTurnIds`, passed by `ProviderTurnStartService.ts`), whose late terminal shares the ordinal; the "auxiliary or stale provider terminals" test models those as a child provider thread's and another ordinal's.
 - `apps/server/src/orchestration-v2/ProviderSessionManager.ts` — `markIdle` also clears the provider thread's busy turns of earlier run ordinals, so a stopped run's turn no longer holds the idle release (#1514).
 - `packages/contracts/src/orchestrationV2.ts` — turn usage (#834, #1627): `OrchestrationV2ProviderTurn`'s optional `turnCostUsd`, `turnModels` and `toolCalls`; `OrchestrationV2AppThread.usageBaseline` and the same field on the `thread.metadata.update` command (`ThreadUsageRollup`, `threadUsage.ts`). `docs/internals/turn-usage.md`.
 - `apps/server/src/orchestration-v2/Orchestrator.ts` — `thread.metadata.update` copies `usageBaseline` onto the thread when the command carries it (#834).
 - `apps/server/src/orchestration-v2/ProviderEventIngestor.ts` — `withProviderTurnToolCalls`: a terminal `provider_turn.updated` without `toolCalls` gets the count of the turn's distinct tool items (`providerTurnToolCalls.ts`, #834, #927); a failed read logs and keeps the turn.
-- `apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts` — `lastResultTotals` on the live query context and, in `finalizeActiveTurn`, `claudeTurnUsageDelta` spreading `turnCostUsd` / `turnModels` onto the provider turn (#834); its case stays in `ClaudeAdapterV2.test.ts`, whose wake harness is too large to copy into a sibling.
+- `apps/server/src/orchestration-v2/Adapters/ClaudeAdapter.ts` — `lastResultTotals` on the live query context and, in `finalizeActiveTurn`, `claudeTurnUsageDelta` spreading `turnCostUsd` / `turnModels` onto the provider turn (#834); its case stays in `ClaudeAdapterV2.test.ts`, whose wake harness is too large to copy into a sibling.
 - `apps/server/src/provider/ClaudeTurnTokenUsage.ts` — `claudeCacheTtlSeconds` and the `cacheTtlSeconds` it adds to the normalized usage (#1557).
 - `apps/web/src/components/ChatView.tsx` — `threadUsage`, folded from `serverProjection` with `threadUsageFromProjection`, handed to `ChatComposer` (#834); `packages/shared/src/threadUsage.ts`'s `threadUsageFromProjection` takes only `thread.id`/`usageBaseline` so the quiet `ThreadStructure` fits.
 - `apps/mobile/src/features/threads/ThreadSettingsSheet.tsx` — the optional `threadId` on the settings session, and `<InfinitusThreadUsageRows>` under the options card when it is set (#834); `ExistingThreadSettingsRouteScreen` in the same file sets it from the selected thread.
@@ -1013,4 +1009,12 @@ pages under `docs/internals/` keep taking narratives out of these bullets.
 - `oxlint-plugin-t3code/rules/no-low-value-comments.ts` — `CHECK_BARE_ISSUE_REFS = false`: upstream's rule (#21514) rejects a bare `#123` in a comment as history git already keeps, but the fork's comments cite this repository's issues as the design record (INFINITUS.md), so that one check is off and the rule's others stand.
 - `apps/desktop/src/window/DesktopFrontendPages.ts` — the footer's liability line drops upstream's company name and links `https://infinitus.run/terms-of-service#liability`.
 - `packages/shared/src/keybindings.test.ts` — the override-compaction case asserts the fork's merge rule: a saved shortcut matching one default keeps the command's other defaults, so extraction falls back to the full list.
-- `apps/server/integration/wireTransferBenchmark.integration.test.ts` — its services add `layerInfinitusWsRpcUnused`, as `ws.test.ts` does.
+- `apps/desktop/src/app/DesktopClerk.ts` — the second-instance message decodes its stage with `DesktopAppStageLabelSchema`: upstream lists only its own stages, so opening a release build (stage `Alpha`) over a running nightly never offered the switch.
+- `apps/desktop/src/wsl/wslCliCommand.ts` and `backend/DesktopBackendConfiguration.ts` — the runtime inside a WSL distro is `infinitus`, the name the CLI archive gives it. `apps/server/src/serviceLauncher.ts` and `cloud/serviceLauncherClient.ts` match the same name.
+- `apps/desktop/src/window/DesktopApplicationMenu.ts` — the download item opens this repository's releases page (`CLI_RELEASES_PAGE_URL`).
+- `apps/server/src/persistence/databaseMigrationHead.ts` and `Migrations.ts` — the lazy loader refuses a database whose recorded history (id 65 and up) does not match the list, so a renumbered id must never change once released.
+- `apps/mobile/src/components/ui/WelcomeIntro.tsx` — the Infinitus build draws `assets/welcome-motion/infinitus-mark.png` (and `light/`) where upstream draws its own mark.
+- `apps/server/src/orchestration-v2/Adapters/AntigravityAdapter.ts` — `eagerMcpServers` names `infinitus`, the MCP server's name here.
+- `apps/server/src/orchestration-v2/ThreadLaunchService.test.ts` — the worktree-cap case provides its own git layer to `layerTaskFoldersWithGit`, which stopped bundling one.
+- `apps/server/stories/SteeringAndStop.story.ts` — the queued-turn fairness story steers without a delivery intent: one that names `steer` waits for the next tool boundary here (#1318).
+- `apps/server/src/policy/fixtures/current.json` — carries the fork's manageable settings (`infinitusResumeOnLimit`, `projectPromptSnippets`, `worktreeMaxCount`), which the managed-policy test requires of every setting.

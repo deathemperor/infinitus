@@ -1,12 +1,12 @@
 import { useAtomValue } from "@effect/atom-react";
 import { infinitusCapabilityOf } from "@infinitus/client-runtime/state/infinitusAccounts";
+import type { EnvironmentUsageStatus } from "@infinitus/client-runtime/state/usage-selection";
 import type { UsageAccountAttribution } from "@infinitus/contracts";
 import { formatCount, formatPercent, formatTokens, formatUsd } from "@infinitus/shared/usageFormat";
 import { CircleHelpIcon } from "lucide-react";
 
 import { usePrimaryEnvironmentId } from "../../state/environments";
 import { primaryServerConfigAtom } from "../../state/server";
-import type { EnvironmentUsageStatus } from "../../state/usage";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "../ui/tooltip";
 
 const UNATTRIBUTED_REASON =

@@ -1,6 +1,22 @@
 {
   "677fb82e5defc97a": "Infinitus konnte nicht gestartet werden",
   "260cc100b137681f": "Dieses Infinitus-Home ist nicht verfügbar",
+  "a296e790f9a214aa": ["Zu ", ["requestedApp"], " wechseln?"],
+  "0ce4afa127b42905": [
+    "Beim Wechsel wird ",
+    ["runningApp"],
+    " geschlossen. Befehle in lokalen Terminals werden beendet, und laufende Agenten können unterbrochen werden."
+  ],
+  "ca6445ddae9080f7": ["Zu ", ["requestedApp"], " wechseln"],
+  "a1f25b9eb19f653d": ["Wechsel zu ", ["requestedApp"], " nicht möglich"],
+  "e596d72661bcd5cc": "Prüfe, ob die App noch installiert ist und du sie öffnen darfst.",
+  "bc6141a0927f0417": [
+    "Nach dieser Meldung wird ",
+    ["runningApp"],
+    " geschlossen. Öffne ",
+    ["requestedApp"],
+    " selbst, um fortzufahren."
+  ],
   "25002513620c32a7": "Gib die Basis-URL eines laufenden Infinitus-Entwicklungsservers auf diesem Gerät, im LAN oder im Tailnet ein.",
   "be9c862bf6362cf6": "Gib den vollständigen Pfad zu einem Build-Ordner mit index.html ein.",
   "2fcf62b16083c240": "Die Frontend-Einstellung konnte nicht gespeichert werden",
@@ -12,72 +28,58 @@
     " ist verfügbar. Sie enthält möglicherweise eine Korrektur."
   ],
   "72dea87608e4858d": ["Auf ", ["version"], " aktualisieren"],
-  "5f0124086aff4eaf": [
-    ["version"],
-    " wird heruntergeladen. Infinitus startet neu, wenn der Download fertig ist."
-  ],
-  "98ba6418f82d8caf": [
-    ["version"],
-    " wird heruntergeladen (",
-    ["percent"],
-    " %). Infinitus startet neu, wenn der Download fertig ist."
-  ],
-  "bf2b26aeee1552f1": [
-    "Version ",
-    ["version"],
-    " lief auf diesem Computer korrekt. Lade sie herunter und installiere sie, um zurückzuwechseln."
-  ],
-  "518893f91e445430": [["version"], " herunterladen"],
-  "60372d4553a730fd": "Hol dir eine andere Version von der Release-Seite.",
+  "6c20f0e321c37953": [["version"], " wird heruntergeladen."],
+  "c94fd55a1205c79a": [["version"], " wird heruntergeladen (", ["percent"], " %)."],
+  "542df728e6d87def": "Auf der Releases-Seite findest du Updates.",
   "c53bda742e62e95f": "Releases öffnen",
   "c49c5a2c2c4386c9": "Die verwaltete Richtlinie deiner Organisation hat den Start von Infinitus verhindert. Sende die folgenden Details an deinen IT-Administrator.",
-  "79d3b51704a51c15": "Infinitus konnte nicht starten",
   "2a1bb6d6e945a5e9": "Details kopieren",
   "36376190a4b2e0fa": "Beenden",
   "8ac85f6f6b935f15": "Der Server hat keine Ausgabe geschrieben.",
+  "6202ca36df8e380a": "Diese Version von Infinitus unterstützt den Migrationsverlauf der Datenbank nicht. Verwende den Build, der zuletzt in die Datenbank geschrieben hat, oder installiere ein kompatibles Update.",
+  "4b99117c06a10209": ["Version ", ["version"], ". Logs: ", ["logDir"]],
   "fb59780ade21f789": [
     "Version ",
     ["version"],
     ". Infinitus versucht es im Hintergrund erneut. Logs: ",
     ["logDir"]
   ],
+  "79d3b51704a51c15": "Infinitus konnte nicht starten",
   "4f12f349194f1c68": "Das WSL-Backend ist weiterhin nicht verfügbar",
   "b5716de795a380ee": "Infinitus verwendet für diesen Start das Windows-Backend und versucht es beim nächsten App-Start erneut mit WSL.",
   "1d2cdba7f33a334f": "Das WSL-Backend konnte nicht starten",
   "8ecc611ee8a72f38": "Es wird auf das Windows-Backend ausgewichen, damit Infinitus sich öffnen kann. Aktiviere das WSL-Backend unter Einstellungen > Freigabe & Zugriff wieder, sobald die WSL-Distribution repariert ist.",
-  "a4951a06d2891096": "Another Infinitus server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `infinitus update`. If the older launcher cannot update, run `infinitus service uninstall` and optionally reinstall with `t3 service install` from a current CLI. Use `npx t3@latest` if `t3` is missing or outdated, and pass `--base-dir` with the service's Infinitus home to each command. Then reopen Infinitus. You can also set a separate T3CODE_HOME and pair with the running server.",
-  "f5efb74b93e4717b": [
-    "The Infinitus background service is using this Infinitus home (PID ",
+  "ef12182bdb285e49": "Another Infinitus server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `infinitus update`. If the older launcher cannot update, run `infinitus service uninstall` and optionally reinstall with `infinitus service install` from a current CLI. Reinstall from infinitus.run if `infinitus` is missing or outdated, and pass `--base-dir` with the service's Infinitus home to each command. Then reopen Infinitus. You can also set a separate T3CODE_HOME and pair with the running server.",
+  "b7b18d4d28bb772f": [
+    "Another Infinitus server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `infinitus update`. If the older launcher cannot update, run `infinitus service uninstall` and optionally reinstall with `infinitus service install` from a current CLI. Reinstall from infinitus.run if `infinitus` is missing or outdated, and pass `",
+    ["flag"],
+    "` to each command. Then reopen Infinitus. You can also set a separate T3CODE_HOME and pair with the running server."
+  ],
+  "b82ba1c61d7512bb": [
+    "Der Infinitus-Code-Hintergrunddienst verwendet dieses Infinitus-Home (PID ",
     ["pid"],
-    ", port ",
+    ", Port ",
     ["port"],
-    ", version ",
+    ", Version ",
     ["version"],
-    "). Stop it with `infinitus service uninstall`, passing `--base-dir` with this Infinitus home, and reopen Infinitus. You can also set a separate T3CODE_HOME and pair with the running server."
+    "). Stoppe ihn mit `",
+    ["command"],
+    "` und öffne Infinitus dann erneut. Du kannst auch ein separates T3CODE_HOME setzen und mit dem laufenden Server koppeln."
   ],
-  "d7cbb63121c7a226": [
-    "The Infinitus background service is using this Infinitus home (PID ",
+  "25e05d557895b414": [
+    "Der Infinitus-Code-Hintergrunddienst verwendet dieses Infinitus-Home (PID ",
     ["pid"],
-    ", port ",
+    ", Port ",
     ["port"],
-    "). Stop it with `infinitus service uninstall`, passing `--base-dir` with this Infinitus home, and reopen Infinitus. You can also set a separate T3CODE_HOME and pair with the running server."
+    "). Stoppe ihn mit `",
+    ["command"],
+    "` und öffne Infinitus dann erneut. Du kannst auch ein separates T3CODE_HOME setzen und mit dem laufenden Server koppeln."
   ],
-  "e88c5911f47e5faa": [
-    "Another Infinitus server (for example `infinitus serve`, or one started over SSH) is using this Infinitus home (PID ",
-    ["pid"],
-    ", port ",
-    ["port"],
-    ", version ",
-    ["version"],
-    "). If an Infinitus app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Infinitus. You can also set a separate T3CODE_HOME and pair with the running server."
-  ],
-  "ca5be20be2a359bf": [
-    "Another Infinitus server (for example `infinitus serve`, or one started over SSH) is using this Infinitus home (PID ",
-    ["pid"],
-    ", port ",
-    ["port"],
-    "). If an Infinitus app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Infinitus. You can also set a separate T3CODE_HOME and pair with the running server."
-  ],
+  "8d0e24a49eef1cd1": "Prüfe den Entwicklungsserver und versuche es erneut.",
+  "84da4a267b180590": "Baue die Web-App in diesen Ordner. Das Fenster lädt neu, sobald index.html erscheint.",
+  "248cca9d2ff58753": "Eigenes Frontend nicht verfügbar",
+  "54aa046892677e0e": "Erneut versuchen",
+  "986a47a9a75b3176": "Mitgeliefertes Frontend verwenden",
   "90ccaf218f2b1927": "Bildschirmaufnahme einrichten",
   "bec9cd92b8557fb9": "Bedienungshilfen einrichten",
   "b4083a48aa3b4572": "Festplattenvollzugriff einrichten",
@@ -119,13 +121,13 @@
   "5fc83e63e028cfed": "Browservorschau",
   "9a977b37cce7d9ea": "Unbenannter Passkey",
   "8cfcc2b2943aae3e": "Passkey auswählen",
+  "1cf3eda3c00343a1": "Falls du ein AppImage entpackt hast, ändere das Ziel deiner Verknüpfung auf die ursprüngliche AppImage-Datei oder installiere unter Ubuntu oder Debian das .deb-Paket. Bei einer Installation über einen Paketmanager nutze diesen für Updates.",
   "936b24e87270b744": "Nightly",
   "e0b83984bb26f730": "Stable",
   "401d077e95c45668": "Du bist auf dem neuesten Stand!",
   "dc762d77a6d321bb": ["Infinitus ", ["version"], " ist derzeit die neueste verfügbare Version."],
   "bc180ba81f137d59": "Update verfügbar",
   "5bb4cbec222203da": "Eine neue Version von Infinitus ist verfügbar.",
-  "36761ce85e56b6b8": ["Infinitus ", ["version"], " ist verfügbar."],
   "6607c565e7315fa1": ["Du verwendest Infinitus ", ["version"], "."],
   "716c7a6c7bba40ad": "Herunterladen",
   "e821adbeb7085e2f": "Später",
@@ -201,23 +203,38 @@
   "d0e24bc088b596e9": "Durchsuchen…",
   "823f1de841139edb": "Verwende nur Code, dem du vertraust.",
   "bcc8af7701664bbc": "Dieses Frontend und künftige Änderungen können auf deine verbundenen Umgebungen zugreifen und Befehle mit deinen Berechtigungen ausführen.",
-  "6448290f8b8c9ea5": "Use at your own risk. Liability is limited.",
   "5b9857a9cd0e7a6f": "Nutzungsbedingungen",
   "da5fddb339325f89": "Anleitung für eigene Frontends",
   "cb27bf7770f47446": "Vertrauen und verwenden",
-  "248cca9d2ff58753": "Eigenes Frontend nicht verfügbar",
-  "8d0e24a49eef1cd1": "Prüfe den Entwicklungsserver und versuche es erneut.",
-  "84da4a267b180590": "Baue die Web-App in diesen Ordner. Das Fenster lädt neu, sobald index.html erscheint.",
-  "54aa046892677e0e": "Erneut versuchen",
-  "986a47a9a75b3176": "Mitgeliefertes Frontend verwenden",
-  "b98a6454af6f04d4": "Über unverschlüsseltes HTTP können andere deinen Code und den Hot-Reload-Datenverkehr mitlesen. Nutze in gemeinsam genutzten Netzwerken HTTPS oder Tailscale.",
-  "4a406815f8830c75": "Vergleiche diesen Fingerabdruck mit der Ausgabe im Serverterminal. Fahre nur fort, wenn beide übereinstimmen und du dem Netzwerk vertraust.",
   "0b5b18ce5695dd0c": "Die Identität des Frontend-Servers hat sich geändert",
   "15966797423d9820": "Diesem Frontend-Server vertrauen?",
+  "b98a6454af6f04d4": "Über unverschlüsseltes HTTP können andere deinen Code und den Hot-Reload-Datenverkehr mitlesen. Nutze in gemeinsam genutzten Netzwerken HTTPS oder Tailscale.",
+  "4a406815f8830c75": "Vergleiche diesen Fingerabdruck mit der Ausgabe im Serverterminal. Fahre nur fort, wenn beide übereinstimmen und du dem Netzwerk vertraust.",
   "45e4a6de6b15817b": "Keine Vorschläge",
   "65f3b974446a77d7": "Link kopieren",
   "699e785bd8e7ccee": "E-Mail-Adresse kopieren",
   "7b82ecc522028dbb": "Bild kopieren",
   "a99041bf11de0677": "Desktop-Konfiguration",
-  "4188ef53a7b02ef1": "Bilder"
+  "4188ef53a7b02ef1": "Bilder",
+  "c38ec1ad5100c82e": "Manuelles Update erforderlich",
+  "36761ce85e56b6b8": ["Infinitus ", ["version"], " ist verfügbar."],
+  "50423d47fe8e463f": "Diese Kopie kann keine Updates installieren. Starte das AppImage direkt oder installiere unter Ubuntu oder Debian das .deb-Paket.",
+  "9836bb67559ddebc": "Downloads öffnen",
+  "e88c5911f47e5faa": [
+    "Another Infinitus server (for example `infinitus serve`, or one started over SSH) is using this Infinitus home (PID ",
+    ["pid"],
+    ", port ",
+    ["port"],
+    ", version ",
+    ["version"],
+    "). If an Infinitus app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Infinitus. You can also set a separate T3CODE_HOME and pair with the running server."
+  ],
+  "ca5be20be2a359bf": [
+    "Another Infinitus server (for example `infinitus serve`, or one started over SSH) is using this Infinitus home (PID ",
+    ["pid"],
+    ", port ",
+    ["port"],
+    "). If an Infinitus app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Infinitus. You can also set a separate T3CODE_HOME and pair with the running server."
+  ],
+  "6448290f8b8c9ea5": "Use at your own risk. Liability is limited."
 }

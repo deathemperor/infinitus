@@ -1,8 +1,9 @@
+import { useAtomValue } from "@effect/atom-react";
 import { useEffect, useRef } from "react";
 
 import { useClientSettings } from "../../hooks/useSettings";
 import { attentionCount } from "../../lib/infinitusNotifications.logic";
-import { useThreadShells } from "../../state/entities";
+import { environmentThreadShells } from "../../state/threads";
 import { resolveSidebarThreadStatus } from "../Sidebar.logic";
 
 /**
@@ -13,7 +14,7 @@ import { resolveSidebarThreadStatus } from "../Sidebar.logic";
  */
 export function DesktopBadgeCoordinator() {
   const setBadgeCount = window.desktopBridge?.setBadgeCount;
-  const shells = useThreadShells();
+  const shells = useAtomValue(environmentThreadShells.threadShellsAtom);
   const enabled = useClientSettings((settings) => settings.desktopBadgeAttention);
   const badge = useRef<number | null>(null);
 

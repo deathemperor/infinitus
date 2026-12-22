@@ -4,6 +4,7 @@ import type { InfinitusSnapshot, InfinitusUtilization } from "@infinitus/contrac
 import { decodeUtilization } from "@infinitus/client-runtime/state/infinitusUtilization";
 import * as Option from "effect/Option";
 import { AsyncResult, Atom } from "effect/reactivity";
+import { mSource } from "gt-react";
 
 import { appAtomRegistry } from "../rpc/atomRegistry";
 import { infinitusEnvironment } from "./infinitus";
@@ -72,7 +73,7 @@ const utilizationByDaysAtom = Atom.family((days: string) =>
       if (snapshot === null) {
         statuses.push(
           snapshotResult._tag === "Failure"
-            ? { ...base, error: formatEnvironmentQueryError(snapshotResult.cause) }
+            ? { ...base, error: formatEnvironmentQueryError(snapshotResult.cause, mSource) }
             : { ...base, isPending: true, waiting: snapshotResult.waiting },
         );
         continue;
@@ -96,7 +97,7 @@ const utilizationByDaysAtom = Atom.family((days: string) =>
       const reply = Option.getOrNull(AsyncResult.value(result));
       const asked = { ...base, snapshot, waiting: result.waiting };
       if (result._tag === "Failure") {
-        statuses.push({ ...asked, error: formatEnvironmentQueryError(result.cause) });
+        statuses.push({ ...asked, error: formatEnvironmentQueryError(result.cause, mSource) });
         continue;
       }
       if (reply === null) {

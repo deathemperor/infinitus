@@ -3,7 +3,7 @@ import { useEffect } from "react";
 
 import { useClientSettings } from "../../hooks/useSettings";
 import { keepAwakeWanted } from "../../lib/desktopKeepAwake.logic";
-import { useThreadShells } from "../../state/entities";
+import { environmentThreadShells } from "../../state/threads";
 import { primaryEnvironmentIdAtom } from "../../state/primaryEnvironment";
 
 /**
@@ -14,7 +14,7 @@ import { primaryEnvironmentIdAtom } from "../../state/primaryEnvironment";
  */
 export function DesktopKeepAwakeCoordinator() {
   const setKeepAwake = window.desktopBridge?.setKeepAwake;
-  const shells = useThreadShells();
+  const shells = useAtomValue(environmentThreadShells.threadShellsAtom);
   const enabled = useClientSettings((settings) => settings.desktopKeepAwake);
   const primaryEnvironmentId = useAtomValue(primaryEnvironmentIdAtom);
   const wanted = keepAwakeWanted({ enabled, primaryEnvironmentId, shells });

@@ -23,6 +23,7 @@ import { NativeStackScreenOptions } from "../../native/StackHeader";
 import { useNowMinute } from "../accounts/useNowMinute";
 import { hasCloudPublicConfig } from "../cloud/publicConfig";
 import { InfinitusSheetButton } from "../infinitus/InfinitusSheetButton";
+import { openAccount } from "../layout/account-presentation";
 import { SettingsSection } from "../settings/components/SettingsSection";
 import { teamErrorMessage, teamMemberName, teamRoleLabel } from "./team.logic";
 import { useInfinitusTeamClient } from "./useInfinitusTeamClient";
@@ -71,7 +72,6 @@ export function TeamRouteScreen({ route }: StaticScreenProps<TeamRouteParams | u
 }
 
 function ConnectedTeam(props: { readonly code: string }) {
-  const navigation = useNavigation();
   const { isLoaded, isSignedIn } = useAuth({ treatPendingAsSignedOut: false });
   if (!isLoaded) {
     return <Text className="px-2 text-sm text-foreground-muted">Checking your sign-in…</Text>;
@@ -82,7 +82,7 @@ function ConnectedTeam(props: { readonly code: string }) {
         title={`Sign in to ${CONNECT_NAME}`}
         detail="Teams live on your account: join from here, and every machine you sign in on shares with them."
         actionLabel="Sign in"
-        onAction={() => navigation.navigate("SettingsAuth")}
+        onAction={openAccount}
       />
     );
   }

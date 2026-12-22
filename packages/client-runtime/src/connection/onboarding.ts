@@ -159,7 +159,7 @@ function pairingAlternates(
   return kept.length === 0 ? {} : { alternateHttpBaseUrls: kept };
 }
 
-export const preparePairingRegistration = Effect.fn(
+const preparePairingRegistration = Effect.fn(
   "clientRuntime.connection.onboarding.preparePairingRegistration",
 )(function* (input: PairingConnectionInput) {
   const target = yield* resolvePairingTarget(input);

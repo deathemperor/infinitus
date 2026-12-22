@@ -23,13 +23,13 @@ vi.mock("gt-react", async (importOriginal) => {
   const render = (...args: Parameters<typeof gt.msg>): unknown => {
     const built: unknown = (gt.msg as (...a: unknown[]) => unknown)(...args);
     return typeof built === "function"
-      ? (...rest: unknown[]) => gt.mFallback((built as (...a: unknown[]) => never)(...rest))
-      : gt.mFallback(built as never);
+      ? (...rest: unknown[]) => gt.mSource((built as (...a: unknown[]) => never)(...rest))
+      : gt.mSource(built as never);
   };
   return {
     ...gt,
     useGT: () => render,
-    useMessages: () => gt.mFallback,
+    useMessages: () => gt.mSource,
     T: ({ children }: { children: ReactNode }) => children,
     Var: ({ children }: { children: ReactNode }) => children,
   };

@@ -6,7 +6,7 @@ import * as PubSub from "effect/PubSub";
 import * as Stream from "effect/Stream";
 import * as SubscriptionRef from "effect/SubscriptionRef";
 
-import type { ClaudeUsageLimitRefusal } from "../../orchestration-v2/Adapters/ClaudeAdapterV2.ts";
+import type { ClaudeUsageLimitRefusal } from "../../orchestration-v2/Adapters/ClaudeAdapter.ts";
 
 export interface InfinitusLimitStopsShape {
   /** The threads whose turn stopped on a Claude usage limit and wait for a

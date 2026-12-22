@@ -14,7 +14,7 @@ import type {
 import * as DateTime from "effect/DateTime";
 import * as Schema from "effect/Schema";
 
-import type { ClaudeUsageLimitRefusal } from "../../orchestration-v2/Adapters/ClaudeAdapterV2.ts";
+import type { ClaudeUsageLimitRefusal } from "../../orchestration-v2/Adapters/ClaudeAdapter.ts";
 
 /**
  * Resume-on-limit (#648, #1627): the pure half. When the account behind a thread's turn hits its
