@@ -10,6 +10,20 @@ release cut folds the fragments and `## Unreleased` into the new section.
 ## Unreleased
 
 
+## 0.5.0-alpha.54
+
+### Desktop
+- Brings in upstream T3 Code v0.1.17.
+- Record voice notes in the composer for models that can hear them, and fork a thread with `/fork`.
+- Pages opened by terminal commands open in the thread's Browser, on remote machines too.
+- Choose the GitHub account by owner or repository, and secure several pasted API keys together before sending.
+- Broadcast mode (beta) masks sensitive information while you share your screen.
+- The first start after this update upgrades the thread database, which can take a few minutes on a large one.
+
+### Phone
+- Organize threads in collapsible groups, choose the swipe actions, and snooze or settle from the thread title.
+- Notifications can skip finished turns and arrive only when a thread needs you.
+
 ## 0.5.0-alpha.53
 
 ### Desktop
