@@ -1991,4 +1991,38 @@ const T3_TOOL_SENTENCES: ReadonlyMap<string, T3ToolSentence> = new Map<string, T
         )}`,
     },
   ],
+  [
+    "Write\nWriting\nWrote\nT3 feedback",
+    {
+      detail: ({ status }: { status: string }) =>
+        msg`${select(
+          { status },
+          {
+            inProgress: "Writing Infinitus feedback",
+            completed: "Wrote Infinitus feedback",
+            failed: "Failed to write Infinitus feedback",
+            declined: "Declined to write Infinitus feedback",
+            stopped: "Stopped writing Infinitus feedback",
+            other: "Writing Infinitus feedback",
+          },
+        )}`,
+    },
+  ],
+  [
+    "Search\nSearching\nSearched\nT3 tools",
+    {
+      detail: ({ status }: { status: string }) =>
+        msg`${select(
+          { status },
+          {
+            inProgress: "Searching Infinitus tools",
+            completed: "Searched Infinitus tools",
+            failed: "Failed to search Infinitus tools",
+            declined: "Declined to search Infinitus tools",
+            stopped: "Stopped searching Infinitus tools",
+            other: "Searching Infinitus tools",
+          },
+        )}`,
+    },
+  ],
 ]);
