@@ -662,7 +662,12 @@ describe("Regressions: Steering & Stop Safety", () => {
       Story.advance("5 minutes"),
       Story.when(Thread.send(target, "late ping", from("worker"))),
       Story.when(
-        Thread.steer(target, "explicit steer", { ...from("worker"), deliveryIntent: "steer" }),
+        // Fork: a `deliveryIntent: "steer"` parks for the next tool boundary (#1318), so name no intent.
+        Thread.steer(target, "explicit steer", {
+          createdBy: "agent",
+          creationSource: "mcp",
+          senderThreadId: Thread.ref("worker"),
+        }),
       ),
       Story.call(Provider.steerTurn, { threadId: target }),
       Story.succeed(Provider.steerTurn),

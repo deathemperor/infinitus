@@ -351,8 +351,8 @@ pages under `docs/internals/` keep taking narratives out of these bullets.
   `InfinitusLimitStops.reportRefusal` when the service is in context;
   `apps/web/src/components/Sidebar.logic.ts` / `sidebar/SidebarThreadRow.tsx` and
   `apps/mobile/src/features/threads/threadList.ts` /
-  `thread-list-v2-items.tsx` — `resolveSidebarThreadStatus` /
-  `resolveThreadListV2Status` take `limitStopped`; the web row's reads are
+  `thread-list-items.tsx` — `resolveSidebarThreadStatus` /
+  `resolveThreadListStatus` take `limitStopped`; the web row's reads are
   `sidebar/InfinitusLimitStop.tsx`'s (`useThreadLimitStop`,
   `limitStopTooltip`, the `InfinitusLimitStopPill` branch before upstream's
   plain status span), the phone's
@@ -841,9 +841,9 @@ pages under `docs/internals/` keep taking narratives out of these bullets.
   "Paused" with no icon (`TopStatusIcon` takes `null`), and
   `resolveSidebarFolderDot` calls the resolver through a lambda so `map`'s
   index never reaches its options parameter. Upstream's row resolvers
-  (`resolveSidebarRowStatus`, `resolveThreadListV2RowStatus`) take the same
+  (`resolveSidebarRowStatus`, `resolveThreadListRowStatus`) take the same
   options and pass them through. The phone's twin: `apps/mobile/src/features/threads/threadList.ts`,
-  `thread-list-v2-items.tsx` and `thread-row-emphasis.ts`, through
+  `thread-list-items.tsx` and `thread-row-emphasis.ts`, through
   `features/infinitus/useThreadHeldEntry.ts`. `makeInfinitusServerLayers`
   (`InfinitusServerLayers.ts`) provides `InfinitusSessionHoldsIdle` until the policies land.
 - `apps/web/src/components/settings/settingsSearch.ts` — three spreads from
@@ -1009,10 +1009,12 @@ pages under `docs/internals/` keep taking narratives out of these bullets.
 - `oxlint-plugin-t3code/rules/no-low-value-comments.ts` — `CHECK_BARE_ISSUE_REFS = false`: upstream's rule (#21514) rejects a bare `#123` in a comment as history git already keeps, but the fork's comments cite this repository's issues as the design record (INFINITUS.md), so that one check is off and the rule's others stand.
 - `apps/desktop/src/window/DesktopFrontendPages.ts` — the footer's liability line drops upstream's company name and links `https://infinitus.run/terms-of-service#liability`.
 - `packages/shared/src/keybindings.test.ts` — the override-compaction case asserts the fork's merge rule: a saved shortcut matching one default keeps the command's other defaults, so extraction falls back to the full list.
-- `apps/desktop/src/app/DesktopClerk.ts` — the second-instance message decodes its stage with `DesktopAppStageLabelSchema`: upstream lists only its own stages, so opening the nightly over a release build (stage `Alpha`) never offered the switch.
+- `apps/desktop/src/app/DesktopClerk.ts` — the second-instance message decodes its stage with `DesktopAppStageLabelSchema`: upstream lists only its own stages, so opening a release build (stage `Alpha`) over a running nightly never offered the switch.
 - `apps/desktop/src/wsl/wslCliCommand.ts` and `backend/DesktopBackendConfiguration.ts` — the runtime inside a WSL distro is `infinitus`, the name the CLI archive gives it. `apps/server/src/serviceLauncher.ts` and `cloud/serviceLauncherClient.ts` match the same name.
 - `apps/desktop/src/window/DesktopApplicationMenu.ts` — the download item opens this repository's releases page (`CLI_RELEASES_PAGE_URL`).
 - `apps/server/src/persistence/databaseMigrationHead.ts` and `Migrations.ts` — the lazy loader refuses a database whose recorded history (id 65 and up) does not match the list, so a renumbered id must never change once released.
 - `apps/mobile/src/components/ui/WelcomeIntro.tsx` — the Infinitus build draws `assets/welcome-motion/infinitus-mark.png` (and `light/`) where upstream draws its own mark.
 - `apps/server/src/orchestration-v2/Adapters/AntigravityAdapter.ts` — `eagerMcpServers` names `infinitus`, the MCP server's name here.
 - `apps/server/src/orchestration-v2/ThreadLaunchService.test.ts` — the worktree-cap case provides its own git layer to `layerTaskFoldersWithGit`, which stopped bundling one.
+- `apps/server/stories/SteeringAndStop.story.ts` — the queued-turn fairness story steers without a delivery intent: one that names `steer` waits for the next tool boundary here (#1318).
+- `apps/server/src/policy/fixtures/current.json` — carries the fork's manageable settings (`infinitusResumeOnLimit`, `projectPromptSnippets`, `worktreeMaxCount`), which the managed-policy test requires of every setting.
