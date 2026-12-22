@@ -2,7 +2,7 @@
 import * as NodeFS from "node:fs";
 import * as NodeURL from "node:url";
 import { describe, expect, it } from "vite-plus/test";
-import { m } from "../../../i18n/messages";
+import { mSource as m } from "gt-react";
 import { SETTINGS_SEARCH_ITEMS, type SettingsSearchItem } from "../settingsSearch";
 import { PREF_COPY } from "./prefsForm.logic";
 

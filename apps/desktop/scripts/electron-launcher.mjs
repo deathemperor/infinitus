@@ -21,7 +21,7 @@ const APP_BUNDLE_ID = isDevelopment
 // packages/shared/src/desktopIdentity.ts — a plain node script cannot import
 // the workspace's TypeScript. Keep the two in step.
 const APP_PROTOCOL_SCHEMES = isDevelopment ? ["infinitus-dev"] : ["infinitus"];
-const LAUNCHER_VERSION = 20;
+const LAUNCHER_VERSION = 22;
 const developmentMacIconPngPath = NodePath.join(
   repoRoot,
   "assets",

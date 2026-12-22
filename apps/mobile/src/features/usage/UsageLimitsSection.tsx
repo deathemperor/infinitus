@@ -29,7 +29,7 @@ import { tryOpenExternalUrl } from "../../lib/openExternalUrl";
 
 import { AppText as Text } from "../../components/ui/AppText";
 import { ProviderIcon } from "../../components/ProviderIcon";
-import { m as resolveNow, type MessageResolver } from "../../i18n/messages";
+import { type MessageResolver } from "../../i18n/messages";
 import { environmentPresentations } from "../../state/presentation";
 import { serverEnvironment } from "../../state/server";
 import { readEnvironmentScope, useEnvironmentScope } from "../../state/session";
@@ -359,34 +359,32 @@ function ResetCreditLine(props: {
       setStatus(
         result.value.warning ??
           (kind === "fable" && result.value.outcome === "reset"
-            ? resolveNow(msg("Reset applied. What Fable used is back in your weekly limit."))
-            : resolveNow(OUTCOME_TEXT[result.value.outcome])),
+            ? m(msg("Reset applied. What Fable used is back in your weekly limit."))
+            : m(OUTCOME_TEXT[result.value.outcome])),
       );
       return;
     }
-    setStatus(resetCreditFailureText(result, resolveNow));
+    setStatus(resetCreditFailureText(result, m));
   };
 
   const confirm = () => {
     if (!readEnvironmentScope(environmentId, AuthProvidersManageScope)) return;
     Dialog.alert(
-      kind
-        ? resolveNow(msg`Use a ${{ kind: resetKindTitle(kind) }} reset?`)
-        : resolveNow(msg("Use a reset credit?")),
+      kind ? m(msg`Use a ${{ kind: resetKindTitle(kind) }} reset?`) : m(msg("Use a reset credit?")),
       kind === "fable"
-        ? resolveNow(
+        ? m(
             msg(
               "This redeems one Fable reset and returns what Fable used to your weekly limit. It cannot be undone.",
             ),
           )
-        : resolveNow(
+        : m(
             msg(
               "This redeems one credit on your account and clears the current rate-limit windows. It cannot be undone.",
             ),
           ),
       [
-        { text: resolveNow(msg("Cancel")), style: "cancel" },
-        { text: resolveNow(msg("Use credit")), onPress: () => void redeem() },
+        { text: m(msg("Cancel")), style: "cancel" },
+        { text: m(msg("Use credit")), onPress: () => void redeem() },
       ],
     );
   };

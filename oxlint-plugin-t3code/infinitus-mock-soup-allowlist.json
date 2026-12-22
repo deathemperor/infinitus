@@ -27,5 +27,8 @@
   "apps/web/src/components/settings/infinitus/InfinitusPrefsPanel.test.tsx",
   "apps/web/src/components/stats/StatsPage.test.tsx",
   "apps/web/src/components/usage/UsageAccounts.test.tsx",
-  "apps/web/src/components/utilization/UtilizationPage.test.tsx"
+  "apps/web/src/components/utilization/UtilizationPage.test.tsx",
+  "infra/relay/src/infinitusAlerts/InfinitusAlertPublisher.test.ts",
+  "infra/relay/src/infinitusTeam/InfinitusTeamApi.test.ts",
+  "infra/relay/src/infinitusTeam/InfinitusTeamService.test.ts"
 ]

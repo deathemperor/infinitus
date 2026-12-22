@@ -4,16 +4,14 @@ import {
   fileAttachmentTooLargeMessage,
 } from "@infinitus/client-runtime/state/attachments";
 import {
-  isProviderSendTurnSupportedImageMimeType,
   PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
   PROVIDER_SEND_TURN_MAX_FILE_BYTES,
   PROVIDER_SEND_TURN_MAX_IMAGE_BYTES,
 } from "@infinitus/contracts";
+import { imageMimeType } from "@infinitus/shared/image";
 import * as Schema from "effect/Schema";
 import type { ResolvedSharePayload, SharePayload } from "expo-sharing";
-import { msg, plural, part } from "gt-react-native";
-
-import { m } from "../../i18n/messages";
+import { type M, mSource, getMessages, msg, plural, part } from "gt-react-native";
 
 import { DraftComposerAttachmentSchema } from "../../lib/composer-image-schema";
 import { fitComposerImage } from "../../lib/composerImageFit";
@@ -136,10 +134,13 @@ export interface IncomingShareFileReader {
   readonly renderImageAsJpeg?: (uri: string) => Promise<{ base64: string; uri: string }>;
 }
 
-export function selectIncomingShareAttachments(input: {
-  readonly attachments: ReadonlyArray<DraftComposerAttachment>;
-  readonly maxFileAttachmentBytes: number | null;
-}): {
+export function selectIncomingShareAttachments(
+  input: {
+    readonly attachments: ReadonlyArray<DraftComposerAttachment>;
+    readonly maxFileAttachmentBytes: number | null;
+  },
+  m: M = mSource,
+): {
   readonly attachments: ReadonlyArray<DraftComposerAttachment>;
   readonly warnings: ReadonlyArray<string>;
 } {
@@ -170,16 +171,19 @@ export function selectIncomingShareAttachments(input: {
   return { attachments, warnings };
 }
 
-export function selectIncomingShareAttachmentsForServer(input: {
-  readonly attachments: ReadonlyArray<DraftComposerAttachment>;
-  readonly serverConfig: {
-    readonly environment: {
-      readonly capabilities: {
-        readonly fileAttachments?: { readonly maxUploadBytes: number };
+export function selectIncomingShareAttachmentsForServer(
+  input: {
+    readonly attachments: ReadonlyArray<DraftComposerAttachment>;
+    readonly serverConfig: {
+      readonly environment: {
+        readonly capabilities: {
+          readonly fileAttachments?: { readonly maxUploadBytes: number };
+        };
       };
-    };
-  } | null;
-}):
+    } | null;
+  },
+  m: M = mSource,
+):
   | { readonly status: "pending" }
   | {
       readonly status: "ready";
@@ -194,10 +198,13 @@ export function selectIncomingShareAttachmentsForServer(input: {
   const maxFileAttachmentBytes = capabilities?.fileAttachments?.maxUploadBytes ?? null;
   return {
     status: "ready",
-    ...selectIncomingShareAttachments({
-      attachments: input.attachments,
-      maxFileAttachmentBytes,
-    }),
+    ...selectIncomingShareAttachments(
+      {
+        attachments: input.attachments,
+        maxFileAttachmentBytes,
+      },
+      m,
+    ),
   };
 }
 
@@ -282,7 +289,9 @@ export async function buildIncomingShareDraft(input: {
   readonly fileReader: IncomingShareFileReader;
   readonly id: string;
   readonly createdAt: string;
+  readonly resizeImages?: boolean;
 }): Promise<IncomingShareDraft> {
+  const m = await getMessages();
   const attachments: DraftComposerAttachment[] = [];
   const warnings: string[] = [];
   const consumedResolvedPayloadIndexes = new Set<number>();
@@ -428,7 +437,8 @@ export async function buildIncomingShareDraft(input: {
       await releaseOwnedFiles(input.fileReader, [uri, payload.value]);
       continue;
     }
-    if (!isProviderSendTurnSupportedImageMimeType(mimeType)) {
+    const supportedImageMimeType = imageMimeType({ name, mimeType });
+    if (supportedImageMimeType === null) {
       warnings.push(m(msg`'${{ name }}' is not a supported image type.`));
       await releaseOwnedFiles(input.fileReader, [uri, payload.value]);
       continue;
@@ -440,10 +450,10 @@ export async function buildIncomingShareDraft(input: {
     // same gate decides it: past the still-image cap it is rendered to a bounded JPEG so
     // it can upload over a slow relay. Without a renderer the original goes up if it fits.
     const passthroughMimeType = render
-      ? originalImagePassthroughMimeType({ mimeType, sourceBytes })
+      ? originalImagePassthroughMimeType({ mimeType: supportedImageMimeType, sourceBytes })
       : sourceBytes !== null && sourceBytes > PROVIDER_SEND_TURN_MAX_IMAGE_BYTES
         ? null
-        : mimeType;
+        : supportedImageMimeType;
     if (passthroughMimeType === null && !render) {
       warnings.push(m(msg`'${{ name }}' exceeds the 10 MB attachment limit.`));
       await releaseOwnedFiles(input.fileReader, [uri, payload.value]);
@@ -465,12 +475,18 @@ export async function buildIncomingShareDraft(input: {
         const sharedBase64 = await input.fileReader.readBase64(uri);
         // Use already-read bytes because native image loaders may not read the provider's file.
         const fit = await fitComposerImage({
-          uri: `data:${mimeType};base64,${sharedBase64}`,
-          mimeType,
+          uri: `data:${supportedImageMimeType};base64,${sharedBase64}`,
+          mimeType: supportedImageMimeType,
           base64: sharedBase64,
+          resize: input.resizeImages,
         });
         fitted = fit !== null;
-        image = { base64: fit?.base64 ?? sharedBase64, mimeType, name, uri: fit?.uri ?? uri };
+        image = {
+          base64: fit?.base64 ?? sharedBase64,
+          mimeType: supportedImageMimeType,
+          name,
+          uri: fit?.uri ?? uri,
+        };
       } else {
         const rendered = await render(uri);
         renderedUri = rendered.uri;

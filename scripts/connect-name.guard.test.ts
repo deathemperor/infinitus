@@ -27,19 +27,12 @@ const LITERAL_ALLOWED: ReadonlyArray<readonly [file: string, text: string]> = [
   // `T3` is the global a workflow file's API hangs off; renaming it breaks existing files.
   ["apps/server/src/workflows/WorkflowRuntime.ts", "T3.workflow"],
   ["apps/server/src/workflows/WorkflowRuntime.ts", "T3: { ...t3, workflow }"],
-  // Recorded provider fixtures and replay assertions: upstream's transcripts, never shown.
-  // The restart note is replayed verbatim against one of them, so it keeps upstream's words.
+  // Replayed verbatim against a recorded provider transcript, so it keeps upstream's words.
   ["apps/server/src/orchestration-v2/RestartBackgroundNote.ts", "T3"],
-  ["apps/server/src/orchestration-v2/testkit/fixtures/shared.ts", "T3"],
-  ["apps/server/src/orchestration-v2/testkit/fixtures/grok_auto_blocked_command/output.ts", "T3"],
-  [
-    "apps/server/src/orchestration-v2/testkit/fixtures/tool_call_read_only_on_request/output.ts",
-    "T3",
-  ],
-  [
-    "apps/server/src/orchestration-v2/testkit/fixtures/tool_call_read_only_on_request/fx_output.ts",
-    "T3",
-  ],
+  // The user agent a recorded Codex app server answers with, parsed for its version.
+  ["apps/server/src/orchestration-v2/Adapters/CodexFakeClient.ts", '"T3 Code/0.200.0'],
+  // Matches the runtime line of threads started under upstream's name.
+  ["packages/provider-core/src/server/orchestrationInstructions.ts", "|T3 Code)`"],
   [
     "apps/server/src/textGeneration/OpenCode2TextGeneration.fixture.ts",
     "T3 Code generateThreadTitle",

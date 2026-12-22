@@ -1,4 +1,8 @@
 import { classifyMarkdownImageSource } from "@infinitus/client-runtime/markdown-images";
+import {
+  mediaReferenceFileName,
+  mediaUrlReference,
+} from "@infinitus/client-runtime/media-reference";
 import { resolveMediaSource } from "@infinitus/client-runtime/media-source";
 import type { AssetResource, EnvironmentId, ThreadId } from "@infinitus/contracts";
 import {
@@ -104,12 +108,12 @@ export function resolveMessageMedia(
     return { kind: "unavailable", alt };
   }
 
-  // Non-media workspace files embedded with `![](...)` (e.g. `.pdf`, `.ts`) stay file links like RN.
+  // Non-media workspace files embedded with `![](...)` (e.g. `.pdf`, `Makefile`) stay file links like RN.
   if (classified._tag === "WorkspaceFile") {
     const basename = fileBasename(classified.path);
     const dot = basename.lastIndexOf(".");
     const ext = dot >= 0 ? basename.slice(dot).toLowerCase() : "";
-    if (ext.length > 0 && mediaMimeTypeFromExtension(ext) === null) {
+    if (mediaMimeTypeFromExtension(ext) === null) {
       return { kind: "file-link", href: normalized, label: alt || basename };
     }
   }
@@ -122,8 +126,16 @@ export function resolveMessageMedia(
 
   if (classified._tag === "Direct") {
     const uri = normalizeDirectUri(classified.uri);
-    const title = alt || media?.name || fileBasename(uri.split(/[?#]/)[0]!) || "Image";
-    if (media?.kind === "video") {
+    const reference = mediaUrlReference(uri);
+    const title =
+      alt ||
+      media?.name ||
+      (reference && mediaReferenceFileName(reference)) ||
+      fileBasename(uri.split(/[?#]/)[0]!) ||
+      "Image";
+    // Only audio resolves to null here; like a local audio embed, it opens as a link.
+    if (media === null) return { kind: "file-link", href: uri, label: title };
+    if (media.kind === "video") {
       return { kind: "direct-video", uri, name: media.name, mimeType: media.mimeType, title, alt };
     }
     const forgeLocation =

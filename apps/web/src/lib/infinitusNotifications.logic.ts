@@ -66,7 +66,8 @@ export function attentionCount(
 ): number {
   let count = 0;
   for (const thread of threads) {
-    if (thread.status === "approval" || thread.status === "input") count += 1;
+    if (thread.status === "approval" || thread.status === "input" || thread.status === "action")
+      count += 1;
   }
   return count;
 }

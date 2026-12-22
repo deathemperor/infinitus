@@ -11,7 +11,7 @@ import { resolveSidebarThreadStatus, type SidebarThreadStatus } from "../Sidebar
  * unread thread is not blocked. Statuses are v2's own (`resolveSidebarThreadStatus`); this file
  * adds only the cross-project view.
  */
-export type NeedsAttentionStatus = "approval" | "input" | "limited";
+export type NeedsAttentionStatus = "approval" | "input" | "action" | "limited";
 
 export interface NeedsAttentionEntry {
   readonly thread: SidebarThreadSummary;
@@ -25,6 +25,7 @@ export interface NeedsAttentionEntry {
 const STATUS_ORDER: Record<NeedsAttentionStatus, number> = {
   approval: 0,
   input: 1,
+  action: 1,
   limited: 2,
 };
 
@@ -43,7 +44,8 @@ export function collectNeedsAttention(
   for (const thread of filterVisibleThreadListThreads(threads, { delegatedUnderParent })) {
     const stop = limitStops.get(limitStopKey(thread.environmentId, thread.id)) ?? null;
     const status = resolveSidebarThreadStatus(thread, { limitStopped: stop !== null });
-    if (status !== "approval" && status !== "input" && status !== "limited") continue;
+    if (status !== "approval" && status !== "input" && status !== "action" && status !== "limited")
+      continue;
     entries.push({
       thread,
       status,
@@ -71,6 +73,7 @@ export function resolveAttentionRank(input: {
     case "approval":
       return 0;
     case "input":
+    case "action":
       return 1;
     case "limited":
       return 2;

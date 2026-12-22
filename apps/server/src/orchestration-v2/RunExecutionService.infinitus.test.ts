@@ -11,8 +11,8 @@ import type * as ProviderAdapter from "@infinitus/provider-core/server/ProviderA
 import * as Effect from "effect/Effect";
 
 import * as RunExecutionService from "./RunExecutionService.ts";
-import type { ProviderEventBuilder } from "./story/ProviderEvents.ts";
-import { Story, Thread } from "./story/Story.ts";
+import type { ProviderEventBuilder } from "../../testkit/story/ProviderEvents.ts";
+import { Story, Thread } from "../../testkit/story/Story.ts";
 
 // #1514, #1668: a provider that finishes under a turn id the run never saw still settles it.
 describe("a run settles when its agent finishes under another turn id (#1668)", () => {
@@ -30,7 +30,7 @@ describe("a run settles when its agent finishes under another turn id (#1668)", 
       readonly providerThreadId?: ProviderThreadId;
       readonly providerTurnId: ProviderTurnId;
       readonly runOrdinal?: number;
-    }): ProviderAdapter.ProviderAdapterV2Event => ({
+    }): ProviderAdapter.ProviderAdapterEvent => ({
       type: "turn.terminal",
       driver: ProviderDriverKind.make("codex"),
       providerThreadId: input.providerThreadId ?? identity.providerThreadId,

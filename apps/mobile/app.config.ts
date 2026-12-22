@@ -291,12 +291,32 @@ const PRODUCT_VERSION = NodeFS.readFileSync(
   "utf8",
 ).trim();
 
+const microphonePermission = `Allow ${variant.appName} to use your microphone for voice input and video recording.`;
+
+// Upstream's welcome art draws the T3 mark, so the Infinitus build launches on its own icon tile.
+const iosSplash =
+  "splashIcon" in variant.assets
+    ? {
+        image: variant.assets.splashIcon,
+        resizeMode: "contain",
+        imageWidth: 220,
+        dark: { image: variant.assets.splashIcon, backgroundColor: "#000000" },
+      }
+    : {
+        // The welcome animation starts from this exact frame (WelcomeIntro). The legacy
+        // full-screen mode is the only way to fit it to the screen width.
+        image: "./assets/splash/welcome-light.png",
+        resizeMode: "contain",
+        enableFullScreenImage_legacy: true,
+        dark: { image: "./assets/splash/welcome-dark.png", backgroundColor: "#000000" },
+      };
+
 const config: ExpoConfig = {
   name: variant.appName,
   slug: "t3-code",
   platforms: ["ios", "android"],
   scheme: variant.scheme,
-  version: repoEnv.T3CODE_MOBILE_VERSION ?? "2.5.0",
+  version: repoEnv.T3CODE_MOBILE_VERSION ?? "2.6.2",
   runtimeVersion: {
     // Skip costly fingerprinting on dev launches; preview and production OTAs require matching native projects.
     policy: runtimeVersionPolicy,
@@ -475,7 +495,7 @@ const config: ExpoConfig = {
     [
       "expo-audio",
       {
-        microphonePermission: `Allow ${variant.appName} to use your microphone for voice input.`,
+        microphonePermission,
         recordAudioAndroid: true,
         enableBackgroundPlayback: true,
         enableBackgroundRecording: false,
@@ -484,10 +504,10 @@ const config: ExpoConfig = {
     [
       "expo-camera",
       {
-        cameraPermission: `Allow ${variant.appName} to use your camera to scan pairing QR codes and take photos to attach.`,
-        microphonePermission: false,
+        cameraPermission: `Allow ${variant.appName} to use your camera to scan pairing QR codes and capture photos and videos to attach.`,
+        microphonePermission,
         barcodeScannerEnabled: true,
-        recordAudioAndroid: false,
+        recordAudioAndroid: true,
       },
     ],
     [
@@ -495,7 +515,7 @@ const config: ExpoConfig = {
       {
         photosPermission: false,
         // `false` makes this plugin add RECORD_AUDIO to blockedPermissions, breaking Android dictation.
-        microphonePermission: `Allow ${variant.appName} to use your microphone for voice input.`,
+        microphonePermission,
       },
     ],
     [
@@ -505,6 +525,7 @@ const config: ExpoConfig = {
         dark: {
           backgroundColor: "#0a0a0a",
         },
+        ios: iosSplash,
       },
     ],
     [

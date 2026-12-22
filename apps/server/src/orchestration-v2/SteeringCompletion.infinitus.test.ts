@@ -11,20 +11,20 @@ import {
   ThreadId,
   type OrchestrationV2ProviderCapabilities,
 } from "@infinitus/contracts";
-import type { ProviderAdapterV2 } from "@infinitus/provider-core/server/ProviderAdapter";
+import type { ProviderAdapter } from "@infinitus/provider-core/server/ProviderAdapter";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 
 import * as SqlitePersistence from "../persistence/Sqlite.ts";
-import { ClaudeProviderCapabilitiesV2 } from "./Adapters/ClaudeAdapterV2.ts";
-import { CodexProviderCapabilitiesV2 } from "./Adapters/CodexAdapterV2.ts";
+import { ClaudeProviderCapabilities } from "./Adapters/ClaudeAdapterSupport.ts";
+import { CodexProviderCapabilities } from "./Adapters/CodexAdapterSupport.ts";
 import { DispatchModeLimit } from "./DispatchModeLimit.ts";
 import * as EventSink from "./EventSink.ts";
 import * as Orchestrator from "./Orchestrator.ts";
 import * as ProjectionStore from "./ProjectionStore.ts";
 import * as ProviderAdapterRegistry from "./ProviderAdapterRegistry.ts";
-import * as ProviderReplayHarness from "./testkit/ProviderReplayHarness.ts";
+import * as ProviderReplayHarness from "../../testkit/ProviderReplayHarness.ts";
 
 const claude = { instanceId: ProviderInstanceId.make("claude"), model: "claude-sonnet-4-6" };
 const codex = { instanceId: ProviderInstanceId.make("codex"), model: "gpt-5.4" };
@@ -39,7 +39,7 @@ const adapter = (
     getCapabilities: () => Effect.succeed(capabilities),
     planSelectionTransition: () => Effect.succeed({ type: "apply_on_next_turn" as const }),
     openSession: () => Effect.die("Runs here never reach a provider"),
-  }) as ProviderAdapterV2["Service"];
+  }) as ProviderAdapter["Service"];
 const layerDatabase = SqlitePersistence.layerMemory;
 // No effect worker: a run stays where the test puts it, and Stop's interrupt is never delivered.
 const layerTest = Layer.mergeAll(
@@ -48,8 +48,8 @@ const layerTest = Layer.mergeAll(
   ProviderReplayHarness.layerWithRegistry(
     { name: "steering-completion-infinitus" },
     ProviderAdapterRegistry.layerFromAdapters([
-      adapter(claude.instanceId, "claudeAgent", ClaudeProviderCapabilitiesV2),
-      adapter(codex.instanceId, "codex", CodexProviderCapabilitiesV2),
+      adapter(claude.instanceId, "claudeAgent", ClaudeProviderCapabilities),
+      adapter(codex.instanceId, "codex", CodexProviderCapabilities),
     ]),
     { databaseLayer: layerDatabase, runEffectWorker: false },
   ),

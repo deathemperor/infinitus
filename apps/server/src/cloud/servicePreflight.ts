@@ -4,8 +4,8 @@ import * as Schema from "effect/Schema";
 
 import packageJson from "../../package.json" with { type: "json" };
 import { PRODUCT_NAME } from "@infinitus/shared/productName";
-import { BUILD_MIGRATION_HEAD, recordedMigrations } from "../persistence/databaseMigrationHead.ts";
-import { skippedV2Migrations } from "../persistence/Migrations.ts";
+import { recordedMigrations } from "../persistence/databaseMigrationHead.ts";
+import { checkMigrationHistory } from "../persistence/Migrations.ts";
 import type * as ProcessRunner from "../processRunner.ts";
 import {
   pinnedRuntimeCommand,
@@ -14,6 +14,7 @@ import {
   PinnedRuntimePreflightBlockedError,
 } from "./pinnedRuntime.ts";
 import {
+  compareExactServiceVersions,
   isSupportedLauncherProtocol,
   SERVICE_LAUNCHER_PROTOCOL,
   type SupportedLauncherProtocol,
@@ -67,26 +68,9 @@ export function runServicePreflight(input: {
       reason: `Could not read this database to confirm t3@${version} supports it.`,
     };
   }
-  const newer = recorded
-    .filter(({ id }) => id > BUILD_MIGRATION_HEAD)
-    .map(({ id, name }) => `${id}_${name}`);
-  if (newer.length > 0) {
-    return {
-      status: "blocked",
-      version,
-      reason: `This database has migrations that t3@${version} does not know: ${newer.join(", ")}. A newer build wrote them, and running t3@${version} on this database is not safe. Stay on the newer release, or wait for a release that includes these migrations.`,
-    };
-  }
-
-  // Upstream's V2 preview reconciliation is not carried (INFINITUS.md), so startup checks the history as recorded.
-  const incompatible = skippedV2Migrations(recorded);
-  if (incompatible.length > 0) {
-    return {
-      status: "blocked",
-      version,
-      reason: `This database has incompatible migration history: ${incompatible.join(", ")}. Start the build that wrote it, or report this migration history so an upgrade path can be added.`,
-    };
-  }
+  if ("message" in recorded) return { status: "blocked", version, reason: recorded.message };
+  const { reason } = checkMigrationHistory(recorded);
+  if (reason) return { status: "blocked", version, reason };
 
   return { status: "ready", version, launcherProtocol };
 }
@@ -123,8 +107,15 @@ export const runStagedServicePreflight = Effect.fn("cloud.service_preflight.run_
     readonly runtime: PinnedRuntimePaths;
     readonly targetVersion: string;
     readonly databasePath: string;
-    readonly launcherProtocol: SupportedLauncherProtocol;
+    readonly launcherProtocol?: SupportedLauncherProtocol;
   }) {
+    // Local installs bring their own launcher. Older builds may predate protocol 4,
+    // but every stable release since 0.0.43 accepts 3.
+    const launcherProtocol =
+      input.launcherProtocol ??
+      (compareExactServiceVersions(input.targetVersion, packageJson.version) < 0
+        ? 3
+        : SERVICE_LAUNCHER_PROTOCOL);
     const step = "running the staged service preflight";
     const command = pinnedRuntimeCommand(input.runtime);
     const result = yield* input.runner
@@ -136,7 +127,7 @@ export const runStagedServicePreflight = Effect.fn("cloud.service_preflight.run_
           "--database-path",
           input.databasePath,
           "--launcher-protocol",
-          String(input.launcherProtocol),
+          String(launcherProtocol),
         ],
         timeout: PREFLIGHT_TIMEOUT,
       })
@@ -155,7 +146,7 @@ export const runStagedServicePreflight = Effect.fn("cloud.service_preflight.run_
           new PinnedRuntimeInstallError({ step: "decoding the staged service preflight", cause }),
       ),
     );
-    const preflight = decodeServicePreflightResult(parsed, input.launcherProtocol);
+    const preflight = decodeServicePreflightResult(parsed, launcherProtocol);
     if (preflight === undefined || preflight.version !== input.targetVersion) {
       return yield* new PinnedRuntimeInstallError({
         step: "verifying the staged service preflight",

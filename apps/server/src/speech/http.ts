@@ -1,5 +1,5 @@
 import { SpeechSynthesisError } from "@infinitus/contracts";
-import { decodeSpeechPcmRequest } from "@infinitus/shared/speech";
+import { decodeSpeechPcmRequestRaw } from "@infinitus/shared/speech";
 import { PRODUCT_NAME } from "@infinitus/shared/productName";
 import {
   AuthFilesystemReadScope,
@@ -39,7 +39,7 @@ import * as SpeechService from "./SpeechService.ts";
 import * as MathSpeech from "./MathSpeech.ts";
 import * as SpeechSynthesisStreams from "./synthesisStreams.ts";
 
-const parseAudio = Option.liftThrowable(decodeSpeechPcmRequest);
+const parseAudio = Option.liftThrowable(decodeSpeechPcmRequestRaw);
 const isTextGenerationError = Schema.is(TextGenerationError);
 
 // The body is buffered in memory, so it keeps a bound: about 4.6 hours of 16 kHz Float32 PCM,
@@ -286,9 +286,9 @@ export const speechHttpApiLayer = HttpApiBuilder.group(
         "cloudKeys",
         Effect.fn("environment.voice.cloudKeys")(function* (args) {
           yield* guard(args.endpoint.identifier);
-          return yield* cloud.configured.pipe(
-            Effect.catch((error) => failEnvironmentInternal("internal_error", error)),
-          );
+          return yield* cloud
+            .configured(args.query.warm)
+            .pipe(Effect.catch((error) => failEnvironmentInternal("internal_error", error)));
         }),
       )
       .handle(
@@ -380,9 +380,10 @@ export const speechHttpApiLayer = HttpApiBuilder.group(
           const text = yield* cloud
             .transcribe(
               args.params.provider,
-              decoded.value.pcm,
+              decoded.value.audio,
               decoded.value.options,
               args.query.model,
+              decoded.value.encoding,
             )
             .pipe(
               Effect.catchTags({
@@ -489,7 +490,7 @@ export const speechHttpApiLayer = HttpApiBuilder.group(
           const decoded = parseAudio(args.payload);
           if (Option.isNone(decoded)) return yield* failEnvironmentInvalidRequest("invalid_audio");
           const text = yield* speech
-            .transcribe(decoded.value.pcm, decoded.value.options)
+            .transcribe(decoded.value.audio, decoded.value.options, decoded.value.encoding)
             .pipe(mapSpeechError);
           return { text };
         }),

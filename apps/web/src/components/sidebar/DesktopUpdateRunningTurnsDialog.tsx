@@ -1,4 +1,5 @@
 import type { DesktopUpdateState } from "@infinitus/contracts";
+import { useMessages } from "gt-react";
 import { useRef } from "react";
 
 import {
@@ -45,12 +46,13 @@ export function DesktopUpdateRunningTurnsDialog({
   readonly onInstallWhenIdle: () => void;
   readonly onCancelArm: () => void;
 }) {
+  const m = useMessages();
   const copy =
     request === null
       ? null
       : request.armed
-        ? getDesktopUpdateArmedDialog(request.count ?? 0)
-        : getDesktopUpdateRunningTurnsDialog(request.count, state);
+        ? getDesktopUpdateArmedDialog(request.count ?? 0, m)
+        : getDesktopUpdateRunningTurnsDialog(request.count, state, m);
   // Enter takes the choice that keeps the turns alive; Escape is Later / Keep waiting.
   const safeChoiceRef = useRef<HTMLButtonElement>(null);
   const choose = (choice: () => void) => () => {

@@ -6,9 +6,11 @@ import * as Cloudflare from "@alchemy.run/cloudflare";
 import * as Drizzle from "@alchemy.run/drizzle";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
+import * as Redacted from "effect/Redacted";
 import * as Neon from "@alchemy.run/neon";
 
-import { PublishClientConfig, tokenDigest } from "./src/clientConfig.ts";
+import { PublishClientConfig } from "./src/clientConfig.ts";
+import { AnnotateDeploy } from "./src/deployAnnotation.ts";
 import * as RelayDb from "./src/db.ts";
 import { MobileSourceMapsUploadCredentials, RelayObservability } from "./src/observability.ts";
 import { isPreviewStage } from "./src/previewStages.ts";
@@ -26,6 +28,7 @@ export default Alchemy.Stack(
       Neon.providers(),
       PreviewTunnelSweepProvider(),
     ),
+    // Infinitus: upstream seals state secrets under an AWS KMS key; the relay's deploy has no AWS.
     state: Cloudflare.state(),
   },
   Effect.gen(function* () {
@@ -45,18 +48,19 @@ export default Alchemy.Stack(
         workerName: api.workerName,
       });
     }
+    yield* AnnotateDeploy({
+      stage,
+      versionId: api.versionId,
+      datasets: [observability.traces.name],
+    });
     yield* PublishClientConfig({
       url: api.url,
       mobileTracingUrl: observability.traces.otelTracesEndpoint,
       mobileTracingDataset: observability.traces.name,
-      mobileTracingToken: observability.mobileIngestToken.token,
+      mobileTracingToken: Output.map(observability.mobileIngestToken.token, Redacted.value),
       clientTracingUrl: observability.traces.otelTracesEndpoint,
       clientTracingDataset: observability.traces.name,
-      clientTracingToken: observability.clientIngestToken.token,
-      tokenDigest: Output.map(
-        Output.all(observability.mobileIngestToken.token, observability.clientIngestToken.token),
-        tokenDigest,
-      ),
+      clientTracingToken: Output.map(observability.clientIngestToken.token, Redacted.value),
     });
 
     return {

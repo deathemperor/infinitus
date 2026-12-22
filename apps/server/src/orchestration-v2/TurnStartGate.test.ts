@@ -18,10 +18,12 @@ import * as TaskFolders from "../workspace/TaskFolders.ts";
 import { ThreadWorktreeRestore } from "../workspace/restoreMissingWorktree.ts";
 import * as BackgroundCompactionService from "./BackgroundCompactionService.ts";
 import * as ContextHandoffService from "./ContextHandoffService.ts";
+import * as DelegateLaunches from "./DelegateLaunches.ts";
 import * as EffectOutbox from "./EffectOutbox.ts";
 import * as EventSink from "./EventSink.ts";
 import * as IdAllocator from "@infinitus/provider-core/server/IdAllocator";
 import * as ProjectionStore from "./ProjectionStore.ts";
+import * as ProjectStore from "./ProjectStore.ts";
 import * as ProviderSessionManager from "./ProviderSessionManager.ts";
 import * as ProviderTurnStart from "./ProviderTurnStartService.ts";
 import * as RunExecutionService from "./RunExecutionService.ts";
@@ -61,6 +63,8 @@ describe("TurnStartGate (#720, #1627)", () => {
             holdingGate,
             Layer.mock(BackgroundCompactionService.BackgroundCompactions)({}),
             Layer.mock(ContextHandoffService.ContextHandoffServiceV2)({}),
+            Layer.mock(DelegateLaunches.DelegateLaunches)({}),
+            Layer.mock(ProjectStore.ProjectStoreV2)({}),
             Layer.mock(EventSink.EventSinkV2)({}),
             IdAllocator.layer.pipe(Layer.provide(NodeCrypto.layer)),
             Layer.succeed(FileSystem.FileSystem, {} as never),

@@ -5,36 +5,27 @@ import * as Schema from "effect/Schema";
 import {
   ClaudeSettings,
   ClientSettingsSchema,
-  ClientSettingsPatch,
   ServerSettings,
   ServerSettingsPatch,
 } from "./settings.ts";
 
 const decodeClientSettings = Schema.decodeUnknownSync(ClientSettingsSchema);
-const decodeClientSettingsPatch = Schema.decodeUnknownSync(ClientSettingsPatch);
 const decodeServerSettings = Schema.decodeUnknownSync(ServerSettings);
 const decodeServerSettingsPatch = Schema.decodeUnknownSync(ServerSettingsPatch);
 const decodeClaudeSettings = Schema.decodeUnknownSync(ClaudeSettings);
 
 describe("ClientSettings desktop notifications and keep-awake", () => {
-  it("keeps the fork's old banner toggles as optional inputs the patch never carries (#1032)", () => {
+  it("keeps the fork's old banner toggles as optional inputs (#1032)", () => {
     expect(decodeClientSettings({})).not.toHaveProperty("desktopNotifyOnApproval");
     expect(decodeClientSettings({ desktopNotifyOnInput: false }).desktopNotifyOnInput).toBe(false);
     expect(decodeClientSettings({ desktopNotifyOnCompletion: true })).not.toHaveProperty(
       "desktopNotifyOnCompletion",
     );
     expect(decodeClientSettings({}).desktopBadgeAttention).toBe(true);
-    expect(decodeClientSettingsPatch({ desktopNotifyOnHeld: false })).not.toHaveProperty(
-      "desktopNotifyOnHeld",
-    );
-    expect(decodeClientSettingsPatch({ desktopBadgeAttention: false }).desktopBadgeAttention).toBe(
-      false,
-    );
   });
 
   it("keeps the desktop awake while a turn runs unless turned off (#1075)", () => {
     expect(decodeClientSettings({}).desktopKeepAwake).toBe(true);
-    expect(decodeClientSettingsPatch({ desktopKeepAwake: false }).desktopKeepAwake).toBe(false);
   });
 });
 

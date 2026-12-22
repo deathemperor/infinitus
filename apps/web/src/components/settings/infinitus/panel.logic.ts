@@ -5,6 +5,7 @@ import type {
   InfinitusStatus,
 } from "@infinitus/contracts/infinitus";
 import * as Cause from "effect/Cause";
+import { mSource } from "gt-react";
 
 import { formatEnvironmentQueryError } from "~/state/query";
 import type { PrefRowModel } from "./prefsForm.logic";
@@ -84,7 +85,7 @@ export function infinitusCommandFailure(cause: Cause.Cause<unknown>): {
       return { message: `Infinitus answered unexpectedly: ${tagged.detail}`, restarting: false };
     }
   }
-  return { message: formatEnvironmentQueryError(cause), restarting: false };
+  return { message: formatEnvironmentQueryError(cause, mSource), restarting: false };
 }
 
 /** The hint under a row whose value is no longer the app's default. The

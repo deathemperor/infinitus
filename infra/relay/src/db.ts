@@ -64,7 +64,7 @@ export const NeonDatabase = Effect.gen(function* () {
           historyRetentionSeconds: 21600,
           ...(Option.isSome(orgId) ? { orgId: orgId.value } : {}),
           migrations,
-        }).pipe(RemovalPolicy.retain())
+        }).pipe(RemovalPolicy.protect())
       : yield* Neon.Project.ref("RelayNeonProject", { stage: "prod" });
   const branch =
     mode === "stage-branch"
