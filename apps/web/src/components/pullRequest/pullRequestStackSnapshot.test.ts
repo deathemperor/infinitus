@@ -1,7 +1,8 @@
 import type { ThreadPullRequestLink } from "@infinitus/contracts";
 import { ProjectId } from "@infinitus/contracts";
 import { describe, expect, it } from "vite-plus/test";
-import { savedPullRequestStack, pullRequestStackView } from "./pullRequestStackSnapshot";
+import { savedPullRequestStack } from "@infinitus/client-runtime/pull-request-stack";
+import { pullRequestStackView } from "./pullRequestStackSnapshot";
 
 const reference = {
   projectId: ProjectId.make("project"),
