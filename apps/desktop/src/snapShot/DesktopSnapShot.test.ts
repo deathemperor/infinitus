@@ -243,6 +243,7 @@ vi.mock("node:child_process", () => ({
     };
     spawnedPollers.push(record);
     const child = {
+      stdin: { on: vi.fn(), end: vi.fn() },
       stderr: {
         on: (_event: "data", listener: (chunk: Buffer) => void) => {
           stderrListeners.push(listener);

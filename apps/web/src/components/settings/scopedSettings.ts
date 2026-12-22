@@ -16,6 +16,7 @@ import {
   type ServerSettingsPatch,
 } from "@infinitus/contracts";
 import type { EnvironmentConnectionPhase } from "@infinitus/client-runtime/connection";
+import { isSettingsConfigPending } from "@infinitus/client-runtime/state/shared-settings";
 import { resolveServerBackgroundActivitySettings } from "@infinitus/shared/backgroundActivitySettings";
 import {
   clearProjectSettingsOverrides,
@@ -150,7 +151,8 @@ export function selectScopedSettingsEnvironments<T extends ScopedSettingsEnviron
     connectedEnvironments.find((candidate) => candidate.environmentId === primaryEnvironmentId) ??
     connectedEnvironments[0] ??
     null;
-  return { environments, connectedEnvironments, environment };
+  const configPending = isSettingsConfigPending(environments);
+  return { environments, connectedEnvironments, environment, configPending };
 }
 
 export interface ScopedSettingsTarget {

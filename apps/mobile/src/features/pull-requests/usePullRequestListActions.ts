@@ -14,11 +14,8 @@ import { tryOpenExternalUrl } from "../../lib/openExternalUrl";
 import type { MenuProps } from "../../components/ui/Menu.types";
 import { composerPullRequests } from "../../state/pull-requests";
 import { useAtomCommand } from "../../state/use-atom-command";
-import {
-  canPerformPullRequestAction,
-  openOnProviderLabel,
-  pullRequestActionLabel,
-} from "./pullRequestActions";
+import { canPerformPullRequestAction } from "@infinitus/client-runtime/pull-request-actions";
+import { openOnProviderLabel, pullRequestActionLabel } from "./pullRequestActions";
 import { sourceControlClients } from "@infinitus/client-runtime/source-control-clients";
 import { changeRequestTermKind } from "../../lib/changeRequestTerm";
 import { scopedPullRequestListKey, type EnvironmentPullRequestListEntry } from "./pullRequestList";

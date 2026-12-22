@@ -67,6 +67,7 @@ update already in progress.
 
 ## Local network access
 
+<<<<<<< HEAD
 A new service answers only on this machine. Other devices reach it through
 Infinitus Connect, or directly once you choose the local network in `infinitus up` (or run
 `infinitus up --lan`, which sets `T3CODE_LAN=true` in `service.env`). It then listens on
@@ -79,6 +80,11 @@ stays on Infinitus Connect, because browsers block plain HTTP from an HTTPS page
 A service installed before `T3CODE_LAN` existed keeps listening on the local
 network. `infinitus status` says so, and `infinitus up --no-lan` turns it off. Any
 `T3CODE_HOST` value replaces this setting.
+=======
+With Infinitus Connect on, your signed-in desktop and mobile apps connect directly over your LAN or Tailscale when they can reach the host there, and through Infinitus Connect otherwise. There is nothing to turn on. Direct connections use plain HTTP, so on a network you don't trust, add `T3CODE_HOST=127.0.0.1` to `service.env` to keep every connection inside Infinitus Connect. Hosted `app.t3.codes` always uses Infinitus Connect.
+
+To pair devices over your LAN or tailnet without Infinitus Connect, run `t3 up --lan` (sets `T3CODE_LAN=true` in `service.env`), or `t3 up --no-lan` to stop. `T3CODE_HOST` overrides `T3CODE_LAN`.
+>>>>>>> upstream-sync-2a63c3ce70-upstream-renamed
 
 ## Configure the service environment
 

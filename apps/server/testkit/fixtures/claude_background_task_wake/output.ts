@@ -88,7 +88,7 @@ export function assertClaudeBackgroundTaskWakeOutput(
     {
       summary: 'Command "Background sleep test" finished',
       outcome: "completed",
-      source: { kind: "command" },
+      source: { kind: "command", commandCount: 1 },
     },
   ]);
 

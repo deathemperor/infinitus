@@ -1,4 +1,5 @@
-// No T3 imports inside the string; resolve Pi and typebox from the user's Pi install.
+// oxlint-disable-next-line effecttsgo/node-builtin-import -- Unbundled Node loads the extension as text in dev and tests.
+import * as NodeFS from "node:fs";
 import {
   T3_CODE_BROWSER_TOOL_INSTRUCTIONS,
   T3_CODE_ORCHESTRATION_INSTRUCTIONS,
@@ -99,60 +100,35 @@ export default function t3Compaction(pi: Pi.ExtensionAPI) {
 }
 `;
 
-export const PI_T3_MCP_EXTENSION_SOURCE = `\
-import { stripFrontmatter, type ExtensionAPI, type ExtensionContext } from "@earendil-works/pi-coding-agent";
-import * as NodeCrypto from "node:crypto";
-import * as NodeFSP from "node:fs/promises";
-import * as NodeOS from "node:os";
-import * as NodePath from "node:path";
-import * as NodeURL from "node:url";
-import { Type } from "typebox";
-
-const URL_ENV = ${JSON.stringify(T3_MCP_URL_ENV)};
-const TOKEN_ENV = ${JSON.stringify(T3_MCP_BEARER_ENV)};
-const RUNTIME_MODE_ENV = ${JSON.stringify(T3_PI_RUNTIME_MODE_ENV)};
-const EXTENSION_PATH_ENV = ${JSON.stringify(T3_PI_MCP_EXTENSION_PATH_ENV)};
-const BROWSER_TOOLS_ENV = ${JSON.stringify(T3_MCP_BROWSER_TOOLS_ENV)};
-const BROWSER_INSTRUCTIONS = ${JSON.stringify(T3_CODE_BROWSER_TOOL_INSTRUCTIONS.trim())};
-const ORCHESTRATION_INSTRUCTIONS = ${JSON.stringify(T3_CODE_ORCHESTRATION_INSTRUCTIONS.trim())};
-const DELEGATE_ONLY_INSTRUCTIONS = ${JSON.stringify(t3CodeOrchestrationSections(false).join("\n\n"))};
-const PULL_REQUEST_LINKING_INSTRUCTIONS = ${JSON.stringify(PULL_REQUEST_LINKING_INSTRUCTIONS)};
-const SERVICE_TIER_COMMAND = ${JSON.stringify(PI_T3_SERVICE_TIER_COMMAND)};
-const PREPARED_COMPACTION_COMMAND = ${JSON.stringify(PI_T3_PREPARED_COMPACTION_COMMAND)};
-const COMPACTION_POINT_STATUS = ${JSON.stringify(PI_T3_COMPACTION_POINT_STATUS)};
-const COMPACTION_POINT_COMMAND = ${JSON.stringify(PI_T3_COMPACTION_POINT_COMMAND)};
-const DEFAULT_COMPACTION_RESERVE_TOKENS = ${PI_DEFAULT_COMPACTION_RESERVE_TOKENS};
-const ANTHROPIC_FAST_MODE_MODELS = new Set(${JSON.stringify(PI_ANTHROPIC_FAST_MODE_MODELS)});
-const PI_SKILL_MENTION_PATTERN = new RegExp(${JSON.stringify(String.raw`(?<=(?:^|\s|${SCRIPT_PUNCTUATION.source})[*~]*)\p{Sc}((?:(?!${SCRIPT_PUNCTUATION.source})\S)+)`)}, "gu");
-const PI_SKILL_TRAILING_PUNCTUATION = new Set(${JSON.stringify([...SKILL_TRAILING_PUNCTUATION])});
-const PI_CURRENCY_NAME_PATTERN = /^[0-9][0-9_]*(?:[kKmMbBtT]|[eE][0-9]+)?$/;
-const PROTOCOL = "2025-06-18";
-const READ_ONLY_TOOLS = new Set(["read", "grep", "find", "ls"]);
-const FILE_CHANGE_TOOLS = new Set(${JSON.stringify(PI_FILE_CHANGE_TOOLS)});
-
-type RuntimeMode = "approval-required" | "auto-accept-edits" | "auto" | "full-access";
-
-type JsonValue = string | number | boolean | null | JsonValue[] | { [key: string]: JsonValue };
-
-type JsonRpcResponse = {
-  readonly id?: number | string;
-  readonly result?: JsonValue;
-  readonly error?: { readonly message?: string };
+export const piMcpConfig = {
+  URL_ENV: T3_MCP_URL_ENV,
+  TOKEN_ENV: T3_MCP_BEARER_ENV,
+  RUNTIME_MODE_ENV: T3_PI_RUNTIME_MODE_ENV,
+  EXTENSION_PATH_ENV: T3_PI_MCP_EXTENSION_PATH_ENV,
+  BROWSER_TOOLS_ENV: T3_MCP_BROWSER_TOOLS_ENV,
+  BROWSER_INSTRUCTIONS: T3_CODE_BROWSER_TOOL_INSTRUCTIONS.trim(),
+  ORCHESTRATION_INSTRUCTIONS: T3_CODE_ORCHESTRATION_INSTRUCTIONS.trim(),
+  DELEGATE_ONLY_INSTRUCTIONS: t3CodeOrchestrationSections(false).join("\n\n"),
+  PULL_REQUEST_LINKING_INSTRUCTIONS,
+  SERVICE_TIER_COMMAND: PI_T3_SERVICE_TIER_COMMAND,
+  PREPARED_COMPACTION_COMMAND: PI_T3_PREPARED_COMPACTION_COMMAND,
+  COMPACTION_POINT_STATUS: PI_T3_COMPACTION_POINT_STATUS,
+  COMPACTION_POINT_COMMAND: PI_T3_COMPACTION_POINT_COMMAND,
+  DEFAULT_COMPACTION_RESERVE_TOKENS: PI_DEFAULT_COMPACTION_RESERVE_TOKENS,
+  ANTHROPIC_FAST_MODE_MODELS: PI_ANTHROPIC_FAST_MODE_MODELS,
+  SKILL_MENTION_PATTERN: String.raw`(?<=(?:^|\s|${SCRIPT_PUNCTUATION.source})[*~]*)\p{Sc}((?:(?!${SCRIPT_PUNCTUATION.source})\S)+)`,
+  SKILL_TRAILING_PUNCTUATION: [...SKILL_TRAILING_PUNCTUATION],
+  FILE_CHANGE_TOOLS: PI_FILE_CHANGE_TOOLS,
 };
 
-type McpTool = {
-  readonly name: string;
-  readonly description?: string;
-  readonly inputSchema?: Record<string, unknown>;
-  readonly annotations?: { readonly readOnlyHint?: boolean };
-  readonly outputSchema?: Record<string, unknown>;
-};
+declare const __T3CODE_PI_MCP_EXTENSION__: string;
 
-function env(name: string): string | undefined {
-  const value = process.env[name];
-  return value && value.length > 0 ? value : undefined;
-}
+const extension =
+  typeof __T3CODE_PI_MCP_EXTENSION__ === "string"
+    ? __T3CODE_PI_MCP_EXTENSION__
+    : NodeFS.readFileSync(new URL("./mcpExtension.ts", import.meta.url), "utf8");
 
+<<<<<<< HEAD
 function runtimeMode(): RuntimeMode {
   const value = env(RUNTIME_MODE_ENV);
   return value === "approval-required" ||
@@ -885,3 +861,10 @@ export default async function t3McpExtension(pi: ExtensionAPI) {
   });
 }
 `;
+=======
+// Pi loads this file from its cache and resolves its own dependencies.
+export const PI_T3_MCP_EXTENSION_SOURCE = extension.replace(
+  'import { piMcpConfig } from "./mcpExtensionSource.ts";',
+  () => `const piMcpConfig = ${JSON.stringify(piMcpConfig)};`,
+);
+>>>>>>> upstream-sync-2a63c3ce70-upstream-renamed
