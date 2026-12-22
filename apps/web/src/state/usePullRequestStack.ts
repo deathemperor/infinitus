@@ -7,10 +7,8 @@ import {
 import { useMessages } from "gt-react";
 import { Atom } from "effect/reactivity";
 import * as Schema from "effect/Schema";
-import {
-  savedPullRequestStack,
-  pullRequestStackView,
-} from "../components/pullRequest/pullRequestStackSnapshot";
+import { savedPullRequestStack } from "@infinitus/client-runtime/pull-request-stack";
+import { pullRequestStackView } from "../components/pullRequest/pullRequestStackSnapshot";
 import { pullRequestStackAtom } from "./pullRequests";
 import { useEnvironmentQuery } from "./query";
 import { environmentThreadShells } from "./threads";

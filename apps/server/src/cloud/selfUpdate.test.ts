@@ -1,10 +1,15 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { expect, it } from "@effect/vitest";
 import {
+<<<<<<< HEAD
   type ManagedPolicyDocument,
   RunId,
   ServerSelfUpdateError,
   ThreadId,
+=======
+  DESKTOP_UPDATE_IN_PROGRESS_MARKER_FILE,
+  type ManagedPolicyDocument,
+>>>>>>> upstream-sync-2be5c3ca09-upstream-renamed
 } from "@infinitus/contracts";
 import * as HostProcess from "@infinitus/shared/HostProcess";
 import * as Deferred from "effect/Deferred";
@@ -536,13 +541,30 @@ it.layer(NodeServices.layer)("server self update", (it) => {
       const releaseDownload = yield* Deferred.make<void>();
       const sawDownloading = yield* Deferred.make<void>();
       const accepted = yield* Deferred.make<void>();
+      const markerPublished = yield* Deferred.make<void>();
+      const fs = yield* FileSystem.FileSystem;
       const { selfUpdate, order } = yield* makeHarness({
         beforeDownload: Deferred.await(releaseDownload),
         requestUpdate: () =>
           Effect.sync(() => {
             order.push("accept");
           }).pipe(Effect.andThen(Deferred.succeed(accepted, undefined)), Effect.as("launcher-id")),
-      });
+      }).pipe(
+        // The detached update writes this marker after the handoff; cleanup must not race it.
+        Effect.provideService(FileSystem.FileSystem, {
+          ...fs,
+          rename: (from, to) =>
+            fs
+              .rename(from, to)
+              .pipe(
+                Effect.tap(() =>
+                  to.endsWith(DESKTOP_UPDATE_IN_PROGRESS_MARKER_FILE)
+                    ? Deferred.succeed(markerPublished, undefined)
+                    : Effect.void,
+                ),
+              ),
+        }),
+      );
 
       const consumed = yield* ServerSelfUpdate.updateProgressStream(selfUpdate, {
         targetVersion: "1.1.0",
@@ -568,6 +590,7 @@ it.layer(NodeServices.layer)("server self update", (it) => {
       expect((yield* selfUpdate.update({ targetVersion: "1.1.0" }).pipe(Effect.flip)).reason).toBe(
         "A server update is already in progress.",
       );
+      yield* Deferred.await(markerPublished);
     }),
   );
 });

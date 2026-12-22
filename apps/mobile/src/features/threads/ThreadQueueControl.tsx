@@ -5,6 +5,7 @@ import {
   makeQueuedRunsAtom,
   queuedRunEditBlockedReason,
 } from "@infinitus/client-runtime/queued-run-edit";
+import { composerModelMentionsToPlainText } from "@infinitus/client-runtime/composer-model-mentions";
 import { scopeThreadRef } from "@infinitus/client-runtime/environment";
 import {
   isAtomCommandInterrupted,
@@ -52,9 +53,15 @@ import { useQuietThreadShell } from "../../state/entities";
 import { useEnvironmentQuery } from "../../state/query";
 import { environmentServerConfigsAtom, serverEnvironment } from "../../state/server";
 import { useEnvironmentScope } from "../../state/session";
+import { useModelMentions } from "../../state/model-mentions";
 import { assetImageSource } from "../../lib/assetImageSource";
 import { appAtomRegistry } from "../../state/atom-registry";
-import { beginQueuedRunEdit, useQueuedRunEdit } from "../../state/queued-run-edit";
+import {
+  beginQueuedRunEdit,
+  isQueuedRunEditSaving,
+  useQueuedRunEdit,
+  useQueuedRunEditSaving,
+} from "../../state/queued-run-edit";
 import { environmentThreadDetails, threadEnvironment } from "../../state/threads";
 import { useAtomCommand } from "../../state/use-atom-command";
 import {
@@ -153,6 +160,7 @@ export function ThreadQueueSheet({ route }: StaticScreenProps<QueueTarget>) {
   const workspaceMissing = useMissingWorkspace(threadShell) !== null;
   const threadKey = scopedThreadKey(target.environmentId, target.threadId);
   const editing = useQueuedRunEdit(threadKey);
+  const isSavingEdit = useQueuedRunEditSaving(threadKey);
   const pendingRequests = useAtomValue(environmentThreadDetails.pendingRequestsAtom(target));
   const editBlockedReason = queuedRunEditBlockedReason(
     {
@@ -173,6 +181,10 @@ export function ThreadQueueSheet({ route }: StaticScreenProps<QueueTarget>) {
   const [previewFile, setPreviewFile] = useState<FilePreviewSource | null>(null);
   const busyRef = useRef(false);
   const queuedRuns = workflow?.queuedRuns ?? [];
+  const mentionedModels = useModelMentions(
+    target.environmentId,
+    queuedRuns.map(({ text }) => text).join("\n"),
+  );
   const canOperate = useEnvironmentScope(target.environmentId, AuthOrchestrationOperateScope);
   const movesFor = (index: number) => (canOperate ? queuedRunMoves(queuedRuns, index, m) : []);
 
@@ -191,7 +203,7 @@ export function ThreadQueueSheet({ route }: StaticScreenProps<QueueTarget>) {
     const index = queuedRuns.findIndex(({ run }) => run.id === runId);
     if (index < 0) return;
     if (action === "edit") {
-      if (editBlockedReason !== null) return;
+      if (editBlockedReason !== null || isSavingEdit || isQueuedRunEditSaving(threadKey)) return;
       const entry = queuedRuns[index]!;
       void Haptics.selectionAsync();
       beginQueuedRunEdit(
@@ -327,11 +339,15 @@ export function ThreadQueueSheet({ route }: StaticScreenProps<QueueTarget>) {
           canSendNow: !workspaceMissing && workflow?.canSendNow === true,
           editBlocked: editBlockedReason !== null,
           isEditing: editing?.runId === run.id,
+          isSavingEdit,
           isGuestMessage: context?.guest !== undefined,
           text: withoutVoiceReferences(text, context, attachments),
         });
         const title =
-          controls.displayText || (attachments.length > 0 ? gt`Attachments` : gt`Queued message`);
+          composerModelMentionsToPlainText(
+            controls.displayText,
+            (source) => mentionedModels.find((model) => model.source === source)?.label,
+          ) || (attachments.length > 0 ? gt`Attachments` : gt`Queued message`);
         return (
           <View key={run.id} className="flex-row items-center bg-sheet">
             <QueueRowSwipeable

@@ -4,7 +4,7 @@ Drive Infinitus from your phone, browser, or another desktop app while your agen
 
 ## Infinitus Connect (recommended)
 
-Infinitus Connect links your host to your other devices without router port-forwarding.
+Infinitus Connect links your host to your other devices without router port-forwarding. When a device can reach the host over your LAN or Tailscale, the desktop and mobile apps connect directly instead, which is faster and allows attachments up to 2 GB. This needs no setup. On Windows, allow Infinitus when Windows Firewall asks.
 
 - **Desktop host**: Open **Settings → Sharing & access**, sign in, and turn on **Infinitus Connect**.
 - **Linux host without the desktop app**: Run the unpacked server archive's `./infinitus up` (see [Install](./install.md#headless-server-linux)), or `./infinitus connect` / `./infinitus up --connect --lan --yes` for non-interactive scripts, and complete the printed sign-in link on any device. Check status with `./infinitus status [--json]`. Every `infinitus` command on this page is that executable; a Mac host runs the desktop app instead and does all of this from **Settings → Sharing & access**.
@@ -18,7 +18,11 @@ On the machine you want to add, run this command with a verified email address o
 ./infinitus connect --for you@example.com
 ```
 
-Save the code the command prints. You can close the terminal. Within 7 days, open your account menu → **Infinitus Connect** on a signed-in device. Check that the code matches before you approve the machine. The background service connects it automatically.
+Save the code the command prints. You can close the terminal. In the Infinitus desktop app, click the Infinitus Connect notification to review the request. The machine supplies its own name. Only select **Add machine** if the code matches the one you saved. The background service connects it automatically.
+
+Closing the notification, selecting **Not now**, or rejecting a request mutes join notifications for this account on this desktop for 24 hours. Requests made during that time stay silent. To turn off these notifications, go to **Settings → General → Notifications → Infinitus Connect join requests**.
+
+To review pending requests on any signed-in device, open your account menu → **Infinitus Connect**. Requests last up to 7 days and can expire earlier if the list fills up. If your request disappears before you approve it, run the command again and compare the new code.
 
 Run `./infinitus connect request status` to check progress or `./infinitus connect request cancel` to withdraw the request. If setup fails after the machine uses your approval, run the command again and approve the new code.
 
@@ -43,9 +47,9 @@ Free Infinitus Connect accounts can link up to **3 host machines** (phones and b
 
 ### Reach one machine several ways
 
-A host can have multiple routes (LAN, Tailscale, VPN, public URL, SSH, Infinitus Connect). Infinitus automatically learns LAN and Tailscale routes when network access is enabled, connects over the fastest working route, and switches back to higher-priority routes when you return home. On Android, connections follow the saved order. For example, placing LAN and Tailscale above Infinitus Connect gives both direct routes time to respond before the app tries the relay. Reorder or add routes in **Settings → Environments** (**Add route**).
+A host can have multiple routes (LAN, Tailscale, VPN, public URL, SSH, Infinitus Connect). Infinitus learns LAN and Tailscale routes from any host that has Infinitus Connect or network access on. It reconnects over the route that worked last, then moves to a higher-priority route once that one is connected, so switching never interrupts your session. Reorder or add routes in **Settings → Environments** (**Add route**).
 
-Routes Infinitus finds for a machine you added through Infinitus Connect still sign in through Infinitus Connect, so they stop working if Infinitus Connect is unreachable. To make one independent, choose **Pair directly** on that route while you are connected through Infinitus Connect. The button appears only when the machine runs an Infinitus version that supports it; update the machine if you don't see it. The host then lists this device under **Sharing & access** like any paired device, and you can revoke it there. Signing out of Infinitus Connect, or switching accounts, removes these routes from the device.
+Routes Infinitus finds for a machine you added through Infinitus Connect still sign in through Infinitus Connect, so they stop working within an hour if Infinitus Connect is unreachable. To make one independent, choose **Pair directly** on that route while you are connected through Infinitus Connect. The button appears only when the machine runs an Infinitus version that supports it; update the machine if you don't see it. The host then lists this device under **Sharing & access** like any paired device, and you can revoke it there. Signing out of Infinitus Connect, or switching accounts, removes these routes from the device.
 
 ### Tailscale HTTPS
 

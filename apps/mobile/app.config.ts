@@ -344,7 +344,7 @@ const config: ExpoConfig = {
       ...("universalLinkHost" in variant ? [`applinks:${variant.universalLinkHost}`] : []),
     ],
     entitlements: {
-      "keychain-access-groups": [`$(AppIdentifierPrefix)${variant.iosBundleIdentifier}`],
+      "keychain-access-groups": [`$(AppIdentifierPrefix)${iosBundleIdentifier}`],
     },
     infoPlist: {
       UISupportedInterfaceOrientations: [

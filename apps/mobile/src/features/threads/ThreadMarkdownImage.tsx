@@ -1,4 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
+import { assetImageCacheKey } from "@infinitus/client-runtime/state/asset-image-cache-key";
 import type { AssetResource, EnvironmentId } from "@infinitus/contracts";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
@@ -21,7 +22,6 @@ import type { MediaActionsSource } from "../../lib/mediaActionsSource";
 import { useImageAssetUrlState } from "../../state/assets";
 import { WorkspaceMutationIdContext } from "./workspaceMutationIdContext";
 import { ZoomableImagePressable } from "./ZoomableImagePressable";
-import { assetImageCacheKey } from "../../lib/assetImageSource";
 import { filePreviewSourceIdentifier } from "../../lib/filePreviewGallery";
 import {
   decodeDataUriComponent,

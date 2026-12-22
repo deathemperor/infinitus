@@ -5,6 +5,7 @@ import { PRODUCT_NAME } from "@infinitus/shared/productName";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
+import { rawAsset } from "../rawAsset.ts";
 
 const SHIM_DIR = "device/bin";
 const TARGETS_DIR = "device/targets";
@@ -166,10 +167,13 @@ const VALUE_FLAGS: ReadonlyArray<string> = [
   "--wait",
 ];
 
+const launcherTemplate = rawAsset("device/agentDeviceLauncher.raw.mjs");
+
 // Help gets no bound flags (agent-device reads --config even for help); only args before `--` are flags.
 // agent-device 0.21.31 refuses some bound flags per command; connect/disconnect/auth/daemon would
 // replace T3's connection; device status reads this machine's claims. It reports a sandboxed shell and a
 // dropped tunnel alike, so check first, at --daemon-base-url if given, as agent-device prefers it.
+<<<<<<< HEAD
 const launcherSource = (node: string, entryPath: string, boundArgs: ReadonlyArray<string>) =>
   `import { spawn } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
@@ -237,6 +241,24 @@ const child = spawn(${JSON.stringify(node)}, [entry, ...command], { stdio: "inhe
 child.on("error", error => { console.error(error.message); process.exitCode = 1; });
 child.on("exit", code => { process.exitCode = code ?? 1; });
 `;
+=======
+const launcherSource = (
+  node: string,
+  entryPath: string,
+  boundArgs: ReadonlyArray<string>,
+  platform: NodeJS.Platform,
+) =>
+  launcherTemplate.replace("__options__", () =>
+    JSON.stringify({
+      entry: entryPath,
+      bound: boundArgs,
+      valueFlags: VALUE_FLAGS,
+      staleRuntime: STALE_RUNTIME,
+      node,
+      platform,
+    }),
+  );
+>>>>>>> upstream-sync-2be5c3ca09-upstream-renamed
 
 /** Writes a launcher into `dir` and returns the executable agents run. */
 const writeLauncher = Effect.fn("AgentDeviceShim.writeLauncher")(function* (input: {
@@ -251,7 +273,10 @@ const writeLauncher = Effect.fn("AgentDeviceShim.writeLauncher")(function* (inpu
   const node = yield* resolveNodeExecutable("Device automation");
   yield* ensureDeviceDirectory(input.stateDir, input.dir);
   const launcherPath = path.join(input.dir, "agent-device-launcher.mjs");
-  yield* fs.writeFileString(launcherPath, launcherSource(node, input.entryPath, input.boundArgs));
+  yield* fs.writeFileString(
+    launcherPath,
+    launcherSource(node, input.entryPath, input.boundArgs, platform),
+  );
   if (platform === "win32") {
     const script = `@echo off\r\nsetlocal EnableExtensions DisableDelayedExpansion\r\nif not exist "${node}" (echo ${STALE_RUNTIME} 1>&2 & exit /b 1)\r\nset "ELECTRON_RUN_AS_NODE=1"\r\n"${node}" "${launcherPath}" %*\r\n`;
     const scriptPath = path.join(input.dir, "agent-device.cmd");

@@ -10,7 +10,11 @@ import {
   environmentThemeFileHasColors,
 } from "@infinitus/contracts";
 import { fromJsonStringPretty, fromLenientJson } from "@infinitus/shared/schemaJson";
+<<<<<<< HEAD
 import { PRODUCT_NAME } from "@infinitus/shared/productName";
+=======
+import { themeCssLoadsRemoteFiles } from "@infinitus/shared/themeCss";
+>>>>>>> upstream-sync-2be5c3ca09-upstream-renamed
 import { BUILT_IN_THEME_IDS, UNPUBLISHABLE_THEME_IDS } from "@infinitus/shared/themePalettes";
 import * as Config from "effect/Config";
 import * as Console from "effect/Console";
@@ -27,6 +31,7 @@ import * as HostProcess from "@infinitus/shared/HostProcess";
 import * as ServerConfig from "../config.ts";
 import {
   acquireThemePublishLock,
+  CSS_LOADS_FILES,
   EnvironmentThemeRefusedError,
   MAX_THEME_FILE_BYTES,
   readPublishedThemes,
@@ -331,6 +336,12 @@ const publishThemeFile = Effect.fn(function* (input: {
   // Match watcher validation so published files will not be skipped.
   if (!isEnvironmentThemeId(themeId) || UNPUBLISHABLE_THEME_IDS.has(themeId)) {
     return yield* new ThemeFileIdInvalidError({ themeId, filePath: input.filePath });
+  }
+  if (decoded.value.css !== undefined && themeCssLoadsRemoteFiles(decoded.value.css)) {
+    return yield* new EnvironmentThemeRefusedError({
+      themeId,
+      problem: CSS_LOADS_FILES,
+    });
   }
 
   const destinationPath = path.join(input.themesDir, `${themeId}.json`);
