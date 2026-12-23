@@ -12,7 +12,12 @@ import {
 } from "./MacSettingsWindow.ts";
 
 import { MAC_PERMISSION_SETUP_TITLES, type MacPermission } from "./MacPermission.ts";
+<<<<<<< HEAD
 import { PRODUCT_NAME } from "@infinitus/shared/productName";
+=======
+import { escapeHtml, renderHtml } from "../DesktopHtml.ts";
+import helperTemplate from "./macPermissionHelper.html?raw";
+>>>>>>> upstream-sync-58deeea244-upstream-renamed
 
 const permissionGranted = (permission: MacPermission) => {
   if (permission === "screen-recording")
@@ -26,24 +31,9 @@ function macAppBundlePath(executable: string): string | undefined {
   return /^(.+\.app)\/Contents\/MacOS\/[^/]+$/.exec(executable)?.[1];
 }
 
-const escapeHtml = (value: string) =>
-  value.replace(/[&<>"']/g, (character) => {
-    switch (character) {
-      case "&":
-        return "&amp;";
-      case "<":
-        return "&lt;";
-      case ">":
-        return "&gt;";
-      case '"':
-        return "&quot;";
-      default:
-        return "&#39;";
-    }
-  });
-
 function helperHtml(permission: MacPermission, icon: string) {
   const title = escapeHtml(m(MAC_PERMISSION_SETUP_TITLES[permission]));
+<<<<<<< HEAD
   return `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'">
 <title>${title}</title><style>
@@ -66,6 +56,15 @@ img { width: 32px; height: 32px; pointer-events: none; }
 <header>${escapeHtml(m(msg("↑ Drag Infinitus into the list above")))}</header>
 <button id="app" draggable="true" aria-label="${escapeHtml(m(msg("Drag Infinitus to System Settings, or click to reveal in Finder")))}"><img src="${escapeHtml(icon)}" alt="" draggable="false">${PRODUCT_NAME}</button>
 </main></body></html>`;
+=======
+  return renderHtml(helperTemplate, {
+    title,
+    icon: escapeHtml(icon),
+    close: escapeHtml(m(msg("Close permission helper"))),
+    heading: escapeHtml(m(msg("↑ Drag Infinitus into the list above"))),
+    drag: escapeHtml(m(msg("Drag Infinitus to System Settings, or click to reveal in Finder"))),
+  });
+>>>>>>> upstream-sync-58deeea244-upstream-renamed
 }
 
 export class MacPermissionHelper {

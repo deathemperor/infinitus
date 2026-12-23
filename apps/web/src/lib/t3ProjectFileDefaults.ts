@@ -40,6 +40,7 @@ export async function readT3ProjectFile(
   workspaceRoot: string,
   signal?: AbortSignal,
 ): Promise<T3ProjectFile | null> {
+<<<<<<< HEAD
   for (const fileName of T3_PROJECT_FILE_NAMES) {
     const query = getProjectFileQueryAtom(environmentId, workspaceRoot, fileName);
     // A refresh that fails, or stalls on a reconnecting host, keeps the last file read.
@@ -62,6 +63,26 @@ export async function readT3ProjectFile(
     if (file !== undefined) return file;
   }
   return null;
+=======
+  const query = getProjectFileQueryAtom(environmentId, workspaceRoot, T3_PROJECT_FILE_NAME);
+  const current = appAtomRegistry.get(query);
+  // A refresh that fails, or stalls on a reconnecting host, keeps the last file read.
+  const lastRead = Option.getOrNull(AsyncResult.value(current));
+  const refreshWait = AbortSignal.timeout(REFRESH_WAIT_MS);
+  const result = await executeAtomQuery(appAtomRegistry, query, {
+    // This read settles on a cached failure and unmounts before revalidate-on-mount can retry it.
+    refresh: AsyncResult.isFailure(current) && !current.waiting,
+    reportDefect: false,
+    reportFailure: false,
+    signal:
+      lastRead === null ? signal : AbortSignal.any(signal ? [signal, refreshWait] : [refreshWait]),
+  });
+  return toT3ProjectFile(
+    environmentId,
+    workspaceRoot,
+    result._tag === "Success" ? result.value : lastRead,
+  );
+>>>>>>> upstream-sync-58deeea244-upstream-renamed
 }
 
 /** The project's settled file, or `undefined` while none has loaded or a refresh is in flight. */

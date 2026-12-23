@@ -10,7 +10,10 @@ import {
   collectComposerContextReferences,
   replaceComposerContextReferences,
 } from "@infinitus/shared/composerContextReferences";
-import { legacyReviewCommentSpans } from "@infinitus/shared/composerContextLegacy";
+import {
+  indexOfStandaloneTerminalLabel,
+  legacyReviewCommentSpans,
+} from "@infinitus/shared/composerContextLegacy";
 import { restoreTrailingTokenSpace } from "@infinitus/shared/composerInlineTokens";
 import { trimMessageText } from "@infinitus/shared/model";
 import { Schema } from "effect";
@@ -99,18 +102,13 @@ function trailingLegacyContext(text: string, end: number) {
   return null;
 }
 
-function escapeRegExp(value: string): string {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-}
-
 function stripInlineTerminalLabels(prompt: string, headers: ReadonlyArray<string>): string {
   let result = prompt;
   for (const header of headers) {
     const match = /^(.+?) lines? (\d+(?:-\d+)?)$/.exec(header);
     if (!match) continue;
     const label = `@${match[1]!.trim().toLowerCase().replace(/\s+/g, "-")}:${match[2]}`;
-    const labelPattern = new RegExp(`(?<![\\w@.-])${escapeRegExp(label)}(?![\\d-])`);
-    const index = result.search(labelPattern);
+    const index = indexOfStandaloneTerminalLabel(result, label);
     if (index < 0) continue;
     let end = index + label.length;
     let start = index;

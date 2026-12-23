@@ -1,12 +1,13 @@
 {
   "name": "@infinitus/contracts",
-  "version": "0.1.16",
+  "version": "0.1.17",
   "private": true,
   "files": [
     "dist"
   ],
   "type": "module",
   "exports": {
+<<<<<<< HEAD
     ".": {
       "types": "./src/index.ts",
       "import": "./src/index.ts"
@@ -50,6 +51,13 @@
   },
   "scripts": {
     "test": "vp test run --config ../../vite.config.ts --dir ."
+=======
+    ".": "./src/index.ts",
+    "./settings": "./src/settings.ts",
+    "./relay": "./src/relay.ts",
+    "./baseSchemas": "./src/baseSchemas.ts",
+    "./environmentConnectHttp": "./src/environmentConnectHttp.ts"
+>>>>>>> upstream-sync-58deeea244-upstream-renamed
   },
   "dependencies": {
     "effect": "catalog:"

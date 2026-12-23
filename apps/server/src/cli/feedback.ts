@@ -153,7 +153,11 @@ export const feedbackCommand = Command.make("feedback", {
   ),
 }).pipe(
   Command.withDescription(
+<<<<<<< HEAD
     `Send feedback about ${PRODUCT_NAME} to the ${PRODUCT_NAME} team. Needs Agent feedback set to Automatic in Settings > Labs; to approve a report first, ask your agent in a thread.`,
+=======
+    "Send feedback about T3 Code to the T3 team. Set Agent feedback to Automatic in Settings > Maintenance to send from the CLI. To review a report first, ask your agent in a thread.",
+>>>>>>> upstream-sync-58deeea244-upstream-renamed
   ),
   Command.withHandler(({ baseDir, kind, subject, expected, actual, workaround }) =>
     withThreadTools(

@@ -14,6 +14,7 @@ import {
   isProviderNativeSubagentThread,
   type OrchestrationV2ThreadShell,
 } from "@infinitus/contracts";
+import { requestOutlivesRun } from "@infinitus/shared/agentAwareness";
 import { backgroundWorkNeedsUserAction } from "@infinitus/shared/orchestrationV2PendingBackgroundWork";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
@@ -179,11 +180,9 @@ export function subagentRequest(thread: OrchestrationV2ThreadShell): PendingSuba
   ) {
     return null;
   }
-  // A link card still asks the user after the run that posted it ends.
   return (
-    (isChildRunLive(thread) || thread.pendingRuntimeRequest?.userOnly === true
-      ? requestOf(thread)
-      : null) ?? (waitsOnUser(thread) ? "user_input" : null)
+    (isChildRunLive(thread) || requestOutlivesRun(thread) ? requestOf(thread) : null) ??
+    (waitsOnUser(thread) ? "user_input" : null)
   );
 }
 

@@ -1,3 +1,4 @@
+import type { RunFolds } from "@infinitus/client-runtime/work-log/run-folds";
 import type { MessageId, RunId } from "@infinitus/contracts";
 
 export interface TimelineRunObservation {
@@ -97,7 +98,7 @@ export interface RememberedTimelinePosition {
   readonly scrollOffset: number;
   readonly atEnd: boolean;
   readonly disclosures?: {
-    readonly runs: ReadonlySet<RunId>;
+    readonly runs: RunFolds;
     readonly workGroups: ReadonlySet<string>;
     readonly attempts: ReadonlySet<RunAttemptId>;
     readonly workGroupState: {

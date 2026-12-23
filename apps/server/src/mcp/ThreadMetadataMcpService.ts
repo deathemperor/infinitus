@@ -17,8 +17,12 @@ import * as Layer from "effect/Layer";
 import * as ThreadManagementService from "../orchestration-v2/ThreadManagementService.ts";
 import { firstLineTitle } from "./firstLineTitle.ts";
 import type { McpInvocationScope } from "./McpInvocationContext.ts";
+<<<<<<< HEAD
 import { PRODUCT_NAME } from "@infinitus/shared/productName";
 import { threadNotFound } from "./threadAccess.ts";
+=======
+import { targetRequired, threadNotFound } from "./threadAccess.ts";
+>>>>>>> upstream-sync-58deeea244-upstream-renamed
 
 export class ThreadMetadataMcpService extends Context.Service<
   ThreadMetadataMcpService,
@@ -128,10 +132,14 @@ const make = Effect.gen(function* () {
 
     const threadId = input.threadId ?? scope.thread?.threadId;
     if (threadId === undefined) {
+<<<<<<< HEAD
       return yield* failure(
         "target_required",
         `Pass threadId: this MCP client is not running inside a ${PRODUCT_NAME} thread.`,
       );
+=======
+      return yield* targetRequired(scope, "threadId");
+>>>>>>> upstream-sync-58deeea244-upstream-renamed
     }
     const shell = yield* threadManagement
       .getThreadShell(threadId)

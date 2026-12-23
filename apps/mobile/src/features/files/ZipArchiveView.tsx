@@ -1,4 +1,6 @@
 import {
+  downloadError,
+  downloadWithRetry,
   filePreviewResponseSize,
   readFilePreviewSize,
 } from "@infinitus/client-runtime/file-preview";
@@ -18,6 +20,13 @@ import {
 } from "@infinitus/client-runtime/zip/bounded-zip";
 import { isZipError } from "@infinitus/client-runtime/zip/error";
 import { zipErrorText } from "@infinitus/client-runtime/zip/error-messages";
+import {
+  buildZipTree,
+  flattenZipTree,
+  zipFolderLabel,
+  type ZipEntry,
+  type ZipTreeRow,
+} from "@infinitus/client-runtime/zip/tree";
 import type { EnvironmentId } from "@infinitus/contracts";
 import { filePreviewDelimiter, parseDelimitedPreview } from "@infinitus/shared/delimitedPreview";
 import {
@@ -66,17 +75,11 @@ import {
   createComposerFileAttachment,
   removePersistedComposerAttachmentFile,
 } from "../../lib/composerImages";
+import { useNewSession } from "../../state/assets";
 import { appendComposerDraftAttachments } from "../../state/use-composer-drafts";
 import { AttachmentDocumentBody, nativeViewerKind } from "./AttachmentDocumentBody";
 import { FilePreviewLoading } from "./FilePreviewFeedback";
-import {
-  buildZipTree,
-  flattenZipTree,
-  zipDownloadTimeLeft,
-  zipFolderLabel,
-  type ZipEntry,
-  type ZipTreeRow,
-} from "./zipTree";
+import { zipDownloadTimeLeft } from "./zipFile";
 
 export function isZipFile(file: { readonly name: string; readonly mimeType: string }) {
   const mime = file.mimeType.split(";", 1)[0]?.trim().toLowerCase();
@@ -241,18 +244,18 @@ function useZipArchive(input: {
     if (!uri) return;
     const abort = new AbortController();
     controller.current = abort;
-    const startedAt = Date.now();
     let downloadUrl = uri;
     // oxlint-disable-next-line react/set-state-in-effect -- A new archive load resets its progress.
     setState({ status: "loading", receivedBytes: 0, timeLeft: null });
-    void (async () => {
+    const load = async (newUrl: string | null, isRetry: boolean) => {
+      const startedAt = Date.now();
       const m = await getMessages();
       if (sizeBytes > limit) throw new ZipFailureError({ failure: { ...TOO_LARGE, sizeBytes } });
       if (isLocal) {
         const file = new File(uri);
         return openArchive(await file.arrayBuffer(), abort.signal);
       }
-      downloadUrl = (await refresh()) ?? uri;
+      downloadUrl = (isRetry ? newUrl : await refresh()) ?? downloadUrl;
       const response = await fetch(downloadUrl, { signal: abort.signal });
       const headerSize = filePreviewResponseSize(response);
       if (response.status === 413 || (headerSize ?? 0) > limit) {
@@ -265,7 +268,8 @@ function useZipArchive(input: {
           },
         });
       }
-      if (!response.ok || !response.body) throw new ZipFailureError({ failure: NETWORK });
+      if (!response.ok || !response.body)
+        throw downloadError(response, new ZipFailureError({ failure: NETWORK }));
       const bytes = await readArchiveBody(response.body, limit, (receivedBytes) =>
         setState({
           status: "loading",
@@ -281,8 +285,14 @@ function useZipArchive(input: {
         }),
       );
       abort.signal.throwIfAborted();
+      // A cut body can end without an error. An attachment never changes, so its own size serves too.
+      if (bytes.byteLength < (headerSize ?? sizeBytes))
+        throw new ZipFailureError({ failure: NETWORK });
       return openArchive(bytes, abort.signal);
-    })()
+    };
+    const canRetry = (cause: unknown) =>
+      !isLocal && (!isZipFailureError(cause) || cause.failure.retry);
+    void downloadWithRetry(load, { signal: abort.signal, canRetry, refresh })
       .then((result) => {
         if (!abort.signal.aborted) setState(result);
       })
@@ -616,6 +626,10 @@ export function ZipArchiveView(props: {
   readonly onRemove: (() => void) | null;
 }) {
   const { state, unlock, retry, loadAnyway, cancel } = useZipArchive(props);
+  useNewSession(props.environmentId, () => {
+    const failed = state.status === "failed" && state.failure.title === NETWORK.title;
+    if (failed || state.status === "loading") retry();
+  });
   const gt = useGT();
   const messages = useMessages();
   const locale = useFormattingLocale();
