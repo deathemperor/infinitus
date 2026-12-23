@@ -8,6 +8,7 @@ import {
 import { RegistryContext, useAtomMount, useAtomSubscribe, useAtomValue } from "@effect/atom-react";
 import {
   executeAtomQuery,
+  isAwaitingAnswer,
   runAtomCommand,
   squashAtomCommandFailure,
 } from "@infinitus/client-runtime/state/runtime";
@@ -387,7 +388,7 @@ export function usePullRequestList(targets: readonly ListTarget[]) {
     entries,
     answeredHeads,
     error: errors.map((error) => error.message).join("\n") || null,
-    isPending: sources.some(({ result }) => result.waiting) && !data.entries.length,
+    isPending: sources.some(({ result }) => isAwaitingAnswer(result)) && !data.entries.length,
     continued: data.continued,
     loadMore,
     onRefresh,

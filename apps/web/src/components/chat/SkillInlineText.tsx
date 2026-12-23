@@ -1,5 +1,8 @@
 import { collectComposerModelMentions } from "@infinitus/client-runtime/composer-model-mentions";
-import type { ProviderMentionSkill } from "@infinitus/client-runtime/providerSkills";
+import {
+  providerSkillHasFile,
+  type ProviderMentionSkill,
+} from "@infinitus/client-runtime/providerSkills";
 import type { EnvironmentId, ScopedThreadRef } from "@infinitus/contracts";
 import { formatProviderSkillDisplayName } from "@infinitus/shared/inlineSkills";
 import { T, useGT } from "gt-react";
@@ -117,7 +120,7 @@ export function skillInstructionsOpener(
   skill: Pick<ProviderMentionSkill, "path"> | undefined,
 ) {
   const path = skill?.path;
-  if (!threadRef || !path) return undefined;
+  if (!threadRef || !path || !providerSkillHasFile({ path })) return undefined;
   return () => useRightPanelStore.getState().openFile(threadRef, path);
 }
 

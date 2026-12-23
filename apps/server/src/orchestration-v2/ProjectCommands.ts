@@ -1,4 +1,4 @@
-import { graphemeSegmenter } from "../utils/graphemePrefix.ts";
+import { graphemeSegmenter } from "@infinitus/shared/graphemes";
 
 import {
   type CommandId,
