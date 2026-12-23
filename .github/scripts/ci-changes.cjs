@@ -47,8 +47,15 @@ const RUST = /^native\/(resource-monitor|kde-snap-shot|hyprland-snap-shot)\//;
 
 // These tests read other packages without declaring dependencies.
 const TEST_ONLY_DEPS = {
-  // Evals import the server's source to test its real model-facing text.
-  "@infinitus/evals": ["t3"],
+  // Evals import the server's source to test its real model-facing text, and each client's search
+  // order to test where results land.
+  "@infinitus/evals": [
+    "t3",
+    "@infinitus/client-runtime",
+    "@infinitus/mobile",
+    "@infinitus/mobile-nitro",
+    "@infinitus/web",
+  ],
   "@infinitus/provider-pi": ["@infinitus/client-runtime"],
   "@infinitus/scripts": [
     "@infinitus/desktop",
@@ -80,6 +87,21 @@ const DESKTOP_LAUNCH = [
 ];
 
 const OWN_TEST_JOB = new Set(["t3", "@infinitus/web", "@infinitus/monorepo"]);
+// Packages whose `test` task lives in vite.config.ts (for Vite+ caching) rather than package.json scripts.
+const VITE_TASK_TEST_PACKAGES = new Set([
+  "@infinitus/contracts",
+  "@infinitus/desktop",
+  "@infinitus/evals",
+  "@infinitus/mobile",
+  "@infinitus/oxlint-plugin-t3code",
+  "@infinitus/provider-core",
+  "@infinitus/provider-cursor",
+  "@infinitus/provider-opencode",
+  "@infinitus/shared",
+  "@infinitus/source-control-github",
+  "@infinitus/source-control-gitlab",
+  "t3code-relay",
+]);
 
 function readWorkspace() {
   const patterns = [];
@@ -109,7 +131,7 @@ function readWorkspace() {
     packages.push({
       name: manifest.name,
       dir,
-      hasTest: Boolean(manifest.scripts?.test),
+      hasTest: Boolean(manifest.scripts?.test) || VITE_TASK_TEST_PACKAGES.has(manifest.name),
       deps: Object.keys(deps).filter(
         (dep) =>
           String(deps[dep]).startsWith("workspace:") &&

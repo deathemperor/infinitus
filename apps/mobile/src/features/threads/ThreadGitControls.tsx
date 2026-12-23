@@ -23,6 +23,10 @@ import {
   threadPullRequestKeyOf,
 } from "@infinitus/client-runtime/thread-pull-requests";
 import { useNavigation } from "@react-navigation/native";
+import {
+  compactBranchLabel,
+  resolveCheckoutBranch,
+} from "@infinitus/client-runtime/checkout-branch";
 import { sourceControlClients } from "@infinitus/client-runtime/source-control-clients";
 import { changeRequestTermKind } from "../../lib/changeRequestTerm";
 
@@ -34,7 +38,6 @@ import { useRemoteEnvironmentRuntime } from "../../state/use-remote-environment-
 import { PullRequestGlyph } from "../pull-requests/pullRequestGlyphs";
 import { buildThreadTerminalMenu, type TerminalMenuSession } from "../terminal/terminalMenu";
 import {
-  compactMenuBranchLabel,
   compactMenuStatus,
   linkedPullRequestMenuIcon,
   linkedPullRequestMenuSubtitle,
@@ -103,7 +106,8 @@ function useThreadGitControlModel(props: ThreadGitMenuProps) {
   const openPullRequest = useOpenPullRequest({ context: thread ?? undefined });
   const { gitStatus, gitOperationLabel, onPull, onRunAction } = props;
 
-  const currentBranchLabel = gitStatus?.refName ?? props.currentBranch ?? gt`Detached HEAD`;
+  const currentBranchLabel =
+    resolveCheckoutBranch(gitStatus, props.currentBranch) ?? gt`Detached HEAD`;
   const busy = gitOperationLabel !== null;
   const isRepo = gitStatus?.isRepo ?? true;
   const hasPrimaryRemote = gitStatus?.hasPrimaryRemote ?? false;
@@ -363,7 +367,7 @@ export function useThreadGitMenuDefinition(props: ThreadGitMenuProps): AppBarMen
           : [
               {
                 id: "git-status",
-                title: compactMenuBranchLabel(props.currentBranch),
+                title: compactBranchLabel(props.currentBranch),
                 icon: "point.topleft.down.curvedto.point.bottomright.up",
                 disabled: true,
                 subtitle: gt`Repository worktrees`,
@@ -373,7 +377,7 @@ export function useThreadGitMenuDefinition(props: ThreadGitMenuProps): AppBarMen
         : [
             {
               id: "git-status",
-              title: compactMenuBranchLabel(model.currentBranchLabel),
+              title: compactBranchLabel(model.currentBranchLabel),
               icon: "point.topleft.down.curvedto.point.bottomright.up",
               disabled: true,
               subtitle: compactMenuStatus(props.gitStatus, messages),
