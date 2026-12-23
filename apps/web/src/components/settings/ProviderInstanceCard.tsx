@@ -387,6 +387,7 @@ function ProviderEnvironmentFieldRow(props: {
         <div className="flex w-full min-w-0 items-center gap-2 @min-[32rem]/settings-row:w-56">
           {props.field.sensitive === false ? (
             <DraftInput
+              dir="ltr"
               id={inputId}
               size="sm"
               className="min-w-0 flex-1"
@@ -1408,6 +1409,7 @@ export function ProviderInstanceCard({
   );
 
   const runtimeFields = driverOption ? (
+<<<<<<< HEAD
     <>
       <ProviderSettingsForm
         definition={driverOption}
@@ -1420,6 +1422,16 @@ export function ProviderInstanceCard({
       />
       <ClaudeAdvisorProxyNote instance={instance} />
     </>
+=======
+    <ProviderSettingsForm
+      definition={driverOption}
+      value={instance.config}
+      idPrefix={`provider-instance-${instanceId}`}
+      onChange={updateConfig}
+      managed={instanceLocks && { keys: instanceLocks.configKeys, reason: instanceLocks.reason }}
+      environmentId={environmentId}
+    />
+>>>>>>> upstream-sync-3a3b65e216-upstream-renamed
   ) : (
     <SettingsRow
       title={gt`Driver`}
@@ -1463,7 +1475,6 @@ export function ProviderInstanceCard({
               <DraftInput
                 id={`provider-instance-${instanceId}-display-name`}
                 aria-label={gt`Display name`}
-                dir="auto"
                 size="sm"
                 className="min-w-0 flex-1 @min-[32rem]/settings-row:w-56"
                 value={instance.displayName ?? ""}

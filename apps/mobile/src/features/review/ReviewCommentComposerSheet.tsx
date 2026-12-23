@@ -242,8 +242,8 @@ export function ReviewCommentComposerSheet(props: ReviewCommentComposerSheetProp
         ) : (
           <View className="min-h-0 flex-1 gap-4">
             <View className="gap-1 px-1">
-              <Text className="text-2xs font-infinitus-bold uppercase text-foreground-muted">
-                {selectionLabel}
+              <Text className="text-2xs font-infinitus-bold text-foreground-muted">
+                {selectionLabel.toUpperCase()}
               </Text>
               <Text
                 className="font-mono text-xs leading-snug text-foreground-muted"

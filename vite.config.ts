@@ -431,6 +431,14 @@ export default defineConfig({
           trailingComma: "none",
         },
       },
+      {
+        // Short messages on one line. Collapsing also undoes the indentation `gt generate` writes.
+        files: ["apps/*/src/i18n/translations/*.json"],
+        options: {
+          printWidth: 320,
+          objectWrap: "collapse",
+        },
+      },
     ],
   },
   lint: {
@@ -740,6 +748,26 @@ export default defineConfig({
                   ],
                   message:
                     "Shared forge definitions load on the server and every client; keep UI and server code out.",
+                },
+              ],
+            },
+          ],
+        },
+      },
+      {
+        // The Worker evaluates everything it imports at startup, under Cloudflare's CPU limit.
+        files: ["infra/relay/src/**"],
+        rules: {
+          "eslint/no-restricted-imports": [
+            "error",
+            {
+              paths: [
+                ...RESTRICTED_IMPORT_PATHS,
+                RESTRICTED_PULL_REQUEST_GLYPH_IMPORTS,
+                {
+                  name: "@infinitus/contracts",
+                  message:
+                    "The full contracts package slows Worker startup; import a subpath such as @infinitus/contracts/relay.",
                 },
               ],
             },
