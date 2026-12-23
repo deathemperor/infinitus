@@ -594,7 +594,8 @@ pages under `docs/internals/` keep taking narratives out of these bullets.
   added with their auth middleware; the worker merges their handlers, the
   team service (store, R2 transcript store on the retained
   `InfinitusTeamTranscripts` bucket, `Cloudflare.R2.ReadWriteBucketBinding`
-  in the binding stage) and the cron's `prune`.
+  in the binding stage) and the cron's `prune`. The worker's `placement` is
+  the Neon project's region in `db.ts`, not upstream's `aws:us-west-2`.
 - `infra/relay/src/persistence/schema.ts` — re-exports
   `../infinitusTeam/schema.ts` (#1592): `Drizzle.Schema` in `db.ts` reads
   this one path, so the team tables join it here and their migration is
