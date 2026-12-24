@@ -612,6 +612,7 @@ pages under `docs/internals/` keep taking narratives out of these bullets.
   `RELAY_ACCOUNT_EMAIL_ENABLED=false` (`Config.ts`, `AccountEmails.ts`,
   `.env.example`, `deploy-relay.yml`) leaves Email Sending out of the stack,
   the one resource Workers Free does not have.
+- `packages/client-runtime/vite.config.ts` — `testTimeout` 15 s, as in web and desktop: the routing benchmark runs at Vitest's 5 s default on our CI runners.
 - `infra/relay/src/persistence/schema.ts` — re-exports
   `../infinitusTeam/schema.ts` (#1592): `Drizzle.Schema` in `db.ts` reads
   this one path, so the team tables join it here and their migration is
