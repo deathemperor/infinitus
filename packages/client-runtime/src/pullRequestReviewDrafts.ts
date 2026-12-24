@@ -1,6 +1,8 @@
-import type { PullRequestReviewCommentDraft } from "@infinitus/contracts";
+import {
+  type PullRequestReviewCommentDraft,
+  PullRequestReviewCommentDraft as CommentSchema,
+} from "@infinitus/contracts/pullRequest";
 import * as Schema from "effect/Schema";
-import { PullRequestReviewCommentDraft as CommentSchema } from "@infinitus/contracts";
 
 export type PendingReviewComment = PullRequestReviewCommentDraft & {
   readonly id: string;
@@ -36,7 +38,7 @@ export function pullRequestReviewKey(params: {
     params.number,
   ]);
 }
-export const ReviewDraftDocument = Schema.Struct({
+const ReviewDraftDocument = Schema.Struct({
   version: Schema.Literal(1),
   drafts: Schema.Record(
     Schema.String,
@@ -54,6 +56,12 @@ export const ReviewDraftDocument = Schema.Struct({
     }),
   ),
 });
+const decodeDocument = Schema.decodeUnknownSync(Schema.fromJsonString(ReviewDraftDocument));
+
+/** A missing file starts empty; one that does not decode throws, so callers never save over it. */
+export function decodeReviewDrafts(raw: string | undefined): Readonly<Record<string, ReviewDraft>> {
+  return raw === undefined ? {} : decodeDocument(raw).drafts;
+}
 export function clearSubmittedReview(current: ReviewDraft, submitted: ReviewDraft): ReviewDraft {
   return {
     ...current,

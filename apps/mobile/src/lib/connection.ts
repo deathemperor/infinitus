@@ -1,4 +1,4 @@
-import { EnvironmentId } from "@infinitus/contracts";
+import { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import { type EnvironmentConnectionPhase } from "@infinitus/client-runtime/connection";
 
 export interface SavedRemoteConnection {

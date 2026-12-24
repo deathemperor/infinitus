@@ -10,7 +10,7 @@ import * as NodeCrypto from "node:crypto";
 import type {
   ProviderConsumeResetCreditOutcome,
   ServerProviderResetCredits,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/providerUsageLimits";
 import * as HostProcess from "@infinitus/shared/HostProcess";
 import * as DateTime from "effect/DateTime";
 import * as Duration from "effect/Duration";
@@ -19,11 +19,17 @@ import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
+<<<<<<< HEAD
 import * as Stream from "effect/Stream";
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
 
 import { collectUint8StreamText } from "@infinitus/provider-core/server/collectStreamText";
+=======
+import * as HttpClient from "effect/http/HttpClient";
+import * as HttpClientRequest from "effect/http/HttpClientRequest";
+import * as HttpClientResponse from "effect/http/HttpClientResponse";
+>>>>>>> upstream-sync-29d22e2918-upstream-renamed
 
 const API_BASE = "https://api.anthropic.com";
 const PROGRAM = "cedar_ember";

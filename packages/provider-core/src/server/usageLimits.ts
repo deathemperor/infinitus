@@ -1,9 +1,9 @@
 import type {
   ProviderUsageLimitsUpdate,
-  ServerProvider,
   ServerProviderUsageLimits,
   ServerProviderUsageWindow,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/providerUsageLimits";
+import type { ServerProvider } from "@infinitus/contracts/server";
 import { planUsageWindows } from "@infinitus/shared/usageLimits";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

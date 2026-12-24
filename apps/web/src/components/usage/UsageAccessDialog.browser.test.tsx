@@ -1,6 +1,8 @@
 import { RegistryContext } from "@effect/atom-react";
-import { EnvironmentId, ProviderDriverKind, ProviderInstanceId } from "@infinitus/contracts";
-import { AsyncResult, Atom } from "effect/reactivity";
+import { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import { ProviderDriverKind, ProviderInstanceId } from "@infinitus/contracts/providerInstance";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 import { expect, it, vi } from "vite-plus/test";
 
 import "~/index.css";

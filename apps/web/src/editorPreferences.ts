@@ -1,10 +1,9 @@
 import {
   AuthOrchestrationOperateScope,
-  EDITORS,
-  EditorId,
   EnvironmentAuthorizationError,
-  EnvironmentId,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/auth";
+import { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import { EDITORS, EditorId } from "@infinitus/contracts/editor";
 import {
   mapAtomCommandResult,
   type AtomCommandFailure,
@@ -14,7 +13,7 @@ import { parseFileUrlHref, splitFilePathPosition } from "@infinitus/shared/fileL
 import { safeDecodeURIComponent } from "@infinitus/shared/markdownLinks";
 import * as Cause from "effect/Cause";
 import * as Schema from "effect/Schema";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useMessages, msg } from "gt-react";
 import { getLocalStorageItem, setLocalStorageItem, useLocalStorage } from "./hooks/useLocalStorage";
 import { markedTextEnglish, type MarkedText } from "@infinitus/client-runtime/errors";

@@ -9,7 +9,7 @@ import {
   type SidebarRowLine,
   type StoredSidebarRowLayout,
 } from "@infinitus/shared/sidebarRowLayout";
-import type { ServerSettings } from "@infinitus/contracts";
+import type { ServerSettings } from "@infinitus/contracts/settings";
 import { msg } from "gt-i18n";
 
 export type {

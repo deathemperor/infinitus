@@ -1,5 +1,5 @@
 import { PROJECT_ICON_COLORS } from "./projectIconColors";
-import type { ProjectIconColor } from "@infinitus/contracts";
+import type { ProjectIconColor } from "@infinitus/contracts/project";
 import { projectMonogram } from "@infinitus/shared/projectMonogram";
 
 export interface ProjectIdentity {

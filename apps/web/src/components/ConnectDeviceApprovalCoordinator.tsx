@@ -6,14 +6,17 @@ import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@infinitus/client-runtime/state/runtime";
-import { AuthAccessWriteScope, type EnvironmentId } from "@infinitus/contracts";
+import { AuthAccessWriteScope } from "@infinitus/contracts/auth";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import {
   mergeUnseenConnectDevices,
   unseenConnectDevices,
 } from "@infinitus/client-runtime/connect-device-notices";
 import { useAtomValue } from "@effect/atom-react";
 import * as DateTime from "effect/DateTime";
-import { AsyncResult } from "effect/reactivity";
+import * as Option from "effect/Option";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 import * as Schema from "effect/Schema";
 import { useEffect, useRef, useState } from "react";
 import { useMessages, getMessages, msg, plural, part } from "gt-react";
@@ -22,7 +25,7 @@ import { readLocalStorageValue, writeLocalStorageValue } from "../hooks/useLocal
 
 import { authEnvironment } from "../state/auth";
 import { environmentAtomList, environmentIdsKey } from "../state/environmentAtomList";
-import { useEnvironments } from "../state/environments";
+import { environmentPresentations } from "../state/presentation";
 import { useEnvironmentQuery } from "../state/query";
 import { useEnvironmentsWithScope } from "../state/session";
 import { useAtomCommand } from "../state/use-atom-command";
@@ -40,23 +43,40 @@ interface ManagedHost {
   readonly approvalRequired: boolean;
 }
 
+const connectedManagedHostsAtom = Atom.make((get) => {
+  const next: Array<ManagedHost> = [];
+  for (const [environmentId, presentation] of get(environmentPresentations.presentationsAtom)) {
+    if (presentation.connection.phase !== "connected" || !presentation.serverConfig) {
+      continue;
+    }
+    next.push({
+      environmentId,
+      label: presentation.entry.target.label,
+      approvalRequired: presentation.serverConfig.settings.requireConnectDeviceApproval,
+    });
+  }
+  const previous = Option.getOrNull(get.self<ReadonlyArray<ManagedHost>>());
+  if (
+    previous !== null &&
+    previous.length === next.length &&
+    next.every(
+      (host, index) =>
+        host.environmentId === previous[index]!.environmentId &&
+        host.label === previous[index]!.label &&
+        host.approvalRequired === previous[index]!.approvalRequired,
+    )
+  ) {
+    return previous;
+  }
+  return next;
+}).pipe(Atom.withLabel("web-connect-device-managed-hosts"));
+
 /**
  * Asks whoever can approve to look at T3 Connect devices waiting on an environment, and tells
  * them about devices that got in without approval.
  */
 export function ConnectDeviceApprovalCoordinator() {
-  const { environments } = useEnvironments();
-  const connected = environments.flatMap((environment): ReadonlyArray<ManagedHost> =>
-    environment.connection.phase === "connected" && environment.serverConfig
-      ? [
-          {
-            environmentId: environment.environmentId,
-            label: environment.label,
-            approvalRequired: environment.serverConfig.settings.requireConnectDeviceApproval,
-          },
-        ]
-      : [],
-  );
+  const connected = useAtomValue(connectedManagedHostsAtom);
   const managed = useEnvironmentsWithScope(connected, AuthAccessWriteScope);
   const hosts = connected.filter((host) => managed.has(host.environmentId));
   return (

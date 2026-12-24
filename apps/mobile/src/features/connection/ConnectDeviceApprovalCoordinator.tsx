@@ -1,24 +1,28 @@
 import { CONNECT_NAME } from "@infinitus/shared/productName";
 import { useMessages, getMessages, msg, plural, part, type M } from "gt-react-native";
+import { deviceRowKey } from "@infinitus/client-runtime/access-matrix";
 import {
   mergeUnseenConnectDevices,
   unseenConnectDevices,
 } from "@infinitus/client-runtime/connect-device-notices";
+import { runAtomCommand } from "@infinitus/client-runtime/state/runtime";
 import {
   AuthAccessWriteScope,
   type AuthConnectDevice,
   type AuthPairingLink,
-  type EnvironmentId,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/auth";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import { Fragment, useEffect, useEffectEvent } from "react";
 
 import * as Dialog from "../../components/ui/Dialog";
+import { rootNavigationRef, whenRootNavigationReady } from "../../lib/rootNavigation";
 import { loadPreferences, updatePreferences } from "../../persistence/imperative";
+import { appAtomRegistry } from "../../state/atom-registry";
 import { authEnvironment } from "../../state/auth";
 import { useEnvironments } from "../../state/environments";
 import { useEnvironmentQuery } from "../../state/query";
 import { useEnvironmentsWithScope } from "../../state/session";
-import { useAtomCommand } from "../../state/use-atom-command";
+import { openSettings } from "../settings/settings-navigation";
 import {
   type ConnectDeviceApprovalPrompt,
   connectDeviceApprovalPrompts,
@@ -100,6 +104,17 @@ const markConnectDevicesSeen = (
     },
   })).catch(() => undefined);
 
+const reviewDevices = (devices: ReadonlyArray<Pick<AuthConnectDevice, "proofKeyThumbprint">>) => {
+  const [device, ...others] = devices;
+  whenRootNavigationReady(() => {
+    if (device !== undefined && others.length === 0) {
+      openSettings(rootNavigationRef, "SettingsAccessClient", {
+        clientKey: deviceRowKey(device.proofKeyThumbprint),
+      });
+    } else openSettings(rootNavigationRef, "SettingsAccess");
+  });
+};
+
 // One alert covers every host, so a device that signed in to all of them is announced once.
 // The notices still queued behind it then find nothing unseen and end without an alert.
 const newDeviceNotices = createApprovalPromptQueue<NewDeviceNotice>((_notice, answer) => {
@@ -137,6 +152,7 @@ const newDeviceNotices = createApprovalPromptQueue<NewDeviceNotice>((_notice, an
               },
             )}`,
           ),
+<<<<<<< HEAD
       notice.hosts.length === 1
         ? notice.devices.length === 1
           ? m(
@@ -164,7 +180,29 @@ const newDeviceNotices = createApprovalPromptQueue<NewDeviceNotice>((_notice, an
                 },
               )} connected through ${{ product: CONNECT_NAME }}. If this was not you, remove them in Settings → Access in Infinitus on each computer.`,
             ),
+=======
+      notice.devices.length === 1
+        ? m(
+            msg`${{ device: firstDevice }} connected through ${{ product: "Infinitus Connect" }}. If this was not you, revoke it in Settings → Sharing & access.`,
+          )
+        : m(
+            msg`${plural(
+              { count: notice.devices.length },
+              {
+                one: part`${{ count: notice.devices.length }} device`,
+                other: part`${{ count: notice.devices.length }} devices`,
+              },
+            )} connected through ${{ product: "Infinitus Connect" }}. If this was not you, revoke them in Settings → Sharing & access.`,
+          ),
+>>>>>>> upstream-sync-29d22e2918-upstream-renamed
       [
+        {
+          text: m(msg({ context: "button, look at a device before deciding about it" })`Review`),
+          onPress: () => {
+            void markConnectDevicesSeen(notice.hosts).then(() => answer("done"));
+            reviewDevices(notice.devices);
+          },
+        },
         {
           text: m(msg("OK")),
           onPress: () => {
@@ -284,6 +322,54 @@ const approvalPrompts = createApprovalPromptQueue<QueuedApprovalPrompt>((prompt,
   );
 });
 
+const queuedApprovalPrompt = (
+  environmentId: EnvironmentId,
+  prompt: ConnectDeviceApprovalPrompt,
+  resolve: M,
+): QueuedApprovalPrompt => ({
+  ...prompt,
+  resolve,
+  environmentId,
+  approve: () =>
+    runAtomCommand(
+      appAtomRegistry,
+      authEnvironment.approveConnectDevice,
+      { environmentId, input: { pairingLinkId: prompt.pairingLinkId } },
+      { reportFailure: false },
+    ).then((result) =>
+      result._tag !== "Success" ? "failed" : result.value.approved ? "done" : "gone",
+    ),
+  deny: () =>
+    runAtomCommand(
+      appAtomRegistry,
+      authEnvironment.revokePairingLink,
+      { environmentId, input: { id: prompt.pairingLinkId } },
+      { reportFailure: false },
+    ).then((result) =>
+      result._tag !== "Success" ? "failed" : result.value.revoked ? "done" : "gone",
+    ),
+});
+
+/**
+ * Asks about one waiting device again, in the alert and queue that announced it. Only for the
+ * hosts watched here: connected, requiring approval, and managed by this phone.
+ */
+export function reviewWaitingConnectDevice(
+  input: {
+    readonly environmentId: EnvironmentId;
+    readonly environmentLabel: string;
+    readonly pairingLinks: ReadonlyArray<AuthPairingLink>;
+    readonly pairingLinkId: string;
+  },
+  resolve: M,
+): void {
+  if (!watchedEnvironments.has(input.environmentId)) return;
+  const prompt = connectDeviceApprovalPrompts({ ...input, shownIds: new Set() }, resolve).find(
+    ({ pairingLinkId }) => pairingLinkId === input.pairingLinkId,
+  );
+  if (prompt) approvalPrompts.open(queuedApprovalPrompt(input.environmentId, prompt, resolve));
+}
+
 function EnvironmentApprovalWatcher(props: {
   readonly environmentId: EnvironmentId;
   readonly environmentLabel: string;
@@ -292,8 +378,6 @@ function EnvironmentApprovalWatcher(props: {
   const access = useEnvironmentQuery(
     authEnvironment.accessChanges({ environmentId: props.environmentId, input: null }),
   );
-  const approve = useAtomCommand(authEnvironment.approveConnectDevice, { reportFailure: false });
-  const deny = useAtomCommand(authEnvironment.revokePairingLink, { reportFailure: false });
   const pairingLinks =
     access.data?.type === "snapshot" ? access.data.payload.pairingLinks : undefined;
 
@@ -307,23 +391,7 @@ function EnvironmentApprovalWatcher(props: {
       m,
     );
     approvalPrompts.offer(
-      prompts.map((prompt) => ({
-        ...prompt,
-        resolve: m,
-        environmentId: props.environmentId,
-        approve: () =>
-          approve({
-            environmentId: props.environmentId,
-            input: { pairingLinkId: prompt.pairingLinkId },
-          }).then((result) =>
-            result._tag !== "Success" ? "failed" : result.value.approved ? "done" : "gone",
-          ),
-        deny: () =>
-          deny({ environmentId: props.environmentId, input: { id: prompt.pairingLinkId } }).then(
-            (result) =>
-              result._tag !== "Success" ? "failed" : result.value.revoked ? "done" : "gone",
-          ),
-      })),
+      prompts.map((prompt) => queuedApprovalPrompt(props.environmentId, prompt, m)),
     );
   });
   // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- registers this host with the module-level prompt queue and drops its prompts when it goes away

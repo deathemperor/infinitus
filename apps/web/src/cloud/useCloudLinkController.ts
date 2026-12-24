@@ -1,7 +1,8 @@
 import { useAtomValue } from "@effect/atom-react";
 import { useAuth } from "@clerk/react";
 import { findErrorTraceId, thrownErrorMessage } from "@infinitus/client-runtime/errors";
-import { AuthRelayReadScope, AuthRelayWriteScope, type EnvironmentId } from "@infinitus/contracts";
+import { AuthRelayReadScope, AuthRelayWriteScope } from "@infinitus/contracts/auth";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import { ManagedRelay } from "@infinitus/client-runtime/relay";
 import {
   isAtomCommandInterrupted,

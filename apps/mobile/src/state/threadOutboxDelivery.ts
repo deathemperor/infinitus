@@ -16,16 +16,21 @@ import {
 import { threadFamilyRead, type ThreadFamilyRead } from "@infinitus/client-runtime/state/threads";
 import { deriveThreadTitleSeed } from "@infinitus/client-runtime/operations";
 import { managedRuntimeModeDenial } from "@infinitus/client-runtime/contract-labels";
+import { AuthOrchestrationOperateScope } from "@infinitus/contracts/auth";
+import { CommandId, MessageId, type EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@infinitus/contracts/chatAttachment";
 import {
-  AuthOrchestrationOperateScope,
-  CommandId,
   DEFAULT_PROVIDER_INTERACTION_MODE,
   DEFAULT_RUNTIME_MODE,
+<<<<<<< HEAD
   MessageId,
   PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
   type EnvironmentId,
   type ThreadId,
 } from "@infinitus/contracts";
+=======
+} from "@infinitus/contracts/providerPolicy";
+>>>>>>> upstream-sync-29d22e2918-upstream-renamed
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
@@ -33,7 +38,8 @@ import * as Exit from "effect/Exit";
 import * as Fiber from "effect/Fiber";
 import * as Latch from "effect/Latch";
 import * as Schema from "effect/Schema";
-import { AsyncResult, Atom } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 import { type M, getMessages, msg, select } from "gt-react-native";
 
 import { createDebugLogger } from "../lib/debugLog";

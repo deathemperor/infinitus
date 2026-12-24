@@ -1,9 +1,6 @@
 import { msg } from "gt-i18n";
 import { translatableDetail } from "../errors/translatable.ts";
-import type {
-  AuthClientPresentationMetadata,
-  ExecutionEnvironmentDescriptor,
-} from "@infinitus/contracts";
+import type { ExecutionEnvironmentDescriptor } from "@infinitus/contracts/environment";
 import { withRelayClientTracing } from "@infinitus/shared/relayTracing";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
@@ -15,9 +12,9 @@ import * as Schema from "effect/Schema";
 import * as HttpClient from "effect/http/HttpClient";
 
 import {
-  appendClientConnectionParams,
-  type ClientOwnerParams,
-  readClientOwnerParams,
+  appendClientAnalyticsParams,
+  currentClientAnalyticsParams,
+  rpcSocketUrl,
 } from "../authorization/remote.ts";
 import * as RemoteEnvironmentAuthorization from "../authorization/service.ts";
 import type { AuthorizedRemoteEnvironment } from "../authorization/service.ts";
@@ -88,19 +85,6 @@ const isBearerProfile = Schema.is(BearerConnectionProfile);
 const isSshProfile = Schema.is(SshConnectionProfile);
 const isBearerCredential = Schema.is(BearerConnectionCredential);
 
-function primarySocketUrl(
-  target: PrimaryConnectionTarget,
-  clientMetadata: AuthClientPresentationMetadata | undefined,
-  owners: ClientOwnerParams,
-): string {
-  const url = new URL(target.wsBaseUrl);
-  if (url.pathname === "" || url.pathname === "/") {
-    url.pathname = "/ws";
-  }
-  appendClientConnectionParams(url, clientMetadata, "direct", owners);
-  return url.toString();
-}
-
 const makePrimaryBroker = Effect.fn("clientRuntime.connection.broker.makePrimary")(function* () {
   const auth = yield* ClientCapabilities.PrimaryEnvironmentAuth;
   const presentation = yield* ClientCapabilities.ClientPresentation;
@@ -111,11 +95,13 @@ const makePrimaryBroker = Effect.fn("clientRuntime.connection.broker.makePrimary
   ) {
     const bearerToken = yield* auth.bearerToken;
     if (Option.isNone(bearerToken)) {
+      const url = rpcSocketUrl(target.wsBaseUrl);
+      yield* appendClientAnalyticsParams(url, presentation.metadata, "direct");
       return {
         environmentId: target.environmentId,
         label: target.label,
         httpBaseUrl: target.httpBaseUrl,
-        socketUrl: primarySocketUrl(target, presentation.metadata, yield* readClientOwnerParams),
+        socketUrl: url.toString(),
         httpAuthorization: null,
         target,
       } satisfies PreparedConnection;
@@ -359,7 +345,9 @@ export const make = Effect.gen(function* () {
         actual: descriptor.environmentId,
       });
     }
-    return { prepared, descriptor };
+    // The descriptor fetch takes time, and the user can turn telemetry off during it.
+    const socketUrl = yield* currentClientAnalyticsParams(prepared.socketUrl);
+    return { prepared: { ...prepared, socketUrl }, descriptor };
   });
 
   const prepare = Effect.fn("clientRuntime.connection.broker.prepare")(function* (

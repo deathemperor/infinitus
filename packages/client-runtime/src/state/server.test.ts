@@ -1,11 +1,7 @@
-import {
-  EnvironmentId,
-  ProviderInstanceId,
-  UsageDay,
-  type ServerConfig,
-  type ServerConfigStreamEvent,
-  type UsageSummary,
-} from "@infinitus/contracts";
+import { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import { ProviderInstanceId } from "@infinitus/contracts/providerInstance";
+import type { ServerConfig, ServerConfigStreamEvent } from "@infinitus/contracts/server";
+import { UsageDay, type UsageSummary } from "@infinitus/contracts/usage";
 import { describe, expect, it } from "@effect/vitest";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
@@ -16,8 +12,8 @@ import * as Option from "effect/Option";
 import * as Queue from "effect/Queue";
 import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
-import { AtomRegistry } from "effect/reactivity";
-import { RpcClientError } from "effect/rpc";
+import * as AtomRegistry from "effect/reactivity/AtomRegistry";
+import * as RpcClientError from "effect/rpc/RpcClientError";
 import * as Socket from "effect/socket/Socket";
 
 import {

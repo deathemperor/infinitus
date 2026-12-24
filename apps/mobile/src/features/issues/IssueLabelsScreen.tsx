@@ -9,7 +9,8 @@ import {
   noIssuePicks,
 } from "@infinitus/client-runtime/issue-selection";
 import { isSelected, toggleSelection } from "@infinitus/client-runtime/pull-request-selection";
-import type { IssueLabelCandidate } from "@infinitus/contracts";
+import type { IssueLabelCandidate } from "@infinitus/contracts/issue";
+import { withTextDirectionMark } from "@infinitus/shared/textDirection";
 import { useMessages, msg, useGT } from "gt-react-native";
 import { useEffectEvent, useEffect, useState } from "react";
 
@@ -82,7 +83,7 @@ export function IssueLabelsScreen({ route }: StaticScreenProps<IssueParams>) {
       candidates={candidates.map((label) => ({
         key: label.name,
         title: label.name,
-        ...(label.description ? { subtitle: label.description } : {}),
+        ...(label.description ? { subtitle: withTextDirectionMark(label.description) } : {}),
         leading: <PullRequestLabelDot color={pullRequestLabelColor(label.color)} />,
         // Sent when the sheet closes; a failure puts the tracker's answer back.
         selected: isSelected(draft, label.name, applied.has(label.name)),

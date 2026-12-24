@@ -1,14 +1,11 @@
 import { RegistryContext } from "@effect/atom-react";
-import {
-  AuthProvidersManageScope,
-  type AuthSessionState,
-  EnvironmentId,
-  ProviderDriverKind,
-  ProviderInstanceId,
-  type ServerProvider,
-} from "@infinitus/contracts";
+import { AuthProvidersManageScope, type AuthSessionState } from "@infinitus/contracts/auth";
+import { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import { ProviderDriverKind, ProviderInstanceId } from "@infinitus/contracts/providerInstance";
+import type { ServerProvider } from "@infinitus/contracts/server";
 import * as Cause from "effect/Cause";
-import { AsyncResult, Atom } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 import { useEffect } from "react";
 import { expect, it, vi } from "vite-plus/test";
 

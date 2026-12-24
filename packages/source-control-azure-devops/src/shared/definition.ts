@@ -1,4 +1,4 @@
-import { SourceControlProviderKind } from "@infinitus/contracts";
+import { SourceControlProviderKind } from "@infinitus/contracts/sourceControl";
 import { canonicalRepositoryPath } from "@infinitus/shared/git";
 import {
   buildCommitUrl,

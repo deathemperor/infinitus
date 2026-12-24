@@ -1,5 +1,6 @@
-import { RunId, type OrchestrationV2Run } from "@infinitus/contracts";
-import { DateTime } from "effect";
+import { RunId } from "@infinitus/contracts/baseSchemas";
+import type { OrchestrationV2Run } from "@infinitus/contracts/orchestrationV2";
+import * as DateTime from "effect/DateTime";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

@@ -1,4 +1,4 @@
-import type { EnvironmentMachineKind } from "@infinitus/contracts";
+import type { EnvironmentMachineKind } from "@infinitus/contracts/environment";
 import { msg, useMessages, type Msg } from "gt-react-native";
 
 import { SymbolView, type AppSymbolName } from "./ui/AppSymbol";

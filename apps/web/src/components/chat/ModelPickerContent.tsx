@@ -1,13 +1,12 @@
 import { T, useGT, useLocale, useMessages, plural, part } from "gt-react";
 import { useLegendListRef } from "~/hooks/useLegendListRef";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import {
-  ANTIGRAVITY_DEFAULT_MODEL,
-  type ProviderInstanceId,
-  type EnvironmentId,
-  type ProviderDriverKind,
   type ResolvedKeybindingsConfig,
   MODEL_PICKER_JUMP_KEYBINDING_COMMANDS,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/keybindings";
+import { ANTIGRAVITY_DEFAULT_MODEL } from "@infinitus/contracts/model";
+import type { ProviderInstanceId, ProviderDriverKind } from "@infinitus/contracts/providerInstance";
 import { resolveSelectableModel } from "@infinitus/shared/model";
 import { useAtomValue } from "@effect/atom-react";
 import {
@@ -1016,6 +1015,7 @@ export const ModelPickerContent = memo(function ModelPickerContent(props: {
           inline
           items={allItemKeys}
           filteredItems={filteredItemKeys}
+          inputValue={searchQuery}
           filter={null}
           autoHighlight
           open

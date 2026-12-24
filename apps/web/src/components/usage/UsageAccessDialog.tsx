@@ -1,10 +1,10 @@
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import {
-  type EnvironmentId,
   type ProviderDriverKind,
   type ProviderInstanceId,
   type ProviderUsageAccess,
   withProviderUsageAccess,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/providerInstance";
 import { resolveProviderInstanceDisplayName } from "@infinitus/client-runtime/state/provider-instance-display";
 import { usageAccessReadsLabel } from "@infinitus/client-runtime/state/usage-access";
 import {

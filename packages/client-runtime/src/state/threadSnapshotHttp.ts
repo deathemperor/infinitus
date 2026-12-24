@@ -1,4 +1,5 @@
-import type { OrchestrationV2ThreadDetailSnapshot, ThreadId } from "@infinitus/contracts";
+import type { ThreadId } from "@infinitus/contracts/baseSchemas";
+import type { OrchestrationV2ThreadDetailSnapshot } from "@infinitus/contracts/orchestrationV2";
 import * as Context from "effect/Context";
 import type * as Effect from "effect/Effect";
 

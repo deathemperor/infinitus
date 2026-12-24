@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import type {
   BackgroundActivityProfile,
   BackgroundActivitySettings,
@@ -9,7 +10,15 @@ import type {
   UnifiedSettings,
 } from "@infinitus/contracts";
 import type { DesktopUpdateChannel } from "@infinitus/contracts";
+=======
+import type { PreviewViewportSetting } from "@infinitus/contracts/preview";
+>>>>>>> upstream-sync-29d22e2918-upstream-renamed
 import {
+  type BackgroundActivityProfile,
+  type BackgroundActivitySettings,
+  type ServerSettings,
+  type SidebarProjectGroupingMode,
+  type UnifiedSettings,
   DEFAULT_UNIFIED_SETTINGS,
   MAX_SIDEBAR_AUTO_SETTLE_AFTER_DAYS,
   MIN_SIDEBAR_AUTO_SETTLE_AFTER_DAYS,
@@ -219,25 +228,6 @@ export function backgroundActivitySharedPolicySettings(
     profile: "custom",
     baseProfile: profile,
     overrides: normalized.profile === "custom" ? normalized.overrides : {},
-  };
-}
-
-export function buildProviderInstanceUpdatePatch(input: {
-  readonly settings: Pick<ServerSettings, "providerInstances">;
-  readonly instanceId: ProviderInstanceId;
-  readonly instance: ProviderInstanceConfig;
-  readonly textGenerationModelSelection?:
-    | ServerSettings["textGenerationModelSelection"]
-    | undefined;
-}): Partial<UnifiedSettings> {
-  return {
-    providerInstances: {
-      ...input.settings.providerInstances,
-      [input.instanceId]: input.instance,
-    },
-    ...(input.textGenerationModelSelection !== undefined
-      ? { textGenerationModelSelection: input.textGenerationModelSelection }
-      : {}),
   };
 }
 

@@ -1,9 +1,15 @@
+<<<<<<< HEAD
 import type {
   ModelSelection,
   ProviderInstanceId,
   RuntimeMode,
   ThreadUsageRollup,
 } from "@infinitus/contracts";
+=======
+import type { ModelSelection } from "@infinitus/contracts/modelSelection";
+import type { ProviderInstanceId } from "@infinitus/contracts/providerInstance";
+import type { RuntimeMode } from "@infinitus/contracts/providerPolicy";
+>>>>>>> upstream-sync-29d22e2918-upstream-renamed
 import { createModelSelection } from "@infinitus/shared/model";
 import { T, useGT, useMessages } from "gt-react";
 import { type ComponentProps, memo, use, useId, useRef, useState } from "react";

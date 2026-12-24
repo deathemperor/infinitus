@@ -11,14 +11,11 @@ import {
   ComposerModelPicker,
   type RuntimeModeOption,
 } from "./ComposerFooterControls";
-import {
-  type EnvironmentId,
-  type ModelSelection,
-  type ProviderDriverKind,
-  type ProviderInstanceId,
-  type RuntimeMode,
-  type ServerProvider,
-} from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { ModelSelection } from "@infinitus/contracts/modelSelection";
+import type { ProviderDriverKind, ProviderInstanceId } from "@infinitus/contracts/providerInstance";
+import type { RuntimeMode } from "@infinitus/contracts/providerPolicy";
+import type { ServerProvider } from "@infinitus/contracts/server";
 import type { EffortDisplay } from "@infinitus/contracts/settings";
 import { cn } from "~/lib/utils";
 import { resolveComposerTraitsInput } from "./composerProviderState";

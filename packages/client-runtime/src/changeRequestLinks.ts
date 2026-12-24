@@ -1,10 +1,7 @@
-import type {
-  EnvironmentId,
-  ProjectId,
-  PullRequestRef,
-  RepositoryIdentity,
-  SourceControlProviderKind,
-} from "@infinitus/contracts";
+import type { EnvironmentId, ProjectId } from "@infinitus/contracts/baseSchemas";
+import type { RepositoryIdentity } from "@infinitus/contracts/environment";
+import type { PullRequestRef } from "@infinitus/contracts/pullRequest";
+import type { SourceControlProviderKind } from "@infinitus/contracts/sourceControl";
 import { canonicalRepositoryPath } from "@infinitus/shared/git";
 import type { ChangeRequestLink } from "@infinitus/source-control-core/shared/definition";
 
@@ -112,19 +109,25 @@ export function resolvePullRequestPreviewTarget({
   pullRequestsEnabled,
   url,
   projectId,
+  lendHostProject = false,
 }: {
   environmentId: EnvironmentId | null;
   projects: ReadonlyArray<ChangeRequestProject>;
   pullRequestsEnabled: boolean;
   url: string;
   projectId?: ProjectId | undefined;
+  lendHostProject?: boolean | undefined;
 }): { environmentId: EnvironmentId; input: PullRequestRef } | null {
   if (!pullRequestsEnabled || environmentId === null) return null;
   const parsed = sourceControlClients.parseChangeRequestUrl(url)?.link;
   if (parsed === undefined) return null;
-  const candidates = projects.filter((candidate) => candidate.environmentId === environmentId);
+  const candidates = projects
+    .filter((candidate) => candidate.environmentId === environmentId)
+    .sort((left, right) => Number(right.id === projectId) - Number(left.id === projectId));
+  const ownProject = findProjectForChangeRequest(candidates, parsed);
   const project =
-    findProjectForChangeRequest(candidates, parsed) ??
+    ownProject ??
+    (lendHostProject ? findProjectOnChangeRequestHost(candidates, parsed) : undefined) ??
     candidates.find((candidate) => candidate.id === projectId && !candidate.repositoryIdentity);
   if (project === undefined) return null;
   return {
@@ -133,7 +136,10 @@ export function resolvePullRequestPreviewTarget({
       projectId: project.id,
       host: parsed.authority ?? parsed.host,
       repository:
-        sourceControlClients.repositorySelector(project.repositoryIdentity) ?? parsed.repository,
+        (ownProject === undefined
+          ? null
+          : sourceControlClients.repositorySelector(ownProject.repositoryIdentity)) ??
+        parsed.repository,
       number: parsed.number,
     },
   };

@@ -3,16 +3,16 @@ import {
   AuthRelayWriteScope,
   AuthAdministrativeClientScopes,
   AuthRelayConfigureScope,
-  EnvironmentId,
-  type EnvironmentCloudLinkStateResult,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/auth";
+import { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { EnvironmentCloudLinkStateResult } from "@infinitus/contracts/environmentHttp";
 import { ManagedRelay } from "@infinitus/client-runtime/relay";
 import {
   RelayEnvironmentLinkLimitExceededError,
   type RelayManagedEndpointProviderKind,
 } from "@infinitus/contracts/relay";
 import * as Cause from "effect/Cause";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useLayoutEffect } from "react";
 import { describe, expect, it, vi } from "vite-plus/test";
 

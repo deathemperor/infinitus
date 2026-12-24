@@ -1,5 +1,10 @@
+<<<<<<< HEAD
 import { OrchestratorMcpFailure, type HomeWidgetError } from "@infinitus/contracts";
 import { PRODUCT_NAME } from "@infinitus/shared/productName";
+=======
+import type { HomeWidgetError } from "@infinitus/contracts/homeWidget";
+import { OrchestratorMcpFailure } from "@infinitus/contracts/orchestratorMcp";
+>>>>>>> upstream-sync-29d22e2918-upstream-renamed
 import * as Effect from "effect/Effect";
 import * as HomeWidgets from "../../../homeWidgets.ts";
 import * as McpInvocationContext from "../../McpInvocationContext.ts";

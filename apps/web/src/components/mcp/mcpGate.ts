@@ -1,7 +1,7 @@
 import type {
   EnvironmentCloudLinkStateResult,
   EnvironmentConnectReachability,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/environmentHttp";
 import type { Discovery } from "@infinitus/client-runtime/relay";
 import type { RelayManagedEndpoint } from "@infinitus/contracts/relay";
 

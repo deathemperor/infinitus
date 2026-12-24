@@ -1,4 +1,5 @@
-import { type UnifiedSettings, UsageLimitSourceId } from "@infinitus/contracts";
+import type { UnifiedSettings } from "@infinitus/contracts/settings";
+import { UsageLimitSourceId } from "@infinitus/contracts/usageLimitSourceId";
 
 export function sourceIdFromUrl(
   url: string,

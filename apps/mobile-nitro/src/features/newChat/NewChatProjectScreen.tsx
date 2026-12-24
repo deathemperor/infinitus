@@ -17,7 +17,7 @@ import {
   squashAtomCommandFailure,
 } from "@infinitus/client-runtime/state/runtime";
 import type { EnvironmentProject } from "@infinitus/client-runtime/state/shell";
-import type { EnvironmentId } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import { foldLatinDiacritics } from "@infinitus/shared/path";
 import { graphemeCutIndex } from "@infinitus/shared/String";
 import { msg, part, plural } from "gt-i18n";
@@ -28,6 +28,7 @@ import { Text, View } from "nitro-ui-renderer";
 import { m as mNow, useMessages } from "../../i18n/messages.ts";
 import type { DetailRoutes } from "../../routes.ts";
 import { type NewChatDraft, newChatDraftAtom, updateNewChat } from "../../state/newChat.ts";
+import { readNewThreadProject } from "../../state/newThreadProject.ts";
 import { preferencesAtom } from "../../state/preferences.ts";
 import { projectEnvironment } from "../../state/projects.ts";
 import { appAtomRegistry } from "../../state/registry.ts";
@@ -197,7 +198,8 @@ function ProjectPicker(props: { readonly draft: NewChatDraft }) {
     dismissKeyboard();
     navigation.push("AddProject", environmentId === null ? undefined : { environmentId });
   };
-  const choose = (project: EnvironmentProject) => {
+  const choose = (picked: EnvironmentProject) => {
+    const project = readNewThreadProject(picked);
     pendingScratchRef.current?.abort();
     pendingScratchRef.current = null;
     dismissKeyboard();

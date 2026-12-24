@@ -1,5 +1,5 @@
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import type {
-  EnvironmentId,
   PullRequestActor,
   PullRequestDiffSide,
   PullRequestRef,
@@ -7,7 +7,7 @@ import type {
   PullRequestReviewThread,
   PullRequestThreadCommentsResult,
   PullRequestThreadComment,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/pullRequest";
 import {
   HammerIcon,
   MessageSquareIcon,

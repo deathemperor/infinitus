@@ -1,4 +1,4 @@
-import { DesktopThemeSchema, type DesktopTheme } from "@infinitus/contracts";
+import { DesktopThemeSchema, type DesktopTheme } from "@infinitus/contracts/ipc";
 import * as HostProcess from "@infinitus/shared/HostProcess";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

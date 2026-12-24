@@ -1,4 +1,4 @@
-import type { EnvironmentCloudLinkStateResult } from "@infinitus/contracts";
+import type { EnvironmentCloudLinkStateResult } from "@infinitus/contracts/environmentHttp";
 import { describe, expect, it } from "vite-plus/test";
 
 import { cloudChangeReplacesLink } from "./t3ConnectState";

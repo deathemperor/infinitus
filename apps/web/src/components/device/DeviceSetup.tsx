@@ -1,7 +1,8 @@
 import { DeviceHostUpdates } from "./DeviceHostUpdates";
-import type { DevicePlatform, DeviceServiceState, EnvironmentId } from "@infinitus/contracts";
+import { AuthSettingsWriteScope } from "@infinitus/contracts/auth";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { DevicePlatform, DeviceServiceState } from "@infinitus/contracts/device";
 import { Check, CircleAlert } from "lucide-react";
-import { AuthSettingsWriteScope } from "@infinitus/contracts";
 import { useAtomMount } from "@effect/atom-react";
 import { mSource, msg, T, useGT, useMessages, Var } from "gt-react";
 import { useState } from "react";

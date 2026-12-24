@@ -1,4 +1,5 @@
-import { ProviderDriverKind, type ProviderInstallState } from "@infinitus/contracts";
+import { ProviderDriverKind } from "@infinitus/contracts/providerInstance";
+import type { ProviderInstallState } from "@infinitus/contracts/providerSetup";
 import { collectUint8StreamText } from "@infinitus/provider-core/server/collectStreamText";
 import * as HostProcess from "@infinitus/shared/HostProcess";
 import { PRODUCT_NAME } from "@infinitus/shared/productName";

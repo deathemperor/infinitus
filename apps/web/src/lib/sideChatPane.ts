@@ -3,11 +3,9 @@ import {
   resolveSideThreadOpenTarget,
   type SideThreadOpenIntent,
 } from "@infinitus/client-runtime/side-thread";
-import type {
-  OrchestrationV2ThreadShell,
-  ScopedThreadRef,
-  SideThreadOpenTarget,
-} from "@infinitus/contracts";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
+import type { OrchestrationV2ThreadShell } from "@infinitus/contracts/orchestrationV2";
+import type { SideThreadOpenTarget } from "@infinitus/contracts/settings";
 
 import type { ToolCallDiffTarget } from "../diffPanelStore";
 import type { LinkedThreadTarget } from "@infinitus/client-runtime/linked-thread";

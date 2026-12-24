@@ -1,4 +1,4 @@
-import type { UsageProviderKind } from "@infinitus/contracts";
+import type { UsageProviderKind } from "@infinitus/contracts/usage";
 
 import { useTheme } from "../../ui/theme.ts";
 

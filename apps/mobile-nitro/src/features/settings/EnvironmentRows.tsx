@@ -13,11 +13,9 @@ import {
 import { errorDisplayMessage } from "@infinitus/client-runtime/errors";
 import { Discovery, relayOfflineReasonMessage } from "@infinitus/client-runtime/relay";
 import { runAtomCommand, squashAtomCommandFailure } from "@infinitus/client-runtime/state/runtime";
-import {
-  type EnvironmentId,
-  type EnvironmentMachineKind,
-  resolveEnvironmentMachineKind,
-} from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { EnvironmentMachineKind } from "@infinitus/contracts/environment";
+import { resolveEnvironmentMachineKind } from "@infinitus/contracts/server";
 import * as Option from "effect/Option";
 import { msg, type Msg } from "gt-i18n";
 import { useState } from "react";
@@ -506,7 +504,7 @@ export function ConnectionEnvironmentRow(props: {
               >
                 <Icon name="checkmark" size={13} color={theme.primaryForeground} />
                 <Text fontSize={12} fontWeight="bold" color={theme.primaryForeground}>
-                  {m(msg("Save")).toLocaleUpperCase()}
+                  {m(msg("Save")).toUpperCase()}
                 </Text>
               </Pressable>
             )}

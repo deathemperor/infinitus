@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 import { CONNECT_NAME, PRODUCT_NAME } from "@infinitus/shared/productName";
+=======
+import { rawAsset } from "../rawAsset.ts";
+>>>>>>> upstream-sync-29d22e2918-upstream-renamed
 
 export type LoopbackAuthorizationStage = "dev" | "nightly" | "latest";
 
@@ -7,6 +11,8 @@ declare const __T3CODE_BUILD_CHANNEL__: "nightly" | "latest" | undefined;
 function resolveLoopbackAuthorizationStage(): LoopbackAuthorizationStage {
   return typeof __T3CODE_BUILD_CHANNEL__ === "undefined" ? "dev" : __T3CODE_BUILD_CHANNEL__;
 }
+
+const template = rawAsset("cloud/cliAuth.raw.html");
 
 const stageBrands = {
   dev: `${PRODUCT_NAME} (Dev)`,
@@ -19,6 +25,7 @@ export function renderLoopbackAuthorizationCompleteHtml(
 ): string {
   const stageBrand = stageBrands[stage];
 
+<<<<<<< HEAD
   return `<!doctype html>
 <html lang="en">
   <head>
@@ -154,4 +161,7 @@ export function renderLoopbackAuthorizationCompleteHtml(
     </main>
   </body>
 </html>`;
+=======
+  return template.replaceAll("__stage__", stage).replace("__brand__", stageBrand);
+>>>>>>> upstream-sync-29d22e2918-upstream-renamed
 }

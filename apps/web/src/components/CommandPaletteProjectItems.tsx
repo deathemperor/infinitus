@@ -1,4 +1,5 @@
-import type { EnvironmentId, EnvironmentMachineKind } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { EnvironmentMachineKind } from "@infinitus/contracts/environment";
 import { groupIconFallbacks } from "@infinitus/client-runtime/state/project-grouping";
 import { projectSearchPathTerm } from "@infinitus/shared/paletteSearch";
 import { mSource, T, useGT } from "gt-react";
@@ -163,7 +164,9 @@ function ProjectLocationDescription(props: {
         </span>
       </span>
       <CommandPaletteMetaDot />
-      <span className="min-w-0 flex-1 truncate">{props.workspaceRoot}</span>
+      <span dir="ltr" className="min-w-0 flex-1 truncate">
+        {props.workspaceRoot}
+      </span>
     </span>
   );
 }

@@ -1,4 +1,4 @@
-import type { ScopedThreadRef } from "@infinitus/contracts";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
 import { buildNewThreadLink, type LinkedPrompt } from "@infinitus/shared/promptLinks";
 import { msg } from "gt-i18n";
 

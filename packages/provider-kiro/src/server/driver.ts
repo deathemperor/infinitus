@@ -1,7 +1,7 @@
-import { ProviderDriverKind, TextGenerationError } from "@infinitus/contracts";
+import { TextGenerationError } from "@infinitus/contracts/git";
+import { ProviderDriverKind } from "@infinitus/contracts/providerInstance";
 import { KiroSettings } from "../settings.ts";
 import * as HostProcess from "@infinitus/shared/HostProcess";
-import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
@@ -64,7 +64,6 @@ const unsupportedTextGeneration: ProviderTextGeneration = (() => {
 export type KiroDriverEnv =
   | KiroAdapterDriverEnv
   | ChildProcessSpawner.ChildProcessSpawner
-  | SecureRandom.SecureRandom
   | ProviderHost.ProviderHost;
 
 export const KiroDriver: ProviderDriver<KiroSettings, KiroDriverEnv> = {
@@ -84,7 +83,6 @@ export const KiroDriver: ProviderDriver<KiroSettings, KiroDriverEnv> = {
     config,
   }) {
     const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
-    const crypto = yield* SecureRandom.SecureRandom;
     const processEnv = yield* mergeProviderInstanceEnvironment(
       environment,
       yield* HostProcess.Environment,
@@ -116,7 +114,6 @@ export const KiroDriver: ProviderDriver<KiroSettings, KiroDriverEnv> = {
       checkProvider: checkKiroProviderStatus(effectiveConfig, processEnv).pipe(
         Effect.map(stampIdentity),
         Effect.provideService(ChildProcessSpawner.ChildProcessSpawner, spawner),
-        Effect.provideService(SecureRandom.SecureRandom, crypto),
       ),
     }).pipe(
       Effect.mapError(

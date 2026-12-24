@@ -1,4 +1,5 @@
-import type { EnvironmentId, UnifiedSettings } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { UnifiedSettings } from "@infinitus/contracts/settings";
 import { T, useGT, Var } from "gt-react";
 import { PlusIcon } from "lucide-react";
 import { useState } from "react";

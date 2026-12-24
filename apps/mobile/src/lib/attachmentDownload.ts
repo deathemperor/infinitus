@@ -1,4 +1,4 @@
-import type { ChatFileAttachment } from "@infinitus/contracts";
+import type { ChatFileAttachment } from "@infinitus/contracts/chatAttachment";
 import type { Directory } from "expo-file-system";
 import type { SharingOptions } from "expo-sharing";
 import { type M, getMessages, msg } from "gt-react-native";

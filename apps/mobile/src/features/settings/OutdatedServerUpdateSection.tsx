@@ -2,9 +2,14 @@ import { useGT, useMessages } from "gt-react-native";
 import { useAtom, useAtomValue } from "@effect/atom-react";
 import { serverUpdateFailureText } from "@infinitus/client-runtime/state/server";
 import { squashAtomCommandFailure } from "@infinitus/client-runtime/state/runtime";
+<<<<<<< HEAD
 import type { EnvironmentId } from "@infinitus/contracts";
 import { PRODUCT_NAME } from "@infinitus/shared/productName";
 import { AsyncResult } from "effect/reactivity";
+=======
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+>>>>>>> upstream-sync-29d22e2918-upstream-renamed
 import { useState } from "react";
 import { View } from "react-native";
 

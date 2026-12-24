@@ -1,10 +1,8 @@
 import { scopedThreadKey } from "@infinitus/client-runtime/environment";
-import {
-  ChatFileAttachment,
-  INCOGNITO_BROWSER_PROFILE_ID,
-  PreviewSessionSnapshot,
-  ScopedThreadRef,
-} from "@infinitus/contracts";
+import { INCOGNITO_BROWSER_PROFILE_ID } from "@infinitus/contracts/browserProfile";
+import { ChatFileAttachment } from "@infinitus/contracts/chatAttachment";
+import { ScopedThreadRef } from "@infinitus/contracts/environment";
+import { PreviewSessionSnapshot } from "@infinitus/contracts/preview";
 import * as Schema from "effect/Schema";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";

@@ -5,13 +5,13 @@ import {
   type SourceControlAppSignIn,
   type SourceControlDefinition,
 } from "@infinitus/source-control-core/shared/definition";
-import {
-  PullRequestUnavailableError,
-  type ServerSettings,
-  type SourceControlAppAccessInput,
-  type SourceControlProviderDiscoveryItem,
-  type SourceControlProviderKind,
-} from "@infinitus/contracts";
+import { PullRequestUnavailableError } from "@infinitus/contracts/pullRequest";
+import type { ServerSettings } from "@infinitus/contracts/settings";
+import type {
+  SourceControlAppAccessInput,
+  SourceControlProviderDiscoveryItem,
+  SourceControlProviderKind,
+} from "@infinitus/contracts/sourceControl";
 import { parseGitRemoteRepository } from "@infinitus/shared/git";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

@@ -1,4 +1,4 @@
-import type { HostResourcesSnapshot } from "@infinitus/contracts";
+import type { HostResourcesSnapshot } from "@infinitus/contracts/resourceTelemetry";
 
 /** Callers supply only connected machines hosting the project and selected provider. */
 export function chooseLoadBalancedEnvironment(

@@ -13,12 +13,11 @@ import { squashAtomCommandFailure } from "@infinitus/client-runtime/state/runtim
 import { T, useGT, useMessages } from "gt-react";
 import { ChevronDownIcon, ExternalLinkIcon, PlusIcon, XIcon } from "lucide-react";
 import { useState, type ElementType } from "react";
+import type { EnvironmentId, ProjectId } from "@infinitus/contracts/baseSchemas";
 import type {
-  EnvironmentId,
   IssueTrackerConnection,
   IssueTrackerConnectionList,
-  ProjectId,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/issue";
 
 import { useEnvironmentQuery } from "../../state/query";
 import { issueTrackerEnvironment } from "../../state/issueTrackers";

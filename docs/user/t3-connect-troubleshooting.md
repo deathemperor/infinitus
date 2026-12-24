@@ -30,6 +30,14 @@ The tunnel is up, but Infinitus didn't respond on `127.0.0.1` (crashed, starting
 
 Restart Infinitus on the host (`infinitus service restart` for a background service) and run `infinitus connect status`.
 
+## Infinitus on the host returned an error
+
+The host answered but couldn't complete the request. A full disk on the host is one cause.
+
+1. Check that the host has free disk space.
+2. Restart Infinitus on the host (`t3 service restart` for a background service).
+3. If it keeps failing, copy the diagnostics from **Details** and look for the trace ID in Infinitus's log on the host.
+
 ## The Infinitus Connect address does not resolve or answer
 
 The host's Infinitus Connect address failed DNS, TLS, connection, or timed out.

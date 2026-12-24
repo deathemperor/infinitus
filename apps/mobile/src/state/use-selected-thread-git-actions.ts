@@ -14,12 +14,12 @@ import {
   AuthOrchestrationOperateScope,
   AuthSourceControlWriteScope,
   EnvironmentAuthorizationError,
-  type GitRunStackedActionResult,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/auth";
+import type { GitRunStackedActionResult } from "@infinitus/contracts/git";
 import { sanitizeFeatureBranchName } from "@infinitus/shared/git";
 import * as Cause from "effect/Cause";
 import { type M, useMessages, msg } from "gt-react-native";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 
 import { useBranches } from "./queries";
 import { threadEnvironment } from "./threads";

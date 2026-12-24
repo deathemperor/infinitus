@@ -1,13 +1,12 @@
+import type { EnvironmentId, ProjectId } from "@infinitus/contracts/baseSchemas";
+import { isManagedSettingPath } from "@infinitus/contracts/managedPolicy";
 import {
-  isManagedSettingPath,
   isNullableProjectSettingsOverride,
   PROJECT_SCOPED_SERVER_SETTING_KEYS,
-  type EnvironmentId,
-  type ProjectId,
   type ProjectScopedServerSettingKey,
   type ServerSettings,
   type ServerSettingsPatch,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/settings";
 import {
   clearProjectSettingsOverrides,
   resolveProjectSettings,

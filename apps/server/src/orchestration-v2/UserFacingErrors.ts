@@ -1,5 +1,10 @@
+<<<<<<< HEAD
 import { PRODUCT_NAME } from "@infinitus/shared/productName";
 import { PROVIDER_DISPLAY_NAMES, type ProviderDriverKind } from "@infinitus/contracts";
+=======
+import { PROVIDER_DISPLAY_NAMES } from "@infinitus/contracts/model";
+import type { ProviderDriverKind } from "@infinitus/contracts/providerInstance";
+>>>>>>> upstream-sync-29d22e2918-upstream-renamed
 import * as Predicate from "effect/Predicate";
 import * as SqlError from "effect/sql/SqlError";
 

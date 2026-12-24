@@ -1,10 +1,10 @@
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import {
   LEGACY_T3_PROJECT_FILE_NAME,
   T3_PROJECT_FILE_NAME,
-  type EnvironmentId,
   type T3ProjectFile,
   type T3ProjectFileScript,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/t3ProjectFile";
 import { parseT3ProjectFile } from "@infinitus/shared/t3ProjectFile";
 
 import { useProjectFileQuery } from "~/components/files/projectFilesQueryState";

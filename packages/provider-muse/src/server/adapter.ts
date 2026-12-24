@@ -1,31 +1,27 @@
 import { MspError, type ProcessExit, type SendUserTurnOptions } from "@muse-code/sdk";
-import {
-  MUSE_DEFAULT_MODEL,
-  ProviderDriverKind,
-  type ModelSelection,
-  type OrchestrationV2AppThread,
-  type OrchestrationV2ConversationMessage,
-  type OrchestrationV2ExecutionNode,
-  type OrchestrationV2ProviderRetry,
-  type OrchestrationV2ProviderSession,
-  type OrchestrationV2ProviderThread,
-  type OrchestrationV2ProviderTurn,
-  type OrchestrationV2RuntimeRequest,
-  type OrchestrationV2Subagent,
-  type OrchestrationV2TurnItemStatus,
-  type NodeId,
-  type OrchestrationV2TurnItem,
-  type ProviderInstanceId,
-  type PlanId,
-  type OrchestrationV2PlanStep,
-  type ProviderApprovalDecision,
-  type RuntimeRequestId,
-  type ServerProviderModel,
-  type ThreadId,
-} from "@infinitus/contracts";
+import type { NodeId, PlanId, RuntimeRequestId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import { MUSE_DEFAULT_MODEL } from "@infinitus/contracts/model";
+import type { ModelSelection } from "@infinitus/contracts/modelSelection";
+import type {
+  OrchestrationV2AppThread,
+  OrchestrationV2ConversationMessage,
+  OrchestrationV2ExecutionNode,
+  OrchestrationV2ProviderRetry,
+  OrchestrationV2ProviderSession,
+  OrchestrationV2ProviderThread,
+  OrchestrationV2ProviderTurn,
+  OrchestrationV2RuntimeRequest,
+  OrchestrationV2Subagent,
+  OrchestrationV2TurnItemStatus,
+  OrchestrationV2TurnItem,
+  OrchestrationV2PlanStep,
+} from "@infinitus/contracts/orchestrationV2";
+import { ProviderDriverKind, type ProviderInstanceId } from "@infinitus/contracts/providerInstance";
+import type { ProviderApprovalDecision } from "@infinitus/contracts/providerPolicy";
+import type { ServerProviderModel } from "@infinitus/contracts/server";
 import type { MuseSettings } from "../settings.ts";
 import { imageMimeTypeFromBytes } from "@infinitus/shared/image";
-import { trackAgentProcess, AgentScope } from "@infinitus/shared/AgentScope";
+import { trackAgentProcess, AgentScope, createScopeStopper } from "@infinitus/shared/AgentScope";
 import { getModelSelectionStringOptionValue } from "@infinitus/shared/model";
 import { formatDuration } from "@infinitus/shared/orchestrationTiming";
 import * as Cause from "effect/Cause";
@@ -960,15 +956,22 @@ export const makeMuseAdapter = Effect.fn("makeMuseAdapter")(function* (
         seenTerminals.add(turn.nativeId);
         const completedAt = yield* DateTime.now;
         for (const item of turn.items.values()) {
-          if (
-            (item.kind === "subagent" || item.kind === "workflow") &&
-            item.status === "inProgress" &&
-            status === "completed" &&
-            disposition === "reusable"
-          )
-            continue;
-          if (turn.dirty.has(item.itemId) || item.status === "inProgress")
-            yield* publishItem(turn, item, item.status === "inProgress" ? status : undefined);
+          const running = itemStatus(item) === "running";
+          // A subagent without a childSessionId never launched (e.g. a failed subagent_spawn), so
+          // nothing will ever finish it once its turn has.
+          const launched =
+            item.kind === "workflow" || (item.kind === "subagent" && Boolean(item.childSessionId));
+          if (launched && running && status === "completed" && disposition === "reusable") continue;
+          if (turn.dirty.has(item.itemId) || running)
+            yield* publishItem(
+              turn,
+              item,
+              running
+                ? item.kind === "subagent" && status === "completed"
+                  ? "failed"
+                  : status
+                : undefined,
+            );
         }
         turn.dirty.clear();
         // A failed turn has its own failure row; its retry rows only record that retrying stopped.
@@ -1734,13 +1737,16 @@ export const makeMuseAdapter = Effect.fn("makeMuseAdapter")(function* (
         });
         // Finalizers run in reverse order: reap detached work after closing the host.
         const scopeUnit = launch.unit;
-        const stopScope =
-          scopeUnit === undefined ? Effect.void : yield* Effect.cached(agentScope.stop(scopeUnit));
-        yield* Scope.addFinalizer(scope, stopScope);
+        const stopper = createScopeStopper(agentScope, scopeUnit);
+        yield* Scope.addFinalizer(scope, stopper.stop());
         const runSync = Effect.runSyncWith(yield* Effect.context<never>());
         const processExited = yield* Deferred.make<ProcessExit>();
+        let stopAfterExit = stopper.stop();
         // Observe raw exit before acquisition: inherited stdout can also block startup cleanup.
-        yield* Deferred.await(processExited).pipe(Effect.andThen(stopScope), Effect.forkIn(scope));
+        yield* Deferred.await(processExited).pipe(
+          Effect.andThen(Effect.suspend(() => stopAfterExit)),
+          Effect.forkIn(scope),
+        );
         const created = yield* Effect.acquireRelease(
           createMuseSdkHostEffect(
             {
@@ -1750,6 +1756,7 @@ export const makeMuseAdapter = Effect.fn("makeMuseAdapter")(function* (
               environment,
               runtimeMode: input.runtimePolicy.runtimeMode,
               onProcessExit: (exit) => {
+                stopAfterExit = stopper.stop(exit.signal === "SIGKILL");
                 Deferred.doneUnsafe(processExited, Effect.succeed(exit));
               },
               onProcessSpawn: (pid) =>
@@ -1776,6 +1783,7 @@ export const makeMuseAdapter = Effect.fn("makeMuseAdapter")(function* (
                 closed = true;
                 hostEpoch++;
               }
+              stopper.beginTeardown();
               const close = Effect.tryPromise({
                 try: () => created.close(),
                 catch: (cause) => new MuseSdkError({ operation: "close", cause }),
@@ -2143,6 +2151,7 @@ export const makeMuseAdapter = Effect.fn("makeMuseAdapter")(function* (
               turnInput.runtimePolicy.workspace?.extraRoots ?? [],
               (root) => museCanonicalPath(root).pipe(Effect.flatMap(museWorkspaceRoot)),
             );
+            yield* turnInput.onPromptOffer ?? Effect.void;
             const result = yield* request(
               "turn/start",
               {
@@ -2163,7 +2172,8 @@ export const makeMuseAdapter = Effect.fn("makeMuseAdapter")(function* (
                 ],
                 displayText: turnInput.message.text || "Image attachment",
                 // Resumed sessions retain old roots; pin edits to the current checkouts.
-                workspaceRoots: [workspaceRoot, ...extraWorkspaceRoots],
+                // Extra roots list a junction and its target; both resolve to one root.
+                workspaceRoots: [...new Set([workspaceRoot, ...extraWorkspaceRoots])],
                 ifBusy: "queue",
                 ...(effort ? { reasoningEffort: effort } : {}),
               },

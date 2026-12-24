@@ -6,12 +6,11 @@ import {
   type ObservedPullRequestStatus,
 } from "@infinitus/client-runtime/state/pull-requests";
 import { threadPullRequestKeyOf } from "@infinitus/client-runtime/thread-pull-requests";
-import type {
-  EnvironmentId,
-  PullRequestSummary,
-  ThreadPullRequestLink,
-} from "@infinitus/contracts";
-import { Atom, type AtomRegistry } from "effect/reactivity";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { PullRequestSummary } from "@infinitus/contracts/pullRequest";
+import type { ThreadPullRequestLink } from "@infinitus/contracts/threadPullRequest";
+import * as Atom from "effect/reactivity/Atom";
+import type * as AtomRegistry from "effect/reactivity/AtomRegistry";
 
 import { rememberBounded } from "./thread-pr-presentation";
 

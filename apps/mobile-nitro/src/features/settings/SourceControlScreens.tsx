@@ -22,16 +22,16 @@ import {
   type SourceControlHostCredentials,
   type SourceControlHostSettings,
 } from "@infinitus/client-runtime/source-control-clients";
-import {
-  AuthSettingsWriteScope,
-  type EnvironmentId,
-  type IssueTrackerConnection,
-  type IssueTrackerConnectionList,
-  type ProjectId,
-  type SourceControlSignInPrompt,
-} from "@infinitus/contracts";
+import { AuthSettingsWriteScope } from "@infinitus/contracts/auth";
+import type { EnvironmentId, ProjectId } from "@infinitus/contracts/baseSchemas";
+import type {
+  IssueTrackerConnection,
+  IssueTrackerConnectionList,
+} from "@infinitus/contracts/issue";
+import type { SourceControlSignInPrompt } from "@infinitus/contracts/sourceControl";
 import * as Option from "effect/Option";
-import { AsyncResult, type Atom } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import type * as Atom from "effect/reactivity/Atom";
 import { msg } from "gt-i18n";
 import { type ReactNode, useRef, useState } from "react";
 import { useNavigation, useRoute } from "nitro-ui-navigation";

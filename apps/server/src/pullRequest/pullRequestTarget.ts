@@ -1,4 +1,5 @@
-import type { OrchestrationProjectShell, SourceControlProviderKind } from "@infinitus/contracts";
+import type { OrchestrationProjectShell } from "@infinitus/contracts/orchestrationProject";
+import type { SourceControlProviderKind } from "@infinitus/contracts/sourceControl";
 import { canonicalizeGitCafePullRequestUrl } from "@infinitus/source-control-definitions/registry";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
