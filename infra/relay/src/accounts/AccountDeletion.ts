@@ -374,7 +374,7 @@ const make = Effect.gen(function* () {
           .pipe(Effect.mapError((cause) => new AccountDeletionQueueFailed({ cause })));
         continue;
       }
-      noticesSent += 1;
+      if (sent.value === "sent") noticesSent += 1;
       yield* db
         .update(relayAccountDeletions)
         .set({ notifyEmail: null })

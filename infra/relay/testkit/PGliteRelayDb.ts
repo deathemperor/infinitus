@@ -72,9 +72,10 @@ export const asEvent = <A, E, R>(effect: Effect.Effect<A, E, R>) =>
     return effect.pipe(
       Effect.provideService(CurrentEvent, event),
       Effect.scoped,
-      Effect.tap(() =>
+      Effect.exit,
+      Effect.flatMap((exit) =>
         event.openPools === 0
-          ? Effect.void
+          ? exit
           : Effect.die(new Error("A query ran in a scope that outlives its event")),
       ),
     );
