@@ -1,4 +1,4 @@
-import { ThreadId } from "@infinitus/contracts";
+import { ThreadId } from "@infinitus/contracts/baseSchemas";
 import * as DateTime from "effect/DateTime";
 import { describe, expect, it, vi } from "vite-plus/test";
 

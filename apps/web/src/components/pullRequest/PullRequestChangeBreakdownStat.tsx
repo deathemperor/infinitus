@@ -1,5 +1,6 @@
 import { formatDiffCount } from "@infinitus/client-runtime/diff-count";
-import type { EnvironmentId, PullRequestRef } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { PullRequestRef } from "@infinitus/contracts/pullRequest";
 import { T } from "gt-react";
 import { useState } from "react";
 

@@ -1,9 +1,9 @@
+import { SecretProviderId } from "@infinitus/contracts/secretReference";
 import {
-  SecretProviderId,
   SecretProviderKind,
   SecretProviderLabel,
   type SecretProviderConfig,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/settings";
 import {
   OnePasswordSecretProviderConfig,
   type OnePasswordAccount,

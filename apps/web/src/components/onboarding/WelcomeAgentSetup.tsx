@@ -1,11 +1,8 @@
-import type {
-  EnvironmentId,
-  ProviderAuthState,
-  ProviderInstallState,
-  ProviderInstanceId,
-  ServerProvider,
-  ServerSettings,
-} from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { ProviderInstanceId } from "@infinitus/contracts/providerInstance";
+import type { ProviderAuthState, ProviderInstallState } from "@infinitus/contracts/providerSetup";
+import type { ServerProvider } from "@infinitus/contracts/server";
+import type { ServerSettings } from "@infinitus/contracts/settings";
 import { resolveProviderInstanceDisplayName as agentName } from "@infinitus/client-runtime/state/provider-instance-display";
 import { thrownErrorMessage } from "@infinitus/client-runtime/errors";
 import {
@@ -14,12 +11,12 @@ import {
   type AtomCommandResult,
 } from "@infinitus/client-runtime/state/runtime";
 import { vendorCliInstallCommand } from "@infinitus/shared/vendorCliInstall";
-import type { Atom } from "effect/reactivity";
+import type * as Atom from "effect/reactivity/Atom";
 import { type M, msg, T, useGT, useMessages } from "gt-react";
 import { CheckIcon, CopyIcon } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-import { isWebUrl } from "../../browser/webUrl";
+import { isWebUrl } from "@infinitus/shared/url";
 import { useCopyToClipboard } from "../../hooks/useCopyToClipboard";
 import { ensureLocalApi } from "../../localApi";
 import { cn } from "../../lib/utils";
@@ -1052,11 +1049,12 @@ function StepBody({
             </p>
           ) : (
             <StepText>
-              {step.status === "verifying"
-                ? gt`Checking your sign-in…`
-                : step.status === "stopped" && !starting
-                  ? gt`Sign-in stopped.`
-                  : gt`Getting the sign-in page ready…`}
+              {step.message ??
+                (step.status === "verifying"
+                  ? gt`Checking your sign-in…`
+                  : step.status === "stopped" && !starting
+                    ? gt`Sign-in stopped.`
+                    : gt`Getting the sign-in page ready…`)}
             </StepText>
           )}
           <StepActions>

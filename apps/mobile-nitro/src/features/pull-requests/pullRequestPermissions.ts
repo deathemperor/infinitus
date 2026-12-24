@@ -6,12 +6,12 @@ import {
   canResolvePullRequestThread,
 } from "@infinitus/client-runtime/pull-request-editing";
 import { canReactPullRequestComment } from "@infinitus/client-runtime/pull-request-reactions";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import type {
-  EnvironmentId,
   PullRequestComment,
   PullRequestDetail,
   PullRequestReviewThread,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/pullRequest";
 
 import { useMemo } from "react";
 

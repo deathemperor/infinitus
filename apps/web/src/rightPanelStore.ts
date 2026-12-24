@@ -3,7 +3,8 @@ import {
   scopedThreadKey,
   scopeThreadRef,
 } from "@infinitus/client-runtime/environment";
-import { EnvironmentId, RunId, ThreadId, type ScopedThreadRef } from "@infinitus/contracts";
+import { EnvironmentId, RunId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 

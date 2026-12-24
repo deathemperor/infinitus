@@ -1,15 +1,11 @@
 import { useMessages, msg } from "gt-react";
 import { thrownErrorMessage } from "@infinitus/client-runtime/errors";
 
-import type {
-  KeybindingCommand,
-  ProjectId,
-  ProjectScript,
-  EnvironmentId,
-  ServerSettings,
-} from "@infinitus/contracts";
-import { AuthSettingsWriteScope, EnvironmentAuthorizationError } from "@infinitus/contracts";
-import type { UnifiedSettings } from "@infinitus/contracts/settings";
+import { AuthSettingsWriteScope, EnvironmentAuthorizationError } from "@infinitus/contracts/auth";
+import type { ProjectId, EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { KeybindingCommand } from "@infinitus/contracts/keybindings";
+import type { ProjectScript } from "@infinitus/contracts/project";
+import type { ServerSettings, UnifiedSettings } from "@infinitus/contracts/settings";
 import {
   isAtomCommandInterrupted,
   mapAtomCommandResult,
@@ -19,7 +15,7 @@ import {
 import type { EnvironmentProject } from "@infinitus/client-runtime/state/shell";
 import { resolveProjectScripts } from "@infinitus/shared/projectScripts";
 import * as Cause from "effect/Cause";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useRef } from "react";
 import { useStableCallback } from "../../hooks/useStableCallback";
 import {

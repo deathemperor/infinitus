@@ -1,4 +1,6 @@
-import type { EnvironmentId, ScopedThreadRef, ThreadPullRequestLink } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
+import type { ThreadPullRequestLink } from "@infinitus/contracts/threadPullRequest";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
@@ -13,7 +15,7 @@ import {
 } from "@infinitus/client-runtime/thread-pull-requests";
 import { sourceControlClients } from "@infinitus/client-runtime/source-control-clients";
 import { useAtomValue } from "@effect/atom-react";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 import { useMessages, msg } from "gt-react";
 
 import { appAtomRegistry } from "~/rpc/atomRegistry";

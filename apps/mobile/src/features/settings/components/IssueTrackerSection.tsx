@@ -8,13 +8,12 @@ import {
   issueTrackerSummary,
 } from "@infinitus/client-runtime/state/issue-trackers";
 import { squashAtomCommandFailure } from "@infinitus/client-runtime/state/runtime";
+import type { EnvironmentId, ProjectId } from "@infinitus/contracts/baseSchemas";
 import type {
-  EnvironmentId,
   IssueTrackerConnection,
   IssueTrackerConnectionList,
-  ProjectId,
-} from "@infinitus/contracts";
-import { AsyncResult } from "effect/reactivity";
+} from "@infinitus/contracts/issue";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useNavigation } from "@react-navigation/native";
 import { useGT, useMessages } from "gt-react-native";
 import { useState } from "react";

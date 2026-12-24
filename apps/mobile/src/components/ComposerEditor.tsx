@@ -1,12 +1,17 @@
 import { errorDisplayMessage } from "@infinitus/client-runtime/errors";
+import { providerSkillHasFile } from "@infinitus/client-runtime/providerSkills";
+import {
+  pastedSecretReferenceFiles,
+  secretRequestPrivacyNote,
+} from "@infinitus/client-runtime/secret-request";
 import * as Dialog from "./ui/Dialog";
-import { ComposerContextId } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import { ComposerContextId } from "@infinitus/contracts/composerContext";
 import { useAtomValue } from "@effect/atom-react";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { settlePromise, squashAtomCommandFailure } from "@infinitus/client-runtime/state/runtime";
 import { useMessages, T, useGT, plural, part } from "gt-react-native";
 import { useEffect, useState } from "react";
-import type { EnvironmentId } from "@infinitus/contracts";
 import { encodeComposerContextFragment } from "@infinitus/shared/composerContextClipboard";
 import { collectComposerContextReferences } from "@infinitus/shared/composerContextReferences";
 import { resolveComposerChipRange } from "@infinitus/shared/composerInlineTokens";
@@ -222,6 +227,10 @@ export function ComposerEditor({
   const selectedSkill = selectedSkillName
     ? props.skills?.find((skill) => skill.name === selectedSkillName)
     : undefined;
+  const selectedSkillPath =
+    selectedSkill?.path && providerSkillHasFile({ path: selectedSkill.path })
+      ? selectedSkill.path
+      : undefined;
   const record = draft.context?.records.find(
     (entry) => entry.contextId === selectedReference?.contextId,
   );
@@ -296,6 +305,11 @@ export function ComposerEditor({
             onOpenMention(path);
             return;
           }
+          const [secret] = pastedSecretReferenceFiles(selection.source);
+          if (secret) {
+            Dialog.alert(secret.name, secretRequestPrivacyNote({ delivery: "file" }, m));
+            return;
+          }
           const model = enrichedModelReference(selection.source, models);
           if (model) {
             Dialog.alert(model.label, enrichedModelDetails(model));
@@ -360,11 +374,11 @@ export function ComposerEditor({
               : undefined)
           }
           {...(selectedSkill?.description ? { skillDescription: selectedSkill.description } : {})}
-          {...(selectedSkill?.path && onOpenMention
+          {...(selectedSkillPath && onOpenMention
             ? {
                 onOpenSkill: () => {
                   setOpened(null);
-                  onOpenMention(selectedSkill.path!);
+                  onOpenMention(selectedSkillPath);
                 },
               }
             : {})}

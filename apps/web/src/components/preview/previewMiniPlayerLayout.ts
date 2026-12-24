@@ -1,4 +1,5 @@
-import type { DevicePlatform, PreviewViewportSetting } from "@infinitus/contracts";
+import type { DevicePlatform } from "@infinitus/contracts/device";
+import type { PreviewViewportSetting } from "@infinitus/contracts/preview";
 
 import type { BrowserSurfaceContentPresentation } from "~/browser/browserSurfaceStore";
 import {

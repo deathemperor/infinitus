@@ -2,8 +2,8 @@ import { useGT, useMessages } from "gt-react-native";
 import { useAtom, useAtomValue } from "@effect/atom-react";
 import { serverUpdateFailureText } from "@infinitus/client-runtime/state/server";
 import { squashAtomCommandFailure } from "@infinitus/client-runtime/state/runtime";
-import type { EnvironmentId } from "@infinitus/contracts";
-import { AsyncResult } from "effect/reactivity";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useState } from "react";
 import { View } from "react-native";
 

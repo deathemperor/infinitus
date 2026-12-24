@@ -1,6 +1,6 @@
 import type { DeviceHubAccess } from "@infinitus/client-runtime/device/hub-access";
 import { isMarked } from "@infinitus/client-runtime/errors";
-import type { DevicePlatform } from "@infinitus/contracts";
+import type { DevicePlatform } from "@infinitus/contracts/device";
 import type { PlatformOSType } from "react-native";
 
 export interface DeviceStreamConfiguration {

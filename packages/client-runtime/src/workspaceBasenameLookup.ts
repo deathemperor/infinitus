@@ -1,7 +1,5 @@
-import {
-  FILESYSTEM_METADATA_BATCH_LIMIT,
-  type OrchestrationV2ThreadShell,
-} from "@infinitus/contracts";
+import { FILESYSTEM_METADATA_BATCH_LIMIT } from "@infinitus/contracts/filesystem";
+import type { OrchestrationV2ThreadShell } from "@infinitus/contracts/orchestrationV2";
 import * as DateTime from "effect/DateTime";
 import { expandHomePath } from "@infinitus/shared/fileLinks";
 import {

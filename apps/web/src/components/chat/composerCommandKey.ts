@@ -18,7 +18,10 @@ import {
   composerSubmissionIntentForKey,
 } from "../../composer-logic";
 import { promptSuggestionToAccept } from "./usePromptSuggestion";
-import { type EnvironmentContextRecord, type ThreadContextRecord } from "@infinitus/contracts";
+import type {
+  EnvironmentContextRecord,
+  ThreadContextRecord,
+} from "@infinitus/contracts/composerContext";
 import { composerTargetKey } from "../../composerDraftStore";
 import {
   type ComposerListEdit,

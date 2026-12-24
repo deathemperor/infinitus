@@ -5,19 +5,20 @@ import { describe, expect, it } from "@effect/vitest";
 import {
   CommandId,
   EnvironmentId,
-  isProviderNativeSubagentThread,
   MessageId,
-  type ModelSelection,
+  ProjectId,
+  ThreadId,
+} from "@infinitus/contracts/baseSchemas";
+import type { ModelSelection } from "@infinitus/contracts/modelSelection";
+import { isProviderNativeSubagentThread } from "@infinitus/contracts/orchestrationV2";
+import {
   OrchestratorMcpDelegateTaskResult,
   OrchestratorMcpThreadInterruptResult,
   OrchestratorMcpThreadSendResult,
   OrchestratorMcpThreadReadResult,
-  ProjectId,
-  ProviderDriverKind,
-  ProviderInstanceId,
-  type ServerProvider,
-  ThreadId,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/orchestratorMcp";
+import { ProviderDriverKind, ProviderInstanceId } from "@infinitus/contracts/providerInstance";
+import type { ServerProvider } from "@infinitus/contracts/server";
 import * as McpProviderSessions from "@infinitus/provider-core/server/McpProviderSessions";
 import * as ProviderContinuationRequests from "@infinitus/provider-core/server/ProviderContinuationRequests";
 import {
@@ -33,7 +34,8 @@ import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import * as Tracer from "effect/Tracer";
-import { McpSchema, McpServer } from "effect/ai";
+import * as McpSchema from "effect/ai/McpSchema";
+import * as McpServer from "effect/ai/McpServer";
 
 import * as McpToolkitSupport from "../../testkit/McpToolkitSupport.ts";
 import * as ProviderReplayHarness from "../../testkit/ProviderReplayHarness.ts";
@@ -228,7 +230,10 @@ describe("orchestrator MCP toolkit", () => {
       const layerAdapterRegistry = CodexOrchestratorReplayHarness.makeProviderAdapterRegistryLayer(
         transcript,
       ).pipe(Layer.provide(McpProviderSessions.layer));
-      const layerTest = McpHttpServer.layerOrchestratorToolkit.pipe(
+      const layerTest = Layer.mergeAll(
+        McpHttpServer.layerOrchestratorToolkit,
+        McpHttpServer.layerThreadToolkit,
+      ).pipe(
         Layer.provideMerge(McpHttpServer.layerInProcessMcpServer),
         Layer.provide(layerAdapterRegistry),
         Layer.provide(layerProviderRegistry),
@@ -757,6 +762,13 @@ describe("orchestrator MCP toolkit", () => {
             .filter(({ fields }) => fields.includes("runs") || fields.includes("contextTransfers"))
             .map(({ threadId }) => threadId),
         ).toEqual([delegated.childThreadId]);
+
+        // Archiving detaches the provider session, so it must not land under the caller's own turn.
+        const beforeSelfArchive = yield* orchestrator.getThreadProjection(parentThreadId);
+        expect(beforeSelfArchive.runs.map((run) => run.status)).toContain("running");
+        yield* invoke("t3_thread_organize", { action: "archive" });
+        const afterSelfArchive = yield* orchestrator.getThreadProjection(parentThreadId);
+        expect(afterSelfArchive.thread.archivedAt).toBeNull();
       }).pipe(Effect.provide(layerTest));
     }),
   );

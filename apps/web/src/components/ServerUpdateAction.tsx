@@ -2,18 +2,18 @@ import { thrownErrorMessage } from "@infinitus/client-runtime/errors";
 import { useAtomValue } from "@effect/atom-react";
 import {
   AuthEnvironmentMaintainScope,
-  type AuthSessionState,
   sessionGrantsScope,
-} from "@infinitus/contracts";
-import { managedUpdatesDenial } from "@infinitus/client-runtime/contract-labels";
-import type { AsyncResult } from "effect/reactivity";
-import { environmentSession } from "~/state/session";
+  type AuthSessionState,
+} from "@infinitus/contracts/auth";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import type {
-  DesktopUpdateChannel,
-  EnvironmentId,
   ServerInstallation,
   ServerSelfUpdateCapability,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/environment";
+import type { DesktopUpdateChannel } from "@infinitus/contracts/ipc";
+import { managedUpdatesDenial } from "@infinitus/client-runtime/contract-labels";
+import type * as AsyncResult from "effect/reactivity/AsyncResult";
+import { environmentSession } from "~/state/session";
 import {
   serverUpdateFailureText,
   type ServerUpdateStage,

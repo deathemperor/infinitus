@@ -1,7 +1,8 @@
 import { useAtomSet } from "@effect/atom-react";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 import { thrownErrorMessage } from "@infinitus/client-runtime/errors";
-import { AuthProvidersManageScope, PROVIDER_DISPLAY_NAMES } from "@infinitus/contracts";
+import { AuthProvidersManageScope } from "@infinitus/contracts/auth";
+import { PROVIDER_DISPLAY_NAMES } from "@infinitus/contracts/model";
 import {
   isAtomCommandInterrupted,
   settlePromise,

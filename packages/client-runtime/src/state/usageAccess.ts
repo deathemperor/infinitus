@@ -1,11 +1,10 @@
 import {
   AuthDiagnosticsReadScope,
   sessionGrantsScope,
-  type ServerConfig,
   type SessionGrantInput,
-  type UsageAccessRequest,
-  type UsageSummary,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/auth";
+import type { ServerConfig } from "@infinitus/contracts/server";
+import type { UsageAccessRequest, UsageSummary } from "@infinitus/contracts/usage";
 
 import type { EnvironmentConnectionPhase } from "../connection/presentation.ts";
 import { mSource, msg } from "gt-i18n";

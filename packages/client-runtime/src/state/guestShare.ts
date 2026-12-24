@@ -1,4 +1,5 @@
-import { managedCapabilityDenial, type ServerConfig } from "@infinitus/contracts";
+import { managedCapabilityDenial } from "@infinitus/contracts/managedPolicy";
+import type { ServerConfig } from "@infinitus/contracts/server";
 
 /**
  * Whether an environment offers "Share with guest": the user may create links there, and its

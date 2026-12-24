@@ -5,7 +5,8 @@ import {
   threadTitleActions,
   threadTitleDeadline,
 } from "@infinitus/client-runtime/state/thread-list";
-import { AuthOrchestrationOperateScope, type EnvironmentId } from "@infinitus/contracts";
+import { AuthOrchestrationOperateScope } from "@infinitus/contracts/auth";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import { msg } from "gt-i18n";
 import { useMessages } from "../../i18n/messages.ts";
 import { appAtomRegistry } from "../../state/registry.ts";

@@ -1,4 +1,8 @@
-import type { OrchestrationV2Run, OrchestrationV2RunStatus, RunId } from "@infinitus/contracts";
+import type { RunId } from "@infinitus/contracts/baseSchemas";
+import type {
+  OrchestrationV2Run,
+  OrchestrationV2RunStatus,
+} from "@infinitus/contracts/orchestrationV2";
 import { latestExecutedRun } from "@infinitus/shared/orchestrationV2ThreadError";
 import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";

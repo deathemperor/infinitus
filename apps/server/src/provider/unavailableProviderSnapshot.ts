@@ -1,8 +1,5 @@
-import {
-  ProviderDriverKind,
-  type ProviderInstanceId,
-  type ServerProvider,
-} from "@infinitus/contracts";
+import { ProviderDriverKind, type ProviderInstanceId } from "@infinitus/contracts/providerInstance";
+import type { ServerProvider } from "@infinitus/contracts/server";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 

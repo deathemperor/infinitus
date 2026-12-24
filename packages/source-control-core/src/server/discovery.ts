@@ -1,13 +1,15 @@
 import * as NodeUtil from "node:util";
+import type {
+  SourceControlProviderAuth,
+  SourceControlProviderDiscoveryItem,
+  SourceControlProviderInfo,
+  SourceControlProviderKind,
+} from "@infinitus/contracts/sourceControl";
 import {
   VcsProcessExitError,
   VcsProcessSpawnError,
   VcsProcessTimeoutError,
-  type SourceControlProviderAuth,
-  type SourceControlProviderDiscoveryItem,
-  type SourceControlProviderInfo,
-  type SourceControlProviderKind,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/vcs";
 import * as HostProcess from "@infinitus/shared/HostProcess";
 import { SpawnExecutableResolution } from "@infinitus/shared/shell";
 import type * as Cause from "effect/Cause";

@@ -1,11 +1,8 @@
 import { useAtomValue } from "@effect/atom-react";
-import {
-  allowsPreviewTunnel,
-  type EnvironmentId,
-  type PreviewRuntime,
-  type PreviewSessionSnapshot,
-} from "@infinitus/contracts";
-import { Atom } from "effect/reactivity";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import { allowsPreviewTunnel } from "@infinitus/contracts/managedPolicy";
+import type { PreviewRuntime, PreviewSessionSnapshot } from "@infinitus/contracts/preview";
+import * as Atom from "effect/reactivity/Atom";
 
 import { environmentCatalog } from "~/connection/catalog";
 import { isElectron } from "~/env";

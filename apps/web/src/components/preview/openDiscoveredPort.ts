@@ -1,4 +1,5 @@
-import type { DiscoveredLocalServer, ScopedThreadRef } from "@infinitus/contracts";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
+import type { DiscoveredLocalServer } from "@infinitus/contracts/preview";
 import {
   mapAtomCommandResult,
   type AtomCommandResult,

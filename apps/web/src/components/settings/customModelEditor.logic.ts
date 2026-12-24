@@ -1,8 +1,5 @@
-import {
-  type ModelCapabilities,
-  ProviderDriverKind,
-  type ProviderOptionDescriptor,
-} from "@infinitus/contracts";
+import type { ModelCapabilities, ProviderOptionDescriptor } from "@infinitus/contracts/model";
+import { ProviderDriverKind } from "@infinitus/contracts/providerInstance";
 import { type CustomModelDefinition, createModelCapabilities } from "@infinitus/shared/model";
 import { mSource, msg, type M, type Msg } from "gt-react";
 

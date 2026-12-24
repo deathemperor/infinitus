@@ -1,5 +1,5 @@
-import type { ExecutionEnvironmentCapabilities } from "@infinitus/contracts";
-import { ThreadId } from "@infinitus/contracts";
+import { ThreadId } from "@infinitus/contracts/baseSchemas";
+import type { ExecutionEnvironmentCapabilities } from "@infinitus/contracts/environment";
 import { describe, expect, it } from "@effect/vitest";
 import { planThreadPullRequestMutation } from "./threadPullRequestCompatibility.ts";
 

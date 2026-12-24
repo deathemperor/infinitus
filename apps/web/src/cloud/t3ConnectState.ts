@@ -1,4 +1,4 @@
-import type { EnvironmentCloudLinkStateResult } from "@infinitus/contracts";
+import type { EnvironmentCloudLinkStateResult } from "@infinitus/contracts/environmentHttp";
 import type {
   RelayManagedEndpoint,
   RelayManagedEndpointProviderKind,

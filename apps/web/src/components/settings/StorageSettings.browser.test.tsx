@@ -1,6 +1,6 @@
 import { act, render, type Screen } from "../../../test/render";
 import { RegistryProvider } from "@effect/atom-react";
-import { DEFAULT_SERVER_SETTINGS, type StorageCleanupReport } from "@infinitus/contracts";
+import { DEFAULT_SERVER_SETTINGS, type StorageCleanupReport } from "@infinitus/contracts/settings";
 import { type ReactNode } from "react";
 import { expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";

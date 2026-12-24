@@ -1,10 +1,8 @@
-import {
-  type ManagedPolicyDocument,
-  type OrchestrationV2ThreadShell,
-  ProjectId,
-  type ProjectTrackedFolder,
-  type TaskFolderError,
-} from "@infinitus/contracts";
+import { ProjectId } from "@infinitus/contracts/baseSchemas";
+import type { ManagedPolicyDocument } from "@infinitus/contracts/managedPolicy";
+import type { OrchestrationV2ThreadShell } from "@infinitus/contracts/orchestrationV2";
+import type { ProjectTrackedFolder } from "@infinitus/contracts/project";
+import type { TaskFolderError } from "@infinitus/contracts/workspaceFolders";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as Effect from "effect/Effect";
@@ -130,6 +128,7 @@ export const layerTaskFoldersWithGit = (
               ? null
               : ({
                   projectId: taskFoldersTestProjectId,
+                  deletedAt: null,
                   ...state.thread,
                 } as OrchestrationV2ThreadShell),
           ),

@@ -1,6 +1,7 @@
 import { useAtomValue } from "@effect/atom-react";
 import type { ChildThreadApproval } from "@infinitus/client-runtime/state/thread-requests";
-import { AuthOrchestrationOperateScope, type ScopedThreadRef } from "@infinitus/contracts";
+import { AuthOrchestrationOperateScope } from "@infinitus/contracts/auth";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
 import { msg } from "gt-i18n";
 import { ScrollView, ScrollViewContent, Text, View } from "nitro-ui-renderer";
 

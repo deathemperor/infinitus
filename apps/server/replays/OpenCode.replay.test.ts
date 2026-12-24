@@ -1,16 +1,13 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";
-import {
-  CommandId,
-  MessageId,
-  type ModelSelection,
-  type OrchestrationV2Command,
-  ProjectId,
-  ProviderInstanceId,
-  type ProviderReplayEntry,
-  ThreadId,
-} from "@infinitus/contracts";
+import { CommandId, MessageId, ProjectId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import type { ModelSelection } from "@infinitus/contracts/modelSelection";
+import type {
+  OrchestrationV2Command,
+  ProviderReplayEntry,
+} from "@infinitus/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@infinitus/contracts/providerInstance";
 import * as IdAllocator from "@infinitus/provider-core/server/IdAllocator";
 import { readProviderReplayTranscript } from "@infinitus/provider-testing/replayTranscript";
 import { checkpointWorkspace } from "@infinitus/provider-testing/replayWorkspace";

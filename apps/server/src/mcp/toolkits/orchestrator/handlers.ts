@@ -1,4 +1,4 @@
-import { OrchestratorMcpFailure } from "@infinitus/contracts";
+import { OrchestratorMcpFailure } from "@infinitus/contracts/orchestratorMcp";
 import { OrchestratorToolkit } from "./tools.ts";
 import * as Effect from "effect/Effect";
 

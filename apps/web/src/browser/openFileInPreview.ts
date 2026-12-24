@@ -1,11 +1,7 @@
-import type {
-  AssetCreateUrlResult,
-  AssetResource,
-  EnvironmentId,
-  PreviewOpenInput,
-  PreviewSessionSnapshot,
-  ScopedThreadRef,
-} from "@infinitus/contracts";
+import type { AssetCreateUrlResult, AssetResource } from "@infinitus/contracts/assets";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
+import type { PreviewOpenInput, PreviewSessionSnapshot } from "@infinitus/contracts/preview";
 import { mediaFileReference } from "@infinitus/client-runtime/media-reference";
 import {
   type AtomCommandResult,
@@ -13,7 +9,7 @@ import {
 } from "@infinitus/client-runtime/state/runtime";
 import * as Cause from "effect/Cause";
 import * as Schema from "effect/Schema";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 
 import { resolveAssetUrl } from "~/assets/assetUrls";
 import { isPreviewAvailableFor, previewRuntimeFor } from "~/browser/previewRuntime";

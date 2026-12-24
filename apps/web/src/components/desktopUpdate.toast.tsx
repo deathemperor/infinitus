@@ -1,4 +1,4 @@
-import type { DesktopBridge, DesktopUpdateState } from "@infinitus/contracts";
+import type { DesktopBridge, DesktopUpdateState } from "@infinitus/contracts/ipc";
 import { type M, getMessages, msg, T } from "gt-react";
 import { ArrowRightIcon } from "lucide-react";
 

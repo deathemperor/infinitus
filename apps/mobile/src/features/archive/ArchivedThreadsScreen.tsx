@@ -5,12 +5,10 @@ import type {
   EnvironmentThreadShell,
 } from "@infinitus/client-runtime/state/shell";
 import { LegendList } from "@legendapp/list/react-native";
-import {
-  AuthOrchestrationOperateScope,
-  type EnvironmentId,
-  type EnvironmentMachineKind,
-  resolveEnvironmentMachineKind,
-} from "@infinitus/contracts";
+import { AuthOrchestrationOperateScope } from "@infinitus/contracts/auth";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { EnvironmentMachineKind } from "@infinitus/contracts/environment";
+import { resolveEnvironmentMachineKind } from "@infinitus/contracts/server";
 import { useNavigation } from "@react-navigation/native";
 import { AppActivityIndicator } from "../../components/ui/AppActivityIndicator";
 import { AppBar, listSearchMode } from "../../components/ui/AppBar";
@@ -424,7 +422,7 @@ export function ArchivedThreadsScreen(props: {
         sortOrder={props.sortOrder}
       />
 
-      <SettingsScreenContent>
+      <SettingsScreenContent avoidsKeyboard>
         <GestureDetector gesture={archiveScrollGesture}>
           <LegendList
             renderScrollComponent={NativeScrollView}

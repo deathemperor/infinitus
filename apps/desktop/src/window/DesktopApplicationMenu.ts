@@ -5,7 +5,7 @@ import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 
 import { desktopDownloadPage } from "@infinitus/shared/cliRelease";
-import type { DesktopUpdateChannel } from "@infinitus/contracts";
+import type { DesktopUpdateChannel } from "@infinitus/contracts/ipc";
 import * as Electron from "electron";
 import { msg } from "gt-i18n";
 

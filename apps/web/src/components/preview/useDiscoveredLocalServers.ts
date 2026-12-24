@@ -1,7 +1,7 @@
-import type { DiscoveredLocalServer } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { DiscoveredLocalServer } from "@infinitus/contracts/preview";
 import { isLoopbackHost } from "@infinitus/shared/preview";
 
-import type { EnvironmentId } from "@infinitus/contracts";
 import { resolveDiscoveredServerUrl } from "~/browser/browserTargetResolver";
 import { useDiscoveredPortsState } from "~/portDiscoveryState";
 

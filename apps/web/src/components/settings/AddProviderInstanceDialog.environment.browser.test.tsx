@@ -1,8 +1,6 @@
-import {
-  EnvironmentId,
-  ProviderDriverKind,
-  type AcpRegistrySearchAgent,
-} from "@infinitus/contracts";
+import type { AcpRegistrySearchAgent } from "@infinitus/contracts/acpRegistry";
+import { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import { ProviderDriverKind } from "@infinitus/contracts/providerInstance";
 import { userEvent } from "vite-plus/test/browser";
 import { describe, expect, it, vi } from "vite-plus/test";
 

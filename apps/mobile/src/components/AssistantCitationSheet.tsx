@@ -1,7 +1,7 @@
 import {
   ASSISTANT_CITATION_MAX_COMMENT_LENGTH,
   type AssistantCitation,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/assistantCitations";
 import { scopedThreadKey } from "@infinitus/client-runtime/environment";
 import { useState } from "react";
 import { T, useGT } from "gt-react-native";

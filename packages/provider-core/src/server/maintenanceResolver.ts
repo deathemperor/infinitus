@@ -8,11 +8,8 @@ import type {
   ProviderMaintenanceCapabilities,
   ProviderMaintenanceCommandAction,
 } from "@infinitus/provider-core/server/maintenance";
-import {
-  ProviderDriverKind,
-  type ServerProvider,
-  type ServerProviderVersionAdvisory,
-} from "@infinitus/contracts";
+import { ProviderDriverKind } from "@infinitus/contracts/providerInstance";
+import type { ServerProvider, ServerProviderVersionAdvisory } from "@infinitus/contracts/server";
 import { stripAppImageRuntimeEnv } from "@infinitus/shared/appImageRuntimeEnv";
 import { compareSemverVersions, satisfiesSemverRange } from "@infinitus/shared/semver";
 import * as HostProcess from "@infinitus/shared/HostProcess";

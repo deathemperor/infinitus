@@ -1,11 +1,9 @@
+import { EnvironmentId, MessageId, ThreadId } from "@infinitus/contracts/baseSchemas";
 import {
   ComposerContextId,
-  EnvironmentId,
-  MessageId,
-  ThreadId,
   type OrchestrationMessageContext,
-  type ServerProviderSkill,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/composerContext";
+import type { ServerProviderSkill } from "@infinitus/contracts/server";
 import { collectComposerInlineTokens } from "@infinitus/shared/composerInlineTokens";
 import { markdownMathRanges } from "@infinitus/shared/markdownMath";
 import { serializeAssistantCitation } from "@infinitus/shared/assistantCitations";

@@ -2,8 +2,10 @@ import { useScopedSettingsWriteAllowed } from "./useScopedSettings";
 import { SettingsIcon } from "lucide-react";
 import { msg, plural, T, useGT, useMessages, type Msg } from "gt-react";
 import { useRef, useState } from "react";
-import { type BackgroundActivityProfile } from "@infinitus/contracts";
-import { DEFAULT_UNIFIED_SETTINGS } from "@infinitus/contracts/settings";
+import {
+  type BackgroundActivityProfile,
+  DEFAULT_UNIFIED_SETTINGS,
+} from "@infinitus/contracts/settings";
 import { resolveServerBackgroundActivitySettings } from "@infinitus/shared/backgroundActivitySettings";
 import * as Duration from "effect/Duration";
 import * as Equal from "effect/Equal";

@@ -1,5 +1,5 @@
 import { toServerClock } from "@infinitus/client-runtime/clock";
-import type { EnvironmentId } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import { formatDuration } from "@infinitus/shared/orchestrationTimingCopy";
 import { type M, msg } from "gt-react";
 

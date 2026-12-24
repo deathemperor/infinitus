@@ -1,5 +1,5 @@
 import { scopeThreadRef } from "@infinitus/client-runtime/environment";
-import { EnvironmentId, RunId, ThreadId } from "@infinitus/contracts";
+import { EnvironmentId, RunId, ThreadId } from "@infinitus/contracts/baseSchemas";
 import { beforeEach, describe, expect, it } from "vite-plus/test";
 
 import { useClosedViewStore } from "./closedViewStore";

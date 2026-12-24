@@ -1,7 +1,7 @@
 import { offersLinkedEnvironments } from "@infinitus/client-runtime/link-request";
 import { createThreadHandoffEnvironmentAtoms } from "@infinitus/client-runtime/state/peerLinks";
-import type { EnvironmentId } from "@infinitus/contracts";
-import { Atom } from "effect/reactivity";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import * as Atom from "effect/reactivity/Atom";
 
 import { createThreadDialog } from "../components/chat/threadOverlayRetention";
 import { connectionAtomRuntime } from "../connection/runtime";

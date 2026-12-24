@@ -1,9 +1,7 @@
-import {
-  ProjectId,
-  type PullRequestRef,
-  type RepositoryIdentity,
-  type ThreadPullRequestKey,
-} from "@infinitus/contracts";
+import { ProjectId } from "@infinitus/contracts/baseSchemas";
+import type { RepositoryIdentity } from "@infinitus/contracts/environment";
+import type { PullRequestRef } from "@infinitus/contracts/pullRequest";
+import type { ThreadPullRequestKey } from "@infinitus/contracts/threadPullRequest";
 import { sourceControlDefinitions } from "../sourceControl/sourceControlDefinitions.ts";
 import { normalizeThreadPullRequestKey } from "../sourceControl/threadPullRequests.ts";
 

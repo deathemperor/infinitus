@@ -1,10 +1,6 @@
-import {
-  AuthFilesystemReadScope,
-  AuthTerminalOperateScope,
-  EnvironmentId,
-  ProjectId,
-  type WorktreeLayoutCommand,
-} from "@infinitus/contracts";
+import { AuthFilesystemReadScope, AuthTerminalOperateScope } from "@infinitus/contracts/auth";
+import { EnvironmentId, ProjectId } from "@infinitus/contracts/baseSchemas";
+import type { WorktreeLayoutCommand } from "@infinitus/contracts/workspaceFolders";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { commands, page, userEvent } from "vite-plus/test/browser";
 

@@ -1,4 +1,5 @@
-import type { ExecutionEnvironmentPlatformOs, FileManagerRevealKind } from "@infinitus/contracts";
+import type { FileManagerRevealKind } from "@infinitus/contracts/editor";
+import type { ExecutionEnvironmentPlatformOs } from "@infinitus/contracts/environment";
 import { mSource, msg } from "gt-react";
 
 import type { MessageResolver } from "~/i18n/messages";

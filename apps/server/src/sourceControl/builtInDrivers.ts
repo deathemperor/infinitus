@@ -1,4 +1,4 @@
-import type { SourceControlProviderKind } from "@infinitus/contracts";
+import type { SourceControlProviderKind } from "@infinitus/contracts/sourceControl";
 import type {
   SourceControlDriver,
   SourceControlDriverInstance,

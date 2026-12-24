@@ -1,9 +1,9 @@
-import {
-  ProviderDriverKind,
-  type AntigravitySettings,
-  type ServerProviderUsageLimits,
-  type ServerProviderUsageWindow,
-} from "@infinitus/contracts";
+import { ProviderDriverKind } from "@infinitus/contracts/providerInstance";
+import type {
+  ServerProviderUsageLimits,
+  ServerProviderUsageWindow,
+} from "@infinitus/contracts/providerUsageLimits";
+import type { AntigravitySettings } from "@infinitus/contracts/settings";
 import * as HostProcess from "@infinitus/shared/HostProcess";
 import { compareSemverVersions } from "@infinitus/shared/semver";
 import { resolveSpawnCommand } from "@infinitus/shared/shell";

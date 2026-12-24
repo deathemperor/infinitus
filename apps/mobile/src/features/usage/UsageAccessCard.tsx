@@ -5,12 +5,12 @@ import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@infinitus/client-runtime/state/runtime";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import {
   withProviderUsageAccess,
-  type EnvironmentId,
   type ProviderUsageAccess,
-  type UsageAccessRequest,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/providerInstance";
+import type { UsageAccessRequest } from "@infinitus/contracts/usage";
 import { useAtomValue } from "@effect/atom-react";
 import { useGT, useMessages } from "gt-react-native";
 import { useState } from "react";

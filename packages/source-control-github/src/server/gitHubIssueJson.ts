@@ -1,6 +1,6 @@
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
-import { TrimmedNonEmptyString } from "@infinitus/contracts";
+import { TrimmedNonEmptyString } from "@infinitus/contracts/baseSchemas";
 import type {
   IssueActor,
   IssueComment,
@@ -10,8 +10,8 @@ import type {
   IssueState,
   IssueTemplate,
   IssueViewerPermissions,
-  PullRequestState,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/issue";
+import type { PullRequestState } from "@infinitus/contracts/pullRequest";
 import { decodeJsonResult } from "@infinitus/shared/schemaJson";
 import type { TrackerIssueSummary } from "@infinitus/source-control-core/server/IssueTracker";
 

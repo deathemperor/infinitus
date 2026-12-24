@@ -5,16 +5,17 @@ import {
   withoutUsageProviders,
 } from "@infinitus/client-runtime/state/usage";
 import { resolveUsageAccess } from "@infinitus/client-runtime/state/usage-access";
+import { AuthDiagnosticsReadScope } from "@infinitus/contracts/auth";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import {
-  AuthDiagnosticsReadScope,
   USAGE_CONTRACT_VERSION,
-  type EnvironmentId,
   type UsageProviderKind,
   type UsageSummary,
   type UsageSummaryInput,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/usage";
 import { mergeUsage, type EnvironmentUsage, type MergedUsage } from "@infinitus/shared/usageMerge";
-import { AsyncResult, Atom } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 import { mSource, msg } from "gt-i18n";
 import { useMemo } from "react";
 

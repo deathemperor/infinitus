@@ -40,14 +40,13 @@ import { executeAtomQuery, runAtomCommand } from "@infinitus/client-runtime/stat
 import {
   AuthOrchestrationOperateScope,
   AuthSourceControlWriteScope,
-  CommandId,
-  type EnvironmentId,
-  ProjectId,
-  type SourceControlProviderKind,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/auth";
+import { CommandId, ProjectId, type EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { SourceControlProviderKind } from "@infinitus/contracts/sourceControl";
 import { resolvePastedPath } from "@infinitus/shared/path";
 import * as Cause from "effect/Cause";
-import { AsyncResult, Atom } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 import { msg } from "gt-i18n";
 import { type Ref, useRef, useState } from "react";
 import { useNavigation, useRoute } from "nitro-ui-navigation";

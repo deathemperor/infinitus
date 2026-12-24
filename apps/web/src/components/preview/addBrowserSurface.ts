@@ -2,7 +2,8 @@ import {
   mapAtomCommandResult,
   type AtomCommandResult,
 } from "@infinitus/client-runtime/state/runtime";
-import type { PreviewSessionSnapshot, ScopedThreadRef } from "@infinitus/contracts";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
+import type { PreviewSessionSnapshot } from "@infinitus/contracts/preview";
 
 import type { BrowserSettingsReadError, OpenPreviewMutation } from "~/browser/openFileInPreview";
 import { selectThreadRightPanelState, useRightPanelStore } from "~/rightPanelStore";
