@@ -7,8 +7,8 @@ import {
   type IssueLabelCandidate,
   type IssueRef,
   IssueTrackerKind,
-} from "@infinitus/contracts";
-import { Atom } from "effect/reactivity";
+} from "@infinitus/contracts/issue";
+import * as Atom from "effect/reactivity/Atom";
 import { msg } from "gt-i18n";
 
 import { useMessages } from "../../i18n/messages.ts";

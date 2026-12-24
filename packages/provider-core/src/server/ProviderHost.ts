@@ -1,9 +1,6 @@
-import type {
-  BackgroundScope,
-  ChatAttachment,
-  ServerSettings,
-  ServerSettingsError,
-} from "@infinitus/contracts";
+import type { BackgroundScope } from "@infinitus/contracts/background";
+import type { ChatAttachment } from "@infinitus/contracts/chatAttachment";
+import type { ServerSettings, ServerSettingsError } from "@infinitus/contracts/settings";
 import * as Context from "effect/Context";
 import type * as Effect from "effect/Effect";
 import type * as Option from "effect/Option";

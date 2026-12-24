@@ -1,12 +1,10 @@
 import type { EnvironmentProject } from "@infinitus/client-runtime/state/shell";
+import { CommandId, MessageId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import { ProviderInstanceId } from "@infinitus/contracts/providerInstance";
 import {
-  CommandId,
   DEFAULT_PROVIDER_INTERACTION_MODE,
   DEFAULT_RUNTIME_MODE,
-  MessageId,
-  ProviderInstanceId,
-  ThreadId,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/providerPolicy";
 
 import type { QueuedThreadMessage } from "../../state/thread-outbox-model";
 

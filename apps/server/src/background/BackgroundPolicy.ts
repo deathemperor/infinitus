@@ -1,12 +1,11 @@
-import {
-  type AuthSessionId,
-  type BackgroundPolicySnapshot,
-  type BackgroundScope,
-  type ClientActivityLease,
-  type ClientActivityReportInput,
-  type HostPowerSnapshot,
-  type RpcClientId,
-} from "@infinitus/contracts";
+import type {
+  BackgroundPolicySnapshot,
+  BackgroundScope,
+  ClientActivityLease,
+  ClientActivityReportInput,
+  HostPowerSnapshot,
+} from "@infinitus/contracts/background";
+import type { AuthSessionId, RpcClientId } from "@infinitus/contracts/baseSchemas";
 import {
   getBackgroundActivityPresetSettings,
   resolveServerBackgroundActivitySettings,

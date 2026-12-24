@@ -1,4 +1,4 @@
-import { trimUnescapedCliArgEdges } from "@infinitus/contracts";
+import { trimUnescapedCliArgEdges } from "@infinitus/contracts/baseSchemas";
 import { tokenizeCliArgs } from "@infinitus/shared/cliArgs";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";

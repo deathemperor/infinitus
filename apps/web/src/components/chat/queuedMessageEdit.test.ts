@@ -1,10 +1,5 @@
-import {
-  EnvironmentId,
-  MessageId,
-  ProviderInstanceId,
-  ThreadId,
-  TurnItemId,
-} from "@infinitus/contracts";
+import { EnvironmentId, MessageId, ThreadId, TurnItemId } from "@infinitus/contracts/baseSchemas";
+import { ProviderInstanceId } from "@infinitus/contracts/providerInstance";
 import { scopeThreadRef } from "@infinitus/client-runtime/environment";
 import {
   environmentContextRecord,

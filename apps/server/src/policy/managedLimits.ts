@@ -4,11 +4,11 @@
  *
  * @module managedLimits
  */
+import type { ServerAuthPolicy } from "@infinitus/contracts/auth";
 import type {
   ManagedPolicyClient,
   ManagedPolicyDocument,
-  ServerAuthPolicy,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/managedPolicy";
 import {
   disableTailscaleServe,
   disableTailscaleServeTcp,

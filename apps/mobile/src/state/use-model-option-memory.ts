@@ -1,4 +1,4 @@
-import type { ProviderOptionSelection } from "@infinitus/contracts";
+import type { ProviderOptionSelection } from "@infinitus/contracts/model";
 import { appAtomRegistry } from "./atom-registry";
 import {
   modelOptionMemoryAtom,

@@ -1,13 +1,11 @@
-import {
-  SecretReference,
-  type EnvironmentId,
-  type SecretProviderConfig,
-  type SecretProviderId,
-  type SecretProviderKind,
-} from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import { SecretReference, type SecretProviderId } from "@infinitus/contracts/secretReference";
+import type { SecretProviderConfig, SecretProviderKind } from "@infinitus/contracts/settings";
 import { builtInSecretProviderDefinitions } from "@infinitus/secret-provider-definitions/registry";
-import { invalidSecretReferenceText } from "@infinitus/client-runtime/secret-request";
-import { hasFeatureFlag } from "@infinitus/client-runtime/state/server";
+import {
+  invalidSecretReferenceText,
+  supportsSecretReferences,
+} from "@infinitus/client-runtime/secret-request";
 import { useAtomValue } from "@effect/atom-react";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
@@ -42,7 +40,7 @@ export function useSecretSources(environmentId: EnvironmentId): ReadonlyArray<Se
   const providers = useEnvironmentSettings(environmentId, (settings) => settings.secretProviders);
   const supported = useAtomValue(
     serverEnvironment.configValueAtom(environmentId),
-    (config) => hasFeatureFlag(config, "secretProviders") && config?.secretReferences === true,
+    supportsSecretReferences,
   );
   if (!supported) return NO_SECRET_SOURCES;
   return (Object.entries(providers) as Array<[SecretProviderId, SecretProviderConfig]>)

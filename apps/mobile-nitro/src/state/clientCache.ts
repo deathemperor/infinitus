@@ -1,6 +1,6 @@
 import { Persistence } from "@infinitus/client-runtime/platform";
 import { createRuntimeCommand } from "@infinitus/client-runtime/state/runtime";
-import type { EnvironmentId } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import * as Effect from "effect/Effect";
 
 import { connectionAtomRuntime } from "../connection/runtime.ts";

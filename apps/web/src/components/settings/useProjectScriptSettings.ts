@@ -1,5 +1,9 @@
 import { thrownErrorMessage } from "@infinitus/client-runtime/errors";
-import { AuthSettingsWriteScope, EnvironmentAuthorizationError } from "@infinitus/contracts";
+import { AuthSettingsWriteScope, EnvironmentAuthorizationError } from "@infinitus/contracts/auth";
+import type { EnvironmentId, ProjectId } from "@infinitus/contracts/baseSchemas";
+import type { ResolvedKeybindingsConfig } from "@infinitus/contracts/keybindings";
+import type { ProjectScript } from "@infinitus/contracts/project";
+import type { ServerSettings } from "@infinitus/contracts/settings";
 import { readEnvironmentScope } from "../../state/session";
 import {
   isAtomCommandInterrupted,
@@ -7,17 +11,10 @@ import {
   squashAtomCommandFailure,
   type AtomCommandResult,
 } from "@infinitus/client-runtime/state/runtime";
-import {
-  type EnvironmentId,
-  type ProjectId,
-  type ProjectScript,
-  type ResolvedKeybindingsConfig,
-  type ServerSettings,
-} from "@infinitus/contracts";
 import { resolveProjectScripts } from "@infinitus/shared/projectScripts";
 import { clearProjectSettingsOverrides } from "@infinitus/shared/projectSettings";
 import * as Cause from "effect/Cause";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { type M, useMessages, msg } from "gt-react";
 import { useRef, useState } from "react";
 
@@ -179,9 +176,7 @@ export function useProjectScriptSettings(
               (other) =>
                 other.environmentId === environmentId &&
                 other.id !== project?.id &&
-                (project ? resolveProjectScripts(settings, other) : other.scripts).some(
-                  (script) => script.id === id,
-                ),
+                resolveProjectScripts(settings, other).some((script) => script.id === id),
             ));
         const bindingResult = next
           ? await upsertKeybinding({

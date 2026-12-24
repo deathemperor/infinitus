@@ -1,7 +1,7 @@
 import { useAtomValue } from "@effect/atom-react";
 import { thrownErrorMessage } from "@infinitus/client-runtime/errors";
 
-import type { ScopedThreadRef } from "@infinitus/contracts";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
 import { previewPdfAssetUrl } from "@infinitus/shared/preview";
 import { useEnvironmentHttpBaseUrl } from "~/state/environments";
 import { PanelRightIcon, PictureInPicture2, XIcon } from "lucide-react";

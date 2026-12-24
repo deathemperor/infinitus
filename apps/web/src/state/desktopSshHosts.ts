@@ -1,7 +1,7 @@
-import type { DesktopBridge, DesktopDiscoveredSshHost } from "@infinitus/contracts";
+import type { DesktopBridge, DesktopDiscoveredSshHost } from "@infinitus/contracts/ipc";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 import { msg } from "gt-react";
 
 import { markedTextEnglish, type MarkedText } from "@infinitus/client-runtime/errors";

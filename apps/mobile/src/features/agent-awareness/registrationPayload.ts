@@ -1,3 +1,4 @@
+import { resolveThreadAlertKinds } from "@infinitus/client-runtime/state/thread-alert-kinds";
 import type { RelayDeviceRegistrationRequest } from "@infinitus/contracts/relay";
 
 import type { Preferences } from "../../persistence/mobile-preferences";
@@ -49,10 +50,7 @@ export function makeRelayDeviceRegistrationRequest(
     preferences: {
       liveActivitiesEnabled,
       notificationsEnabled: pushAvailable && input.notificationsEnabled,
-      notifyOnApproval: true,
-      notifyOnInput: true,
-      notifyOnCompletion: input.preferences.notificationsOnlyWhenNeeded !== true,
-      notifyOnFailure: true,
+      ...resolveThreadAlertKinds(input.preferences.notificationsOnlyWhenNeeded === true),
     },
   };
 }

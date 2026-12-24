@@ -1,6 +1,7 @@
-import { EnvironmentId, ProviderInstanceId, RunId, ThreadId } from "@infinitus/contracts";
+import { EnvironmentId, RunId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import { ProviderInstanceId } from "@infinitus/contracts/providerInstance";
 import type { AtomCommandResult } from "@infinitus/client-runtime/state/runtime";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { expect, it, vi } from "vite-plus/test";
 
 const state = vi.hoisted(() => ({

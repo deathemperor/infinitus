@@ -3,7 +3,7 @@ import {
   pullRequestChecksRefreshIntervalMs,
   resolvePullRequestDetailChecks,
 } from "@infinitus/client-runtime/pull-request-checks";
-import type { PullRequestDetail } from "@infinitus/contracts";
+import type { PullRequestDetail } from "@infinitus/contracts/pullRequest";
 import { useEnvironmentServerConfig } from "../../state/entities";
 import { composerPullRequests } from "../../state/pull-requests";
 import { useEnvironmentQuery } from "../../state/query";

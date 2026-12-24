@@ -1,7 +1,7 @@
 // oxlint-disable effecttsgo/node-builtin-import -- The scenario starts a local ACP fixture.
 import * as NodePath from "node:path";
 
-import { ProviderDriverKind, ProviderInstanceId } from "@infinitus/contracts";
+import { ProviderDriverKind, ProviderInstanceId } from "@infinitus/contracts/providerInstance";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 

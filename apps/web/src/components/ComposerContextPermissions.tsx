@@ -1,4 +1,6 @@
-import type { EnvironmentId, ProviderInstanceId, RuntimeMode } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { ProviderInstanceId } from "@infinitus/contracts/providerInstance";
+import type { RuntimeMode } from "@infinitus/contracts/providerPolicy";
 import { useAtomValue } from "@effect/atom-react";
 import { use } from "react";
 import { T, useGT, useMessages } from "gt-react";

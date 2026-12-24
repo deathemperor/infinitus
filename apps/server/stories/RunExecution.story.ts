@@ -1,10 +1,7 @@
 import { assert, describe, it } from "@effect/vitest";
-import {
-  ChatAttachmentId,
-  ChatFileAttachment,
-  type OrchestrationV2ThreadProjection,
-  ProviderInstanceId,
-} from "@infinitus/contracts";
+import { ChatAttachmentId, ChatFileAttachment } from "@infinitus/contracts/chatAttachment";
+import type { OrchestrationV2ThreadProjection } from "@infinitus/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@infinitus/contracts/providerInstance";
 import { Provider, Story, Thread } from "../testkit/story/Story.ts";
 import * as Quiescence from "@infinitus/shared/Quiescence";
 import * as Effect from "effect/Effect";

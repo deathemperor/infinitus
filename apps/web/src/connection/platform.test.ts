@@ -1,10 +1,10 @@
-import {
-  AuthStandardClientScopes,
-  EnvironmentId,
-  type DesktopBridge,
-  type DesktopSshEnvironmentBootstrap,
-  type DesktopSshEnvironmentTarget,
-} from "@infinitus/contracts";
+import { AuthStandardClientScopes } from "@infinitus/contracts/auth";
+import { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type {
+  DesktopBridge,
+  DesktopSshEnvironmentBootstrap,
+  DesktopSshEnvironmentTarget,
+} from "@infinitus/contracts/ipc";
 import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";

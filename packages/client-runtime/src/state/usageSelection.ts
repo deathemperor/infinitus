@@ -1,11 +1,11 @@
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import {
   USAGE_CONTRACT_VERSION,
-  type EnvironmentId,
   type UsageAccessRequest,
   type UsageBucket,
   type UsageProviderKind,
   type UsageSummary,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/usage";
 import { withoutUsageProviders } from "./usage.ts";
 import { mergeUsage, type EnvironmentUsage, type MergedUsage } from "@infinitus/shared/usageMerge";
 

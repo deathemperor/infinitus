@@ -1,10 +1,10 @@
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import type {
-  EnvironmentId,
   PullRequestAction,
   PullRequestMergeMethod,
   PullRequestRef,
   PullRequestUpdateMethod,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/pullRequest";
 import { squashAtomCommandFailure } from "@infinitus/client-runtime/state/runtime";
 import {
   CheckIcon,
@@ -84,7 +84,9 @@ export function ActOnEnvironmentPicker({
                 kind={environment.machine ?? "server"}
                 className="size-3.5 shrink-0"
               />
-              <span className="truncate">{environment.label}</span>
+              <span dir="auto" className="truncate">
+                {environment.label}
+              </span>
             </span>
           </MenuRadioItem>
         ))}

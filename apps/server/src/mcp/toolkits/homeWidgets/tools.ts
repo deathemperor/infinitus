@@ -1,11 +1,9 @@
-import {
-  HomeWidget,
-  HomeWidgetContent,
-  HomeWidgetId,
-  OrchestratorMcpFailure,
-} from "@infinitus/contracts";
+import { HomeWidgetId } from "@infinitus/contracts/baseSchemas";
+import { HomeWidget, HomeWidgetContent } from "@infinitus/contracts/homeWidget";
+import { OrchestratorMcpFailure } from "@infinitus/contracts/orchestratorMcp";
 import * as Schema from "effect/Schema";
-import { Tool, Toolkit } from "effect/ai";
+import * as Tool from "effect/ai/Tool";
+import * as Toolkit from "effect/ai/Toolkit";
 import * as HomeWidgets from "../../../homeWidgets.ts";
 import * as McpInvocationContext from "../../McpInvocationContext.ts";
 import * as ThreadManagementService from "../../../orchestration-v2/ThreadManagementService.ts";

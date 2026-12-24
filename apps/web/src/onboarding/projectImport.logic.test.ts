@@ -1,4 +1,5 @@
-import { EnvironmentId, ProjectId, type AgentSessionProjectCandidate } from "@infinitus/contracts";
+import type { AgentSessionProjectCandidate } from "@infinitus/contracts/agentSessions";
+import { EnvironmentId, ProjectId } from "@infinitus/contracts/baseSchemas";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

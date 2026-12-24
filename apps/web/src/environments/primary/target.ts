@@ -1,7 +1,7 @@
 import {
   PRIMARY_LOCAL_ENVIRONMENT_ID,
   type DesktopEnvironmentBootstrap,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/ipc";
 import * as Schema from "effect/Schema";
 
 import { isLocalEnvironmentDisabled } from "../../localEnvironment";

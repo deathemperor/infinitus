@@ -1,4 +1,4 @@
-import type { ChatAttachment } from "@infinitus/contracts";
+import type { ChatAttachment } from "@infinitus/contracts/chatAttachment";
 import { useGT, useMessages } from "gt-react";
 import { formatAttachmentSize } from "@infinitus/client-runtime/state/attachments";
 import { useFormattingLocale } from "~/i18n/I18nProvider";

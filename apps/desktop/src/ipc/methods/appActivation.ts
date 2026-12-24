@@ -1,4 +1,4 @@
-import { DesktopAppActivationResponse } from "@infinitus/contracts";
+import { DesktopAppActivationResponse } from "@infinitus/contracts/desktopAppActivation";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 

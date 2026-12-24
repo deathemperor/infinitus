@@ -1,9 +1,9 @@
 import {
   linkOriginIsFenced,
-  OrchestratorMcpFailure,
   type OrchestrationV2LinkOrigin,
   type OrchestrationV2ThreadShell,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/orchestrationV2";
+import { OrchestratorMcpFailure } from "@infinitus/contracts/orchestratorMcp";
 import * as Effect from "effect/Effect";
 
 import { assertFullAccess, type Caller } from "./threadAccess.ts";

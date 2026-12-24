@@ -1,4 +1,4 @@
-import { TRIAGE_PROMPT_FILE_NAME } from "@infinitus/contracts";
+import { TRIAGE_PROMPT_FILE_NAME } from "@infinitus/contracts/server";
 
 const PLAYBOOK_LINK_START = `[${TRIAGE_PROMPT_FILE_NAME}](`;
 

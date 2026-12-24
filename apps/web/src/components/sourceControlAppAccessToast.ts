@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import { appSignInTargetForRemote } from "@infinitus/client-runtime/source-control-clients";
 import { runAtomCommand } from "@infinitus/client-runtime/state/runtime";
 import { getMessages, msg } from "gt-react";

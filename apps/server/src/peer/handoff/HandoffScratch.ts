@@ -1,4 +1,5 @@
-import { OrchestratorMcpFailure, ThreadHandoffError } from "@infinitus/contracts";
+import { OrchestratorMcpFailure } from "@infinitus/contracts/orchestratorMcp";
+import { ThreadHandoffError } from "@infinitus/contracts/peerLink";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as IgnoreFile from "effect/IgnoreFile";

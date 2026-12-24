@@ -1,6 +1,6 @@
 import "../../composer-markdown-math";
 import { isProviderSkillUserInvocable } from "@infinitus/client-runtime/providerSkills";
-import type { ServerProviderSkill } from "@infinitus/contracts";
+import type { ServerProviderSkill } from "@infinitus/contracts/server";
 import { assistantCitationLabel } from "@infinitus/shared/assistantCitations";
 import { formatProviderSkillDisplayName } from "@infinitus/shared/inlineSkills";
 import { voiceMessageDuration } from "@infinitus/shared/speech";

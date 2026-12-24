@@ -4,19 +4,18 @@ import { findErrorTraceId } from "@infinitus/client-runtime/errors";
 import { ManagedRelay, relayRequestFailureDetail } from "@infinitus/client-runtime/relay";
 import { executeConnectedEnvironmentHttpRequest } from "@infinitus/client-runtime/state/environmentHttpAuth";
 import { createEnvironmentCommand } from "@infinitus/client-runtime/state/runtime";
+import { AuthRelayConfigureScope, AuthRelayWriteScope } from "@infinitus/contracts/auth";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import {
-  AuthRelayConfigureScope,
-  AuthRelayWriteScope,
-  EnvironmentCloudEndpointUnavailableError,
   EnvironmentHttpBadRequestError,
   EnvironmentHttpConflictError,
   EnvironmentHttpForbiddenError,
   EnvironmentHttpInternalServerError,
   EnvironmentHttpUnauthorizedError,
-  type EnvironmentId,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/environmentConnectHttp";
+import { EnvironmentCloudEndpointUnavailableError } from "@infinitus/contracts/environmentHttp";
 import { RelayOkResponse, type RelayManagedEndpointProviderKind } from "@infinitus/contracts/relay";
-import type { HttpClientResponse } from "effect/http";
+import type * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";

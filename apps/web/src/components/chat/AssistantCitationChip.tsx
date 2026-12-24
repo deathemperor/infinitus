@@ -1,5 +1,6 @@
 import { scopeThreadRef } from "@infinitus/client-runtime/environment";
-import type { AssistantCitation, ResponseContextRecord } from "@infinitus/contracts";
+import type { AssistantCitation } from "@infinitus/contracts/assistantCitations";
+import type { ResponseContextRecord } from "@infinitus/contracts/composerContext";
 import {
   assistantCitationLabel,
   serializeAssistantCitation,

@@ -1,14 +1,15 @@
+import { CommandId, type ThreadId } from "@infinitus/contracts/baseSchemas";
 import {
-  CommandId,
   isOrchestrationV2WorkActive,
   type OrchestrationV2TurnItem,
-  type PullRequestSummary,
-  type ThreadId,
-  type ThreadPullRequestKey,
-  type ThreadPullRequestLink,
-  type ThreadPullRequestSnapshot,
-  type ThreadPullRequestStack,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/orchestrationV2";
+import type { PullRequestSummary } from "@infinitus/contracts/pullRequest";
+import type {
+  ThreadPullRequestKey,
+  ThreadPullRequestLink,
+  ThreadPullRequestSnapshot,
+  ThreadPullRequestStack,
+} from "@infinitus/contracts/threadPullRequest";
 import { canonicalizeGitCafePullRequestUrl } from "@infinitus/source-control-definitions/registry";
 import { makeDrainableWorker } from "@infinitus/shared/DrainableWorker";
 import * as KeyedLock from "@infinitus/shared/KeyedLock";
@@ -974,7 +975,7 @@ export const make = Effect.gen(function* () {
   const start: PullRequestSyncReactor["Service"]["start"] = Effect.fn(
     "PullRequestSyncReactor.start",
   )(function* () {
-    const events = engine.streamDomainEvents;
+    const events = engine.streamReactorEvents("withTurnItems");
     // Linking and reopening dispatch under the thread's lock, so a busy thread delays only its
     // own reactions. Refreshes queue with them, so each thread's reactions keep event order.
     const threadReactions = yield* KeyedLock.makeRunner<ThreadId>();

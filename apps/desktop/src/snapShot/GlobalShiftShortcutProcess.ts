@@ -3,7 +3,7 @@
 
 import * as NodeChildProcess from "node:child_process";
 
-import type { SnapShotModifier } from "@infinitus/contracts";
+import type { SnapShotModifier } from "@infinitus/contracts/settings";
 
 export function startGlobalShiftShortcutProcess(
   workerPath: string,

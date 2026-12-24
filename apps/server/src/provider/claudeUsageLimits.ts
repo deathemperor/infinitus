@@ -3,7 +3,7 @@ import type {
   ProviderUsageLimitsUpdate,
   ServerProviderUsageLimits,
   ServerProviderUsageWindow,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/providerUsageLimits";
 import { claudeScopedWindowId } from "@infinitus/shared/usageLimits";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

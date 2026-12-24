@@ -2,8 +2,9 @@ import { useAtomValue } from "@effect/atom-react";
 import type { DeviceScreenSize } from "@infinitus/client-runtime/device/stream";
 import { scopedThreadKey } from "@infinitus/client-runtime/environment";
 import type { PreviewStreamViewport } from "@infinitus/client-runtime/preview/server-browser-stream";
-import { FILL_PREVIEW_VIEWPORT, type ScopedThreadRef } from "@infinitus/contracts";
-import { Atom } from "effect/reactivity";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
+import { FILL_PREVIEW_VIEWPORT } from "@infinitus/contracts/preview";
+import * as Atom from "effect/reactivity/Atom";
 import { create } from "zustand";
 
 import { useBrowserSurfaceStore } from "~/browser/browserSurfaceStore";

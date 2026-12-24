@@ -1,4 +1,4 @@
-import type { FilesystemEntryMetadata } from "@infinitus/contracts";
+import type { FilesystemEntryMetadata } from "@infinitus/contracts/filesystem";
 import { filePreviewDelimiter } from "@infinitus/shared/delimitedPreview";
 import {
   joinPath,

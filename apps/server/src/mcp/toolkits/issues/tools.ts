@@ -1,3 +1,4 @@
+import { ProjectId, ThreadId, TrimmedNonEmptyString } from "@infinitus/contracts/baseSchemas";
 import {
   IssueCapabilities,
   IssueCommentAudience,
@@ -6,13 +7,10 @@ import {
   IssueState,
   IssueTrackerKind,
   IssueUnavailableError,
-  McpCapabilityUnavailableError,
-  OrchestratorMcpFailure,
-  ProjectId,
-  ThreadId,
   ThreadIssueLinkSource,
-  TrimmedNonEmptyString,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/issue";
+import { OrchestratorMcpFailure } from "@infinitus/contracts/orchestratorMcp";
+import { McpCapabilityUnavailableError } from "@infinitus/contracts/previewAutomation";
 import * as Schema from "effect/Schema";
 import * as Tool from "effect/ai/Tool";
 import * as Toolkit from "effect/ai/Toolkit";

@@ -1,10 +1,9 @@
+import { type AuthEnvironmentScope, AuthStandardClientScopes } from "@infinitus/contracts/auth";
+import { PortSchema } from "@infinitus/contracts/baseSchemas";
 import {
-  type AuthEnvironmentScope,
-  AuthStandardClientScopes,
   ExecutionEnvironmentDescriptor,
   ORCHESTRATION_PROTOCOL_VERSION,
-  PortSchema,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/environment";
 import { resolveWorktreeT3Home } from "@infinitus/shared/devHome";
 import * as HostProcess from "@infinitus/shared/HostProcess";
 import { formatHostForUrl, isWildcardHost } from "@infinitus/shared/hostClassification";
@@ -27,8 +26,12 @@ import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as References from "effect/References";
 import * as Schema from "effect/Schema";
-import { Command, Flag, GlobalFlag } from "effect/cli";
-import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
+import * as Command from "effect/cli/Command";
+import * as Flag from "effect/cli/Flag";
+import * as GlobalFlag from "effect/cli/GlobalFlag";
+import * as HttpClient from "effect/http/HttpClient";
+import * as HttpClientRequest from "effect/http/HttpClientRequest";
+import * as HttpClientResponse from "effect/http/HttpClientResponse";
 
 import * as EnvironmentAuth from "../auth/EnvironmentAuth.ts";
 import * as ServerConfig from "../config.ts";

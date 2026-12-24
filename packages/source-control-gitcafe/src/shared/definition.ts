@@ -1,8 +1,6 @@
-import {
-  makeProviderSettingsSchema,
-  SettingsSecretValue,
-  SourceControlProviderKind,
-} from "@infinitus/contracts";
+import { makeProviderSettingsSchema } from "@infinitus/contracts/settings";
+import { SettingsSecretValue } from "@infinitus/contracts/settingsSecretValue";
+import { SourceControlProviderKind } from "@infinitus/contracts/sourceControl";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import {

@@ -1,13 +1,14 @@
 import {
   DEFAULT_MODEL,
   DEFAULT_MODEL_BY_PROVIDER,
+  type ModelCapabilities,
+} from "@infinitus/contracts/model";
+import {
   defaultInstanceIdForDriver,
   ProviderDriverKind,
-  type ModelCapabilities,
   type ProviderInstanceId,
-  type ServerProvider,
-  type ServerProviderModel,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/providerInstance";
+import type { ServerProvider, ServerProviderModel } from "@infinitus/contracts/server";
 import { createModelCapabilities, resolveSelectableModel } from "@infinitus/shared/model";
 
 const EMPTY_CAPABILITIES: ModelCapabilities = createModelCapabilities({

@@ -10,13 +10,13 @@ import * as Cause from "effect/Cause";
 import * as Schema from "effect/Schema";
 import type { RefObject } from "react";
 import type { ChatComposerProps } from "./ChatComposer";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import {
   type ChatAttachment,
-  type ComposerContextClipboardFragment,
-  type ComposerContextRecord,
-  type EnvironmentId,
   PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/chatAttachment";
+import type { ComposerContextRecord } from "@infinitus/contracts/composerContext";
+import type { ComposerContextClipboardFragment } from "@infinitus/contracts/composerContextClipboard";
 import {
   type ComposerFileAttachment,
   type ComposerImageAttachment,

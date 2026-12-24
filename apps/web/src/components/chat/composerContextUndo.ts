@@ -1,10 +1,10 @@
+import type { ChatAttachment } from "@infinitus/contracts/chatAttachment";
 import type {
-  ChatAttachment,
   ComposerContextId,
   EnvironmentContextRecord,
-  PreviewAnnotationPayload,
   ThreadContextRecord,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/composerContext";
+import type { PreviewAnnotationPayload } from "@infinitus/contracts/ipc";
 import { useEffect, useState } from "react";
 
 import type { ComposerFileAttachment, ComposerImageAttachment } from "../../composerDraftStore";

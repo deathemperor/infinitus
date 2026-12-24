@@ -1,5 +1,5 @@
 import { getFiletypeFromFileName } from "@pierre/diffs";
-import type { ProjectContentMatch } from "@infinitus/contracts";
+import type { ProjectContentMatch } from "@infinitus/contracts/project";
 import { splitMatchedLine } from "@infinitus/client-runtime/project-content-search";
 import { memo, Suspense, use, type CSSProperties } from "react";
 

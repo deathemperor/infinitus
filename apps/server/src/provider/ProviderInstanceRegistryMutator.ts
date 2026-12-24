@@ -2,8 +2,8 @@
 import type {
   ProviderInstanceConfigMap,
   ProviderInstanceId,
-  SecretReference,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/providerInstance";
+import type { SecretReference } from "@infinitus/contracts/secretReference";
 import * as Context from "effect/Context";
 import type * as Effect from "effect/Effect";
 

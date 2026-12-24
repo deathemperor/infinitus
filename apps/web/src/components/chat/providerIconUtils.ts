@@ -1,4 +1,4 @@
-import type { ProviderDriverKind } from "@infinitus/contracts";
+import type { ProviderDriverKind } from "@infinitus/contracts/providerInstance";
 import { resolveModelShortName } from "@infinitus/client-runtime/provider-clients";
 
 export type ModelEsque = {

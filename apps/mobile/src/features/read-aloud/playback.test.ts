@@ -1,5 +1,6 @@
 import { startSpeechSynthesis } from "@infinitus/client-runtime/voice-input";
-import { DEFAULT_READ_ALOUD_SETTINGS, EnvironmentId } from "@infinitus/contracts";
+import { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import { DEFAULT_READ_ALOUD_SETTINGS } from "@infinitus/contracts/readAloud";
 import { expect, it, vi } from "vite-plus/test";
 import * as Speech from "expo-speech";
 import { AppState, Platform } from "react-native";
@@ -62,7 +63,7 @@ vi.mock("@infinitus/client-runtime/voice-input", () => ({
   })),
 }));
 vi.mock("../voice-input/voiceDestination", async () => {
-  const { EMPTY_SPEECH_SYNTHESIS_CATALOG } = await import("@infinitus/contracts");
+  const { EMPTY_SPEECH_SYNTHESIS_CATALOG } = await import("@infinitus/contracts/readAloud");
   return {
     runSpeech: async (operation: { kind: string; provider?: string }) =>
       operation.kind === "catalog"
@@ -91,6 +92,28 @@ it("falls back from a removed system voice and completes playback", async () => 
       expect.not.objectContaining({ voice: "removed-voice" }),
     );
     expect(readAloudController.getSnapshot().status).toBe("idle");
+  } finally {
+    readAloudController.stop();
+  }
+});
+
+it.each([
+  ["ios", 1 + 0.5 / 3],
+  ["android", 1.5],
+] as const)("plays the system voice at the chosen speed on %s", async (os, rate) => {
+  using _os = vi.spyOn(Platform, "OS", "get").mockReturnValue(os);
+  vi.mocked(Speech.getAvailableVoicesAsync).mockResolvedValue([]);
+  vi.mocked(Speech.speak).mockImplementation((_text, options) => options?.onDone?.());
+  try {
+    await readAloudController.start(`speed-${os}`, "reply", {
+      ...DEFAULT_READ_ALOUD_SETTINGS,
+      provider: "system",
+      speed: 1.5,
+    });
+    expect(Speech.speak).toHaveBeenLastCalledWith(
+      "reply.",
+      expect.objectContaining({ rate: expect.closeTo(rate, 4) }),
+    );
   } finally {
     readAloudController.stop();
   }

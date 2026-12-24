@@ -1,4 +1,6 @@
-import type { RunId, ScreenReaderAnnouncements } from "@infinitus/contracts";
+import { graphemePrefixByCodePoints } from "@infinitus/shared/graphemes";
+import type { RunId } from "@infinitus/contracts/baseSchemas";
+import type { ScreenReaderAnnouncements } from "@infinitus/contracts/settings";
 import * as DateTime from "effect/DateTime";
 import { workEntryFileAction } from "@infinitus/client-runtime/work-log/presentation";
 import { searchToolLabelParts } from "@infinitus/shared/toolActivity";
@@ -36,17 +38,11 @@ export const NO_TURN_DETAIL: TurnDetail = { activity: null, messages: [], tailId
 const ACTIVITY_MAX_LENGTH = 120;
 // Parsing is synchronous, and nobody listens to a longer message through a live region.
 const MESSAGE_MAX_LENGTH = 2_000;
-const announcementGraphemes = new Intl.Segmenter(undefined, { granularity: "grapheme" });
 
-/** Up to `maxLength` code points of `text` without splitting a grapheme, or null when it fits. */
+/** `text` cut to `maxLength` code points, or null when it fits. */
 function cutText(text: string, maxLength: number): string | null {
-  if (text.length <= maxLength) return null;
-  let length = 0;
-  for (const { segment, index } of announcementGraphemes.segment(text)) {
-    length += [...segment].length;
-    if (length > maxLength) return text.slice(0, index);
-  }
-  return null;
+  const kept = graphemePrefixByCodePoints(text, maxLength);
+  return kept.length < text.length ? kept : null;
 }
 
 // The app builds these labels as a whole "Searched ..." sentence: a web search from its search

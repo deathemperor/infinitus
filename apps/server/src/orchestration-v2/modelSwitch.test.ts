@@ -1,8 +1,6 @@
-import {
-  MessageId,
-  ProviderInstanceId,
-  type OrchestrationV2ThreadProjection,
-} from "@infinitus/contracts";
+import { MessageId } from "@infinitus/contracts/baseSchemas";
+import type { OrchestrationV2ThreadProjection } from "@infinitus/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@infinitus/contracts/providerInstance";
 import { describe, expect, it } from "vite-plus/test";
 
 import { modelSwitchSince } from "./modelSwitch.ts";

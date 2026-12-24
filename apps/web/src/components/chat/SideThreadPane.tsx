@@ -1,5 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
 import { scopedThreadKey, scopeThreadRef } from "@infinitus/client-runtime/environment";
+import { thrownErrorMessage } from "@infinitus/client-runtime/errors";
 import { sideThreadKindOf } from "@infinitus/client-runtime/side-thread";
 import { formatSubagentDisplayTitle } from "@infinitus/client-runtime/state/subagent-display";
 import { selectLatestSubagentsByChildThread } from "@infinitus/client-runtime/state/thread-relationships";
@@ -12,11 +13,9 @@ import {
   settlePromise,
   squashAtomCommandFailure,
 } from "@infinitus/client-runtime/state/runtime";
-import {
-  AuthOrchestrationOperateScope,
-  isOrchestrationV2WorkActive,
-  type ScopedThreadRef,
-} from "@infinitus/contracts";
+import { AuthOrchestrationOperateScope } from "@infinitus/contracts/auth";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
+import { isOrchestrationV2WorkActive } from "@infinitus/contracts/orchestrationV2";
 import { threadContextRecord } from "@infinitus/shared/composerContextReferences";
 import { deriveSubagentElapsedMs } from "@infinitus/shared/orchestrationTiming";
 import { T, useGT, useMessages } from "gt-react";
@@ -250,7 +249,7 @@ export default function SideThreadPane(props: {
       toastManager.add({
         type: "error",
         title: gt`Could not delete the side chat`,
-        ...(error instanceof Error ? { description: error.message } : {}),
+        description: thrownErrorMessage(error, m),
       });
     }
   };

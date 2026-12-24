@@ -1,4 +1,4 @@
-import type { ModelSelection } from "@infinitus/contracts";
+import type { ModelSelection } from "@infinitus/contracts/modelSelection";
 import {
   getModelSelectionBooleanOptionValue,
   getModelSelectionStringOptionValue,

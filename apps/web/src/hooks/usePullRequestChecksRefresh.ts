@@ -1,5 +1,5 @@
 import { pullRequestChecksRefreshIntervalMs } from "@infinitus/client-runtime/pull-request-checks";
-import type { PullRequestCheck } from "@infinitus/contracts";
+import type { PullRequestCheck } from "@infinitus/contracts/pullRequest";
 
 import { useLiveRefresh } from "./useLiveRefresh";
 

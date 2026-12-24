@@ -1,4 +1,4 @@
-import type { AuthClientPresentationMetadata } from "@infinitus/contracts";
+import type { AuthClientPresentationMetadata } from "@infinitus/contracts/auth";
 import * as Device from "expo-device";
 import { Platform } from "react-native";
 
