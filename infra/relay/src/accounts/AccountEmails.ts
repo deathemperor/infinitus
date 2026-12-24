@@ -131,7 +131,7 @@ export class AccountEmails extends Context.Service<
   {
     readonly sendDeletionNotice: (input: {
       readonly to: string;
-    }) => Effect.Effect<void, AccountEmailFailed>;
+    }) => Effect.Effect<"sent" | "skipped", AccountEmailFailed>;
   }
 >()("infinitus-relay/accounts/AccountEmails") {}
 
@@ -144,5 +144,14 @@ export const layer = (options: {
       yield* options
         .send(deletionNotice({ from: options.from, to }))
         .pipe(Effect.mapError((cause) => new AccountEmailFailed({ cause })));
+      return "sent" as const;
     }),
   });
+
+/** Infinitus: for a relay without Email Sending. Succeeds, so the address is not kept for a retry. */
+export const layerDisabled = Layer.succeed(AccountEmails, {
+  sendDeletionNotice: Effect.fn("relay.account_emails.send_deletion_notice")(function* () {
+    yield* Effect.logInfo("Account email is off; no deletion notice sent");
+    return "skipped" as const;
+  }),
+});

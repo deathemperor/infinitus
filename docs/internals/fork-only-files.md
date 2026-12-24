@@ -377,5 +377,6 @@ these bullets.
   reverse states. Rules: `docs/internals/turn-start-gate.md`.
 - `oxlint-plugin-t3code/infinitus-mock-soup-allowlist.json` — the fork's test files that used `vi.mock`/`Layer.mock` before upstream's `t3code/no-mock-soup-in-tests` rule (v0.1.16), spread into that rule's `excludeFiles` in `vite.config.ts`. New tests never join it.
 - `apps/server/src/cloud/selfUpdate.infinitus.test.ts` — the update idle gate's cases, a `stageOnly` update passing it included.
+- `infra/relay/src/perIsolate.ts` (+ test) — runs a build once per Worker isolate instead of once per event; the rule for what may live in it is under `infra/relay/src/worker.ts` in `fork-registration-points.md`.
 - `infra/relay/stories/InfinitusFork.story.ts` — the relay's fork behaviour (Infinitus app id, alert delivery, both Clerk audiences) over upstream's story harness.
 - `packages/client-runtime/stories/Roaming.infinitus.story.ts` — the fork's roaming cases over upstream's story harness.

@@ -34,6 +34,7 @@ import {
   relayManagedTunnelLimits,
   relayMobileDevices,
 } from "../persistence/schema.ts";
+import { contextWithoutScope } from "../perIsolate.ts";
 import * as T3ChatAccounts from "../t3chat/T3ChatAccounts.ts";
 
 export class AccountDeletionFailed extends Schema.TaggedError<AccountDeletionFailed>()(
@@ -107,7 +108,7 @@ const make = Effect.gen(function* () {
   const emails = yield* AccountEmails.AccountEmails;
   // unlinkEnvironmentRecord reads these from context; capture them once for the service.
   const unlinkContext =
-    yield* Effect.context<Effect.Services<ReturnType<typeof unlinkEnvironmentRecord>>>();
+    yield* contextWithoutScope<Effect.Services<ReturnType<typeof unlinkEnvironmentRecord>>>();
 
   const deleteAccount = Effect.fn("relay.account_deletion.delete_account")(function* (input: {
     readonly userId: string;
@@ -373,7 +374,7 @@ const make = Effect.gen(function* () {
           .pipe(Effect.mapError((cause) => new AccountDeletionQueueFailed({ cause })));
         continue;
       }
-      noticesSent += 1;
+      if (sent.value === "sent") noticesSent += 1;
       yield* db
         .update(relayAccountDeletions)
         .set({ notifyEmail: null })

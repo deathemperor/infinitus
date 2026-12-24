@@ -1,12 +1,15 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { PGlite } from "@electric-sql/pglite";
+import { makeExecutionMemo } from "alchemy/Runtime/ExecutionMemo";
 import { drizzle } from "drizzle-orm/pglite";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
+import * as Option from "effect/Option";
 import * as Path from "effect/Path";
+import * as Scope from "effect/Scope";
 import * as Semaphore from "effect/Semaphore";
 import * as SqlError from "effect/sql/SqlError";
 
@@ -31,6 +34,52 @@ const TxDepth = Context.Reference<number>("effect/sql/SqlClient/TransactionConne
 const HoldsLock = Context.Reference<boolean>("t3code-relay/testkit/PGliteRelayDb/HoldsLock", {
   defaultValue: () => false,
 });
+
+interface RelayEvent {
+  openPools: number;
+}
+
+const CurrentEvent = Context.Reference<RelayEvent | undefined>(
+  "infinitus-relay/testkit/PGliteRelayDb/CurrentEvent",
+  { defaultValue: () => undefined },
+);
+
+// Production opens one pool per scope through the same memo, and closes it with that scope.
+const openPool = Effect.runSync(
+  makeExecutionMemo(
+    Effect.gen(function* () {
+      const event = yield* CurrentEvent;
+      if (event === undefined) return event;
+      event.openPools += 1;
+      yield* Effect.addFinalizer(() =>
+        Effect.sync(() => {
+          event.openPools -= 1;
+        }),
+      );
+      return event;
+    }),
+  ),
+);
+
+/**
+ * Infinitus: runs `effect` as workerd runs one request, cron or queue batch. The Worker keeps its
+ * services across events, so a query in a scope that outlives this one would leave its pool to the
+ * next event, which workerd refuses.
+ */
+export const asEvent = <A, E, R>(effect: Effect.Effect<A, E, R>) =>
+  Effect.suspend(() => {
+    const event: RelayEvent = { openPools: 0 };
+    return effect.pipe(
+      Effect.provideService(CurrentEvent, event),
+      Effect.scoped,
+      Effect.exit,
+      Effect.flatMap((exit) =>
+        event.openPools === 0
+          ? exit
+          : Effect.die(new Error("A query ran in a scope that outlives its event")),
+      ),
+    );
+  });
 
 const execSql = (pg: PGlite, sqlText: string) =>
   Effect.tryPromise({
@@ -98,6 +147,13 @@ const asEffects = (
   let cachedEffect: Effect.Effect<unknown, SqlError.SqlError> | undefined;
   const getEffect = () =>
     (cachedEffect ??= Effect.gen(function* () {
+      const scope = yield* Effect.serviceOption(Scope.Scope);
+      if (Option.isSome(scope)) {
+        const owner = yield* openPool.pipe(Scope.provide(scope.value));
+        if (owner !== (yield* CurrentEvent)) {
+          return yield* Effect.die(new Error("A query used another event's database pool"));
+        }
+      }
       const holdsLock = yield* HoldsLock;
       const runQuery = Effect.tryPromise({
         try: () => value as PromiseLike<unknown>,
