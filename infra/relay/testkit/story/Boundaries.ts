@@ -1058,7 +1058,7 @@ export const makeRelayTestContext = Effect.fn("RelayStory.makeContext")(function
   const webHandler = HttpEffect.toWebHandlerWith<
     never,
     HttpServerRequest.HttpServerRequest | Scope.Scope
-  >(outerContext)(Effect.provide(httpEffect, runtimeContext));
+  >(outerContext)(PGliteRelayDb.asEvent(Effect.provide(httpEffect, runtimeContext)));
 
   const fetch = Effect.fn("RelayStory.fetch")(function* (pathOrUrl: string, init?: RequestInit) {
     const url = pathOrUrl.startsWith("http")
@@ -1080,13 +1080,14 @@ export const makeRelayTestContext = Effect.fn("RelayStory.makeContext")(function
     };
   });
 
-  const run = <A, E, R>(effect: Effect.Effect<A, E, R>) => Effect.provide(effect, runtimeContext);
+  const run = <A, E, R>(effect: Effect.Effect<A, E, R>) =>
+    PGliteRelayDb.asEvent(Effect.provide(effect, runtimeContext));
 
   const drainApnsQueue = Effect.fn("RelayStory.drainApnsQueue")(function* () {
     const batch = apnsJobs.splice(0, apnsJobs.length);
     if (batch.length === 0) return { processed: 0, batch };
     const deliveries = Context.get(runtimeContext, ApnsDeliveries.ApnsDeliveries);
-    yield* deliveries.processBatch(Stream.fromIterable(batch.map((body) => ({ body }))));
+    yield* run(deliveries.processBatch(Stream.fromIterable(batch.map((body) => ({ body })))));
     return { processed: batch.length, batch };
   });
 

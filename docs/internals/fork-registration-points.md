@@ -596,6 +596,22 @@ pages under `docs/internals/` keep taking narratives out of these bullets.
   `InfinitusTeamTranscripts` bucket, `Cloudflare.R2.ReadWriteBucketBinding`
   in the binding stage) and the cron's `prune`. The worker's `placement` is
   the Neon project's region in `db.ts`, not upstream's `aws:us-west-2`.
+  The runtime layers and the HTTP app are built once per isolate
+  (`perIsolate.ts`), not once per event as upstream does: building them cost
+  about a third to half of a request's CPU. What they provide is therefore
+  shared by concurrent events, and workerd refuses one event another's I/O.
+  Check each sync for two things upstream may do safely and the fork may not.
+  A service that shares in-flight work (`Effect.cached*`, `Cache`,
+  `Deferred`) must be built per event with `layerEventRuntime`, as the FCM
+  consumer is for `FcmClient`'s token. A service that captures
+  `Effect.context` for later calls must use `contextWithoutScope`, as
+  `accounts/AccountDeletion.ts` does, or its queries keep the first event's
+  database pool; `asEvent` in `testkit/PGliteRelayDb.ts`, which
+  `testkit/story/Boundaries.ts` wraps around every request, cron and queue
+  batch, fails the story that hits one.
+  `RELAY_ACCOUNT_EMAIL_ENABLED=false` (`Config.ts`, `AccountEmails.ts`,
+  `.env.example`, `deploy-relay.yml`) leaves Email Sending out of the stack,
+  the one resource Workers Free does not have.
 - `infra/relay/src/persistence/schema.ts` — re-exports
   `../infinitusTeam/schema.ts` (#1592): `Drizzle.Schema` in `db.ts` reads
   this one path, so the team tables join it here and their migration is

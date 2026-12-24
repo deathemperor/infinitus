@@ -146,3 +146,10 @@ export const layer = (options: {
         .pipe(Effect.mapError((cause) => new AccountEmailFailed({ cause })));
     }),
   });
+
+/** Infinitus: for a relay without Email Sending. Succeeds, so the address is not kept for a retry. */
+export const layerDisabled = Layer.succeed(AccountEmails, {
+  sendDeletionNotice: Effect.fn("relay.account_emails.send_deletion_notice")(function* () {
+    yield* Effect.logInfo("Account email is off; no deletion notice sent");
+  }),
+});

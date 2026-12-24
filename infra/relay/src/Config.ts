@@ -33,6 +33,18 @@ export const legacyManagedEndpointCleanupModeConfig = cleanupModeConfig(
 
 const RELAY_LEGACY_TUNNEL_GRACE_MINUTES = "RELAY_LEGACY_TUNNEL_GRACE_MINUTES";
 
+const decodeSwitch = Schema.decodeUnknownEffect(Schema.Literals(["true", "false"]));
+
+/** Infinitus: Cloudflare Email Sending needs Workers Paid; `false` leaves it out of the stack. */
+export const accountEmailEnabledConfig = Config.String("RELAY_ACCOUNT_EMAIL_ENABLED").pipe(
+  Config.withDefault("true"),
+  Config.map((value) => value.trim() || "true"),
+  Config.mapEffect((value) =>
+    decodeSwitch(value).pipe(Effect.mapError((error) => new Config.ConfigError(error))),
+  ),
+  Config.map((value) => value === "true"),
+);
+
 export const legacyTunnelGraceMinutesConfig = Config.option(
   Config.schema(
     Schema.NumberFromString.pipe(Schema.check(Schema.isInt(), Schema.isGreaterThan(0))),

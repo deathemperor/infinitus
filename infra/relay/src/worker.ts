@@ -38,6 +38,7 @@ import * as InfinitusTeamTranscriptStore from "./infinitusTeam/InfinitusTeamTran
 import * as MobileTelemetry from "./mobileTelemetry/MobileTelemetry.ts";
 import * as Observability from "./observability.ts";
 import { RelayObservability } from "./observability.ts";
+import { layerPerIsolate, perIsolate } from "./perIsolate.ts";
 import {
   RelayApnsDeliveryDeadLetterQueue,
   RelayApnsDeliveryQueue,
@@ -217,18 +218,21 @@ export const layer = Api.make(
 
     // Every stage sends from the production subdomain; only production owns it.
     const accountEmailSender = AccountEmails.accountEmailSender(relayApiZoneName);
-    if (stage === MANAGED_ENDPOINT_ZONE_OWNER_STAGE) {
+    const accountEmailEnabled = yield* RelayConfiguration.accountEmailEnabledConfig;
+    if (accountEmailEnabled && stage === MANAGED_ENDPOINT_ZONE_OWNER_STAGE) {
       yield* Cloudflare.Email.SendingSubdomain("AccountEmailDomain", {
         zoneId: relayApiZone.zoneId,
         name: accountEmailSender.domain,
         previewEnabled: false,
       });
     }
-    const accountEmail = yield* Cloudflare.Email.Send(
-      yield* Cloudflare.Email.SendEmail("ACCOUNT_EMAIL", {
-        allowedSenderAddresses: [accountEmailSender.address],
-      }),
-    );
+    const accountEmail = accountEmailEnabled
+      ? yield* Cloudflare.Email.Send(
+          yield* Cloudflare.Email.SendEmail("ACCOUNT_EMAIL", {
+            allowedSenderAddresses: [accountEmailSender.address],
+          }),
+        )
+      : undefined;
 
     const loadSettings = Effect.gen(function* () {
       return RelayConfiguration.RelayConfiguration.of({
@@ -331,20 +335,23 @@ export const layer = Api.make(
         ),
       }),
     );
-    const layerAccountEmails = AccountEmails.layer({
-      from: accountEmailSender.address,
-      send: (message) =>
-        accountEmail
-          .send(message)
-          .pipe(Effect.provideService(Alchemy.RuntimeContext, alchemyRuntimeContext)),
-    });
+    const layerAccountEmails =
+      accountEmail === undefined
+        ? AccountEmails.layerDisabled
+        : AccountEmails.layer({
+            from: accountEmailSender.address,
+            send: (message) =>
+              accountEmail
+                .send(message)
+                .pipe(Effect.provideService(Alchemy.RuntimeContext, alchemyRuntimeContext)),
+          });
 
     const layerTeamTranscripts = InfinitusTeamTranscriptStore.layerR2(
       teamTranscriptsBinding,
       alchemyRuntimeContext,
     );
 
-    const layerRuntime = RelayRuntime.layerRelayRuntime.pipe(
+    const layerEventRuntime = RelayRuntime.layerRelayRuntime.pipe(
       Layer.provideMerge(
         layerCloudflareClients.pipe(
           Layer.provide(CloudflareApiPause.layer),
@@ -365,6 +372,9 @@ export const layer = Api.make(
       Layer.provideMerge(layerDb),
       Layer.provideMerge(layerConfig),
     );
+    // Infinitus: kept for the isolate, since building them costs a large share of each event's CPU.
+    // `perIsolate` says what they must not do.
+    const layerRuntime = yield* layerPerIsolate(layerEventRuntime);
 
     // Fails open: a limiter outage must not drop webhooks or app telemetry.
     const allowWith =
@@ -403,7 +413,7 @@ export const layer = Api.make(
       },
     );
 
-    // `fetch` rebuilds its layers per request; the source map cache must outlive one.
+    // Events that arrive during a cold start each build the app; they share one source map cache.
     const mobileSourceMapLookups = yield* MobileTelemetry.SourceMaps.pipe(
       Effect.provide(MobileTelemetry.layerSourceMaps),
       Effect.provideService(MobileTelemetry.SourceMapObjects, {
@@ -491,7 +501,9 @@ export const layer = Api.make(
         retryDelay: "30 seconds",
         deadLetterQueue: fcmDeliveryDeadLetterQueue.queueName as unknown as string,
       },
-      (stream) => FcmDeliveryQueueConsumer.processBatch(stream).pipe(Effect.provide(layerRuntime)),
+      // `FcmClient` shares one in-flight token request, which must stay inside one event.
+      (stream) =>
+        FcmDeliveryQueueConsumer.processBatch(stream).pipe(Effect.provide(layerEventRuntime)),
     );
 
     yield* Cloudflare.Queues.consumeQueueMessages<unknown>(
@@ -546,14 +558,16 @@ export const layer = Api.make(
     );
 
     // Tags every request span with the deployed version, so errors split cleanly across deploys.
-    const fetch = RelayRuntime.makeRelayHttpEffect(layerApp).pipe(
-      Effect.map((handle) =>
-        Effect.flatMap(versionMetadata, ({ id, tag }) =>
-          handle.pipe(
-            Effect.annotateSpans({
-              "cloudflare.script_version.id": id,
-              "cloudflare.script_version.tag": tag,
-            }),
+    const fetch = yield* perIsolate(
+      RelayRuntime.makeRelayHttpEffect(layerApp).pipe(
+        Effect.map((handle) =>
+          Effect.flatMap(versionMetadata, ({ id, tag }) =>
+            handle.pipe(
+              Effect.annotateSpans({
+                "cloudflare.script_version.id": id,
+                "cloudflare.script_version.tag": tag,
+              }),
+            ),
           ),
         ),
       ),
