@@ -1,5 +1,5 @@
 import { useIsFocused, useNavigation, type StaticScreenProps } from "@react-navigation/native";
-import { EnvironmentId, ThreadId, TurnItemId } from "@infinitus/contracts";
+import { EnvironmentId, ThreadId, TurnItemId } from "@infinitus/contracts/baseSchemas";
 import type { EnvironmentThreadShell } from "@infinitus/client-runtime/state/shell";
 import { turnItemDetailRevision } from "@infinitus/client-runtime/work-log/item-detail";
 import { mcpAppFromToolItem } from "@infinitus/shared/toolOutput";

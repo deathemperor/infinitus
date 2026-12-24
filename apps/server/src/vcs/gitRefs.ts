@@ -1,4 +1,4 @@
-import { trimAsciiWhitespace } from "@infinitus/contracts";
+import { trimAsciiWhitespace } from "@infinitus/contracts/baseSchemas";
 
 // `--short` and `--abbrev-ref` print `heads/<name>` when a tag shares the branch's name, so
 // branch reads take the full ref and strip the prefix themselves.

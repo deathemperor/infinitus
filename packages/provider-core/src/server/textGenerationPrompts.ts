@@ -1,8 +1,13 @@
 import * as Schema from "effect/Schema";
 import * as Effect from "effect/Effect";
 import { limitTitleMessage, VOICE_MESSAGE } from "./threadTitleContext.ts";
+<<<<<<< HEAD
 import type { BranchNamingOptions, ChatAttachment } from "@infinitus/contracts";
 import { PRODUCT_NAME } from "@infinitus/shared/productName";
+=======
+import type { ChatAttachment } from "@infinitus/contracts/chatAttachment";
+import type { BranchNamingOptions } from "@infinitus/contracts/settings";
+>>>>>>> upstream-sync-09a843f172-upstream-renamed
 
 import { limitSection } from "./textGenerationUtils.ts";
 import type { ReviewGuideStackLayer } from "./textGeneration.ts";

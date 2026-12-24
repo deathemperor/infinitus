@@ -5,7 +5,8 @@ import {
   finishIssueCommentPost,
   issueCommentDraftAtom,
 } from "@infinitus/client-runtime/state/issues";
-import type { EnvironmentId, IssueCommentAudience } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { IssueCommentAudience } from "@infinitus/contracts/issue";
 import { useMessages, useGT } from "gt-react-native";
 import { useContext, useRef, useState } from "react";
 import { Platform, View } from "react-native";

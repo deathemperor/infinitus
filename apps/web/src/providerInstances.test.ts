@@ -1,4 +1,5 @@
-import { ProviderDriverKind, ProviderInstanceId, type ServerProvider } from "@infinitus/contracts";
+import { ProviderDriverKind, ProviderInstanceId } from "@infinitus/contracts/providerInstance";
+import type { ServerProvider } from "@infinitus/contracts/server";
 import { describe, expect, it } from "vite-plus/test";
 import {
   applyProviderInstanceSettings,

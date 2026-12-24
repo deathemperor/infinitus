@@ -1,5 +1,5 @@
 import { usesChatGptSharing } from "@infinitus/shared/usageLimits";
-import type { ServerProvider } from "@infinitus/contracts";
+import type { ServerProvider } from "@infinitus/contracts/server";
 import { T, useGT } from "gt-react";
 import { useId } from "react";
 import { OpenAI } from "../Icons";

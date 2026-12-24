@@ -21,7 +21,7 @@ import type {
   PullRequestReviewThread,
   PullRequestReviewVerdict,
   PullRequestReviewerCandidateList,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/pullRequest";
 
 import * as BitbucketApi from "./BitbucketApi.ts";
 import { parseDiffFileRevisions } from "@infinitus/source-control-core/server/diffFileRevisions";

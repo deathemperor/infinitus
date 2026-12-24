@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import type { ServerProviderSkill } from "@infinitus/contracts";
+import type { ServerProviderSkill } from "@infinitus/contracts/server";
 
 import { searchProviderSkills } from "./providerSkillSearch";
 

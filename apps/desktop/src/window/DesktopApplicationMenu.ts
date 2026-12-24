@@ -4,8 +4,13 @@ import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 
+<<<<<<< HEAD
 import { CLI_RELEASES_PAGE_URL } from "@infinitus/shared/cliRelease";
 import type { DesktopUpdateChannel } from "@infinitus/contracts";
+=======
+import { desktopDownloadPage } from "@infinitus/shared/cliRelease";
+import type { DesktopUpdateChannel } from "@infinitus/contracts/ipc";
+>>>>>>> upstream-sync-09a843f172-upstream-renamed
 import * as Electron from "electron";
 import { msg } from "gt-i18n";
 

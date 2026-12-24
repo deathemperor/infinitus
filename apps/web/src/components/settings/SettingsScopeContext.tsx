@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import {
   type EnvironmentId,
   LEGACY_T3_PROJECT_FILE_NAME,
@@ -5,9 +6,14 @@ import {
   T3_PROJECT_FILE_NAME,
   type T3ProjectFile,
 } from "@infinitus/contracts";
+=======
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import { T3_PROJECT_FILE_NAME, type T3ProjectFile } from "@infinitus/contracts/t3ProjectFile";
+>>>>>>> upstream-sync-09a843f172-upstream-renamed
 import { parseT3ProjectFile } from "@infinitus/shared/t3ProjectFile";
 import { useAtomValue } from "@effect/atom-react";
-import { AsyncResult, Atom } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 import { useMessages } from "gt-react";
 import { createContext, type ReactNode, useContext } from "react";
 

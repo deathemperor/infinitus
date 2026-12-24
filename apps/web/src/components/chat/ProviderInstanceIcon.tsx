@@ -8,7 +8,7 @@ import {
   providerInstanceTabMetrics,
 } from "@infinitus/client-runtime/state/provider-instance-display";
 
-import { ProviderDriverKind } from "@infinitus/contracts";
+import { ProviderDriverKind } from "@infinitus/contracts/providerInstance";
 import {
   AnthropicIcon,
   AntigravityIcon,

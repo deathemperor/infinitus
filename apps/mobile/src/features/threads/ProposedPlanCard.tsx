@@ -4,7 +4,7 @@ import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@infinitus/client-runtime/state/runtime";
-import type { EnvironmentId } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import { proposedPlanTitle, stripDisplayedPlanMarkdown } from "@infinitus/shared/proposedPlanText";
 import { useMessages, useGT } from "gt-react-native";
 

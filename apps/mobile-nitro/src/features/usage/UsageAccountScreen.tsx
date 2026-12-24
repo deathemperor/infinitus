@@ -2,13 +2,13 @@ import { useAtomValue } from "@effect/atom-react";
 import { providerClients } from "@infinitus/client-runtime/provider-clients";
 import { runAtomCommand } from "@infinitus/client-runtime/state/runtime";
 import { resetCreditFailureText } from "@infinitus/client-runtime/state/usage";
-import {
-  AuthProvidersManageScope,
-  EnvironmentId,
-  type ProviderConsumeResetCreditInput,
-  type ProviderConsumeResetCreditOutcome,
-  type ServerProviderResetCredits,
-} from "@infinitus/contracts";
+import { AuthProvidersManageScope } from "@infinitus/contracts/auth";
+import { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type {
+  ProviderConsumeResetCreditInput,
+  ProviderConsumeResetCreditOutcome,
+  ServerProviderResetCredits,
+} from "@infinitus/contracts/providerUsageLimits";
 import {
   collectLimitAccounts,
   collectLimitPools,

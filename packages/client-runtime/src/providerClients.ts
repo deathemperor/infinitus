@@ -1,10 +1,5 @@
-import {
-  AntigravitySettings,
-  ClaudeSettings,
-  CodexSettings,
-  isProviderDriverKind,
-  ProviderDriverKind,
-} from "@infinitus/contracts";
+import { isProviderDriverKind, ProviderDriverKind } from "@infinitus/contracts/providerInstance";
+import { AntigravitySettings, ClaudeSettings, CodexSettings } from "@infinitus/contracts/settings";
 import { acpRegistryClient } from "@infinitus/provider-acp-registry/client";
 import { makeProviderClientRegistry, type ProviderIcon } from "@infinitus/provider-core/client";
 import { modelShortName } from "@infinitus/provider-core/modelShortName";

@@ -1,18 +1,16 @@
+import { GuestShareId, MessageId, RunId, TurnItemId } from "@infinitus/contracts/baseSchemas";
 import {
   GUEST_COMMAND_OUTPUT_ROUTE,
   GUEST_HISTORY_ROUTE,
   GUEST_RENDER_ROUTE,
-  GuestShareId,
-  GuestStreamEvent,
-  MessageId,
+} from "@infinitus/contracts/guestShare";
+import { GuestStreamEvent, type GuestShareView } from "@infinitus/contracts/guestStream";
+import {
   OrchestrationV2ThreadHistoryPage,
-  ProviderDriverKind,
-  RunId,
-  TurnItemId,
-  type GuestShareView,
   type OrchestrationV2Run,
   type OrchestrationV2TurnItem,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/orchestrationV2";
+import { ProviderDriverKind } from "@infinitus/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
 import * as Schema from "effect/Schema";
 import { describe, expect, it, vi } from "vite-plus/test";

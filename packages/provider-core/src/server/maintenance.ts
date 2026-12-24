@@ -1,4 +1,4 @@
-import type { ProviderDriverKind } from "@infinitus/contracts";
+import type { ProviderDriverKind } from "@infinitus/contracts/providerInstance";
 import type * as Effect from "effect/Effect";
 
 export interface ProviderMaintenanceCapabilities {

@@ -5,7 +5,8 @@ import {
   isTailnetHost,
   normalizeHostname,
 } from "@infinitus/shared/hostClassification";
-import type { DesktopSshEnvironmentTarget } from "@infinitus/contracts";
+import { parseUrl } from "@infinitus/shared/url";
+import type { DesktopSshEnvironmentTarget } from "@infinitus/contracts/ipc";
 import * as Option from "effect/Option";
 
 import {
@@ -122,7 +123,7 @@ function routeHostname(route: ConnectionRoute): string | null {
   }
 }
 
-function directAddressKind(hostname: string, tailscale = false) {
+export function directAddressKind(hostname: string, tailscale = false) {
   if (isLocalLoopbackHost(hostname)) return "loopback";
   if (tailscale || isTailnetHost(hostname)) return "tailnet";
   if (isSharedAddressSpaceHost(hostname)) return "vpn";
@@ -166,8 +167,7 @@ export function routeKeepsItsHost(route: ConnectionRoute): boolean {
  * Whether uploads reach the server with no relay, tunnel, or forward between. Only then may a
  * file pass the usual size cap, and the server checks the same from its side.
  *
- * `tailscalePeer` is the server's word that this socket's peer has a Tailscale address. A name
- * alone cannot show that: a short MagicDNS name such as `desk` can also resolve on the LAN.
+ * The server can confirm a Tailscale peer even when the client dials a custom domain.
  */
 export function isDirectUploadConnection(
   connection: Pick<PreparedConnection, "target" | "httpBaseUrl"> | null,
@@ -177,10 +177,21 @@ export function isDirectUploadConnection(
   if (tag !== "PrimaryConnectionTarget" && tag !== "BearerConnectionTarget") return false;
   try {
     const kind = directAddressKind(new URL(connection!.httpBaseUrl).hostname, tailscalePeer);
-    return kind === "loopback" || kind === "tailnet" || kind === "vpn";
+    return kind === "loopback" || kind === "lan" || kind === "tailnet" || kind === "vpn";
   } catch {
     return false;
   }
+}
+
+/** The kind of route that holds uploads to the usual size cap; null when direct or not connected. */
+export type IndirectUploadRoute = "t3-connect" | "other";
+
+export function indirectUploadRoute(
+  connection: Pick<PreparedConnection, "target" | "httpBaseUrl"> | null,
+  tailscalePeer = false,
+): IndirectUploadRoute | null {
+  if (connection === null || isDirectUploadConnection(connection, tailscalePeer)) return null;
+  return connection.target._tag === "RelayConnectionTarget" ? "t3-connect" : "other";
 }
 
 /** A loopback or LAN host answers within a few seconds or is not there. */
@@ -251,13 +262,19 @@ function routeAddressKey(route: ConnectionRoute): string | null {
   }
 }
 
+<<<<<<< HEAD
 const T3_CONNECT_NAME = CONNECT_NAME;
+=======
+export const T3_CONNECT_NAME = "T3 Connect";
+>>>>>>> upstream-sync-09a843f172-upstream-renamed
 
-/** @public */
-export function connectionRouteLabelText(route: ConnectionRoute, resolve: M = mSource): string {
-  switch (connectionRouteKind(route)) {
-    case "relay":
-      return T3_CONNECT_NAME;
+/** What a direct address is called; a public one by its hostname. */
+export function addressLabelText(
+  kind: ReturnType<typeof directAddressKind>,
+  httpBaseUrl: string | null,
+  resolve: M = mSource,
+): string {
+  switch (kind) {
     case "loopback":
       return resolve(msg("This device"));
     case "lan":
@@ -265,19 +282,33 @@ export function connectionRouteLabelText(route: ConnectionRoute, resolve: M = mS
     case "tailnet":
       // Tailscale Serve answers over HTTPS on the machine's name; the same machine's
       // plain address is another route, so the two are told apart.
-      return routeHttpBaseUrl(route)?.startsWith("https:") === true
+      return httpBaseUrl?.startsWith("https:") === true
         ? resolve(msg("Tailscale HTTPS"))
         : "Tailscale";
     case "vpn":
       return "VPN";
+    case "public":
+      return (
+        (httpBaseUrl === null ? null : (parseUrl(httpBaseUrl)?.hostname ?? null)) ??
+        resolve(msg("Remote link"))
+      );
+  }
+}
+
+/** @public */
+export function connectionRouteLabelText(route: ConnectionRoute, resolve: M = mSource): string {
+  const kind = connectionRouteKind(route);
+  switch (kind) {
+    case "relay":
+      return T3_CONNECT_NAME;
     case "ssh": {
       const profile = Option.getOrNull(route.profile);
       return profile?._tag === "SshConnectionProfile"
         ? `SSH ${profile.target.username ? `${profile.target.username}@` : ""}${profile.target.hostname}`
         : "SSH";
     }
-    case "public":
-      return routeHostname(route) ?? resolve(msg("Remote link"));
+    default:
+      return addressLabelText(kind, routeHttpBaseUrl(route), resolve);
   }
 }
 

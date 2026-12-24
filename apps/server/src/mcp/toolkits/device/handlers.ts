@@ -1,3 +1,4 @@
+import type { ThreadId } from "@infinitus/contracts/baseSchemas";
 import {
   type DeviceError,
   type DeviceHostId,
@@ -8,8 +9,7 @@ import {
   type DeviceSummary,
   DeviceToolUnavailableError,
   LOCAL_DEVICE_HOST_ID,
-  type ThreadId,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/device";
 import { splitsSurrogatePair } from "@infinitus/shared/assistantCitations";
 import { backgroundWorkHoldsCompletion } from "@infinitus/shared/orchestrationV2PendingBackgroundWork";
 import * as HostProcess from "@infinitus/shared/HostProcess";
@@ -58,8 +58,13 @@ function agentDeviceQuickStart(
     host?.kind === "simlock"
       ? [
           device.physical
+<<<<<<< HEAD
             ? `This is a real device leased from a Simlock pool (alpha in ${PRODUCT_NAME}). It is not wiped when the lease ends: Simlock removes apps that were not on it when it was enrolled (on an iPhone, not App Store or TestFlight apps) and leaves all other data, including keychain items, so call device_close with shutdown: true when you are done.`
             : `This device is leased from a Simlock pool (alpha in ${PRODUCT_NAME}). The lease returns it to the pool, wiped, when it ends, so call device_close with shutdown: true when you are done. It starts with no apps installed.`,
+=======
+            ? "This is a real device leased from a Simlock pool. It is not wiped when the lease ends: Simlock removes apps that were not on it when it was enrolled (on an iPhone, not App Store or TestFlight apps) and leaves all other data, including keychain items, so call device_close with shutdown: true when you are done."
+            : "This device is leased from a Simlock pool. The lease returns it to the pool, wiped, when it ends, so call device_close with shutdown: true when you are done. It starts with no apps installed.",
+>>>>>>> upstream-sync-09a843f172-upstream-renamed
           host.installDirectory
             ? `agent-device accepts install for this lease only when run from ${host.installDirectory}.`
             : "",
@@ -326,7 +331,12 @@ const handlers = {
     Effect.gen(function* () {
       const scope = yield* requireDeviceAccess;
       const devices = yield* DeviceService.DeviceService;
-      const state = yield* devices.list;
+      const known = yield* devices.state;
+      // open checks the device itself; list only to find it, as listing waits on every host.
+      const listed = known.devices.some(
+        (device) => device.id === input.deviceId && device.hostId === input.hostId,
+      );
+      const state = listed ? known : yield* devices.list;
       if (state.hostStatus === "disabled") {
         return yield* new DeviceToolUnavailableError({
           reason:

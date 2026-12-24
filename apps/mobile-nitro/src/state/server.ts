@@ -11,12 +11,12 @@ import {
 import {
   type AuthEnvironmentScope,
   type AuthSessionState,
-  type EnvironmentId,
-  type ScheduledTaskId,
-  type ScheduledTaskListResult,
   sessionGrantsScope,
-} from "@infinitus/contracts";
-import { AsyncResult, Atom } from "effect/reactivity";
+} from "@infinitus/contracts/auth";
+import type { EnvironmentId, ScheduledTaskId } from "@infinitus/contracts/baseSchemas";
+import type { ScheduledTaskListResult } from "@infinitus/contracts/scheduledTask";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 
 import { connectionAtomRuntime } from "../connection/runtime.ts";
 import { appAtomRegistry } from "./registry.ts";

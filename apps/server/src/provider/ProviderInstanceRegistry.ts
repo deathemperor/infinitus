@@ -1,18 +1,20 @@
+import { PROVIDER_DISPLAY_NAMES } from "@infinitus/contracts/model";
 import {
-  PROVIDER_DISPLAY_NAMES,
-  providerInstanceConfigEnabledFlag,
   ProviderInstanceId,
   type ProviderInstanceConfig,
   type ProviderInstanceConfigMap,
   type ProviderInstanceEnvironment,
   type ProviderDriverKind,
   type ResolvedProviderInstanceEnvironment,
-  type SecretReference,
+} from "@infinitus/contracts/providerInstance";
+import type { SecretReference } from "@infinitus/contracts/secretReference";
+import type { ServerProvider } from "@infinitus/contracts/server";
+import { providerInstanceConfigEnabledFlag } from "@infinitus/contracts/settings";
+import {
   secretReferencesInSettings,
-  type ServerProvider,
-  type SettingsSecretSlot,
   withSettingsSecrets,
-} from "@infinitus/contracts";
+  type SettingsSecretSlot,
+} from "@infinitus/contracts/settingsSecretValue";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";

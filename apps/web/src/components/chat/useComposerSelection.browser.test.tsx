@@ -1,18 +1,14 @@
 import { scopeThreadRef } from "@infinitus/client-runtime/environment";
 import type { AtomCommandResult } from "@infinitus/client-runtime/state/runtime";
 import type { EnvironmentThreadShell } from "@infinitus/client-runtime/state/shell";
-import {
-  EnvironmentId,
-  ProviderDriverKind,
-  ProviderInstanceId,
-  RunId,
-  ThreadId,
-  type ServerProvider,
-} from "@infinitus/contracts";
+import { EnvironmentId, RunId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import { ProviderDriverKind, ProviderInstanceId } from "@infinitus/contracts/providerInstance";
+import type { ServerProvider } from "@infinitus/contracts/server";
 import { DEFAULT_UNIFIED_SETTINGS, type UnifiedSettings } from "@infinitus/contracts/settings";
 import { createModelSelection } from "@infinitus/shared/model";
 import * as Cause from "effect/Cause";
-import { AsyncResult, Atom } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 import { expect, it, vi } from "vite-plus/test";
 import { page } from "vite-plus/test/browser";
 

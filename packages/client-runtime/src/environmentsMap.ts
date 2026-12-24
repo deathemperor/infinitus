@@ -1,12 +1,10 @@
 import type { ConnectionRouteKind, EnvironmentConnectionPhase } from "./connection/index.ts";
 import { linkBackOffer } from "./linkBatch.ts";
 import { peerLinkHealth, type PeerLinkHealth } from "./state/peerLinks.ts";
-import {
-  AuthMcpClientAccess,
-  type EnvironmentId,
-  type EnvironmentMachineKind,
-  type PeerLinkSummary,
-} from "@infinitus/contracts";
+import { AuthMcpClientAccess } from "@infinitus/contracts/auth";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { EnvironmentMachineKind } from "@infinitus/contracts/environment";
+import type { PeerLinkSummary } from "@infinitus/contracts/peerLink";
 import { normalizeSearchText } from "@infinitus/shared/searchRanking";
 import type * as DateTime from "effect/DateTime";
 

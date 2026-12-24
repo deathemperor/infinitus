@@ -5,12 +5,12 @@ import {
   mergeWithDefaultKeybindings,
 } from "@infinitus/shared/keybindings";
 
-import {
-  type KeybindingCommand,
-  type KeybindingShortcut,
-  type KeybindingWhenNode,
-  type ResolvedKeybindingsConfig,
-} from "@infinitus/contracts";
+import type {
+  KeybindingCommand,
+  KeybindingShortcut,
+  KeybindingWhenNode,
+  ResolvedKeybindingsConfig,
+} from "@infinitus/contracts/keybindings";
 import {
   findStepFromShortcut,
   formatShortcutLabel,

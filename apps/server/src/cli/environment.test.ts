@@ -2,9 +2,9 @@
 import * as NodePath from "node:path";
 
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
-import { NodeHttpServer } from "@effect/platform-node";
+import * as NodeHttpServer from "@effect/platform-node/NodeHttpServer";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import type { ExecutionEnvironmentDescriptor } from "@infinitus/contracts";
+import type { ExecutionEnvironmentDescriptor } from "@infinitus/contracts/environment";
 import * as HostProcess from "@infinitus/shared/HostProcess";
 import * as NetService from "@infinitus/shared/Net";
 import { expect, it } from "@effect/vitest";

@@ -1,6 +1,6 @@
 import "~/index.css";
 
-import { EnvironmentId } from "@infinitus/contracts";
+import { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import type {
   PreviewStreamControl,
   PreviewStreamEvents,

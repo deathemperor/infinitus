@@ -4,6 +4,7 @@ import {
   mediaUrlReference,
 } from "@infinitus/client-runtime/media-reference";
 import { makePullRequestMediaKindAtom } from "@infinitus/client-runtime/pull-request-markdown";
+import { assetImageCacheKey } from "@infinitus/client-runtime/state/asset-image-cache-key";
 import { fetch } from "expo/fetch";
 import { useGT } from "gt-react-native";
 import { createContext, useContext, useState } from "react";
@@ -19,7 +20,6 @@ import { Pressable, View } from "react-native";
 import { Image } from "expo-image";
 import { AppText } from "../../components/ui/AppText";
 import { useAssetUrlState, useRefreshAssetUrl } from "../../state/assets";
-import { assetImageCacheKey } from "../../lib/assetImageSource";
 import { tryOpenWebLink } from "../../lib/openExternalUrl";
 import { MediaVideoPlayer } from "../../components/MediaVideoPlayer";
 import { VideoAttachmentTile } from "../../components/VideoAttachmentTile";

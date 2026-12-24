@@ -7,6 +7,7 @@ import {
   getSpeechModelDownloadOutcome,
   prewarmEnvironmentSpeech,
   selectEnvironmentSpeechModel,
+  speechModelDownloadErrorDetail,
   VoiceTranscriptionError,
   voiceInputBlocksSubmission,
 } from "@infinitus/client-runtime/voice-input";
@@ -14,19 +15,19 @@ import type {
   EnvironmentPresentation as BaseEnvironmentPresentation,
   PreparedConnection,
 } from "@infinitus/client-runtime/connection";
-import { AuthOrchestrationOperateScope, CLOUD_SPEECH_LABELS } from "@infinitus/contracts";
-import type {
-  EnvironmentId,
-  EnvironmentSpeechModel,
-  EnvironmentSpeechStatus,
-  ProjectId,
-  SpeechBenchmarkTier,
-} from "@infinitus/contracts";
+import { AuthOrchestrationOperateScope } from "@infinitus/contracts/auth";
+import type { EnvironmentId, ProjectId } from "@infinitus/contracts/baseSchemas";
+import {
+  CLOUD_SPEECH_LABELS,
+  type EnvironmentSpeechModel,
+  type EnvironmentSpeechStatus,
+  type SpeechBenchmarkTier,
+} from "@infinitus/contracts/speech";
 import { resolveProjectSettings } from "@infinitus/shared/projectSettings";
 import { chooseSetupSpeechModel, encodeSpeechWav } from "@infinitus/shared/speech";
 import { useNavigate } from "@tanstack/react-router";
 import * as Option from "effect/Option";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 import { translatableMessage } from "@infinitus/client-runtime/errors";
 import { useMessages, msg, useGT } from "gt-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
@@ -524,16 +525,18 @@ export function useEnvironmentSpeechInput(input: HookInput) {
         step: ready ? 1 : current.step,
         error: ready ? null : m(msg("The model is not ready. Try downloading it again.")),
       }));
-    } catch {
+    } catch (error) {
       if (request !== startRequestRef.current) return;
       setSetup((current) => ({
         ...current,
         open: true,
         inline: false,
         downloading: false,
-        error: m(
-          msg("Could not download the model. Check this environment's connection and try again."),
-        ),
+        error:
+          speechModelDownloadErrorDetail(error) ??
+          m(
+            msg("Could not download the model. Check this environment's connection and try again."),
+          ),
       }));
     }
   });

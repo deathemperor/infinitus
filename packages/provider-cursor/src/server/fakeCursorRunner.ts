@@ -1,10 +1,7 @@
 import type { InteractionUpdate, RunResult } from "@cursor/sdk";
-import {
-  type ModelSelection,
-  ProviderInstanceId,
-  ProviderSessionId,
-  ThreadId,
-} from "@infinitus/contracts";
+import { ProviderSessionId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import type { ModelSelection } from "@infinitus/contracts/modelSelection";
+import { ProviderInstanceId } from "@infinitus/contracts/providerInstance";
 import type * as ProviderAdapter from "@infinitus/provider-core/server/ProviderAdapter";
 import * as ProviderContinuationRequests from "@infinitus/provider-core/server/ProviderContinuationRequests";
 import * as AdapterHarness from "@infinitus/provider-testing/adapterHarness";
@@ -98,6 +95,14 @@ export const makeCursorRunner = (
                   runId,
                   sendIndex,
                 });
+              }
+              if (sendInput.onPromptReady !== undefined) {
+                yield* sendInput.onPromptReady.pipe(
+                  Effect.mapError(
+                    (cause) =>
+                      new CursorAgentSdk.CursorAgentSdkRunnerError({ method: "run.start", cause }),
+                  ),
+                );
               }
               const promptText =
                 typeof sendInput.message === "string" ? sendInput.message : sendInput.message.text;

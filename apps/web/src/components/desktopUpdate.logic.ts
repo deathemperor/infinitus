@@ -3,9 +3,13 @@ import type {
   DesktopBridge,
   DesktopUpdateActionResult,
   DesktopUpdateState,
+<<<<<<< HEAD
   EnvironmentId,
   OrchestrationV2ThreadShell,
 } from "@infinitus/contracts";
+=======
+} from "@infinitus/contracts/ipc";
+>>>>>>> upstream-sync-09a843f172-upstream-renamed
 import { desktopUpdateChannelOf } from "@infinitus/shared/cliRelease";
 import { mSource, msg, part, plural } from "gt-react";
 

@@ -1,4 +1,4 @@
-import type { ServerProviderSkill } from "@infinitus/contracts";
+import type { ServerProviderSkill } from "@infinitus/contracts/server";
 import { SKILL_MENTION_PATTERN } from "@infinitus/shared/composerInlineTokens";
 
 /**

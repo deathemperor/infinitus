@@ -1,6 +1,6 @@
 import { msg, useMessages } from "gt-react-native";
 import { Platform } from "react-native";
-import type { PullRequestDetail } from "@infinitus/contracts";
+import type { PullRequestDetail } from "@infinitus/contracts/pullRequest";
 import {
   pullRequestAgentThread,
   type PullRequestAgentTask,

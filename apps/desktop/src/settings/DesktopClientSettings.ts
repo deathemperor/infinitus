@@ -1,4 +1,4 @@
-import { ClientSettingsSchema, type ClientSettings } from "@infinitus/contracts";
+import { ClientSettingsSchema, type ClientSettings } from "@infinitus/contracts/settings";
 import { decodeClientSettingsJson } from "@infinitus/shared/clientSettingsFile";
 import { fromLenientJson } from "@infinitus/shared/schemaJson";
 import { resolveSymlinkTarget } from "@infinitus/shared/symlink";

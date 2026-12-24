@@ -6,7 +6,7 @@ import {
   nextEnvironmentId,
   registerHardwareKeyboardCommand,
 } from "./hardwareKeyboardCommands.logic.ts";
-import { pickTriageEnvironment } from "../triage/triageTarget.ts";
+import { pickTriageEnvironment } from "@infinitus/client-runtime/state/triage-target";
 
 describe("commandPaletteItems & hardwareKeyboardCommands & triageTarget", () => {
   const noop = () => {};

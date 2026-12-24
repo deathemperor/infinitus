@@ -1,11 +1,7 @@
 import { pullRequestFilterProjects } from "@infinitus/client-runtime/pull-request-project-filter";
 import type { EnvironmentProject } from "@infinitus/client-runtime/state/models";
-import {
-  ISSUE_LIST_MAX_EXCLUDED_PROJECTS,
-  type EnvironmentId,
-  type IssueListInput,
-  type ProjectId,
-} from "@infinitus/contracts";
+import type { EnvironmentId, ProjectId } from "@infinitus/contracts/baseSchemas";
+import { ISSUE_LIST_MAX_EXCLUDED_PROJECTS, type IssueListInput } from "@infinitus/contracts/issue";
 import type { IssueListTarget } from "@infinitus/client-runtime/state/issues";
 
 import { boundIssueFilterText } from "./issueListPreferences";

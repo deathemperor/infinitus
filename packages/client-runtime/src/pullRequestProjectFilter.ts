@@ -1,4 +1,4 @@
-import type { EnvironmentId, ProjectId } from "@infinitus/contracts";
+import type { EnvironmentId, ProjectId } from "@infinitus/contracts/baseSchemas";
 
 interface FilterProject {
   readonly id: ProjectId;

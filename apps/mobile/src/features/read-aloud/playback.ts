@@ -1,4 +1,5 @@
 import {
+  appleSystemSpeechRate,
   createEnvironmentReadAloud,
   createReadAloudController,
   type SpeechPlayback,
@@ -9,13 +10,14 @@ import { markdownMathRanges } from "@infinitus/shared/markdownMath";
 import { PRODUCT_NAME } from "@infinitus/shared/productName";
 import { spokenWordAt, type SpeakMath } from "@infinitus/shared/read-aloud";
 import { getLocale, getMessages } from "gt-react-native";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { createAudioPlayer } from "expo-audio";
 import { File, Paths } from "expo-file-system";
 import * as Speech from "expo-speech";
 import * as Option from "effect/Option";
 import { AppState, Platform } from "react-native";
-import type { EnvironmentId, ReadAloudSettings } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { ReadAloudSettings } from "@infinitus/contracts/readAloud";
 import { appAtomRegistry } from "../../state/atom-registry";
 import { mobilePreferencesAtom } from "../../state/preferences";
 import { environmentSession } from "../../state/session";
@@ -60,7 +62,7 @@ function systemPlayback(text: string, settings: ReadAloudSettings): SpeechPlayba
       Speech.speak(text.slice(start), {
         ...(settings.voice ? { voice: settings.voice } : {}),
         ...(settings.language !== "auto" ? { language: settings.language } : {}),
-        rate: settings.speed,
+        rate: Platform.OS === "ios" ? appleSystemSpeechRate(settings.speed) : settings.speed,
         useApplicationAudioSession: true,
         onBoundary: (event: { charIndex: number }) => {
           if (current !== generation) return;
@@ -177,8 +179,7 @@ export const readAloudController = createReadAloudController(
     }
     const speech = await environmentReadAloud.start(text, settings, signal, from);
     const rate = speech.rate(settings.speed);
-    // AVPlayer plays a stream of unknown length only at 1×, so iOS waits for the whole speech
-    // to play it faster or slower.
+    // AVPlayer needs a finite file to play at a rate other than 1×.
     const file =
       Platform.OS === "ios" && rate !== 1 ? await downloadSpeech(speech.url, signal) : null;
     if (file && signal.aborted) deleteSpeech(file);
@@ -293,4 +294,10 @@ export const readAloudController = createReadAloudController(
   },
   getMessages,
   prepareReadAloudMath,
+  {
+    bufferedChunkSize: async (settings, signal) =>
+      Platform.OS === "ios" && (await environmentReadAloud.usesPlayerSpeed(settings, signal))
+        ? 200
+        : undefined,
+  },
 );

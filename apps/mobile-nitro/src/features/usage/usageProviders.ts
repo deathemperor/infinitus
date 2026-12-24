@@ -1,8 +1,6 @@
-import {
-  PROVIDER_DISPLAY_NAMES,
-  ProviderDriverKind,
-  type UsageProviderKind,
-} from "@infinitus/contracts";
+import { PROVIDER_DISPLAY_NAMES } from "@infinitus/contracts/model";
+import { ProviderDriverKind } from "@infinitus/contracts/providerInstance";
+import type { UsageProviderKind } from "@infinitus/contracts/usage";
 
 export const PROVIDER_ORDER: readonly UsageProviderKind[] = [
   "codex",

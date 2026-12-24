@@ -11,8 +11,12 @@ import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import { AppState, Platform } from "react-native";
 import { getMessages, msg } from "gt-react-native";
+<<<<<<< HEAD
 import type { EnvironmentId } from "@infinitus/contracts";
 import { PRODUCT_NAME } from "@infinitus/shared/productName";
+=======
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+>>>>>>> upstream-sync-09a843f172-upstream-renamed
 import {
   type RelayDeviceRegistrationRequest,
   type RelayAgentActivitySnapshotResponse,

@@ -1,7 +1,7 @@
 import { useMessages, msg } from "gt-react";
 
 import type { EnvironmentProject } from "@infinitus/client-runtime/state/shell";
-import type { UnifiedSettings } from "@infinitus/contracts";
+import type { UnifiedSettings } from "@infinitus/contracts/settings";
 import { useStableCallback } from "../../hooks/useStableCallback";
 import { scopeProjectRef } from "@infinitus/client-runtime/environment";
 import { resolveProjectSettings } from "@infinitus/shared/projectSettings";

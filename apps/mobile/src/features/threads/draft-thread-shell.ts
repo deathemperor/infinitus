@@ -1,12 +1,7 @@
 import { presentThreadShell } from "@infinitus/client-runtime/state/shell";
-import type {
-  EnvironmentId,
-  ThreadId,
-  ProjectId,
-  ModelSelection,
-  RuntimeMode,
-  ProviderInteractionMode,
-} from "@infinitus/contracts";
+import type { EnvironmentId, ThreadId, ProjectId } from "@infinitus/contracts/baseSchemas";
+import type { ModelSelection } from "@infinitus/contracts/modelSelection";
+import type { RuntimeMode, ProviderInteractionMode } from "@infinitus/contracts/providerPolicy";
 import * as DateTime from "effect/DateTime";
 import { mSource, msg } from "gt-react-native";
 

@@ -1,15 +1,17 @@
 import { resolveQueuedEditExit } from "@infinitus/client-runtime/queued-run-edit";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import type {
   ChatAttachment,
   ChatFileAttachment,
   ChatImageAttachment,
+} from "@infinitus/contracts/chatAttachment";
+import type {
   ComposerContextId,
   ComposerContextRecord,
-  EnvironmentId,
-  ModelSelection,
   OrchestrationMessageContext,
   ResponseContextRecord,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/composerContext";
+import type { ModelSelection } from "@infinitus/contracts/modelSelection";
 import * as Equal from "effect/Equal";
 import {
   composerDraftHasUserContent,

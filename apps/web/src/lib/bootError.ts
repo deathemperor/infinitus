@@ -1,4 +1,4 @@
-import type { DesktopBridge, DesktopUpdateState } from "@infinitus/contracts";
+import type { DesktopBridge, DesktopUpdateState } from "@infinitus/contracts/ipc";
 
 const FALLBACK_TRIAGE_COMMAND = "npx t3 triage";
 const DOWNLOAD_URL = "https://t3.codes/download";

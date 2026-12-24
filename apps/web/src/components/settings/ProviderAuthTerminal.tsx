@@ -1,4 +1,4 @@
-import type { ProviderAuthResponse } from "@infinitus/contracts";
+import type { ProviderAuthResponse } from "@infinitus/contracts/providerSetup";
 import { useGT } from "gt-react";
 import { useEffect, useRef, useState } from "react";
 import { GhosttyTerminalSurface } from "@infinitus/terminal-ghostty/surface";

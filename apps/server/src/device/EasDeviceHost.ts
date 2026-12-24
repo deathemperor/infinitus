@@ -8,13 +8,13 @@ import { ensureDeviceDirectory } from "./DeviceDirectory.ts";
 import { PRODUCT_NAME } from "@infinitus/shared/productName";
 import {
   DeviceBootError,
-  type DeviceHostSummary,
   DeviceHostUnavailableError,
   DeviceOperationError,
+  type DeviceHostSummary,
   type DevicePlatform,
   type EasDeviceHostConfig,
-  type SettingsSecretValue,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/device";
+import type { SettingsSecretValue } from "@infinitus/contracts/settingsSecretValue";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Duration from "effect/Duration";
@@ -30,7 +30,9 @@ import * as Redacted from "effect/Redacted";
 import * as Schedule from "effect/Schedule";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
-import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
+import * as HttpClient from "effect/http/HttpClient";
+import * as HttpClientRequest from "effect/http/HttpClientRequest";
+import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import { writeFileStringAtomically } from "@infinitus/shared/atomicWrite";
 import * as HostProcess from "@infinitus/shared/HostProcess";
 

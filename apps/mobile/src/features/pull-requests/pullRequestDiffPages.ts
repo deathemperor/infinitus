@@ -1,7 +1,7 @@
 import { orderDiffFilesForReview } from "@infinitus/client-runtime/diff-file-order";
 import type { ChangeRequestTerminology } from "@infinitus/client-runtime/source-control-clients";
 import { changeRequestTermKind } from "../../lib/changeRequestTerm";
-import type { PullRequestDiffResult } from "@infinitus/contracts";
+import type { PullRequestDiffResult } from "@infinitus/contracts/pullRequest";
 import { mSource, msg, select } from "gt-react-native";
 
 import type { MessageResolver } from "../../i18n/messages";

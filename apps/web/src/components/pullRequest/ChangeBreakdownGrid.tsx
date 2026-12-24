@@ -1,5 +1,5 @@
 import { formatDiffCount } from "@infinitus/client-runtime/diff-count";
-import type { PullRequestChangeBreakdown } from "@infinitus/contracts";
+import type { PullRequestChangeBreakdown } from "@infinitus/contracts/pullRequest";
 import { msg, useGT, useMessages, type Msg } from "gt-react";
 
 const KIND_LABELS = {

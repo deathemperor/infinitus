@@ -1,14 +1,13 @@
 import {
-  isProviderAvailable,
   managedCapabilityDenial,
   type ManagedPolicySummary,
-  type ProviderInstanceConfig,
-  ProviderDriverKind,
-  ProviderInstanceId,
+} from "@infinitus/contracts/managedPolicy";
+import { ProviderDriverKind, ProviderInstanceId } from "@infinitus/contracts/providerInstance";
+import { isProviderAvailable, type ServerProvider } from "@infinitus/contracts/server";
+import {
   resolveProjectProviderInstanceEnabled,
-  type ServerProvider,
   type ServerSettings,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/settings";
 
 import { getOnboardingProviderState } from "./providerReadiness.logic";
 
@@ -105,21 +104,6 @@ export function groupWelcomeAgents(
     firstClass,
     found: found.map((entry) => entry.provider),
     available,
-  };
-}
-
-/** Older settings can also keep `enabled: false` inside `config`, which still turns the agent off. */
-export function turnedOnInstance(instance: ProviderInstanceConfig): ProviderInstanceConfig {
-  const { config } = instance;
-  const configOff =
-    typeof config === "object" &&
-    config !== null &&
-    "enabled" in config &&
-    config.enabled === false;
-  return {
-    ...instance,
-    enabled: true,
-    ...(configOff ? { config: { ...config, enabled: true } } : {}),
   };
 }
 

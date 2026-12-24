@@ -1,9 +1,6 @@
 // Shared with the client settings form; keep schema code browser-safe.
-import {
-  CustomModelSetting,
-  makeBinaryPathSetting,
-  makeProviderSettingsSchema,
-} from "@infinitus/contracts";
+import { CustomModelSetting } from "@infinitus/contracts/model";
+import { makeBinaryPathSetting, makeProviderSettingsSchema } from "@infinitus/contracts/settings";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 

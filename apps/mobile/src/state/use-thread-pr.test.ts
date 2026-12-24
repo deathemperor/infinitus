@@ -1,4 +1,5 @@
-import { ProjectId, type ThreadPullRequestLink } from "@infinitus/contracts";
+import { ProjectId } from "@infinitus/contracts/baseSchemas";
+import type { ThreadPullRequestLink } from "@infinitus/contracts/threadPullRequest";
 import {
   linkedPullRequestMenuTitle,
   openFirstPullRequestListLines,

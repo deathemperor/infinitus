@@ -1,7 +1,7 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { expect, it } from "@effect/vitest";
-import { ProviderInstanceId } from "@infinitus/contracts";
+import { ProviderInstanceId } from "@infinitus/contracts/providerInstance";
 import * as HostProcess from "@infinitus/shared/HostProcess";
 import * as McpProviderSessions from "@infinitus/provider-core/server/McpProviderSessions";
 import * as IdAllocator from "@infinitus/provider-core/server/IdAllocator";

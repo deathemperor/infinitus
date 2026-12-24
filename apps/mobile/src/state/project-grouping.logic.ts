@@ -1,5 +1,5 @@
 import type { ProjectGroupingSettings } from "@infinitus/client-runtime/state/project-grouping";
-import type { SidebarProjectGroupingMode } from "@infinitus/contracts";
+import type { SidebarProjectGroupingMode } from "@infinitus/contracts/settings";
 
 import type { Preferences } from "../persistence/mobile-preferences";
 

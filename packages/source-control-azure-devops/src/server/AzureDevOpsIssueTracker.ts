@@ -17,7 +17,7 @@ import {
   type IssueInvolvement,
   type IssueLinkedPullRequest,
   type IssueViewerPermissions,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/issue";
 import {
   IssueTrackerError,
   type IssueTrackerApi,
