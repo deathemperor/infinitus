@@ -49,13 +49,14 @@ const openPool = Effect.runSync(
   makeExecutionMemo(
     Effect.gen(function* () {
       const event = yield* CurrentEvent;
-      if (event === undefined) return;
+      if (event === undefined) return event;
       event.openPools += 1;
       yield* Effect.addFinalizer(() =>
         Effect.sync(() => {
           event.openPools -= 1;
         }),
       );
+      return event;
     }),
   ),
 );
@@ -146,7 +147,12 @@ const asEffects = (
   const getEffect = () =>
     (cachedEffect ??= Effect.gen(function* () {
       const scope = yield* Effect.serviceOption(Scope.Scope);
-      if (Option.isSome(scope)) yield* openPool.pipe(Scope.provide(scope.value));
+      if (Option.isSome(scope)) {
+        const owner = yield* openPool.pipe(Scope.provide(scope.value));
+        if (owner !== (yield* CurrentEvent)) {
+          return yield* Effect.die(new Error("A query used another event's database pool"));
+        }
+      }
       const holdsLock = yield* HoldsLock;
       const runQuery = Effect.tryPromise({
         try: () => value as PromiseLike<unknown>,
