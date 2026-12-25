@@ -1,4 +1,4 @@
-import type { PreviewAnnotationSubmission } from "@infinitus/contracts";
+import type { PreviewAnnotationSubmission } from "@infinitus/contracts/ipc";
 
 interface AnnotationKeyboardEvent {
   readonly isTrusted: boolean;

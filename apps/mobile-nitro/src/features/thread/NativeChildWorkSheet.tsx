@@ -1,8 +1,8 @@
 import { useAtomRefresh, useAtomValue } from "@effect/atom-react";
 import { errorDisplayMessage } from "@infinitus/client-runtime/errors";
-import type { OrchestrationV2NativeChildWork } from "@infinitus/contracts";
+import type { OrchestrationV2NativeChildWork } from "@infinitus/contracts/orchestrationV2";
 import * as Cause from "effect/Cause";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { msg } from "gt-i18n";
 import { useState } from "react";
 import { useRoute } from "nitro-ui-navigation";

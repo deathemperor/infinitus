@@ -1,4 +1,5 @@
-import { DEFAULT_CLIENT_SETTINGS, type DesktopSnapShotState } from "@infinitus/contracts";
+import type { DesktopSnapShotState } from "@infinitus/contracts/ipc";
+import { DEFAULT_CLIENT_SETTINGS } from "@infinitus/contracts/settings";
 import { expect, it } from "vite-plus/test";
 import {
   captureSetupInitialStep,

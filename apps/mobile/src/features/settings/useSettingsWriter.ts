@@ -1,5 +1,6 @@
 import { useGT } from "gt-react-native";
-import type { EnvironmentId, ServerSettingsPatch } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { ServerSettingsPatch } from "@infinitus/contracts/settings";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,

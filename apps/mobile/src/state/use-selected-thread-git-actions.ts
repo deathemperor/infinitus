@@ -14,12 +14,12 @@ import {
   AuthOrchestrationOperateScope,
   AuthSourceControlWriteScope,
   EnvironmentAuthorizationError,
-  type GitRunStackedActionResult,
-} from "@infinitus/contracts";
-import { sanitizeFeatureBranchName } from "@infinitus/shared/git";
+} from "@infinitus/contracts/auth";
+import type { GitRunStackedActionResult } from "@infinitus/contracts/git";
+import { sanitizeNewRefName } from "@infinitus/shared/git";
 import * as Cause from "effect/Cause";
 import { type M, useMessages, msg } from "gt-react-native";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 
 import { useBranches } from "./queries";
 import { threadEnvironment } from "./threads";
@@ -363,7 +363,7 @@ export function useSelectedThreadGitActions(repository?: GitRepositoryTarget) {
           input: {
             cwd: project.workspaceRoot,
             refName: nextWorktree.baseBranch,
-            newRefName: sanitizeFeatureBranchName(nextWorktree.newBranch),
+            newRefName: sanitizeNewRefName(nextWorktree.newBranch),
             path: null,
           },
         });

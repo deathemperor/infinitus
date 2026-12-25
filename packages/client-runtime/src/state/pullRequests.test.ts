@@ -1,4 +1,4 @@
-import { ProjectId } from "@infinitus/contracts";
+import { ProjectId } from "@infinitus/contracts/baseSchemas";
 import { expect, it } from "@effect/vitest";
 
 import {

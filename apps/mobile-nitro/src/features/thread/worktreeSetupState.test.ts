@@ -1,5 +1,6 @@
 import type { ThreadFeedEntry } from "@infinitus/client-runtime/work-log/thread-feed";
-import { ThreadId, type WorktreeSetupSnapshot } from "@infinitus/contracts";
+import { ThreadId } from "@infinitus/contracts/baseSchemas";
+import type { WorktreeSetupSnapshot } from "@infinitus/contracts/worktreeSetup";
 import { describe, expect, it } from "@effect/vitest";
 
 import {

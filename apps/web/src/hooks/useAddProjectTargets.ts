@@ -1,6 +1,7 @@
 import { canCreateProjectInEnvironment } from "@infinitus/client-runtime/operations/projects";
 import type { EnvironmentProject } from "@infinitus/client-runtime/state/shell";
-import { AuthSourceControlWriteScope, resolveEnvironmentMachineKind } from "@infinitus/contracts";
+import { AuthSourceControlWriteScope } from "@infinitus/contracts/auth";
+import { resolveEnvironmentMachineKind } from "@infinitus/contracts/server";
 
 import type { EnvironmentOption } from "../components/BranchToolbar.logic";
 import { useEnvironments } from "../state/environments";

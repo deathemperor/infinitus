@@ -2,31 +2,17 @@
   "677fb82e5defc97a": "Échec du démarrage de Infinitus",
   "260cc100b137681f": "Ce home Infinitus n’est pas disponible",
   "a296e790f9a214aa": ["Passer à ", ["requestedApp"], " ?"],
-  "0ce4afa127b42905": [
-    "Le changement fermera ",
-    ["runningApp"],
-    ". Les commandes des terminaux locaux s’arrêteront et les agents en cours d’exécution pourraient être interrompus."
-  ],
+  "0ce4afa127b42905": ["Le changement fermera ", ["runningApp"], ". Les commandes des terminaux locaux s’arrêteront et les agents en cours d’exécution pourraient être interrompus."],
   "ca6445ddae9080f7": ["Passer à ", ["requestedApp"]],
   "a1f25b9eb19f653d": ["Impossible de passer à ", ["requestedApp"]],
   "e596d72661bcd5cc": "Vérifiez que l’application est toujours installée et que vous avez l’autorisation de l’ouvrir.",
-  "bc6141a0927f0417": [
-    "Après ce message, ",
-    ["runningApp"],
-    " se fermera. Ouvrez ",
-    ["requestedApp"],
-    " vous-même pour continuer."
-  ],
+  "bc6141a0927f0417": ["Après ce message, ", ["runningApp"], " se fermera. Ouvrez ", ["requestedApp"], " vous-même pour continuer."],
   "25002513620c32a7": "Saisissez l’URL racine d’un serveur de développement Infinitus actif sur cet appareil, votre réseau local ou votre tailnet.",
   "be9c862bf6362cf6": "Saisissez le chemin complet du dossier de compilation contenant index.html.",
   "2fcf62b16083c240": "Impossible d’enregistrer le choix de l’interface",
   "e65bbe9fcd576a10": "OK",
   "0d4569fb5cff90e0": "Recherche d’une version plus récente…",
-  "be924a534cb8ecc5": [
-    "La version ",
-    ["version"],
-    " est disponible. Elle peut contenir un correctif."
-  ],
+  "be924a534cb8ecc5": ["La version ", ["version"], " est disponible. Elle peut contenir un correctif."],
   "72dea87608e4858d": ["Mettre à jour vers ", ["version"]],
   "6c20f0e321c37953": ["Téléchargement de ", ["version"], "."],
   "c94fd55a1205c79a": ["Téléchargement de ", ["version"], " (", ["percent"], " %)."],
@@ -36,14 +22,10 @@
   "2a1bb6d6e945a5e9": "Copier les détails",
   "36376190a4b2e0fa": "Quitter",
   "8ac85f6f6b935f15": "Le serveur n’a écrit aucune sortie.",
+  "7ac6c5e098aabe51": "Le délai d’attente de wslpath a expiré sans réponse de WSL.",
   "6202ca36df8e380a": "Cette version de Infinitus ne prend pas en charge l’historique des migrations de la base de données. Utilisez la version qui a écrit en dernier dans la base ou installez une mise à jour compatible.",
   "4b99117c06a10209": ["Version ", ["version"], ". Journaux : ", ["logDir"]],
-  "fb59780ade21f789": [
-    "Version ",
-    ["version"],
-    ". Infinitus réessaie en arrière-plan. Journaux : ",
-    ["logDir"]
-  ],
+  "fb59780ade21f789": ["Version ", ["version"], ". Infinitus réessaie en arrière-plan. Journaux : ", ["logDir"]],
   "79d3b51704a51c15": "Infinitus n’a pas pu démarrer",
   "4f12f349194f1c68": "Le backend WSL est toujours indisponible",
   "b5716de795a380ee": "Infinitus utilisera le backend Windows pour ce lancement et réessaiera WSL au prochain démarrage de l’app.",
@@ -66,6 +48,7 @@
     ["command"],
     "`, puis rouvrez Infinitus. Vous pouvez aussi définir un T3CODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."
   ],
+<<<<<<< HEAD
   "25e05d557895b414": [
     "Le service en arrière-plan de Infinitus utilise ce home Infinitus (PID ",
     ["pid"],
@@ -75,6 +58,28 @@
     ["command"],
     "`, puis rouvrez Infinitus. Vous pouvez aussi définir un T3CODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."
   ],
+=======
+  "25e05d557895b414": ["Le service en arrière-plan de Infinitus utilise ce home Infinitus (PID ", ["pid"], ", port ", ["port"], "). Arrêtez-le avec `", ["command"], "`, puis rouvrez Infinitus. Vous pouvez aussi définir un T3CODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."],
+  "3633117f7de9e202": [
+    "Un autre serveur Infinitus (par exemple `t3 serve`, ou un serveur démarré via SSH) utilise ce home Infinitus (PID ",
+    ["pid"],
+    ", port ",
+    ["port"],
+    ", version ",
+    ["version"],
+    "). Si une app Infinitus sur une autre machine l’a démarré via SSH, cette app le redémarre : supprimez ou déconnectez-y cet environnement SSH, ou quittez cette app. Arrêtez ensuite le serveur et rouvrez Infinitus. Vous pouvez aussi définir un T3CODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."
+  ],
+  "cd59b38365cb0c45": [
+    "Un autre serveur Infinitus (par exemple `t3 serve`, ou un serveur démarré via SSH) utilise ce home Infinitus (PID ",
+    ["pid"],
+    ", port ",
+    ["port"],
+    "). Si une app Infinitus sur une autre machine l’a démarré via SSH, cette app le redémarre : supprimez ou déconnectez-y cet environnement SSH, ou quittez cette app. Arrêtez ensuite le serveur et rouvrez Infinitus. Vous pouvez aussi définir un T3CODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."
+  ],
+  "98f22d2462790e6b": "Désactiver l’environnement local ?",
+  "086eac1fccdbd481": "Le service en arrière-plan fonctionne déjà, donc Infinitus ne peut pas démarrer son propre serveur. Le service continue de fonctionner et vous pouvez vous y connecter dans Paramètres → Environnements.",
+  "ef38662af2745542": "Désactiver et ouvrir",
+>>>>>>> upstream-sync-fca97446e0-upstream-renamed
   "8d0e24a49eef1cd1": "Vérifiez le serveur de développement et réessayez.",
   "84da4a267b180590": "Compilez l’application web dans ce dossier. La fenêtre se recharge dès que index.html apparaît.",
   "248cca9d2ff58753": "Frontend personnalisé indisponible",
@@ -111,10 +116,7 @@
   "68efd8afc5acda41": "Autoriser",
   "b99b41c2bbd45a69": "Bloquer",
   "50f30c68d9047924": [["origin"], " souhaite connaître votre position"],
-  "d2531b5fc19c58b3": [
-    ["origin"],
-    " veut voir le texte et les images copiés dans le presse-papiers"
-  ],
+  "d2531b5fc19c58b3": [["origin"], " veut voir le texte et les images copiés dans le presse-papiers"],
   "53295a39c8061ae4": "Autorisez Infinitus dans Réglages Système › Confidentialité et sécurité, puis redémarrez Infinitus.",
   "3dc72d36f773ee32": "Quitter",
   "21da1557b49dac2b": "Rester",
@@ -144,17 +146,7 @@
   "2a756fa33474e953": "Redémarrer",
   "ff98238d55935e08": "Échec de la recherche de mises à jour",
   "fd5639b545281ae6": "Impossible de rechercher des mises à jour.",
-  "e370358afa225f8f": [
-    "Cette version ",
-    ["build"],
-    " ne peut pas se mettre à jour seule depuis le canal ",
-    ["saved"],
-    ". Remettez le canal de mise à jour sur ",
-    ["build"],
-    ", ou utilisez Consulter à côté de Canal de mise à jour pour relancer le passage à ",
-    ["saved"],
-    "."
-  ],
+  "e370358afa225f8f": ["Cette version ", ["build"], " ne peut pas se mettre à jour seule depuis le canal ", ["saved"], ". Remettez le canal de mise à jour sur ", ["build"], ", ou utilisez Consulter à côté de Canal de mise à jour pour relancer le passage à ", ["saved"], "."],
   "1f5f812f6dfbddce": "Une erreur inconnue s’est produite. Veuillez réessayer plus tard.",
   "21f3082feec7a4a3": "Mises à jour indisponibles",
   "f50c240922fc42a6": "Les mises à jour automatiques ne sont pas disponibles pour le moment.",

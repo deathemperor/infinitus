@@ -12,8 +12,10 @@ import * as Path from "effect/Path";
 import * as PlatformError from "effect/PlatformError";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
-import { Command, Flag } from "effect/cli";
-import { ChildProcess, ChildProcessSpawner } from "effect/process";
+import * as Command from "effect/cli/Command";
+import * as Flag from "effect/cli/Flag";
+import * as ChildProcess from "effect/process/ChildProcess";
+import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
 import * as HostProcess from "@infinitus/shared/HostProcess";
 import { fromYaml } from "@infinitus/shared/schemaYaml";
@@ -25,9 +27,11 @@ import {
   assertStagedPathWithinStageDir,
   createStagePatchedDependencies,
   createStageWorkspaceConfig,
+  pruneCursorSdkBuilds,
   pruneOnnxBindings,
   resolveFffNativeDependencies,
   STAGE_INSTALL_ARGS,
+  wslRuntimeArchiveStem,
 } from "./build-desktop-artifact.ts";
 import { applyWebBrandAssets } from "./apply-web-brand-assets.ts";
 import { resolveWebAssetBrandForPackageVersion } from "./lib/brand-assets.ts";
@@ -210,6 +214,7 @@ const stageRuntimeExternals = Effect.fn("stageRuntimeExternals")(function* (inpu
   );
 
   yield* pruneOnnxBindings(input.stageDir, input.platform, input.arch);
+  yield* pruneCursorSdkBuilds(input.stageDir);
   const platformKey = cliArchivePlatformKey(input.platform, input.arch);
   const prebuildsDir = path.join(input.stageDir, "node_modules/node-pty/prebuilds");
   const foreignPrebuilds = (yield* fs
@@ -577,7 +582,7 @@ const signWindowsExecutable = Effect.fn("signWindowsExecutable")(function* (
   }
   yield* stripStaleAuthenticodeEntry(executablePath);
   if ((yield* HostProcess.Platform) !== "win32") {
-    yield* signWithJsign(executablePath);
+    yield* signWithJsign([executablePath]);
     yield* Effect.log("[cli-archive] Signed t3.exe (Azure Trusted Signing via jsign).");
     return;
   }
@@ -598,6 +603,75 @@ const signWindowsExecutable = Effect.fn("signWindowsExecutable")(function* (
     "Invoke-TrustedSigning t3.exe",
   );
   yield* Effect.log("[cli-archive] Signed t3.exe (Azure Trusted Signing).");
+});
+
+// The server's ETags compare only size and mtime, so only web files with a content hash in their name
+// may get a fixed time.
+const HASHED_WEB_ASSET = /^client\/assets\/[^/]+-[\w-]{8}(\.[^/]+)?$/;
+const changesEveryRelease = (name: string) =>
+  name === "t3" ||
+  (/^client\/(?!assets$)/.test(name) &&
+    (!HASHED_WEB_ASSET.test(name) || /\.(js|css|json)$/.test(name)));
+const changesOften = (name: string) => /^node_modules\/@cursor(\/|$)/.test(name);
+
+/**
+ * gzip repeats the previous release's bytes only up to the first difference, so files that change
+ * often go last and Windows updates reuse everything before them.
+ */
+export const writeLinuxCliArchive = Effect.fn("writeLinuxCliArchive")(function* (input: {
+  readonly stageRoot: string;
+  readonly stem: string;
+  readonly archivePath: string;
+}) {
+  const fs = yield* FileSystem.FileSystem;
+  const path = yield* Path.Path;
+  const list = path.join(input.stageRoot, "members");
+  // Unlike a recursive readDirectory, find does not descend into symlinked directories.
+  yield* runCommand(
+    ChildProcess.make("find", [".", "-mindepth", "1", "-fprintf", list, "%P\\0"], {
+      cwd: path.join(input.stageRoot, input.stem),
+    }),
+    "find",
+  );
+  const members = (yield* fs.readFileString(list)).split("\0").filter(Boolean).sort();
+  const append = Effect.fn("append")(function* (
+    names: ReadonlyArray<string>,
+    ...args: ReadonlyArray<string>
+  ) {
+    yield* fs.writeFileString(list, names.map((name) => `${input.stem}/${name}\0`).join(""));
+    yield* runCommand(
+      ChildProcess.make(
+        "tar",
+        [
+          // npm rejects Linux hardlink entries.
+          "--hard-dereference",
+          "--no-recursion",
+          "--owner=0",
+          "--group=0",
+          "--numeric-owner",
+          ...args,
+          "-rf",
+          "archive.tar",
+          "--null",
+          "-T",
+          list,
+        ],
+        { cwd: input.stageRoot },
+      ),
+      "tar",
+    );
+  });
+  const reused = members.filter((name) => !changesEveryRelease(name));
+  yield* append(
+    [...reused.filter((name) => !changesOften(name)), ...reused.filter(changesOften)],
+    "--mtime=@946684800",
+  );
+  yield* append(members.filter(changesEveryRelease));
+  yield* runCommand(
+    ChildProcess.make("gzip", ["-n", "archive.tar"], { cwd: input.stageRoot }),
+    "gzip",
+  );
+  yield* fs.copyFile(path.join(input.stageRoot, "archive.tar.gz"), input.archivePath);
 });
 
 const buildCliArchive = Effect.fn("buildCliArchive")(function* (input: {
@@ -644,6 +718,7 @@ const buildCliArchive = Effect.fn("buildCliArchive")(function* (input: {
     "Build the resource monitor or pass --resource-monitor-dir.",
   );
 
+<<<<<<< HEAD
   // A runtime from this archive serves the client at its own origin, so the copy
   // wears the fork's favicons (#1196). Branded in place at the same repo-relative
   // path as build-desktop-artifact.ts: applyWebBrandAssets joins its target
@@ -653,6 +728,12 @@ const buildCliArchive = Effect.fn("buildCliArchive")(function* (input: {
   yield* Effect.log(`[cli-archive] Applied ${webAssetBrand} web client branding.`);
 
   const stem = cliArchiveStem(input.version, input.platform, input.arch);
+=======
+  const stem =
+    input.platform === "linux"
+      ? wslRuntimeArchiveStem(input.arch)
+      : cliArchiveStem(input.version, input.platform, input.arch);
+>>>>>>> upstream-sync-fca97446e0-upstream-renamed
   const stageRoot = yield* fs.makeTempDirectoryScoped({ prefix: "t3-cli-archive-" });
   const contentDir = path.join(stageRoot, stem);
   yield* fs.makeDirectory(contentDir, { recursive: true });
@@ -715,17 +796,11 @@ const buildCliArchive = Effect.fn("buildCliArchive")(function* (input: {
       ChildProcess.make(windowsSystemTar(), ["-a", "-c", "-f", archivePath, "-C", stageRoot, stem]),
       "tar (zip)",
     );
+  } else if (input.platform === "linux") {
+    yield* writeLinuxCliArchive({ stageRoot, stem, archivePath });
   } else {
-    // npm rejects Linux hardlink entries; macOS pnpm clones and bsdtar lacks this flag.
     yield* runCommand(
-      ChildProcess.make("tar", [
-        ...(input.platform === "linux" ? ["--hard-dereference"] : []),
-        "-czf",
-        archivePath,
-        "-C",
-        stageRoot,
-        stem,
-      ]),
+      ChildProcess.make("tar", ["-czf", archivePath, "-C", stageRoot, stem]),
       "tar (gzip)",
     );
   }

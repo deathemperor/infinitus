@@ -1,9 +1,6 @@
-import type {
-  EnvironmentId,
-  ProjectId,
-  ScopedThreadRef,
-  ThreadHandoffProjectChoice,
-} from "@infinitus/contracts";
+import type { EnvironmentId, ProjectId } from "@infinitus/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
+import type { ThreadHandoffProjectChoice } from "@infinitus/contracts/rpc";
 import { useGT } from "gt-react";
 import { useState } from "react";
 

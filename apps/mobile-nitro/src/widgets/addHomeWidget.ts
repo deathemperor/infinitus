@@ -1,4 +1,5 @@
-import type { EnvironmentId, HomeWidget } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { HomeWidget } from "@infinitus/contracts/homeWidget";
 import { msg } from "gt-i18n";
 import { Platform } from "nitro-ui-core";
 

@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import { splitFilePathPosition } from "@infinitus/shared/fileLinks";
 import { type M, msg } from "gt-react";
 

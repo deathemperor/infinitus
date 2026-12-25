@@ -2,7 +2,7 @@ import {
   type DpopVerificationFailureCode as DpopVerificationFailureCodeType,
   verifyDpopProof,
 } from "@infinitus/shared/dpop";
-import type { DpopFailureReason } from "@infinitus/contracts";
+import type { DpopFailureReason } from "@infinitus/contracts/baseSchemas";
 import * as Digest from "effect/crypto/Digest";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

@@ -1,5 +1,5 @@
 import { assert, describe, it } from "@effect/vitest";
-import type { ServerProviderModel } from "@infinitus/contracts";
+import type { ServerProviderModel } from "@infinitus/contracts/server";
 import type * as ModelCatalog from "@infinitus/provider-core/server/ModelCatalog";
 
 import { applyCodexModelCatalog } from "./codexModelCatalog.ts";

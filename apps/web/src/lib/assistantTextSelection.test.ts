@@ -1,10 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
-import {
-  ASSISTANT_CITATION_CONTEXT_LENGTH,
-  EnvironmentId,
-  MessageId,
-  ThreadId,
-} from "@infinitus/contracts";
+import { ASSISTANT_CITATION_CONTEXT_LENGTH } from "@infinitus/contracts/assistantCitations";
+import { EnvironmentId, MessageId, ThreadId } from "@infinitus/contracts/baseSchemas";
 import {
   formatAssistantCitationHref,
   parseAssistantCitationHref,

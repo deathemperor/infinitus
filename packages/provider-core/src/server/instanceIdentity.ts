@@ -1,4 +1,5 @@
-import type { ProviderDriverKind, ServerProvider } from "@infinitus/contracts";
+import type { ProviderDriverKind } from "@infinitus/contracts/providerInstance";
+import type { ServerProvider } from "@infinitus/contracts/server";
 
 import type { ProviderInstance } from "@infinitus/provider-core/server/driver";
 import type { ServerProviderDraft } from "@infinitus/provider-core/server/snapshotProbe";

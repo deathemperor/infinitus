@@ -1,11 +1,11 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { DesktopBridge, DesktopUpdateState } from "@infinitus/contracts";
+import type { DesktopBridge, DesktopUpdateState } from "@infinitus/contracts/ipc";
 import * as Effect from "effect/Effect";
 import * as Queue from "effect/Queue";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 import { msg } from "gt-react";
 
 import { markedTextEnglish, type MarkedText } from "@infinitus/client-runtime/errors";

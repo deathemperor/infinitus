@@ -11,12 +11,9 @@ import {
   staleLinkChoices,
   linkRequestFailureMessage,
 } from "@infinitus/client-runtime/link-request";
-import {
-  AuthAccessWriteScope,
-  type AuthMcpClientAccess,
-  type EnvironmentId,
-  type PeerLinkSummary,
-} from "@infinitus/contracts";
+import { AuthAccessWriteScope, type AuthMcpClientAccess } from "@infinitus/contracts/auth";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { PeerLinkSummary } from "@infinitus/contracts/peerLink";
 import {
   isAtomCommandInterrupted,
   atomCommandFailureMessage,

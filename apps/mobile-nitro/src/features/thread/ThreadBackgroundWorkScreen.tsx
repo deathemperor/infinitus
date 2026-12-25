@@ -22,14 +22,10 @@ import {
 } from "@infinitus/client-runtime/state/thread-subagents";
 import { pullRequestAuthorPriority } from "@infinitus/client-runtime/thread-pull-requests";
 import { commandDisplayText } from "@infinitus/client-runtime/work-log/command-label";
-import {
-  type EnvironmentId,
-  isOrchestrationV2WorkActive,
-  type ScopedThreadRef,
-  type ThreadId,
-  type ThreadPullRequestLink,
-  type TurnItemId,
-} from "@infinitus/contracts";
+import type { EnvironmentId, ThreadId, TurnItemId } from "@infinitus/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
+import { isOrchestrationV2WorkActive } from "@infinitus/contracts/orchestrationV2";
+import type { ThreadPullRequestLink } from "@infinitus/contracts/threadPullRequest";
 import {
   isPullRequestWatchTask,
   type PendingBackgroundWorkTask,
@@ -38,13 +34,18 @@ import {
 import { formatDuration, formatLiveDuration } from "@infinitus/shared/orchestrationTimingCopy";
 import { terminalOutputPlainText } from "@infinitus/shared/terminalOutput";
 import * as DateTime from "effect/DateTime";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { msg, part, plural } from "gt-i18n";
 import { memo, useCallback, useEffect, useMemo, useState } from "react";
 import { type StackNavigationProp, useNavigation, useRoute } from "nitro-ui-navigation";
 import { Text, View } from "nitro-ui-renderer";
 
-import { m as mNow, type MessageResolver, useMessages } from "../../i18n/messages.ts";
+import {
+  m as mNow,
+  type MessageResolver,
+  useFormattingLocale,
+  useMessages,
+} from "../../i18n/messages.ts";
 import { useElapsedClock } from "../../lib/useSecondClock.ts";
 import type { DetailRoutes } from "../../routes.ts";
 import { orchestrationEnvironment } from "../../state/orchestration.ts";
@@ -162,7 +163,7 @@ function commandOutputTail(text: string, lines: number) {
   for (let line = 0; line < lines && cut >= 0; line += 1) {
     cut = cut === 0 ? -1 : text.lastIndexOf("\n", cut - 1);
   }
-  const plain = terminalOutputPlainText(text.slice(cut + 1, end));
+  const plain = terminalOutputPlainText(text.slice(cut + 1, end)).replaceAll("\t", "    ");
   return { text: plain.slice(-OUTPUT_CHARS), clipped: cut >= 0 || plain.length > OUTPUT_CHARS };
 }
 
@@ -170,10 +171,11 @@ function commandOutputTail(text: string, lines: number) {
 function LiveElapsed(props: { readonly startedAtMs: number }) {
   const theme = useTheme();
   const m = useMessages();
+  const locale = useFormattingLocale();
   const nowMs = useElapsedClock(props.startedAtMs);
   return (
     <Text fontSize={12} color={theme.muted}>
-      {formatLiveDuration(Math.max(0, nowMs - props.startedAtMs), m)}
+      {formatLiveDuration(Math.max(0, nowMs - props.startedAtMs), m, locale)}
     </Text>
   );
 }
@@ -793,6 +795,7 @@ function BackgroundWorkLine(props: {
       {props.onClose ? (
         <Pressable
           onPress={props.onClose}
+          accessibilityTitle={m(msg("Close"))}
           layout={{ width: 32, height: 32, justifyContent: "center", alignItems: "center" }}
         >
           <Icon name="xmark" size={11} color={theme.secondary} />

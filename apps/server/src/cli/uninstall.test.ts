@@ -8,7 +8,7 @@ import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as Path from "effect/Path";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as TestConsole from "effect/testing/TestConsole";
-import { Command } from "effect/cli";
+import * as Command from "effect/cli/Command";
 import * as HostProcess from "@infinitus/shared/HostProcess";
 import * as NetService from "@infinitus/shared/Net";
 
@@ -119,6 +119,9 @@ it.layer(layerTest)("t3 uninstall command", (it) => {
         const launcher = path.join(binDir, "infinitus");
         yield* fs.makeDirectory(binDir, { recursive: true });
         yield* fs.symlink(installed, launcher);
+        const alias = path.join(home, "alias-bin/t3");
+        yield* fs.makeDirectory(path.dirname(alias), { recursive: true });
+        yield* fs.symlink(launcher, alias);
         const bootServiceLayer = BootService.layer({
           baseDir,
           logsDir: path.join(baseDir, "userdata", "logs"),
@@ -140,7 +143,9 @@ it.layer(layerTest)("t3 uninstall command", (it) => {
           "--yes",
         ]).pipe(
           Effect.provide(bootServiceLayer),
-          Effect.provideService(HostProcess.Environment, { PATH: binDir }),
+          Effect.provideService(HostProcess.Environment, {
+            PATH: `${path.dirname(alias)}:${binDir}`,
+          }),
           Effect.provideService(HostProcess.HomeDirectory, home),
           Effect.provideService(HostProcess.IsExecutable, true),
           Effect.provideService(HostProcess.InvokedAs, entry(packageJson.version)),
@@ -149,7 +154,9 @@ it.layer(layerTest)("t3 uninstall command", (it) => {
 
         assert.isFalse(yield* fs.exists(path.join(baseDir, "runtime")));
         assert.isFalse(yield* fs.exists(path.join(baseDir, "userdata")));
-        assert.isFalse(yield* fs.readLink(launcher).pipe(Effect.isSuccess));
+        for (const link of [launcher, alias]) {
+          assert.isFalse(yield* fs.readLink(link).pipe(Effect.isSuccess), link);
+        }
       }),
   );
 });

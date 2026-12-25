@@ -4,11 +4,10 @@ import {
   type CommandId,
   EnvironmentId,
   ProjectId,
-  ProviderDriverKind,
-  ProviderInstanceId,
   ThreadId,
-  threadMoveMessageId,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/baseSchemas";
+import { threadMoveMessageId } from "@infinitus/contracts/orchestratorMcp";
+import { ProviderDriverKind, ProviderInstanceId } from "@infinitus/contracts/providerInstance";
 import type * as ProviderAdapter from "@infinitus/provider-core/server/ProviderAdapter";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

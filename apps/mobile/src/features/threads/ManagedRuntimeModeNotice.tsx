@@ -2,8 +2,8 @@ import { managedRuntimeModeDenial } from "@infinitus/client-runtime/contract-lab
 import {
   clampManagedRuntimeMode,
   type ManagedPolicySummary,
-  type RuntimeMode,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/managedPolicy";
+import type { RuntimeMode } from "@infinitus/contracts/providerPolicy";
 import { useGT, useMessages } from "gt-react-native";
 import { View } from "react-native";
 

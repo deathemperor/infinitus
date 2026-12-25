@@ -1,5 +1,5 @@
 import { thrownErrorMessage } from "@infinitus/client-runtime/errors";
-import type { ThreadTitleRegenerationOutcome } from "@infinitus/contracts";
+import type { ThreadTitleRegenerationOutcome } from "@infinitus/contracts/threadTitle";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,

@@ -1,5 +1,5 @@
 import { scopeThreadRef } from "@infinitus/client-runtime/environment";
-import { EnvironmentId, ThreadId } from "@infinitus/contracts";
+import { EnvironmentId, ThreadId } from "@infinitus/contracts/baseSchemas";
 import { useRef, useState } from "react";
 import { expect, it, vi } from "vite-plus/test";
 

@@ -9,7 +9,7 @@ import {
   type ProcessExit,
   type SpawnedMspConnection,
 } from "@muse-code/sdk";
-import type { RuntimeMode } from "@infinitus/contracts";
+import type { RuntimeMode } from "@infinitus/contracts/providerPolicy";
 import { envTrampoline, supportsEnvChdir } from "@infinitus/shared/envTrampoline";
 import * as HostProcess from "@infinitus/shared/HostProcess";
 import { SpawnExecutableResolution } from "@infinitus/shared/shell";

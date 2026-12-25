@@ -1,4 +1,4 @@
-import type { ProjectTrackedFolder } from "@infinitus/contracts";
+import type { ProjectTrackedFolder } from "@infinitus/contracts/project";
 import {
   hasTrailingPathSeparator,
   resolveProjectPathForDispatch,

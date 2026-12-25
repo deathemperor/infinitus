@@ -1,5 +1,5 @@
 import * as Option from "effect/Option";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 import { scopedThreadKey } from "../lib/scopedEntities";
 import { appAtomRegistry } from "./atom-registry";
 import { threadHasCaughtUpTo } from "@infinitus/client-runtime/state/threads";

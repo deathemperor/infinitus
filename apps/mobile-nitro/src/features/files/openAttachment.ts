@@ -1,4 +1,5 @@
-import type { ChatAttachment, ScopedThreadRef } from "@infinitus/contracts";
+import type { ChatAttachment } from "@infinitus/contracts/chatAttachment";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
 import { imageMimeType } from "@infinitus/shared/image";
 import type { StackNavigationProp } from "nitro-ui-navigation";
 import type { View } from "nitro-ui-renderer/hybrids";

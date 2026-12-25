@@ -1,19 +1,16 @@
 import type { EnvironmentThreadShell } from "@infinitus/client-runtime/state/shell";
-import type { UnifiedSettings } from "@infinitus/contracts";
+import type { EnvironmentId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import type { ModelSelection } from "@infinitus/contracts/modelSelection";
+import { ProviderInstanceId } from "@infinitus/contracts/providerInstance";
+import { RuntimeMode } from "@infinitus/contracts/providerPolicy";
+import type { ServerProvider } from "@infinitus/contracts/server";
+import type { UnifiedSettings } from "@infinitus/contracts/settings";
 import { createModelSelection, normalizeSelectionOptions } from "@infinitus/shared/model";
 import { useMessages } from "gt-react";
 import type { Dispatch } from "react";
 import type { ComposerThreadTarget, DraftSessionState } from "../../composerDraftStore";
 import { useStableCallback } from "../../hooks/useStableCallback";
 import { useApplyThreadModelPick } from "./useApplyThreadModelPick";
-import {
-  type EnvironmentId,
-  type ModelSelection,
-  ProviderInstanceId,
-  type ServerProvider,
-  type ThreadId,
-  RuntimeMode,
-} from "@infinitus/contracts";
 import type { deriveThreadStructureRuntime } from "@infinitus/client-runtime/state/thread-execution";
 import { type SetStateAction } from "react";
 import { useNavigate } from "@tanstack/react-router";

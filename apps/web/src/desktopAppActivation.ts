@@ -1,14 +1,19 @@
+import type { EnvironmentId, ProjectId, ThreadId } from "@infinitus/contracts/baseSchemas";
 import type {
   DesktopAppActivationFailure,
   DesktopAppActivationRequest,
   DesktopAppActivationResponse,
-  EnvironmentId,
+} from "@infinitus/contracts/desktopAppActivation";
+import type {
   ExecutionEnvironmentPlatformOs,
-  ProjectId,
   ScopedProjectRef,
+<<<<<<< HEAD
   ThreadId,
 } from "@infinitus/contracts";
 import { PRODUCT_NAME } from "@infinitus/shared/productName";
+=======
+} from "@infinitus/contracts/environment";
+>>>>>>> upstream-sync-fca97446e0-upstream-renamed
 
 export interface DesktopAppActivationProject {
   readonly id: ProjectId;

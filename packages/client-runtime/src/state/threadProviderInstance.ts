@@ -1,8 +1,6 @@
-import {
-  resolveOfficialAcpRegistryIconUrl,
-  type EnvironmentId,
-  type ProviderDriverKind,
-} from "@infinitus/contracts";
+import { resolveOfficialAcpRegistryIconUrl } from "@infinitus/contracts/acpRegistry";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { ProviderDriverKind } from "@infinitus/contracts/providerInstance";
 
 import type { EnvironmentThreadShell } from "./models.ts";
 import {

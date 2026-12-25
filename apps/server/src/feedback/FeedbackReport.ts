@@ -1,5 +1,9 @@
+<<<<<<< HEAD
 import { PRODUCT_NAME } from "@infinitus/shared/productName";
 import { AgentFeedbackKind, AgentFeedbackTrace } from "@infinitus/contracts";
+=======
+import { AgentFeedbackKind, AgentFeedbackTrace } from "@infinitus/contracts/agentFeedback";
+>>>>>>> upstream-sync-fca97446e0-upstream-renamed
 import { resolveT3McpToolId } from "@infinitus/shared/t3McpToolPresentation";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
@@ -74,7 +78,12 @@ export const FeedbackAwaitingApproval = Schema.Struct({
 });
 export type FeedbackAwaitingApproval = typeof FeedbackAwaitingApproval.Type;
 
+<<<<<<< HEAD
 export const FEEDBACK_OFF_MESSAGE = `Agent feedback is off. Turn it on in ${PRODUCT_NAME} under Settings > Labs, then try again.`;
+=======
+export const FEEDBACK_OFF_MESSAGE =
+  "Agent feedback is off. Turn it on in T3 Code under Settings > Maintenance, then try again.";
+>>>>>>> upstream-sync-fca97446e0-upstream-renamed
 
 export class FeedbackOffError extends Schema.TaggedError<FeedbackOffError>()(
   "FeedbackOffError",
@@ -175,6 +184,12 @@ const T3_CLI_COMMANDS: ReadonlyArray<string> = [
   "t3 thread send",
   "t3 thread show",
   "t3 thread configure",
+  "t3 thread settle",
+  "t3 thread unsettle",
+  "t3 usage",
+  "t3 usage limits",
+  "t3 usage tokens",
+  "t3 usage cost",
   "t3 feedback",
   "t3 feedback list",
   "t3 workflow",
@@ -214,6 +229,7 @@ const T3_CLI_COMMANDS: ReadonlyArray<string> = [
   "t3 policy check",
   "t3 policy templates",
   "t3 policy settings",
+  "t3 policy sign",
   "t3 triage",
   "t3 connect",
   "t3 connect link",

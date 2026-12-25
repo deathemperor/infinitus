@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
+<<<<<<< HEAD
 import {
   EnvironmentId,
   ProjectId,
@@ -6,6 +7,10 @@ import {
   ThreadId,
 } from "@infinitus/contracts";
 import { PRODUCT_NAME } from "@infinitus/shared/productName";
+=======
+import { EnvironmentId, ProjectId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import { SourceControlProviderKind } from "@infinitus/contracts/sourceControl";
+>>>>>>> upstream-sync-fca97446e0-upstream-renamed
 import { planProjectRemoval } from "@infinitus/client-runtime/state/projects";
 
 import { buildSidebarProjectSnapshots } from "../../sidebarProjectGrouping";
