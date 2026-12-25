@@ -1,7 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it } from "@effect/vitest";
 import { vi } from "vite-plus/test";
 
-import { ProviderInstanceId, type ProviderOptionSelection } from "@infinitus/contracts";
+import type { ProviderOptionSelection } from "@infinitus/contracts/model";
+import { ProviderInstanceId } from "@infinitus/contracts/providerInstance";
 import { getProviderOptionDescriptors } from "@infinitus/shared/model";
 
 import type { ModelOption } from "../../lib/modelOptions";

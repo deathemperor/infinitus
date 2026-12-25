@@ -1,4 +1,4 @@
-import type { PullRequestChangeBreakdown } from "@infinitus/contracts";
+import type { PullRequestChangeBreakdown } from "@infinitus/contracts/pullRequest";
 import { summarizeChangedFiles } from "@infinitus/shared/changedFileKind";
 import type { ProviderFileStats } from "@infinitus/source-control-core/server/PullRequestProvider";
 

@@ -1,10 +1,6 @@
 /// <reference lib="dom" />
-import type {
-  IssueListInput,
-  IssueListResult,
-  IssueTrackerKind,
-  ProjectId,
-} from "@infinitus/contracts";
+import type { ProjectId } from "@infinitus/contracts/baseSchemas";
+import type { IssueListInput, IssueListResult, IssueTrackerKind } from "@infinitus/contracts/issue";
 import { expect } from "e2e";
 
 import { test, WEB } from "./t3.ts";

@@ -4,17 +4,15 @@ import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@infinitus/client-runtime/state/runtime";
-import {
-  AuthOrchestrationOperateScope,
-  type ChatAttachment,
-  type GuestMessageId,
-  type ScopedThreadRef,
-  type ThreadGuestShare,
-} from "@infinitus/contracts";
+import { AuthOrchestrationOperateScope } from "@infinitus/contracts/auth";
+import type { GuestMessageId } from "@infinitus/contracts/baseSchemas";
+import type { ChatAttachment } from "@infinitus/contracts/chatAttachment";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
+import type { ThreadGuestShare } from "@infinitus/contracts/guestShare";
 import { msg, T, useGT, plural, part } from "gt-react";
 import { CheckIcon, CopyIcon, UserIcon } from "lucide-react";
 import { useState } from "react";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 
 import { useCopyToClipboard } from "~/hooks/useCopyToClipboard";
 import { useDeadlinePassed } from "~/hooks/useDeadline";

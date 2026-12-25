@@ -4,7 +4,8 @@ import {
   connectionRouteLabelText,
   connectionRoutes,
 } from "@infinitus/client-runtime/connection";
-import type { DesktopSshEnvironmentTarget, EnvironmentMachineKind } from "@infinitus/contracts";
+import type { EnvironmentMachineKind } from "@infinitus/contracts/environment";
+import type { DesktopSshEnvironmentTarget } from "@infinitus/contracts/ipc";
 import * as Option from "effect/Option";
 import { mSource, msg, useMessages } from "gt-react";
 import type { ReactNode } from "react";

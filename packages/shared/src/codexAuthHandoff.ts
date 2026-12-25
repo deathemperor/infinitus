@@ -1,4 +1,5 @@
-import { EnvironmentId, ProviderInstanceId } from "@infinitus/contracts";
+import { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import { ProviderInstanceId } from "@infinitus/contracts/providerInstance";
 import * as Schema from "effect/Schema";
 import { oauthCallbackUrl } from "./oauthCallback.ts";
 import { providerAuthReturnUrl } from "./providerAuthReturnUrl.ts";

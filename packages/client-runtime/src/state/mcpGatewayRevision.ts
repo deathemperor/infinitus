@@ -1,5 +1,6 @@
-import type { EnvironmentId } from "@infinitus/contracts";
-import { Atom, type AtomRegistry } from "effect/reactivity";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import * as Atom from "effect/reactivity/Atom";
+import type * as AtomRegistry from "effect/reactivity/AtomRegistry";
 
 /**
  * Bumped after an environment's MCP gateway sign-in changes, which settings don't record, from

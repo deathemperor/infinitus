@@ -1,8 +1,8 @@
-import {
-  type ServerProviderAuth,
-  type ServerProviderModel,
-  type ServerProviderSubProvider,
-} from "@infinitus/contracts";
+import type {
+  ServerProviderAuth,
+  ServerProviderModel,
+  ServerProviderSubProvider,
+} from "@infinitus/contracts/server";
 import type { FxSettings } from "../settings.ts";
 import { createModelCapabilities } from "@infinitus/shared/model";
 import { resolveSpawnCommand } from "@infinitus/shared/shell";

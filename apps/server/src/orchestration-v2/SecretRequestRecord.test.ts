@@ -5,8 +5,6 @@ import {
   MessageId,
   NodeId,
   ProjectId,
-  ProviderDriverKind,
-  ProviderInstanceId,
   ProviderSessionId,
   ProviderThreadId,
   ProviderTurnId,
@@ -15,7 +13,8 @@ import {
   ScheduledTaskId,
   ThreadId,
   TurnItemId,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/baseSchemas";
+import { ProviderDriverKind, ProviderInstanceId } from "@infinitus/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";

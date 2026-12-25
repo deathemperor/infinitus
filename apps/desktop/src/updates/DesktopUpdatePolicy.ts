@@ -9,7 +9,7 @@ import {
   managedUpdatesMessage,
   type ManagedPolicyDocument,
   type ManagedUpdatesMode,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/managedPolicy";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

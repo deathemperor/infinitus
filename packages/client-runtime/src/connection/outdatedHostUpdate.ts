@@ -1,13 +1,12 @@
 import { msg } from "gt-i18n";
 import { MarkedText, translatableMessage } from "../errors/translatable.ts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import {
   ORCHESTRATION_PROTOCOL_VERSION,
-  type EnvironmentId,
   type ExecutionEnvironmentDescriptor,
-  type ServerSelfUpdateInput,
-  type ServerSelfUpdateResult,
-  WS_METHODS,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/environment";
+import { WS_METHODS } from "@infinitus/contracts/rpc";
+import type { ServerSelfUpdateInput, ServerSelfUpdateResult } from "@infinitus/contracts/server";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

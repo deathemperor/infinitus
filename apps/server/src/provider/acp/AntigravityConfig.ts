@@ -1,4 +1,4 @@
-import type { OrchestrationV2ProviderCapabilities } from "@infinitus/contracts";
+import type { OrchestrationV2ProviderCapabilities } from "@infinitus/contracts/orchestrationV2";
 import { AcpProviderCapabilities } from "@infinitus/provider-acp/server/capabilities";
 import type { AcpSessionModeState } from "@infinitus/provider-acp/server/sessionConfig";
 import type * as EffectAcpSchema from "effect-acp/compat";

@@ -1,4 +1,5 @@
-import type { AssetResource, ThreadId } from "@infinitus/contracts";
+import type { AssetResource } from "@infinitus/contracts/assets";
+import type { ThreadId } from "@infinitus/contracts/baseSchemas";
 import {
   audioMimeTypeFromExtension,
   mediaMimeType,

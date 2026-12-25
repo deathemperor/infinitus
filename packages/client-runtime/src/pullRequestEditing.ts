@@ -2,7 +2,7 @@ import type {
   PullRequestComment,
   PullRequestDetail,
   PullRequestReviewThread,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/pullRequest";
 
 type EditingSubject = Pick<
   PullRequestDetail,

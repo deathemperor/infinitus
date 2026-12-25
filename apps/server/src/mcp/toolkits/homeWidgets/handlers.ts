@@ -1,4 +1,5 @@
-import { OrchestratorMcpFailure, type HomeWidgetError } from "@infinitus/contracts";
+import type { HomeWidgetError } from "@infinitus/contracts/homeWidget";
+import { OrchestratorMcpFailure } from "@infinitus/contracts/orchestratorMcp";
 import * as Effect from "effect/Effect";
 import * as HomeWidgets from "../../../homeWidgets.ts";
 import * as McpInvocationContext from "../../McpInvocationContext.ts";

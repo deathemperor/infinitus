@@ -1,4 +1,5 @@
-import { ProjectId, ProviderInstanceId } from "@infinitus/contracts";
+import { ProjectId } from "@infinitus/contracts/baseSchemas";
+import { ProviderInstanceId } from "@infinitus/contracts/providerInstance";
 import { describe, expect, it } from "vite-plus/test";
 
 import { serializeComposerMessageForServer } from "./composerContext";

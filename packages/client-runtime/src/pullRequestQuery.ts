@@ -1,4 +1,4 @@
-import type { PullRequestListFilters } from "@infinitus/contracts";
+import type { PullRequestListFilters } from "@infinitus/contracts/pullRequest";
 import { splitsSurrogatePair } from "@infinitus/shared/assistantCitations";
 
 const REVIEW_VALUES: Record<string, PullRequestListFilters["review"]> = {
@@ -92,7 +92,8 @@ export function parsePullRequestQuery(raw: string): {
       }
       case "author": {
         if (negated) continue;
-        const login = boundedText(value, MAX_QUALIFIER_LENGTH);
+        // `@me` stays as typed: without a known viewer it reaches GitHub, which reads it as you.
+        const login = boundedText(value.replace(/^@(?!me$)(?=[^\s@])/iu, ""), MAX_QUALIFIER_LENGTH);
         if (author === undefined) author = login;
         else if (author === null || authorKey(author) !== authorKey(login)) author = null;
         continue;

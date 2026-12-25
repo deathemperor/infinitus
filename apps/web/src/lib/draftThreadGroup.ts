@@ -1,4 +1,5 @@
-import type { EnvironmentId, ThreadGroup } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { ThreadGroup } from "@infinitus/contracts/orchestrationV2";
 
 import { readEnvironmentThreadGroupsEnabled, readThreadShells } from "../state/entities";
 

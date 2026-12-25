@@ -1,16 +1,14 @@
 import type { EnvironmentConnectionPhase } from "../connection/presentation.ts";
-import type {
-  CommandId,
-  EnvironmentId,
-  ProjectMutation,
-  ProjectTrackedFolder,
-  ProjectId,
-  ServerConfig,
-  ServerSettings,
-  SourceControlDiscoveryResult,
-  SourceControlRepositoryInfo,
-} from "@infinitus/contracts";
-import { FilesystemBrowseError, SourceControlProviderKind } from "@infinitus/contracts";
+import type { CommandId, EnvironmentId, ProjectId } from "@infinitus/contracts/baseSchemas";
+import { FilesystemBrowseError } from "@infinitus/contracts/filesystem";
+import type { ProjectMutation, ProjectTrackedFolder } from "@infinitus/contracts/project";
+import type { ServerConfig } from "@infinitus/contracts/server";
+import type { ServerSettings } from "@infinitus/contracts/settings";
+import {
+  type SourceControlDiscoveryResult,
+  type SourceControlRepositoryInfo,
+  SourceControlProviderKind,
+} from "@infinitus/contracts/sourceControl";
 import {
   cloneUrlProtocol,
   cloneUrlRepositoryPath,

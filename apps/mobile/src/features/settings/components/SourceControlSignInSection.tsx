@@ -1,6 +1,6 @@
 import { errorDisplayMessage } from "@infinitus/client-runtime/errors";
 import { type M, useGT, useMessages } from "gt-react-native";
-import type { SourceControlSignInPrompt } from "@infinitus/contracts";
+import type { SourceControlSignInPrompt } from "@infinitus/contracts/sourceControl";
 import {
   readHostCredentialSettings,
   type SourceControlAppSignIn,

@@ -1,5 +1,5 @@
 /// <reference lib="dom" />
-import type { IssueDetail, IssueRef } from "@infinitus/contracts";
+import type { IssueDetail, IssueRef } from "@infinitus/contracts/issue";
 import { expect } from "e2e";
 
 import { test, WEB } from "./t3.ts";

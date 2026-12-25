@@ -1,5 +1,6 @@
 import { discardComposerDraft } from "../../lib/discardComposerDraft";
-import type { ContextMenuSource } from "@infinitus/contracts";
+import type { EnvironmentId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import type { ContextMenuSource } from "@infinitus/contracts/ipc";
 import { contextMenuSourceOf } from "../../contextMenuSource";
 import { assistantCitationsToPlainText } from "@infinitus/shared/assistantCitations";
 import { replaceComposerContextReferences } from "@infinitus/shared/composerContextReferences";
@@ -14,7 +15,6 @@ import {
   type MouseEvent as ReactMouseEvent,
 } from "react";
 import type { EnvironmentProject } from "@infinitus/client-runtime/state/shell";
-import type { EnvironmentId, ThreadId } from "@infinitus/contracts";
 import { useShallow } from "zustand/react/shallow";
 import { terminalContextDisplayLabels } from "~/lib/terminalContext";
 import { cn } from "~/lib/utils";

@@ -1,4 +1,4 @@
-import type { ComposerContextClipboardFragment } from "@infinitus/contracts";
+import type { ComposerContextClipboardFragment } from "@infinitus/contracts/composerContextClipboard";
 import {
   formatComposerContextReference,
   replaceComposerContextReferences,

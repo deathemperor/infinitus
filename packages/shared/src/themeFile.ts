@@ -1,4 +1,4 @@
-import { THEME_CSS_MAX_LENGTH } from "@infinitus/contracts";
+import { THEME_CSS_MAX_LENGTH } from "@infinitus/contracts/server";
 import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 

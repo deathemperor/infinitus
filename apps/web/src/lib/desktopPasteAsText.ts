@@ -1,4 +1,4 @@
-import type { DesktopBridge } from "@infinitus/contracts";
+import type { DesktopBridge } from "@infinitus/contracts/ipc";
 
 import { focusedThreadPopout } from "../threadPopoutStore";
 

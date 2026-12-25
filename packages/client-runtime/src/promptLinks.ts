@@ -1,17 +1,15 @@
-import {
-  repositoryGroupingKeyOf,
-  type EnvironmentId,
-  type ModelSelection,
-  type PullRequestLinkedThreadsResult,
-  type RepositoryIdentity,
-  type ServerProvider,
-  type ThreadLinkedPullRequest,
-  type ThreadId,
-  type ThreadPullRequestLink,
-} from "@infinitus/contracts";
+import type { EnvironmentId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import { repositoryGroupingKeyOf, type RepositoryIdentity } from "@infinitus/contracts/environment";
+import type { ModelSelection } from "@infinitus/contracts/modelSelection";
+import type { PullRequestLinkedThreadsResult } from "@infinitus/contracts/pullRequest";
+import type { ServerProvider } from "@infinitus/contracts/server";
+import type {
+  ThreadLinkedPullRequest,
+  ThreadPullRequestLink,
+} from "@infinitus/contracts/threadPullRequest";
 import { canonicalRepositoryPath } from "@infinitus/shared/git";
 import { resolveSelectableModel, type SelectableModelOption } from "@infinitus/shared/model";
-import type { AsyncResult } from "effect/reactivity";
+import type * as AsyncResult from "effect/reactivity/AsyncResult";
 import type {
   NewThreadLink,
   PromptLinkPullRequest,
@@ -204,7 +202,10 @@ export function pickPromptLinkPullRequestThread(
   return null;
 }
 
-const PROVIDER_ALIASES: Record<string, string> = { claude: "claudeagent" };
+const PROVIDER_ALIASES: Record<string, string> = {
+  claude: "claudeagent",
+  copilot: "githubcopilot",
+};
 
 /**
  * Ready instances are searched before warning ones for the requested model. `exact` is

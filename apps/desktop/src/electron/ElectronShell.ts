@@ -3,8 +3,8 @@ import {
   isLocalEditorFileUrl,
   REMOTE_CAPABLE_EDITOR_IDS,
   remoteSchemeForEditor,
-  type SystemSettingsPane,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/editor";
+import type { SystemSettingsPane } from "@infinitus/contracts/ipc";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

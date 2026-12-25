@@ -1,4 +1,4 @@
-import { PROVIDER_SEND_TURN_MAX_INPUT_CHARS } from "@infinitus/contracts";
+import { PROVIDER_SEND_TURN_MAX_INPUT_CHARS } from "@infinitus/contracts/chatAttachment";
 import { expandAssistantCitationsForProvider } from "@infinitus/shared/assistantCitations";
 import { mSource, getLocale, msg, plural, part } from "gt-react";
 

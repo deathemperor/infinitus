@@ -1,4 +1,4 @@
-import type { ProjectEntry } from "@infinitus/contracts";
+import type { ProjectEntry } from "@infinitus/contracts/project";
 import { normalizeSearchQuery, PATH_QUERY_PREFIX_PATTERN } from "@infinitus/shared/searchRanking";
 
 export const PROJECT_FILE_PICKER_RESULT_LIMIT = 200;

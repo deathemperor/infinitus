@@ -1,4 +1,4 @@
-import type { ServerProvider } from "@infinitus/contracts";
+import type { ServerProvider } from "@infinitus/contracts/server";
 import { describe, expect, it } from "vite-plus/test";
 
 import { reuseProvidersIgnoringCheckedAt } from "./serverProviders.logic";

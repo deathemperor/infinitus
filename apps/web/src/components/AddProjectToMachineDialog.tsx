@@ -9,12 +9,10 @@ import {
   projectSubdirectory,
 } from "@infinitus/client-runtime/operations/projects";
 import { resolvePastedPath } from "@infinitus/shared/path";
-import {
-  type EnvironmentId,
-  type ProjectIgnoredFile,
-  type ScopedProjectRef,
-  resolveEnvironmentMachineKind,
-} from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { ScopedProjectRef } from "@infinitus/contracts/environment";
+import type { ProjectIgnoredFile } from "@infinitus/contracts/project";
+import { resolveEnvironmentMachineKind } from "@infinitus/contracts/server";
 import {
   type CloneProtocol,
   cloneUrlForProtocol,
@@ -413,6 +411,7 @@ function AddProjectToMachineDialog({ request }: { request: AddProjectToMachineRe
               </Label>
               <Input
                 id={`${id}-path`}
+                dir="ltr"
                 value={destinationPath}
                 onChange={(event) => {
                   setPathOverride(resolvePastedPath(destinationPath, event.target.value));
@@ -446,6 +445,7 @@ function AddProjectToMachineDialog({ request }: { request: AddProjectToMachineRe
                 {canSearchFiles && (allIgnoredFiles.data?.truncated || fileQuery.length > 0) ? (
                   // Native search inputs clear on Escape even during IME composition.
                   <Input
+                    dir="ltr"
                     size="sm"
                     type="text"
                     role="searchbox"

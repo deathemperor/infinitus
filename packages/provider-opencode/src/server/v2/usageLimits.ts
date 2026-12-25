@@ -1,4 +1,4 @@
-import type { ServerProviderUsageWindow } from "@infinitus/contracts";
+import type { ServerProviderUsageWindow } from "@infinitus/contracts/providerUsageLimits";
 import {
   clampPercent,
   makeUnavailableUsageLimits,

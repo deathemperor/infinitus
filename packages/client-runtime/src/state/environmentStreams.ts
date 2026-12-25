@@ -1,4 +1,4 @@
-import type { EnvironmentId as EnvironmentIdType } from "@infinitus/contracts";
+import type { EnvironmentId as EnvironmentIdType } from "@infinitus/contracts/baseSchemas";
 import * as Effect from "effect/Effect";
 import * as Stream from "effect/Stream";
 import * as SubscriptionRef from "effect/SubscriptionRef";

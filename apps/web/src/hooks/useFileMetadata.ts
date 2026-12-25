@@ -1,9 +1,7 @@
-import {
-  AuthFilesystemReadScope,
-  FILESYSTEM_METADATA_PATH_MAX_LENGTH,
-  type EnvironmentId,
-  type ScopedThreadRef,
-} from "@infinitus/contracts";
+import { AuthFilesystemReadScope } from "@infinitus/contracts/auth";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
+import { FILESYSTEM_METADATA_PATH_MAX_LENGTH } from "@infinitus/contracts/filesystem";
 import {
   joinPath,
   parseFileUrlHref,

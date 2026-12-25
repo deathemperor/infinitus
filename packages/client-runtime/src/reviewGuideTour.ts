@@ -3,7 +3,7 @@ import type {
   PullRequestReviewGuideExcerpt,
   PullRequestReviewGuideResult,
   PullRequestReviewGuideStop,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/pullRequestReviewGuide";
 import { quoteGitPatchPath } from "@infinitus/shared/gitPatchPath";
 import { mSource, msg, plural, part } from "gt-i18n";
 import type { M } from "gt-i18n";

@@ -1,4 +1,4 @@
-import { WS_METHODS } from "@infinitus/contracts";
+import { WS_METHODS } from "@infinitus/contracts/rpc";
 import {
   createEnvironmentRpcCommand,
   createEnvironmentRpcQueryAtomFamily,

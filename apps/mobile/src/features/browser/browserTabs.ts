@@ -1,4 +1,4 @@
-import type { PreviewSessionSnapshot } from "@infinitus/contracts";
+import type { PreviewSessionSnapshot } from "@infinitus/contracts/preview";
 import { isLoopbackHost } from "@infinitus/shared/preview";
 import { mSource, msg } from "gt-react-native";
 

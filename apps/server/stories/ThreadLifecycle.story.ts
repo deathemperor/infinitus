@@ -1,11 +1,6 @@
 import { assert, describe, it } from "@effect/vitest";
-import {
-  EnvironmentId,
-  NodeId,
-  ProviderDriverKind,
-  ProviderInstanceId,
-  ScheduledTaskId,
-} from "@infinitus/contracts";
+import { EnvironmentId, NodeId, ScheduledTaskId } from "@infinitus/contracts/baseSchemas";
+import { ProviderDriverKind, ProviderInstanceId } from "@infinitus/contracts/providerInstance";
 import { projectThreadAwarenessV2 } from "@infinitus/shared/agentAwareness";
 import * as DateTime from "effect/DateTime";
 

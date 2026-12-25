@@ -1,10 +1,10 @@
+import type { ThreadId } from "@infinitus/contracts/baseSchemas";
+import type { OrchestrationV2DomainEvent } from "@infinitus/contracts/orchestrationV2";
 import {
   isRuntimeModeAbove,
-  type OrchestrationV2DomainEvent,
   type ProviderInteractionMode,
   type RuntimeMode,
-  type ThreadId,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/providerPolicy";
 import * as Context from "effect/Context";
 import type * as Ref from "effect/Ref";
 

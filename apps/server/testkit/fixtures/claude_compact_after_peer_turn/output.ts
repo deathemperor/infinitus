@@ -2,10 +2,10 @@ import { assert } from "@effect/vitest";
 import type {
   OrchestrationV2ThreadProjection,
   ProviderReplayTranscript,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/orchestrationV2";
 
 import type { OrchestratorV2ScenarioResult } from "../../OrchestratorScenario.ts";
-import { assertSemanticProjectionIntegrity, projectionFor } from "../shared.ts";
+import { assertSemanticProjectionIntegrity, assistantTexts, projectionFor } from "../shared.ts";
 import { CLAUDE_COMPACT_FIRST_PROMPT } from "./input.ts";
 
 export function claudeCompactRuns(projection: OrchestrationV2ThreadProjection) {
@@ -16,9 +16,7 @@ export function claudeCompactRuns(projection: OrchestrationV2ThreadProjection) {
       text: message?.text,
       fromUser: message?.createdBy === "user",
       status: run.status,
-      replies: items.flatMap((item) =>
-        item.type === "assistant_message" ? [item.text.trim()] : [],
-      ),
+      replies: assistantTexts(items),
       compactions: items.flatMap((item) =>
         item.type === "compaction" ? [[item.beforeTokenCount, item.afterTokenCount]] : [],
       ),

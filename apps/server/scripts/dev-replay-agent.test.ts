@@ -1,5 +1,6 @@
 import { assert, describe, it } from "@effect/vitest";
-import { ProviderInstanceId, ProviderSessionId, ThreadId } from "@infinitus/contracts";
+import { ProviderSessionId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import { ProviderInstanceId } from "@infinitus/contracts/providerInstance";
 import * as AcpRegistryRuntimeCoordinator from "@infinitus/provider-acp-registry/server/AcpRegistryRuntimeCoordinator";
 import * as AcpRegistrySupport from "@infinitus/provider-acp-registry/server/AcpRegistrySupport";
 import { AcpRegistryDriver } from "@infinitus/provider-acp-registry/server/driver";

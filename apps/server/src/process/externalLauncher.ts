@@ -15,7 +15,7 @@ import {
   type EditorId,
   type FileManagerRevealKind,
   type LaunchEditorInput,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/editor";
 import { stripAppImageRuntimeEnv } from "@infinitus/shared/appImageRuntimeEnv";
 import { resolveEditorCommand } from "@infinitus/shared/editor";
 import * as HostProcess from "@infinitus/shared/HostProcess";
@@ -49,7 +49,7 @@ export {
   ExternalLauncherUnknownEditorError,
   ExternalLauncherUnsupportedEditorError,
   ExternalLauncherUnsupportedTargetError,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/editor";
 export type { LaunchEditorInput };
 interface EditorLaunch {
   readonly editor: EditorId;
