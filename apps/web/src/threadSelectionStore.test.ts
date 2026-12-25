@@ -1,4 +1,4 @@
-import { ThreadId } from "@infinitus/contracts";
+import { ThreadId } from "@infinitus/contracts/baseSchemas";
 import { beforeEach, describe, expect, it } from "vite-plus/test";
 
 import { useThreadSelectionStore } from "./threadSelectionStore";

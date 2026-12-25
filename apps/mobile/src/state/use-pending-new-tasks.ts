@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
-import { AuthOrchestrationOperateScope } from "@infinitus/contracts";
-import { Atom } from "effect/reactivity";
+import { AuthOrchestrationOperateScope } from "@infinitus/contracts/auth";
+import * as Atom from "effect/reactivity/Atom";
 import { useMessages } from "gt-react-native";
 import { useMemo } from "react";
 import { threadKey } from "@infinitus/client-runtime/state/entities";

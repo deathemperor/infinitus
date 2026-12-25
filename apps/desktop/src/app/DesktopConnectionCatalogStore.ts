@@ -13,7 +13,7 @@ import {
   ConnectionCatalogDocument as RuntimeConnectionCatalogDocument,
   type ConnectionCatalogDocument as RuntimeConnectionCatalogDocumentType,
 } from "@infinitus/client-runtime/platform";
-import type { PersistedSavedEnvironmentRecord } from "@infinitus/contracts";
+import type { PersistedSavedEnvironmentRecord } from "@infinitus/contracts/ipc";
 import { fromLenientJson } from "@infinitus/shared/schemaJson";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";

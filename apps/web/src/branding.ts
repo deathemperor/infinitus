@@ -1,4 +1,4 @@
-import type { DesktopAppBranding } from "@infinitus/contracts";
+import type { DesktopAppBranding } from "@infinitus/contracts/ipc";
 import {
   formatAppDisplayName,
   resolveHostedAppChannelLabel,

@@ -1,11 +1,13 @@
 import { useAtomValue } from "@effect/atom-react";
+import { useFormattingLocale } from "../../i18n/formattingLocale";
 import * as DateTime from "effect/DateTime";
 import { part, plural, useGT, useMessages } from "gt-react-native";
 import { Pressable } from "react-native";
 import { StackActions, useNavigation } from "@react-navigation/native";
 import { scopeThreadRef } from "@infinitus/client-runtime/environment";
 import { isActiveSubagentStatus } from "@infinitus/client-runtime/state/subagentRuntime";
-import type { EnvironmentId, OrchestrationV2TurnItem } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { OrchestrationV2TurnItem } from "@infinitus/contracts/orchestrationV2";
 import { AppText as Text } from "../../components/ui/AppText";
 import type { ThreadFeedEntry } from "@infinitus/client-runtime/work-log/thread-feed";
 import { environmentThreadDetails } from "../../state/threads";
@@ -32,7 +34,7 @@ function AgentElapsed({ agent }: { agent: SubagentItem }) {
       ? DateTime.toEpochMillis(agent.startedAt)
       : null,
   );
-  const elapsed = subagentCardElapsed([agent], nowMs, useMessages());
+  const elapsed = subagentCardElapsed([agent], nowMs, useMessages(), useFormattingLocale());
   return elapsed ? (
     <Text className="text-xs tabular-nums text-foreground-muted">{elapsed}</Text>
   ) : null;

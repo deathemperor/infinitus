@@ -1,10 +1,9 @@
+import type { SecretReference } from "@infinitus/contracts/secretReference";
+import { secretSettingsFields, type ServerSettings } from "@infinitus/contracts/settings";
 import {
   isSecretReference,
   secretReferencesInSettings,
-  secretSettingsFields,
-  type SecretReference,
-  type ServerSettings,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/settingsSecretValue";
 import type * as SecretResolver from "@infinitus/secret-provider-core/server/SecretResolver";
 import * as Effect from "effect/Effect";
 

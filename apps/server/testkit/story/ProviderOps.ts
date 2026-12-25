@@ -1,18 +1,19 @@
 import type {
   MessageId,
-  ModelSelection,
-  OrchestrationV2ProviderThread,
-  ProviderApprovalDecision,
-  ProviderDriverKind,
-  ProviderInstanceId,
   ProviderSessionId,
   ProviderThreadId,
   ProviderTurnId,
-  ProviderUserInputAnswers,
   RunId,
   RuntimeRequestId,
   ThreadId,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/baseSchemas";
+import type { ModelSelection } from "@infinitus/contracts/modelSelection";
+import type { OrchestrationV2ProviderThread } from "@infinitus/contracts/orchestrationV2";
+import type { ProviderDriverKind, ProviderInstanceId } from "@infinitus/contracts/providerInstance";
+import type {
+  ProviderApprovalDecision,
+  ProviderUserInputAnswers,
+} from "@infinitus/contracts/providerPolicy";
 import * as ProviderAdapter from "@infinitus/provider-core/server/ProviderAdapter";
 
 interface CallViewBase {
@@ -42,9 +43,11 @@ export interface StartTurnCallView extends CallViewBase {
   readonly runId: RunId;
   readonly messageId: MessageId;
   readonly text: string;
+  readonly attachments: ReadonlyArray<string>;
   readonly model: string;
   readonly cwd: string | null;
   readonly providerThreadId: ProviderThreadId;
+  readonly pendingBackgroundTaskIds: ReadonlyArray<string>;
   readonly raw: ProviderAdapter.ProviderAdapterTurnInput;
 }
 
@@ -60,6 +63,8 @@ export interface SteerTurnCallView extends CallViewBase {
   readonly providerTurnId: ProviderTurnId;
   readonly messageId: MessageId;
   readonly text: string;
+  readonly requeuedIfUnread: boolean;
+  readonly delegatedCompletion: boolean;
   readonly raw: ProviderAdapter.ProviderAdapterSteerInput;
 }
 

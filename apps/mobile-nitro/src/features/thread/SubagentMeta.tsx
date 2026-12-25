@@ -9,23 +9,22 @@ import type { EnvironmentThreadShell } from "@infinitus/client-runtime/state/she
 import { resolveSubagentMetadata } from "@infinitus/client-runtime/state/subagent-display";
 import { isActiveSubagentStatus } from "@infinitus/client-runtime/state/subagentRuntime";
 import { formatSubagentEffort } from "@infinitus/client-runtime/state/thread-execution";
+import type { EnvironmentId, ProjectId } from "@infinitus/contracts/baseSchemas";
+import type { OrchestrationProjectShell } from "@infinitus/contracts/orchestrationProject";
 import type {
-  EnvironmentId,
-  OrchestrationProjectShell,
   OrchestrationV2Subagent,
   OrchestrationV2ThreadShell,
-  ProjectId,
-  ProviderInstanceId,
-  ServerConfig,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/orchestrationV2";
+import type { ProviderInstanceId } from "@infinitus/contracts/providerInstance";
+import type { ServerConfig } from "@infinitus/contracts/server";
 import { deriveSubagentElapsedMs } from "@infinitus/shared/orchestrationTiming";
 import { formatDuration, formatLiveDuration } from "@infinitus/shared/orchestrationTimingCopy";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 import { msg } from "gt-i18n";
 import { type ComponentProps, useMemo } from "react";
 import { Text, View } from "nitro-ui-renderer";
 
-import { useMessages } from "../../i18n/messages.ts";
+import { useFormattingLocale, useMessages } from "../../i18n/messages.ts";
 import { useElapsedClock } from "../../lib/useSecondClock.ts";
 import { serverEnvironment } from "../../state/server.ts";
 import { environmentThreadShells, projectAtomOrNone } from "../../state/threads.ts";
@@ -137,12 +136,13 @@ function SettledMetaElapsed(props: { readonly timing: ElapsedTiming }) {
 
 function LiveMetaElapsed(props: { readonly timing: ElapsedTiming }) {
   const m = useMessages();
+  const locale = useFormattingLocale();
   const nowMs = useElapsedClock(props.timing.startedAt ? Date.parse(props.timing.startedAt) : null);
   const elapsedMs = deriveSubagentElapsedMs(props.timing, nowMs);
   return elapsedMs === null ? null : (
     <>
       <MetaSeparator />
-      <MetaText>{formatLiveDuration(elapsedMs, m)}</MetaText>
+      <MetaText>{formatLiveDuration(elapsedMs, m, locale)}</MetaText>
     </>
   );
 }

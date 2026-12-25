@@ -1,4 +1,5 @@
 import { scopeThreadRef } from "@infinitus/client-runtime/environment";
+import { useFormattingLocale } from "../../i18n/formattingLocale";
 import { resolveProviderInstanceDisplayName } from "@infinitus/client-runtime/state/provider-instance-display";
 import {
   isActiveSubagentStatus,
@@ -7,7 +8,8 @@ import {
   type SubagentWorkflowGroup,
 } from "@infinitus/client-runtime/state/subagentRuntime";
 import type { ThreadSubagentOverviewRow } from "@infinitus/client-runtime/state/thread-subagents";
-import { ThreadId, type EnvironmentId, type OrchestrationV2Subagent } from "@infinitus/contracts";
+import { ThreadId, type EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { OrchestrationV2Subagent } from "@infinitus/contracts/orchestrationV2";
 import { deriveSubagentElapsedMs } from "@infinitus/shared/orchestrationTiming";
 import { formatDuration, formatLiveDuration } from "@infinitus/shared/orchestrationTimingCopy";
 import { T, useGT, useMessages, select } from "gt-react-native";
@@ -345,7 +347,10 @@ function useElapsedLabel(timing: ElapsedTiming): string | null {
     running && timing.startedAt ? Date.parse(timing.startedAt) : null,
   );
   const messages = useMessages();
+  const locale = useFormattingLocale();
   const elapsedMs = deriveSubagentElapsedMs(timing, nowMs);
   if (elapsedMs === null || (!running && elapsedMs === 0)) return null;
-  return running ? formatLiveDuration(elapsedMs, messages) : formatDuration(elapsedMs, messages);
+  return running
+    ? formatLiveDuration(elapsedMs, messages, locale)
+    : formatDuration(elapsedMs, messages);
 }

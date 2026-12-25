@@ -1,4 +1,4 @@
-import { OrchestratorMcpFailure } from "@infinitus/contracts";
+import { OrchestratorMcpFailure } from "@infinitus/contracts/orchestratorMcp";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 

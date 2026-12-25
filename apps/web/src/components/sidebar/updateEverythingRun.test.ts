@@ -1,9 +1,7 @@
-import {
-  EnvironmentId,
-  type ServerConfig,
-  type ServerSelfUpdateOutcome,
-} from "@infinitus/contracts";
-import { AsyncResult, Atom } from "effect/reactivity";
+import { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { ServerConfig, ServerSelfUpdateOutcome } from "@infinitus/contracts/server";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import { appAtomRegistry } from "~/rpc/atomRegistry";
 import { serverEnvironment } from "~/state/server";

@@ -1,4 +1,4 @@
-import { EnvironmentId, ProjectId } from "@infinitus/contracts";
+import { EnvironmentId, ProjectId } from "@infinitus/contracts/baseSchemas";
 import { describe, expect, it } from "vite-plus/test";
 import { pullRequestFilterProjects } from "@infinitus/client-runtime/pull-request-project-filter";
 

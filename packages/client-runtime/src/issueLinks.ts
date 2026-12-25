@@ -1,10 +1,10 @@
+import type { RepositoryIdentity } from "@infinitus/contracts/environment";
 import {
   IssueTrackerKind,
   issueTrackerBindingScopes,
   type IssueRef,
   type IssueTrackerConnectionList,
-  type RepositoryIdentity,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/issue";
 import {
   LINEAR_HOST,
   LINEAR_KIND,

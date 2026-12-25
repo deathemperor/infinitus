@@ -1,4 +1,4 @@
-import type { HostPressureAgent } from "@infinitus/contracts";
+import type { HostPressureAgent } from "@infinitus/contracts/resourceTelemetry";
 import { formatBytes } from "@infinitus/shared/formatBytes";
 import { msg, part, plural } from "gt-i18n";
 

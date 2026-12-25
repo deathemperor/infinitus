@@ -1,5 +1,5 @@
 import { describe, expect, it } from "@effect/vitest";
-import type { IssueComment, IssueEvent } from "@infinitus/contracts";
+import type { IssueComment, IssueEvent } from "@infinitus/contracts/issue";
 import { mSource } from "gt-i18n";
 
 import { issueTimeline } from "./issuePresentation.ts";

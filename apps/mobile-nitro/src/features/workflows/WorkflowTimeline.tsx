@@ -11,7 +11,7 @@ import {
   type WorkflowFeedRow,
   type WorkflowRunNode,
 } from "@infinitus/client-runtime/workflows";
-import type { WorkflowQuestion } from "@infinitus/contracts";
+import type { WorkflowQuestion } from "@infinitus/contracts/workflow";
 import { themeColorWithAlpha } from "@infinitus/shared/mobileTheme";
 import { msg, plural, part } from "gt-i18n";
 import type { ReactNode } from "react";

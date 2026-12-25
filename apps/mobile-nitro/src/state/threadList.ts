@@ -24,10 +24,12 @@ import {
   isEnvironmentShellPending,
   projectWorkspaceState,
 } from "@infinitus/client-runtime/state/workspace";
-import { AuthOrchestrationOperateScope, type EnvironmentId } from "@infinitus/contracts";
+import { AuthOrchestrationOperateScope } from "@infinitus/contracts/auth";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import { messageSearchTokens } from "@infinitus/shared/paletteSearch";
 import { normalizeThreadSearchQuery } from "@infinitus/shared/String";
-import { AsyncResult, Atom } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 import { useEffect, useState, useSyncExternalStore } from "react";
 
 import { connectionAtomRuntime } from "../connection/runtime.ts";

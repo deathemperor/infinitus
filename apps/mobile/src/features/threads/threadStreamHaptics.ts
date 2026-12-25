@@ -1,7 +1,8 @@
 import { parseThreadKey, threadKey } from "@infinitus/client-runtime/state/entities";
 import type { EnvironmentThread } from "@infinitus/client-runtime/state/shell";
-import type { ScopedThreadRef } from "@infinitus/contracts";
-import { AsyncResult, Atom } from "effect/reactivity";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 import * as Haptics from "expo-haptics";
 
 import { mobilePreferencesAtom } from "../../state/preferences";

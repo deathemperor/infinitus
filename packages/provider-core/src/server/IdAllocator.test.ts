@@ -1,6 +1,7 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import { assert, it } from "@effect/vitest";
-import { CommandId, ProviderDriverKind, ProviderSessionId, ThreadId } from "@infinitus/contracts";
+import { CommandId, ProviderSessionId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import { ProviderDriverKind } from "@infinitus/contracts/providerInstance";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as TestClock from "effect/testing/TestClock";

@@ -1,4 +1,6 @@
-import { PROVIDER_DISPLAY_NAMES, type ServerProvider } from "@infinitus/contracts";
+import { PROVIDER_DISPLAY_NAMES } from "@infinitus/contracts/model";
+import type { ServerProvider } from "@infinitus/contracts/server";
+import { foldSearchText } from "@infinitus/shared/path";
 import { compareSemverVersions, parseSemver } from "@infinitus/shared/semver";
 import { mSource, msg, select, part } from "gt-i18n";
 import { formatConjunctionList } from "./listFormat.ts";
@@ -21,12 +23,12 @@ type UpdateRequiredProvider = Pick<
 >;
 
 function matchingUpdateRequiredModels(provider: UpdateRequiredProvider, searchQuery: string) {
-  const query = searchQuery.trim().toLocaleLowerCase();
+  const query = foldSearchText(searchQuery.trim());
   return (provider.updateRequiredModels ?? []).filter(
     (model) =>
       query.length === 0 ||
-      model.name.toLocaleLowerCase().includes(query) ||
-      model.slug.toLocaleLowerCase().includes(query),
+      foldSearchText(model.name).includes(query) ||
+      foldSearchText(model.slug).includes(query),
   );
 }
 

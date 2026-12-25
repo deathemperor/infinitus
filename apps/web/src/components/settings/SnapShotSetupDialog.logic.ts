@@ -1,4 +1,4 @@
-import type { DesktopSnapShotState } from "@infinitus/contracts";
+import type { DesktopSnapShotState } from "@infinitus/contracts/ipc";
 import { mSource, msg } from "gt-react";
 
 import type { MessageResolver } from "../../i18n/messages";

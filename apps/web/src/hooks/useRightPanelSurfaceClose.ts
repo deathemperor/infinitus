@@ -2,8 +2,8 @@ import {
   AuthOrchestrationOperateScope,
   AuthPreviewOperateScope,
   AuthTerminalOperateScope,
-  type ScopedThreadRef,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/auth";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
 import { scopeThreadRef } from "@infinitus/client-runtime/environment";
 import { getTerminalLabel } from "@infinitus/shared/terminalLabelsCopy";
 import { agentControlledBrowserCloseConfirmation } from "../components/ChatView.logic";

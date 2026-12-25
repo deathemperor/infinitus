@@ -1,4 +1,4 @@
-import type { ScopedProjectRef, ScopedThreadRef } from "@infinitus/contracts";
+import type { ScopedProjectRef, ScopedThreadRef } from "@infinitus/contracts/environment";
 import { scopedThreadKey } from "@infinitus/client-runtime/environment";
 
 import { type DraftId, useComposerDraftStore } from "../composerDraftStore";

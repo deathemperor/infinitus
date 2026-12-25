@@ -1,4 +1,4 @@
-import { EnvironmentId } from "@infinitus/contracts";
+import { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import { RelayManagedEndpoint } from "@infinitus/contracts/relay";
 import * as Context from "effect/Context";
 import type * as Effect from "effect/Effect";

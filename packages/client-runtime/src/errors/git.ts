@@ -1,4 +1,4 @@
-import { GitCommandError } from "@infinitus/contracts";
+import { GitCommandError } from "@infinitus/contracts/git";
 import * as Schema from "effect/Schema";
 
 const isGitCommandError = Schema.is(GitCommandError);

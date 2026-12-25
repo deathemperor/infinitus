@@ -1,5 +1,5 @@
 import { deadlineAfter } from "@infinitus/client-runtime/clock";
-import type { EnvironmentId } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import { useState } from "react";
 
 import { useDeadlinePassed } from "./useDeadline";

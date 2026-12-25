@@ -1,4 +1,5 @@
-import { ProjectId, ThreadId, type DesktopAppActivationRequest } from "@infinitus/contracts";
+import { ProjectId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import type { DesktopAppActivationRequest } from "@infinitus/contracts/desktopAppActivation";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import { DesktopAppActivationBroker } from "./DesktopAppActivationBroker.ts";

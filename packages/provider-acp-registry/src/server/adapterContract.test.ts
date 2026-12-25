@@ -1,4 +1,4 @@
-import { ProviderInstanceId } from "@infinitus/contracts";
+import { ProviderInstanceId } from "@infinitus/contracts/providerInstance";
 import { makeAcpContractDriver } from "@infinitus/provider-acp/testing";
 import * as AdapterContract from "@infinitus/provider-testing/adapterContract";
 import { resolveSelfInvocation } from "@infinitus/shared/nodeRuntime";

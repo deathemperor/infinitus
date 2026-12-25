@@ -1,4 +1,5 @@
-import { RunId, ThreadId, TurnItemId, type OrchestrationV2TurnItem } from "@infinitus/contracts";
+import { RunId, ThreadId, TurnItemId } from "@infinitus/contracts/baseSchemas";
+import type { OrchestrationV2TurnItem } from "@infinitus/contracts/orchestrationV2";
 import * as DateTime from "effect/DateTime";
 import { describe, expect, it } from "vite-plus/test";
 

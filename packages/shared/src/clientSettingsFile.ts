@@ -1,4 +1,4 @@
-import { ClientSettingsSchema } from "@infinitus/contracts";
+import { ClientSettingsSchema } from "@infinitus/contracts/settings";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 

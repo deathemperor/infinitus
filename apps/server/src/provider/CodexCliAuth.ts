@@ -1,8 +1,5 @@
-import {
-  ProviderSetupError,
-  type ProviderAuthMethod,
-  type ProviderInstanceId,
-} from "@infinitus/contracts";
+import type { ProviderInstanceId } from "@infinitus/contracts/providerInstance";
+import { ProviderSetupError, type ProviderAuthMethod } from "@infinitus/contracts/providerSetup";
 import * as ProviderAuthFlow from "@infinitus/provider-core/server/providerAuthFlow";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";

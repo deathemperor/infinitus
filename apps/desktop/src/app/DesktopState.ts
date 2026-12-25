@@ -3,7 +3,7 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
 import * as SubscriptionRef from "effect/SubscriptionRef";
-import type { DatabaseMigrationProgress } from "@infinitus/contracts";
+import type { DatabaseMigrationProgress } from "@infinitus/contracts/server";
 
 import type { BackendStartupFailure } from "../backend/DesktopBackendManager.ts";
 

@@ -1,10 +1,6 @@
-import {
-  AuthSettingsWriteScope,
-  type EnvironmentId,
-  type McpStartupFailure,
-  type ProviderThreadId,
-  type ThreadId,
-} from "@infinitus/contracts";
+import { AuthSettingsWriteScope } from "@infinitus/contracts/auth";
+import type { EnvironmentId, ProviderThreadId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import type { McpStartupFailure } from "@infinitus/contracts/server";
 import { useAtomValue } from "@effect/atom-react";
 import { writeAgentMcpServerOff } from "@infinitus/client-runtime/state/server";
 import { isAgentMcpServerOff, isT3McpServer } from "@infinitus/shared/agentTools";

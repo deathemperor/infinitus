@@ -1,9 +1,9 @@
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import type {
-  EnvironmentId,
-  ServerConfig,
   ServerInstallation,
   ServerSelfUpdateCapability,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/environment";
+import type { ServerConfig } from "@infinitus/contracts/server";
 import type { ServerUpdateState } from "@infinitus/client-runtime/state/server";
 import { compareSemverVersions, parseSemver } from "@infinitus/shared/semver";
 import * as Schema from "effect/Schema";

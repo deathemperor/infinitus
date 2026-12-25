@@ -1,4 +1,9 @@
 import { useAtomValue } from "@effect/atom-react";
+import {
+  askedAgo,
+  formatRelativeTimeSentence,
+  workflowStartedAgo,
+} from "@infinitus/client-runtime/relative-time";
 import { runAtomCommand } from "@infinitus/client-runtime/state/runtime";
 import {
   allWorkflowRunNodes,
@@ -13,8 +18,9 @@ import {
   type WorkflowRunNode,
   withWorkflowRun,
 } from "@infinitus/client-runtime/workflows";
-import type { EnvironmentId, WorkflowQuestion } from "@infinitus/contracts";
-import { AsyncResult } from "effect/reactivity";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { WorkflowQuestion } from "@infinitus/contracts/workflow";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { msg } from "gt-i18n";
 import { useRef, useState } from "react";
 import { type StackNavigationProp, useNavigation, useRoute } from "nitro-ui-navigation";
@@ -36,7 +42,6 @@ import {
   Facts,
   plain,
   reportFailure,
-  timeAgo,
   useWorkflowSessionId,
   useWorkflowThreadTarget,
   workflowQueryError,
@@ -109,7 +114,7 @@ function QuestionCard(props: {
             {m(msg({ context: "workflow run status: it waits on a person" })`Needs you`)}
           </Text>
           <Text fontSize={12} color={theme.muted}>
-            {m(msg`asked ${{ time: timeAgo(question.askedAt, m) }}`)}
+            {formatRelativeTimeSentence(question.askedAt, askedAgo, m)}
           </Text>
         </View>
       )}
@@ -332,7 +337,7 @@ function RunBody(props: { readonly environmentId: EnvironmentId; readonly node: 
             iosRenderer="label"
             layout={{ flexShrink: 1 }}
           >
-            {m(msg`${{ workflow: run.workflow }} · started ${{ time: timeAgo(run.startedAt, m) }}`)}
+            {formatRelativeTimeSentence(run.startedAt, workflowStartedAgo(run.workflow), m)}
           </Text>
         </View>
         {run.subject === undefined ? null : (

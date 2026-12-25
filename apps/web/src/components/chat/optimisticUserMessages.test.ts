@@ -1,4 +1,4 @@
-import { MessageId, ThreadId } from "@infinitus/contracts";
+import { MessageId, ThreadId } from "@infinitus/contracts/baseSchemas";
 import { describe, expect, it } from "vite-plus/test";
 
 import type { ChatMessage } from "../../types";

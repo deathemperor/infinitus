@@ -1,5 +1,7 @@
-import type { DesktopSshPasswordPromptRequest } from "@infinitus/contracts";
-import { DesktopSshPasswordPromptResolutionInputSchema } from "@infinitus/contracts";
+import {
+  type DesktopSshPasswordPromptRequest,
+  DesktopSshPasswordPromptResolutionInputSchema,
+} from "@infinitus/contracts/ipc";
 import type { SshPasswordRequest } from "@infinitus/ssh/auth";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";

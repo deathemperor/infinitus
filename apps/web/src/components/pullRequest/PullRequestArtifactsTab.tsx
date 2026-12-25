@@ -1,9 +1,6 @@
-import type {
-  EnvironmentId,
-  PullRequestArtifactsInput,
-  PullRequestRef,
-  ScopedThreadRef,
-} from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
+import type { PullRequestArtifactsInput, PullRequestRef } from "@infinitus/contracts/pullRequest";
 import { pullRequestArtifactDocument } from "@infinitus/shared/pullRequestArtifact";
 import { T, useGT } from "gt-react";
 import {
