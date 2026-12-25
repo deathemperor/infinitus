@@ -1,5 +1,5 @@
 import { deriveProjectGroupLabel } from "@infinitus/client-runtime/state/project-grouping";
-import type { ProjectIconOverride } from "@infinitus/contracts";
+import type { ProjectIconOverride } from "@infinitus/contracts/project";
 
 import type {
   SidebarProjectGroupMember,

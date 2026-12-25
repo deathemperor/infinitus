@@ -8,8 +8,9 @@ import {
 } from "@infinitus/client-runtime/issue-selection";
 import type { SelectionDraft } from "@infinitus/client-runtime/pull-request-selection";
 import { runAtomCommand } from "@infinitus/client-runtime/state/runtime";
-import type { IssueDetail } from "@infinitus/contracts";
-import { AsyncResult, type Atom } from "effect/reactivity";
+import type { IssueDetail } from "@infinitus/contracts/issue";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import type * as Atom from "effect/reactivity/Atom";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import { commandError, formatQueryError, issues } from "../../state/forge.ts";

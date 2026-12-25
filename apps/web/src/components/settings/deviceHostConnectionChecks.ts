@@ -1,10 +1,10 @@
 import { translatableError, thrownErrorMessage } from "@infinitus/client-runtime/errors";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import {
   type DeviceHostSummary,
   type DevicePlatformAvailability,
-  type EnvironmentId,
   SshDeviceHostConfig,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/device";
 import * as Schema from "effect/Schema";
 import { getMessages, msg } from "gt-react";
 

@@ -1,5 +1,7 @@
-import type { EnvironmentId, UnifiedSettings } from "@infinitus/contracts";
-import { T, useGT, Var } from "gt-react";
+import { usageSourceKindLabel } from "@infinitus/client-runtime/usage-sources";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { UnifiedSettings } from "@infinitus/contracts/settings";
+import { T, useGT, useMessages, Var } from "gt-react";
 import { PlusIcon } from "lucide-react";
 import { useState } from "react";
 
@@ -18,8 +20,6 @@ import { Button } from "../ui/button";
 import { AddUsageLimitSourceDialog } from "./AddUsageLimitSourceDialog";
 import { SettingsRow, SettingsSection } from "./settingsLayout";
 
-const CLI_PROXY_NAME = "CLI Proxy";
-
 export function UsageProviderSettings({
   environmentId,
   environmentLabel,
@@ -32,6 +32,11 @@ export function UsageProviderSettings({
   readonly readOnly: boolean;
 }) {
   const gt = useGT();
+<<<<<<< HEAD
+=======
+  const m = useMessages();
+  const searchableSetting = useSearchableSetting();
+>>>>>>> upstream-sync-0f4bd85402-upstream-renamed
   const updateSettings = useUpdateEnvironmentSettings(environmentId);
   const [adding, setAdding] = useState<"cliproxy" | "http" | null>(null);
   const entries = Object.entries(sources);
@@ -59,7 +64,7 @@ export function UsageProviderSettings({
           <SettingsRow title={gt`No usage sources configured.`} />
         ) : (
           entries.map(([id, source]) => {
-            const kindLabel = source.kind === "http" ? gt`HTTP quota source` : CLI_PROXY_NAME;
+            const kindLabel = usageSourceKindLabel(source.kind, m);
             const label = source.label?.trim() || source.url;
             return (
               <SettingsRow

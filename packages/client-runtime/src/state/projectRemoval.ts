@@ -1,4 +1,5 @@
-import { type EnvironmentId, isListedThreadLineage } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import { isListedThreadLineage } from "@infinitus/contracts/orchestrationV2";
 
 import type { EnvironmentProject, EnvironmentThreadShell } from "./models.ts";
 import { mSource, msg, plural, part } from "gt-i18n";

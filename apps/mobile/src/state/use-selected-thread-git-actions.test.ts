@@ -1,8 +1,11 @@
-import { AuthOrchestrationOperateScope, AuthSourceControlWriteScope } from "@infinitus/contracts";
-import type { VcsListRefsResult } from "@infinitus/contracts";
+import {
+  AuthOrchestrationOperateScope,
+  AuthSourceControlWriteScope,
+} from "@infinitus/contracts/auth";
+import type { VcsListRefsResult } from "@infinitus/contracts/git";
 import { resolveAutoFeatureBranchName } from "@infinitus/shared/git";
 import * as Cause from "effect/Cause";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
 const state = vi.hoisted(() => ({

@@ -1,4 +1,4 @@
-import { ProviderInstanceId } from "@infinitus/contracts";
+import { ProviderInstanceId } from "@infinitus/contracts/providerInstance";
 import * as AdapterContract from "@infinitus/provider-testing/adapterContract";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -107,7 +107,7 @@ AdapterContract.suite("PiAdapter", {
         adapter,
         phase: "ensureThread" as const,
         awaitHanging: Deferred.await(hanging),
-        timeoutAdvance: "16 seconds",
+        timeoutAdvance: "61 seconds",
       };
     }),
   steerTurn: () =>

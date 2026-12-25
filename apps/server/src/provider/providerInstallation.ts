@@ -1,15 +1,16 @@
+import { ProviderDriverKind, type ProviderInstanceId } from "@infinitus/contracts/providerInstance";
 import {
-  AntigravitySettings,
-  ClaudeSettings,
-  CodexSettings,
-  ProviderDriverKind,
   type ProviderInstallCancelInput,
   type ProviderInstallState,
-  type ProviderInstanceId,
-  ProviderSetupError,
   type ProviderSetupInput,
+<<<<<<< HEAD
 } from "@infinitus/contracts";
 import { PRODUCT_NAME } from "@infinitus/shared/productName";
+=======
+  ProviderSetupError,
+} from "@infinitus/contracts/providerSetup";
+import { AntigravitySettings, ClaudeSettings, CodexSettings } from "@infinitus/contracts/settings";
+>>>>>>> upstream-sync-0f4bd85402-upstream-renamed
 import { resolveCommandPath } from "@infinitus/shared/shell";
 import type { VendorCliInstallDriver } from "@infinitus/shared/vendorCliInstall";
 import * as Context from "effect/Context";

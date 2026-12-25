@@ -1,5 +1,6 @@
 /// <reference lib="dom" />
-import type { PullRequestListInput, PullRequestListResult, ProjectId } from "@infinitus/contracts";
+import type { ProjectId } from "@infinitus/contracts/baseSchemas";
+import type { PullRequestListInput, PullRequestListResult } from "@infinitus/contracts/pullRequest";
 import { expect } from "e2e";
 
 import { SECOND_HOME, startSecondServer } from "./second-server.ts";

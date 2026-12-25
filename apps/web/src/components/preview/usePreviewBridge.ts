@@ -1,11 +1,11 @@
-import type {
-  DesktopPreviewTabState,
-  PreviewReportStatusInput,
-  PreviewSessionSnapshot,
-  ScopedThreadRef,
-  ThreadId,
-} from "@infinitus/contracts";
-import { truncatePreviewTitle } from "@infinitus/contracts";
+import type { ThreadId } from "@infinitus/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
+import type { DesktopPreviewTabState } from "@infinitus/contracts/ipc";
+import {
+  type PreviewReportStatusInput,
+  type PreviewSessionSnapshot,
+  truncatePreviewTitle,
+} from "@infinitus/contracts/preview";
 import { useEffect, useEffectEvent, useRef } from "react";
 
 import { recordFaviconForThread } from "~/browserFaviconStore";

@@ -1,11 +1,11 @@
-import type { ServerProviderUpdateRequiredModel } from "@infinitus/contracts";
+import { TrimmedNonEmptyString } from "@infinitus/contracts/baseSchemas";
+import type { ServerProviderUpdateRequiredModel } from "@infinitus/contracts/server";
 import * as ModelCatalog from "@infinitus/provider-core/server/ModelCatalog";
 import type { ServerProviderDraft } from "@infinitus/provider-core/server/snapshotProbe";
 import { codexModelFamily } from "@infinitus/shared/model";
 import { compareSemverVersions, parseSemver } from "@infinitus/shared/semver";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { TrimmedNonEmptyString } from "@infinitus/contracts";
 
 const CODEX_MATCHING: ModelCatalog.CatalogMatching = { family: codexModelFamily };
 

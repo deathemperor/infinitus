@@ -1,4 +1,4 @@
-import { type VcsStatusResult } from "@infinitus/contracts";
+import type { VcsStatusResult } from "@infinitus/contracts/git";
 import { resolveAutoFeatureBranchName } from "@infinitus/shared/git";
 import { assert, describe, it } from "vite-plus/test";
 import {
@@ -169,6 +169,29 @@ describe("when: ref has no upstream configured", () => {
       label: "Publish repository",
       disabled: false,
     });
+  });
+
+  it("avoids push and PR actions when tracking a local branch with no remote", () => {
+    const localTracking = status({ hasPrimaryRemote: false, hasUpstream: true, aheadCount: 1 });
+    assert.deepEqual(
+      buildMenuItems(localTracking, false, false).map((item) => item.id),
+      ["commit"],
+    );
+    assert.deepEqual(
+      resolveQuickAction({ ...localTracking, hasWorkingTreeChanges: true }, false, false, false),
+      { kind: "run_action", action: "commit", label: "Commit", disabled: false },
+    );
+    const publish = { kind: "open_publish", label: "Publish repository", disabled: false };
+    assert.deepEqual(resolveQuickAction(localTracking, false, false, false), publish);
+    assert.deepEqual(
+      resolveQuickAction(
+        { ...localTracking, aheadCount: 0, aheadOfDefaultCount: 1 },
+        false,
+        false,
+        false,
+      ),
+      publish,
+    );
   });
 });
 

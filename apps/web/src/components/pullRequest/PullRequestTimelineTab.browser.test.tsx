@@ -1,9 +1,6 @@
-import {
-  EnvironmentId,
-  ProjectId,
-  SourceControlProviderKind,
-  type PullRequestDetailView,
-} from "@infinitus/contracts";
+import { EnvironmentId, ProjectId } from "@infinitus/contracts/baseSchemas";
+import type { PullRequestDetailView } from "@infinitus/contracts/pullRequest";
+import { SourceControlProviderKind } from "@infinitus/contracts/sourceControl";
 import { expect, it, vi } from "vite-plus/test";
 
 const linkState = vi.hoisted(() => ({

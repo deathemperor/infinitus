@@ -1,5 +1,5 @@
-import { AuthGrantScope } from "@infinitus/contracts";
-import { Flag } from "effect/cli";
+import { AuthGrantScope } from "@infinitus/contracts/auth";
+import * as Flag from "effect/cli/Flag";
 
 export const authScopesFlag = (defaults: ReadonlyArray<AuthGrantScope>) =>
   Flag.Literals("scope", AuthGrantScope.literals).pipe(

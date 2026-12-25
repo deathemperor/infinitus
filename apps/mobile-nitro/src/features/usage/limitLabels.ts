@@ -1,4 +1,4 @@
-import type { ServerProviderUsageWindow } from "@infinitus/contracts";
+import type { ServerProviderUsageWindow } from "@infinitus/contracts/providerUsageLimits";
 import { resetCountdown } from "@infinitus/shared/usageLimits";
 import { formatDuration } from "@infinitus/shared/usageLimitsCopy";
 import { msg } from "gt-i18n";

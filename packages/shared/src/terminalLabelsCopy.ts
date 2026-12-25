@@ -1,4 +1,4 @@
-import type { TerminalSummary } from "@infinitus/contracts";
+import type { TerminalSummary } from "@infinitus/contracts/terminal";
 import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 

@@ -4,7 +4,8 @@ import {
   workflowReferencePullRequest,
   workflowReferenceThreadId,
 } from "@infinitus/client-runtime/workflows";
-import type { EnvironmentId, WorkflowRunSubject } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { WorkflowRunSubject } from "@infinitus/contracts/workflow";
 import { type StackNavigationProp, useNavigation } from "nitro-ui-navigation";
 
 import { openUrl } from "../../platform/native.ts";

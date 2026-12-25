@@ -6,6 +6,7 @@ import {
 } from "@infinitus/client-runtime/issue-selection";
 import { isSelected, toggleSelection } from "@infinitus/client-runtime/pull-request-selection";
 import { foldSearchText } from "@infinitus/shared/path";
+import { withTextDirectionMark } from "@infinitus/shared/textDirection";
 import { msg } from "gt-i18n";
 import { useState } from "react";
 import { useRoute } from "nitro-ui-navigation";
@@ -59,7 +60,7 @@ export function IssueLabelsScreen() {
       candidates={candidates.map((label) => ({
         key: label.name,
         title: label.name,
-        ...(label.description ? { subtitle: label.description } : {}),
+        ...(label.description ? { subtitle: withTextDirectionMark(label.description) } : {}),
         leading: <LabelDot color={labelColor(label.color)} />,
         selected: isSelected(draft, label.name, applied.has(label.name)),
       }))}

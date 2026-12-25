@@ -1,4 +1,5 @@
-import { type OrchestrationV2Command, WS_METHODS } from "@infinitus/contracts";
+import type { OrchestrationV2Command } from "@infinitus/contracts/orchestrationV2";
+import { WS_METHODS } from "@infinitus/contracts/rpc";
 
 export interface FeatureUsage {
   readonly feature: string;

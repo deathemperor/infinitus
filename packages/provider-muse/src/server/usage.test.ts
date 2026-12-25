@@ -1,6 +1,6 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { ProviderInstanceId } from "@infinitus/contracts";
+import { ProviderInstanceId } from "@infinitus/contracts/providerInstance";
 import { totalTokens } from "@infinitus/provider-core/server/usage";
 import * as HostProcess from "@infinitus/shared/HostProcess";
 import { SpawnExecutableResolution } from "@infinitus/shared/shell";

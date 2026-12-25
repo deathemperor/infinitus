@@ -1,5 +1,5 @@
 import { issueEventSentence } from "@infinitus/client-runtime/issue-presentation";
-import type { IssueComment, IssueDetail, IssueEvent, IssueState } from "@infinitus/contracts";
+import type { IssueComment, IssueDetail, IssueEvent, IssueState } from "@infinitus/contracts/issue";
 
 import type { MessageResolver } from "../../i18n/messages.ts";
 

@@ -5,7 +5,7 @@ import {
   type ConnectionRoute,
   mergeLearnedRoutes,
 } from "@infinitus/client-runtime/connection";
-import { EnvironmentId } from "@infinitus/contracts";
+import { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import * as Option from "effect/Option";
 import { expect, it, vi } from "vite-plus/test";
 

@@ -1,5 +1,5 @@
 import { settlePromise } from "@infinitus/client-runtime/state/runtime";
-import type { EnvironmentId, ThreadId } from "@infinitus/contracts";
+import type { EnvironmentId, ThreadId } from "@infinitus/contracts/baseSchemas";
 import { resolveMobileMarkdownMediaSource } from "../../lib/markdownMediaSource";
 import { getBrowseDirectoryPath } from "@infinitus/client-runtime/state/projects";
 import { maskMarkdownFrontmatter } from "@infinitus/shared/markdownFrontmatter";

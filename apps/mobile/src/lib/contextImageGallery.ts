@@ -1,4 +1,5 @@
-import type { ComposerContextRecord, EnvironmentId } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { ComposerContextRecord } from "@infinitus/contracts/composerContext";
 import { imageMimeType } from "@infinitus/shared/image";
 import type { FilePreviewItem } from "../components/ui/FilePreviewModal.types";
 import { composerImageGallery } from "./composerImageGallery";

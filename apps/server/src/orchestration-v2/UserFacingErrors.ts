@@ -1,5 +1,11 @@
+<<<<<<< HEAD
 import { PRODUCT_NAME } from "@infinitus/shared/productName";
 import { PROVIDER_DISPLAY_NAMES, type ProviderDriverKind } from "@infinitus/contracts";
+=======
+import { PROVIDER_DISPLAY_NAMES } from "@infinitus/contracts/model";
+import { ORCHESTRATION_V2_BACKGROUND_WORK_RUNNING_CODE } from "@infinitus/contracts/orchestrationV2";
+import type { ProviderDriverKind } from "@infinitus/contracts/providerInstance";
+>>>>>>> upstream-sync-0f4bd85402-upstream-renamed
 import * as Predicate from "effect/Predicate";
 import * as SqlError from "effect/sql/SqlError";
 
@@ -8,6 +14,26 @@ const GENERIC_ERROR_PREFIXES = [
   "Failed to dispatch orchestration command ",
   "Provider adapter failed while dispatching orchestration command ",
 ];
+
+export const BACKGROUND_WORK_REFUSALS = {
+  sessionChange:
+    "The current session is still running background agents or commands, and this change would end them. Wait for them to finish, or press Stop, then try again.",
+  freshSession:
+    "The current session is still running background agents or commands, and a fresh session would end them. Wait for them to finish, or press Stop, then send the message again.",
+  providerSwitch:
+    "The previous provider is still running background agents or commands, and switching would end them. Wait for them to finish, or press Stop, then send the message again.",
+} as const;
+
+const backgroundWorkRefusals: ReadonlySet<string> = new Set(
+  Object.values(BACKGROUND_WORK_REFUSALS),
+);
+
+/** Read from the text because command receipts replay a rejection as text alone. */
+export function dispatchErrorCode(detail: string | undefined): string | undefined {
+  return detail !== undefined && backgroundWorkRefusals.has(detail)
+    ? ORCHESTRATION_V2_BACKGROUND_WORK_RUNNING_CODE
+    : undefined;
+}
 
 const SQLITE_RECOVERY_MESSAGES: Readonly<Record<number, string>> = {
   5: `The ${PRODUCT_NAME} server database is busy (SQLITE_BUSY). Wait a moment, then retry. If this keeps happening, check for another ${PRODUCT_NAME} process using the same data directory on the server.`,

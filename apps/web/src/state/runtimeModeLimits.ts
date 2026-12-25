@@ -1,8 +1,6 @@
-import type {
-  EnvironmentId,
-  ProviderInstanceId,
-  ProviderRuntimeModeLimit,
-} from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { ProviderInstanceId } from "@infinitus/contracts/providerInstance";
+import type { ProviderRuntimeModeLimit } from "@infinitus/contracts/server";
 import { createContext } from "react";
 
 import { useEnvironmentQuery } from "./query";

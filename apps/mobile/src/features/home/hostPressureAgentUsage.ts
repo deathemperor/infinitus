@@ -1,4 +1,4 @@
-import type { HostPressureAgent } from "@infinitus/contracts";
+import type { HostPressureAgent } from "@infinitus/contracts/resourceTelemetry";
 import { formatBytes } from "@infinitus/shared/formatBytes";
 import { part, plural, type useGT } from "gt-react-native";
 

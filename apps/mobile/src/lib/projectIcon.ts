@@ -1,5 +1,5 @@
 import { isScratchProject } from "@infinitus/client-runtime/state/projects";
-import { ProjectIconColor, type ProjectIconOverride } from "@infinitus/contracts";
+import { ProjectIconColor, type ProjectIconOverride } from "@infinitus/contracts/project";
 import { isProjectFaviconFallbackUrl } from "@infinitus/shared/projectFavicon";
 import { projectMonogram } from "@infinitus/shared/projectMonogram";
 import type { AppSymbolName } from "../components/ui/AppSymbol";

@@ -3,13 +3,13 @@ import { usesChatGptSharing } from "@infinitus/shared/usageLimits";
 import { RefreshIcon } from "~/components/ui/refresh-icon";
 import { useAtomValue } from "@effect/atom-react";
 import type { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import {
   USAGE_CONTRACT_VERSION,
-  type EnvironmentId,
   type UsageProviderKind,
   type UsageSummaryInput,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/usage";
 import { CircleAlertIcon, ChevronDownIcon, InfoIcon, SlidersHorizontalIcon } from "lucide-react";
 import { T, useGT, useLocale, useMessages, Var, plural, part } from "gt-react";
 import { Fragment, useEffect, useEffectEvent, useRef, useState } from "react";
@@ -62,6 +62,7 @@ import {
 } from "@infinitus/shared/usageFormat";
 import {
   formatUsageContractMismatch,
+  formatCacheSavings,
   usageSourceMessages,
 } from "@infinitus/shared/usageFormatCopy";
 import { Button, InlineButton } from "../ui/button";
@@ -88,8 +89,13 @@ import {
   WorkspaceBreadcrumbText,
 } from "../WorkspaceBreadcrumb";
 import { WorkspacePageContainer } from "../WorkspacePageContainer";
+<<<<<<< HEAD
 import { UsageAccountsSection } from "./UsageAccounts";
 import { UsageAccessQuestion, type UsageAccessPrompt } from "./UsageAccessDialog";
+=======
+import type { UsageAccessPrompt } from "@infinitus/client-runtime/state/usage-access";
+import { UsageAccessQuestion } from "./UsageAccessDialog";
+>>>>>>> upstream-sync-0f4bd85402-upstream-renamed
 import { UsageLimitsSection } from "./UsageLimits";
 import { UsagePriceOverrides } from "./UsagePriceOverrides";
 import { UsageProviderChart } from "./UsageProviderChart";
@@ -886,7 +892,7 @@ function UsageOverview({
           <Metric
             loading={loadingPartial}
             label={gt`Cache savings`}
-            value={formatUsd(merged.costQuality.cacheSavingsUsd, locale)}
+            value={formatCacheSavings(merged.costQuality, m, locale)}
           />
         </dl>
       </section>
@@ -1344,7 +1350,9 @@ function UsageEnvironmentFilter({
                 }}
               >
                 <span className="flex min-w-0 items-center gap-2">
-                  <span className="min-w-0 flex-1 truncate">{environment.label}</span>
+                  <span dir="auto" className="min-w-0 flex-1 truncate">
+                    {environment.label}
+                  </span>
                   {showUsageStatus ? (
                     <span
                       className={cn(

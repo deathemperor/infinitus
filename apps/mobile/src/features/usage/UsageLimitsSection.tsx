@@ -3,15 +3,15 @@ import { environmentIdsKey, resetCreditFailureText } from "@infinitus/client-run
 import * as Dialog from "../../components/ui/Dialog";
 import { RegistryContext, useAtomMount, useAtomValue } from "@effect/atom-react";
 import { normalizeProviderAccentColor } from "@infinitus/client-runtime/state/provider-instance-display";
-import {
-  AuthProvidersManageScope,
-  type EnvironmentId,
-  type ProviderConsumeResetCreditOutcome,
-  type ProviderConsumeResetCreditInput,
-  type ServerProvider,
-  type ServerProviderResetCredits,
-  type ServerProviderUsageWindow,
-} from "@infinitus/contracts";
+import { AuthProvidersManageScope } from "@infinitus/contracts/auth";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type {
+  ProviderConsumeResetCreditOutcome,
+  ProviderConsumeResetCreditInput,
+  ServerProviderResetCredits,
+  ServerProviderUsageWindow,
+} from "@infinitus/contracts/providerUsageLimits";
+import type { ServerProvider } from "@infinitus/contracts/server";
 import {
   paceOf,
   paceRemainingPercent,
@@ -23,7 +23,7 @@ import { resetKindTitle } from "@infinitus/client-runtime/state/infinitusAccount
 import { formatDuration, limitsNotice } from "@infinitus/shared/usageLimitsCopy";
 import { msg, part, plural, T, useGT, useMessages, Var } from "gt-react-native";
 import { type ReactNode, use, useContext, useRef, useState } from "react";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 import { Pressable, View } from "react-native";
 import { tryOpenExternalUrl } from "../../lib/openExternalUrl";
 
@@ -316,7 +316,7 @@ function ResetCreditLine(props: {
   const consume = useAtomCommand(serverEnvironment.consumeResetCredit, {
     reportFailure: false,
   });
-  const [busy, setBusy] = useState(false);
+  const [busyKey, setBusyKey] = useState<string | null>(null);
   const [status, setStatus] = useState<string | null>(null);
   const gt = useGT();
   const m = useMessages();
@@ -351,10 +351,15 @@ function ResetCreditLine(props: {
 
   const redeem = async () => {
     if (!readEnvironmentScope(environmentId, AuthProvidersManageScope)) return;
-    setBusy(true);
+    setBusyKey(choice.key);
     setStatus(null);
+<<<<<<< HEAD
     const result = await consume({ environmentId, input });
     setBusy(false);
+=======
+    const result = await consume({ environmentId, input: choice.input });
+    setBusyKey(null);
+>>>>>>> upstream-sync-0f4bd85402-upstream-renamed
     if (result._tag === "Success") {
       setStatus(
         result.value.warning ??
@@ -390,6 +395,7 @@ function ResetCreditLine(props: {
   };
 
   return (
+<<<<<<< HEAD
     <View className="flex-row flex-wrap items-center gap-x-3 gap-y-1">
       <Text className="text-xs tabular-nums text-foreground-tertiary">{summary}</Text>
       {credits.availableCount > 0 ? (
@@ -419,6 +425,39 @@ function ResetCreditLine(props: {
         </Pressable>
       ) : null}
       {hold ? <Text className="text-xs text-foreground-tertiary">{hold}</Text> : null}
+=======
+    <View className="gap-1">
+      {resetCreditChoices(credits, input, now, false, m).map((choice) => (
+        <View key={choice.key} className="flex-row flex-wrap items-center gap-x-3 gap-y-1">
+          <Text className="text-xs tabular-nums text-foreground-tertiary">{choice.summary}</Text>
+          {choice.availableCount > 0 ? (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityState={{ disabled: busyKey !== null || !canManageProviders }}
+              disabled={busyKey !== null || !canManageProviders}
+              onPress={() => confirm(choice)}
+              className={
+                dense
+                  ? "rounded-full bg-subtle-strong px-2.5 py-1 disabled:opacity-[0.45]"
+                  : "min-h-[44px] justify-center rounded-full bg-subtle-strong px-3 py-1.5 disabled:opacity-[0.45]"
+              }
+            >
+              <Text
+                className={
+                  dense
+                    ? "text-xs font-infinitus-medium text-foreground"
+                    : "text-sm font-infinitus-medium text-foreground"
+                }
+              >
+                {busyKey === choice.key
+                  ? gt({ context: "reset credit is being used" })`Using…`
+                  : choice.actionLabel}
+              </Text>
+            </Pressable>
+          ) : null}
+        </View>
+      ))}
+>>>>>>> upstream-sync-0f4bd85402-upstream-renamed
       {!canManageProviders ? (
         <Text className="text-xs text-foreground-tertiary">
           <T>This connection cannot manage provider accounts.</T>

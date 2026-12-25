@@ -1,4 +1,4 @@
-import { MessageId, ProjectId, ThreadId } from "@infinitus/contracts";
+import { MessageId, ProjectId, ThreadId } from "@infinitus/contracts/baseSchemas";
 import { isMacPlatform } from "@infinitus/shared/keybindings";
 import { normalizeSearchText } from "@infinitus/shared/searchRanking";
 import { type CxOptions, cx } from "class-variance-authority";

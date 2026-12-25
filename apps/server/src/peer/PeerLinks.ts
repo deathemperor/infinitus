@@ -2,17 +2,19 @@ import {
   AuthMcpClientAccess,
   AuthMcpRegistrationError,
   AuthMcpTokenError,
-  EnvironmentHttpApi,
-  EnvironmentId,
-  type ExecutionEnvironmentCapabilities,
-  managedCapabilityDenial,
   MCP_PEER_LINK_SOFTWARE_ID,
+} from "@infinitus/contracts/auth";
+import { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { ExecutionEnvironmentCapabilities } from "@infinitus/contracts/environment";
+import { EnvironmentHttpApi } from "@infinitus/contracts/environmentHttp";
+import { managedCapabilityDenial } from "@infinitus/contracts/managedPolicy";
+import {
   type PeerLink,
   type PeerLinkCreateInput,
-  PeerLinkError,
   type PeerLinkName,
   type PeerLinkSummary,
-} from "@infinitus/contracts";
+  PeerLinkError,
+} from "@infinitus/contracts/peerLink";
 import * as NodeSqliteClient from "@infinitus/shared/nodeSqliteClient";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";

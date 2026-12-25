@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { ComposerContextId, GuestMessageId } from "@infinitus/contracts";
+import { GuestMessageId } from "@infinitus/contracts/baseSchemas";
+import { ComposerContextId } from "@infinitus/contracts/composerContext";
 
 import { resolveUserMessageFileCards, resolveUserMessagePresentation } from "./userMessage.ts";
 

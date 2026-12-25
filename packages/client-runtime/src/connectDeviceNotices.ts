@@ -1,4 +1,4 @@
-import type { AuthConnectDevice } from "@infinitus/contracts";
+import type { AuthConnectDevice } from "@infinitus/contracts/auth";
 
 /**
  * T3 Connect device keys first seen on a host after `seenThrough`, a host-clock watermark each

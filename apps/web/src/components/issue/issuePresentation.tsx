@@ -1,4 +1,4 @@
-import type { IssueState, IssueTrackerKind } from "@infinitus/contracts";
+import type { IssueState, IssueTrackerKind } from "@infinitus/contracts/issue";
 import { sourceControlClients } from "@infinitus/client-runtime/source-control-clients";
 import { CircleCheckIcon, CircleDotIcon, CircleSlashIcon, TicketIcon } from "lucide-react";
 

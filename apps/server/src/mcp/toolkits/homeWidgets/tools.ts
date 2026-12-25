@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import {
   HomeWidget,
   HomeWidgetContent,
@@ -5,8 +6,14 @@ import {
   OrchestratorMcpFailure,
 } from "@infinitus/contracts";
 import { PRODUCT_NAME } from "@infinitus/shared/productName";
+=======
+import { HomeWidgetId } from "@infinitus/contracts/baseSchemas";
+import { HomeWidget, HomeWidgetContent } from "@infinitus/contracts/homeWidget";
+import { OrchestratorMcpFailure } from "@infinitus/contracts/orchestratorMcp";
+>>>>>>> upstream-sync-0f4bd85402-upstream-renamed
 import * as Schema from "effect/Schema";
-import { Tool, Toolkit } from "effect/ai";
+import * as Tool from "effect/ai/Tool";
+import * as Toolkit from "effect/ai/Toolkit";
 import * as HomeWidgets from "../../../homeWidgets.ts";
 import * as McpInvocationContext from "../../McpInvocationContext.ts";
 import * as ThreadManagementService from "../../../orchestration-v2/ThreadManagementService.ts";

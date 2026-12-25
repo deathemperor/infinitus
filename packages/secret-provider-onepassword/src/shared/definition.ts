@@ -1,4 +1,4 @@
-import { SecretProviderKind } from "@infinitus/contracts";
+import { SecretProviderKind } from "@infinitus/contracts/settings";
 import { defineSecretProvider } from "@infinitus/secret-provider-core/shared/definition";
 import * as Schema from "effect/Schema";
 

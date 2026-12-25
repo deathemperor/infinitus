@@ -1,10 +1,15 @@
 import { useGT, useMessages } from "gt-react-native";
 import { useAtom, useAtomValue } from "@effect/atom-react";
-import { serverUpdateFailureText } from "@infinitus/client-runtime/state/server";
+import { serverUpdateFailureText, splitMoreInfoLink } from "@infinitus/client-runtime/state/server";
 import { squashAtomCommandFailure } from "@infinitus/client-runtime/state/runtime";
+<<<<<<< HEAD
 import type { EnvironmentId } from "@infinitus/contracts";
 import { PRODUCT_NAME } from "@infinitus/shared/productName";
 import { AsyncResult } from "effect/reactivity";
+=======
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+>>>>>>> upstream-sync-0f4bd85402-upstream-renamed
 import { useState } from "react";
 import { View } from "react-native";
 
@@ -17,6 +22,7 @@ import {
 } from "../../state/server";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { ListActionRow as SettingsActionRow } from "../../components/ui/ListActionRow";
+import { tryOpenExternalUrl } from "../../lib/openExternalUrl";
 import { SettingsSection } from "./components/SettingsSection";
 import {
   environmentReleaseCheckAtom,
@@ -42,6 +48,9 @@ export function OutdatedServerUpdateSection({
   // Starting an update replaces a failed check's message with the update's own state.
   const [checkErrorDismissed, setCheckErrorDismissed] = useState(false);
   const error = checkErrorDismissed ? null : releaseCheckError(checkResult, messages);
+  const failureMessage =
+    error ?? (state.status === "failed" ? serverUpdateFailureText(state, messages) : null);
+  const failure = failureMessage === null ? null : splitMoreInfoLink(failureMessage);
   const busy = checking || state.status === "running";
 
   function check() {
@@ -96,12 +105,19 @@ export function OutdatedServerUpdateSection({
                 : gt`No newer version is available yet.`
               : gt`This app needs a newer version of ${{ product: PRODUCT_NAME }} on this machine.`}
         </Text>
-        {error || state.status === "failed" ? (
+        {failure ? (
           <Text selectable accessibilityRole="alert" className="text-sm text-danger-foreground">
-            {error ?? (state.status === "failed" ? serverUpdateFailureText(state, messages) : null)}
+            {failure.text}
           </Text>
         ) : null}
       </View>
+      {failure?.moreInfoUrl ? (
+        <SettingsActionRow
+          icon="safari"
+          label={gt`More info`}
+          onPress={() => void tryOpenExternalUrl(failure.moreInfoUrl!)}
+        />
+      ) : null}
       <SettingsActionRow
         icon="arrow.clockwise"
         label={gt`Check for updates`}

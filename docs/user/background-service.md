@@ -65,8 +65,15 @@ and `service.env`.
 Updating restarts the server. Finish active work first, and wait for any remote
 update already in progress.
 
+## Use the desktop app on the same computer
+
+Only one server can use an Infinitus home at a time. If the service is already running when you open the desktop app, choose **Turn off and open**. This turns off **Settings → Environments → Local environment** and leaves the service running.
+
+If your projects don't appear, sign in to Infinitus Connect, or run `t3 pair` and add the link in **Settings → Environments**. To go back to the app's own server, run `t3 service uninstall`, then turn **Local environment** back on.
+
 ## Local network access
 
+<<<<<<< HEAD
 A new service answers only on this machine. Other devices reach it through
 Infinitus Connect, or directly once you choose the local network in `infinitus up` (or run
 `infinitus up --lan`, which sets `T3CODE_LAN=true` in `service.env`). It then listens on
@@ -79,6 +86,11 @@ stays on Infinitus Connect, because browsers block plain HTTP from an HTTPS page
 A service installed before `T3CODE_LAN` existed keeps listening on the local
 network. `infinitus status` says so, and `infinitus up --no-lan` turns it off. Any
 `T3CODE_HOST` value replaces this setting.
+=======
+With Infinitus Connect on, your signed-in desktop and mobile apps connect directly over your LAN or Tailscale when they can reach the host there, and through Infinitus Connect otherwise. There is nothing to turn on. A Linux virtual machine opens only Tailscale by itself, because its other network can belong to a hosting provider. If it is on your own LAN, run `t3 up --lan`. Direct connections use plain HTTP, so on a network you don't trust, add `T3CODE_HOST=127.0.0.1` to `service.env` to keep every connection inside Infinitus Connect. Hosted `app.t3.codes` always uses Infinitus Connect.
+
+To pair devices over your LAN or tailnet without Infinitus Connect, run `t3 up --lan` (sets `T3CODE_LAN=true` in `service.env`), or `t3 up --no-lan` to stop. `T3CODE_HOST` overrides `T3CODE_LAN`.
+>>>>>>> upstream-sync-0f4bd85402-upstream-renamed
 
 ## Configure the service environment
 
@@ -198,12 +210,26 @@ For failures after signing in to Infinitus Connect, see
 
 ## Reclaim database space
 
+<<<<<<< HEAD
 Infinitus removes internal history older than a day on its own while it runs;
 your conversations are kept. Databases created before this shrank automatically
 still hold the freed space on disk until a one-time offline repair returns it
 and turns on automatic shrinking. Settings > Maintenance (web and desktop) or
 Settings > Maintenance (mobile) suggests the repair when at least 1 GiB can be
 reclaimed.
+=======
+Infinitus automatically prunes old internal history while keeping conversations. To keep large databases small, turn on **Settings → Labs → Delete old tool calls** on each machine. Once its database passes 1 GiB, Infinitus then permanently deletes tool calls, their output and reasoning that nobody has needed for a while:
+
+- **Subagents:** after 2 days without activity. The parent thread keeps the prompt and the answer.
+- **Other threads:** after 30 days without activity.
+- **Compacted threads:** 2 days after a compaction, long tool input and output from before it goes. The calls stay with the start and end of a long input, and commands keep the last 2,000 characters of their output.
+
+Messages, answers, plans, failed steps, checkpoints, rendered pages, side chats and anything a live fork still shows stay. Turning it off stops the deletion but does not bring anything back. The provider's own session files are separate and are not changed.
+
+With or without it, very long tool input and output is shortened when it is saved.
+
+Infinitus returns freed space to the disk in the background while you keep working. With 1 GiB or more to return, that takes minutes to a few hours. To get it back at once, use **Reclaim** in **Settings → Maintenance** on any client. Infinitus on that machine goes offline for a few minutes, and running agents stop. Databases from older versions never shrink on their own until you do this once.
+>>>>>>> upstream-sync-0f4bd85402-upstream-renamed
 
 When the desktop app or the background service runs Infinitus on that machine,
 select **Reclaim** in Settings on web or desktop. Infinitus checks for free disk

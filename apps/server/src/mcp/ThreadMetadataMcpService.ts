@@ -1,13 +1,14 @@
-import {
-  CommandId,
-  OrchestratorMcpFailure,
-  type OrchestrationV2AppThread,
-  type OrchestrationV2Command,
-  type ThreadMetadataMcpAction,
-  type ThreadMetadataMcpUpdateInput,
-  type ThreadMetadataMcpUpdateResult,
-  ThreadId,
-} from "@infinitus/contracts";
+import { CommandId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import type {
+  OrchestrationV2AppThread,
+  OrchestrationV2Command,
+} from "@infinitus/contracts/orchestrationV2";
+import { OrchestratorMcpFailure } from "@infinitus/contracts/orchestratorMcp";
+import type {
+  ThreadMetadataMcpAction,
+  ThreadMetadataMcpUpdateInput,
+  ThreadMetadataMcpUpdateResult,
+} from "@infinitus/contracts/threadMetadataMcp";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as DateTime from "effect/DateTime";
@@ -17,8 +18,12 @@ import * as Layer from "effect/Layer";
 import * as ThreadManagementService from "../orchestration-v2/ThreadManagementService.ts";
 import { firstLineTitle } from "./firstLineTitle.ts";
 import type { McpInvocationScope } from "./McpInvocationContext.ts";
+<<<<<<< HEAD
 import { PRODUCT_NAME } from "@infinitus/shared/productName";
 import { threadNotFound } from "./threadAccess.ts";
+=======
+import { targetRequired, threadNotFound } from "./threadAccess.ts";
+>>>>>>> upstream-sync-0f4bd85402-upstream-renamed
 
 export class ThreadMetadataMcpService extends Context.Service<
   ThreadMetadataMcpService,
@@ -128,10 +133,14 @@ const make = Effect.gen(function* () {
 
     const threadId = input.threadId ?? scope.thread?.threadId;
     if (threadId === undefined) {
+<<<<<<< HEAD
       return yield* failure(
         "target_required",
         `Pass threadId: this MCP client is not running inside a ${PRODUCT_NAME} thread.`,
       );
+=======
+      return yield* targetRequired(scope, "threadId");
+>>>>>>> upstream-sync-0f4bd85402-upstream-renamed
     }
     const shell = yield* threadManagement
       .getThreadShell(threadId)

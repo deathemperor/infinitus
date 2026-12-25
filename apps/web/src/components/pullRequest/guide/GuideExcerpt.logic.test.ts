@@ -4,8 +4,8 @@ import {
   fileDiffRows,
   rowsToPatch,
 } from "@infinitus/client-runtime/review-guide-tour";
-import { EnvironmentId } from "@infinitus/contracts";
-import { AsyncResult } from "effect/reactivity";
+import { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { expect, it } from "vite-plus/test";
 
 import { createGitDiffFileContentsLoader } from "~/lib/diffFileContents";

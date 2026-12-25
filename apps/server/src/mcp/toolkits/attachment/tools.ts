@@ -3,19 +3,24 @@ import {
   AgentAttachmentCreateUploadUrlInput,
   AttachmentCreateUploadUrlResult,
   AttachmentDeleteInput,
-  MessageId,
-  RunId,
-  ThreadId,
-  OrchestrationV2RunStatus,
+} from "@infinitus/contracts/assets";
+import { MessageId, RunId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import { OrchestrationV2RunStatus } from "@infinitus/contracts/orchestrationV2";
+import {
   OrchestratorMcpClientRequestId,
   OrchestratorMcpFailure,
+<<<<<<< HEAD
 } from "@infinitus/contracts";
 import { PRODUCT_NAME } from "@infinitus/shared/productName";
+=======
+} from "@infinitus/contracts/orchestratorMcp";
+>>>>>>> upstream-sync-0f4bd85402-upstream-renamed
 import * as Digest from "effect/crypto/Digest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as FileSystem from "effect/FileSystem";
 import * as Schema from "effect/Schema";
-import { Tool, Toolkit } from "effect/ai";
+import * as Tool from "effect/ai/Tool";
+import * as Toolkit from "effect/ai/Toolkit";
 import * as ServerSecretStore from "../../../auth/ServerSecretStore.ts";
 import * as ServerConfig from "../../../config.ts";
 import * as DocumentText from "../../../provider/DocumentText.ts";

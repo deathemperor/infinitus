@@ -1,7 +1,7 @@
 import { errorDisplayMessage } from "@infinitus/client-runtime/errors";
 import { useAtomValue } from "@effect/atom-react";
 import { visibleLinkedThreads } from "@infinitus/client-runtime/state/threads";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useMessages, useGT, select } from "gt-react-native";
 import { settlePromise, squashAtomCommandFailure } from "@infinitus/client-runtime/state/runtime";
 import * as Dialog from "../../components/ui/Dialog";
@@ -15,10 +15,12 @@ import { threadPullRequestLinkMode } from "@infinitus/client-runtime/thread-pull
 import {
   AuthOrchestrationOperateScope,
   AuthSourceControlWriteScope,
-  ThreadId,
-  type PullRequestDetail,
-  type PullRequestLinkedThreadsResult,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/auth";
+import { ThreadId } from "@infinitus/contracts/baseSchemas";
+import type {
+  PullRequestDetail,
+  PullRequestLinkedThreadsResult,
+} from "@infinitus/contracts/pullRequest";
 import { formatComposerContextReference } from "@infinitus/shared/composerContextReferences";
 import { sourceControlClients } from "@infinitus/client-runtime/source-control-clients";
 import { changeRequestTermKind } from "../../lib/changeRequestTerm";

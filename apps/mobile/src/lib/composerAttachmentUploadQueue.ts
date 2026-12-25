@@ -1,4 +1,5 @@
-import { EnvironmentId, type ServerConfig } from "@infinitus/contracts";
+import { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { ServerConfig } from "@infinitus/contracts/server";
 import { clampFileAttachmentUploadBytes } from "@infinitus/client-runtime/state/attachments";
 import type { AttachmentUploadStatus } from "@infinitus/client-runtime/state/attachment-uploads";
 import { mSource, msg } from "gt-react-native";

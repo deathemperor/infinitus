@@ -2,7 +2,7 @@ import {
   managedNightlyDeniedMessage,
   managedUpdatesMessage,
   type ManagedPolicyDocument,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/managedPolicy";
 import type { CliReleaseChannel } from "@infinitus/shared/cliRelease";
 
 /**

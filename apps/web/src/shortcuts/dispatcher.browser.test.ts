@@ -1,4 +1,7 @@
-import type { KeybindingCommand, ResolvedKeybindingsConfig } from "@infinitus/contracts";
+import type {
+  KeybindingCommand,
+  ResolvedKeybindingsConfig,
+} from "@infinitus/contracts/keybindings";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import {

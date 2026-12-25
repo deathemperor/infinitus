@@ -1,4 +1,4 @@
-import type { ScopedProjectRef } from "@infinitus/contracts";
+import type { ScopedProjectRef } from "@infinitus/contracts/environment";
 import { resolveProjectSettings } from "@infinitus/shared/projectSettings";
 import { resolveNewThreadModelSelection } from "@infinitus/shared/usageLimits";
 

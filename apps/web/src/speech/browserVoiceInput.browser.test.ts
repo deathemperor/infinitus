@@ -1,10 +1,10 @@
 import { BearerConnectionTarget } from "@infinitus/client-runtime/connection";
 import { VoiceInputController } from "@infinitus/client-runtime/voice-input";
+import { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import {
   DEFAULT_SPEECH_TRANSCRIPTION_OPTIONS,
-  EnvironmentId,
   type EnvironmentSpeechStatus,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/speech";
 import { decodeSpeechPcmRequest } from "@infinitus/shared/speech";
 import { expect, it, vi } from "vite-plus/test";
 
@@ -31,7 +31,7 @@ function capture() {
   resources.use(
     stubGlobal(
       "AudioContext",
-      class {
+      class extends EventTarget {
         audioWorklet = { addModule: async () => {} };
         createMediaStreamSource() {
           return { connect() {} };
