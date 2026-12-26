@@ -1,4 +1,8 @@
-import type { ProjectId, TaskFolderError, WorktreeLayoutCommandKind } from "@infinitus/contracts";
+import type { ProjectId } from "@infinitus/contracts/baseSchemas";
+import type {
+  TaskFolderError,
+  WorktreeLayoutCommandKind,
+} from "@infinitus/contracts/workspaceFolders";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
 import * as DateTime from "effect/DateTime";

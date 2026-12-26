@@ -1,10 +1,5 @@
-import {
-  EnvironmentId,
-  IssueTrackerKind,
-  ProjectId,
-  ThreadId,
-  type ThreadIssueLink,
-} from "@infinitus/contracts";
+import { EnvironmentId, ProjectId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import { IssueTrackerKind, type ThreadIssueLink } from "@infinitus/contracts/issue";
 import { expect, it } from "vite-plus/test";
 
 import "~/index.css";

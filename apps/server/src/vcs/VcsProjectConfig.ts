@@ -6,7 +6,7 @@ import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 
-import { VcsDriverKind, type VcsDriverKind as VcsDriverKindType } from "@infinitus/contracts";
+import { VcsDriverKind, type VcsDriverKind as VcsDriverKindType } from "@infinitus/contracts/vcs";
 import { fromLenientJson } from "@infinitus/shared/schemaJson";
 
 const ProjectVcsConfig = Schema.Struct({

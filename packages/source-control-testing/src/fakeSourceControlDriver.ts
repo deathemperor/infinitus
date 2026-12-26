@@ -1,8 +1,8 @@
-import {
-  SourceControlProviderKind,
-  type PullRequestReviewCapabilities,
-  type PullRequestReviewerCapabilities,
-} from "@infinitus/contracts";
+import type {
+  PullRequestReviewCapabilities,
+  PullRequestReviewerCapabilities,
+} from "@infinitus/contracts/pullRequest";
+import { SourceControlProviderKind } from "@infinitus/contracts/sourceControl";
 import {
   providerAuth,
   type SourceControlProviderDiscoverySpec,

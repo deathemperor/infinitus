@@ -1,10 +1,10 @@
 import { errorDisplayMessage } from "@infinitus/client-runtime/errors";
-import { pipe } from "effect/Function";
+import * as Function from "effect/Function";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@infinitus/client-runtime/state/runtime";
-import type { EnvironmentId } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import { useNavigation } from "@react-navigation/native";
 import * as Clipboard from "expo-clipboard";
 import { useMessages, useGT } from "gt-react-native";
@@ -70,7 +70,7 @@ export function useStartTriage() {
     const scratch = await openScratch({ environmentId, input: {} });
     if (scratch._tag === "Failure") {
       if (!isAtomCommandInterrupted(scratch)) {
-        pipe(
+        Function.pipe(
           squashAtomCommandFailure(scratch),
           (failure) =>
             errorMessage(failure, gt`This machine cannot start threads without a project.`),
@@ -82,7 +82,7 @@ export function useStartTriage() {
     const prepared = await prepare(environmentId);
     if (prepared._tag === "Failure") {
       if (!isAtomCommandInterrupted(prepared)) {
-        pipe(
+        Function.pipe(
           squashAtomCommandFailure(prepared),
           (failure) => errorMessage(failure, gt`The server could not prepare it.`),
           fail,

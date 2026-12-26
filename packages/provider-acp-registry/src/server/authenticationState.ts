@@ -1,4 +1,7 @@
-import type { ProviderInstanceEnvironment, ProviderInstanceId } from "@infinitus/contracts";
+import type {
+  ProviderInstanceEnvironment,
+  ProviderInstanceId,
+} from "@infinitus/contracts/providerInstance";
 import type { AcpRegistrySettings } from "../settings.ts";
 import * as Digest from "effect/crypto/Digest";
 import * as Effect from "effect/Effect";

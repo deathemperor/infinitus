@@ -2,12 +2,10 @@ import {
   getPromptControlledTraits,
   getTraitSelectChange,
 } from "@infinitus/client-runtime/model-traits";
-import {
-  ProviderInstanceId,
-  type ManagedPolicySummary,
-  type ProviderOptionDescriptor,
-  type RuntimeMode,
-} from "@infinitus/contracts";
+import type { ManagedPolicySummary } from "@infinitus/contracts/managedPolicy";
+import type { ProviderOptionDescriptor } from "@infinitus/contracts/model";
+import { ProviderInstanceId } from "@infinitus/contracts/providerInstance";
+import type { RuntimeMode } from "@infinitus/contracts/providerPolicy";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

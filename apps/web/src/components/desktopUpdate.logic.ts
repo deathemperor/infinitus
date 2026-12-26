@@ -3,7 +3,7 @@ import type {
   DesktopBridge,
   DesktopUpdateActionResult,
   DesktopUpdateState,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/ipc";
 import { desktopUpdateChannelOf } from "@infinitus/shared/cliRelease";
 import { mSource, msg } from "gt-react";
 

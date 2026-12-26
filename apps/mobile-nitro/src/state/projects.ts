@@ -1,8 +1,8 @@
 import { buildProjectGroups } from "@infinitus/client-runtime/state/project-grouping";
 import { createProjectEnvironmentAtoms } from "@infinitus/client-runtime/state/projects";
 import type { EnvironmentProject } from "@infinitus/client-runtime/state/shell";
-import type { EnvironmentId, ProjectId } from "@infinitus/contracts";
-import { Atom } from "effect/reactivity";
+import type { EnvironmentId, ProjectId } from "@infinitus/contracts/baseSchemas";
+import * as Atom from "effect/reactivity/Atom";
 
 import { connectionAtomRuntime } from "../connection/runtime.ts";
 import { m as mNow } from "../i18n/messages.ts";

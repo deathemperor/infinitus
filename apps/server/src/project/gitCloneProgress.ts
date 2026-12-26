@@ -1,4 +1,4 @@
-import type { ProjectCloneStage } from "@infinitus/contracts";
+import type { ProjectCloneStage } from "@infinitus/contracts/projectClone";
 
 export interface GitCloneProgressLine {
   readonly stage: ProjectCloneStage;

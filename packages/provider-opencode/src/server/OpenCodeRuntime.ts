@@ -1,11 +1,9 @@
 import { resolveProviderProbeTimeoutMs } from "@infinitus/provider-core/server/snapshotProbe";
 import * as NodeURL from "node:url";
 
-import type {
-  ChatAttachment,
-  ModelSelection,
-  ProviderApprovalDecision,
-} from "@infinitus/contracts";
+import type { ChatAttachment } from "@infinitus/contracts/chatAttachment";
+import type { ModelSelection } from "@infinitus/contracts/modelSelection";
+import type { ProviderApprovalDecision } from "@infinitus/contracts/providerPolicy";
 import type {
   Agent,
   Command,

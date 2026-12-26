@@ -1,7 +1,8 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { it } from "@effect/vitest";
-import { DEFAULT_TERMINAL_ID, ThreadId } from "@infinitus/contracts";
+import { ThreadId } from "@infinitus/contracts/baseSchemas";
+import { DEFAULT_TERMINAL_ID } from "@infinitus/contracts/terminal";
 import { SpawnExecutableResolution } from "@infinitus/shared/shell";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";

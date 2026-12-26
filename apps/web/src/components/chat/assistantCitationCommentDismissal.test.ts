@@ -1,9 +1,5 @@
-import {
-  ASSISTANT_CITATION_MAX_COMMENT_LENGTH,
-  EnvironmentId,
-  MessageId,
-  ThreadId,
-} from "@infinitus/contracts";
+import { ASSISTANT_CITATION_MAX_COMMENT_LENGTH } from "@infinitus/contracts/assistantCitations";
+import { EnvironmentId, MessageId, ThreadId } from "@infinitus/contracts/baseSchemas";
 import {
   serializeAssistantCitation,
   withAssistantCitationComment,

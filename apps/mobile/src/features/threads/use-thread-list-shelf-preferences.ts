@@ -1,7 +1,7 @@
 import { useAtomValue } from "@effect/atom-react";
 import { toggleThreadGroupCollapse } from "@infinitus/client-runtime/state/thread-groups";
 import type { ThreadListGroupHeading } from "@infinitus/client-runtime/state/thread-list";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useMemo } from "react";
 
 import { mobilePreferencesAtom, saveMobilePreferences } from "../../state/preferences";

@@ -1,30 +1,24 @@
 import { useAtomValue } from "@effect/atom-react";
+import { AuthRelayReadScope } from "@infinitus/contracts/auth";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { EnvironmentCloudLinkStateResult } from "@infinitus/contracts/environmentHttp";
 import {
-  AuthRelayReadScope,
-  type EnvironmentCloudLinkStateResult,
-  type EnvironmentId,
-} from "@infinitus/contracts";
+  type CloudLinkTarget,
+  createCloudLinkStateAtom,
+} from "@infinitus/client-runtime/cloud-link";
 import { thrownErrorMessage } from "@infinitus/client-runtime/errors";
 import * as Cause from "effect/Cause";
 import { useGT, useMessages } from "gt-react";
-import { AsyncResult, Atom } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 import { usePrimaryEnvironmentId } from "../state/environments";
 import { appAtomRegistry } from "../rpc/atomRegistry";
 import { readEnvironmentScope, useEnvironmentScope } from "../state/session";
-import { readCloudLinkState, type CloudLinkTarget } from "./linkEnvironment";
 import { hasCloudPublicConfig } from "./publicConfig";
 
-const cloudLinkStateAtom = Atom.family((environmentId: EnvironmentId) =>
-  connectionAtomRuntime
-    .atom(readCloudLinkState({ target: { environmentId } }))
-    .pipe(
-      Atom.swr({ staleTime: 5_000, revalidateOnMount: true }),
-      Atom.setIdleTTL(5 * 60_000),
-      Atom.withLabel(`cloud-link:${environmentId}`),
-    ),
-);
+export const cloudLinkStateAtom = createCloudLinkStateAtom(connectionAtomRuntime);
 
 const EMPTY_CLOUD_LINK_STATE_ATOM = Atom.make(
   AsyncResult.success<EnvironmentCloudLinkStateResult | null>(null),
@@ -47,7 +41,7 @@ export function useCloudLinkState(environmentId: EnvironmentId | null) {
   const resolve = useMessages();
   const canReadRelay = useEnvironmentScope(environmentId, AuthRelayReadScope);
   const target: CloudLinkTarget | null = environmentId === null ? null : { environmentId };
-  const atom =
+  const atom: Atom.Atom<AsyncResult.AsyncResult<EnvironmentCloudLinkStateResult | null, unknown>> =
     environmentId !== null && hasCloudPublicConfig() && canReadRelay
       ? cloudLinkStateAtom(environmentId)
       : EMPTY_CLOUD_LINK_STATE_ATOM;

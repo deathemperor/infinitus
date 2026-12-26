@@ -1,4 +1,5 @@
-import { SecretProviderId, SecretProviderKind } from "@infinitus/contracts";
+import { SecretProviderId } from "@infinitus/contracts/secretReference";
+import { SecretProviderKind } from "@infinitus/contracts/settings";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
 

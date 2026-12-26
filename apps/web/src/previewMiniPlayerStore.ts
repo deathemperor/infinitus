@@ -1,5 +1,7 @@
 import { scopedThreadKey, scopeThreadRef } from "@infinitus/client-runtime/environment";
-import type { DevicePlatform, ScopedThreadRef, ThreadId } from "@infinitus/contracts";
+import type { ThreadId } from "@infinitus/contracts/baseSchemas";
+import type { DevicePlatform } from "@infinitus/contracts/device";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
 import { create } from "zustand";
 
 export interface PreviewMiniPlayerPosition {

@@ -9,14 +9,14 @@ import {
   squashAtomCommandFailure,
 } from "@infinitus/client-runtime/state/runtime";
 import type { EnvironmentProject } from "@infinitus/client-runtime/state/shell";
+import { AuthFilesystemReadScope, AuthOrchestrationOperateScope } from "@infinitus/contracts/auth";
 import {
-  AuthFilesystemReadScope,
-  AuthOrchestrationOperateScope,
   PROJECT_TRACKED_FOLDERS_MAX,
   type ProjectTrackedFolder,
-  type WorkspaceFolderState,
-} from "@infinitus/contracts";
-import { AsyncResult, Atom } from "effect/reactivity";
+} from "@infinitus/contracts/project";
+import type { WorkspaceFolderState } from "@infinitus/contracts/workspaceFolders";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 import { msg, type Msg } from "gt-i18n";
 import { useState } from "react";
 import { Text } from "nitro-ui-renderer";

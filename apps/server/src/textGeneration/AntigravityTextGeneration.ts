@@ -1,4 +1,5 @@
-import { ProviderSetupError, TextGenerationError } from "@infinitus/contracts";
+import { TextGenerationError } from "@infinitus/contracts/git";
+import { ProviderSetupError } from "@infinitus/contracts/providerSetup";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -39,7 +40,6 @@ type AntigravityTextRuntime = Pick<
   | "setMode"
   | "getConfigOptions"
   | "getEvents"
-  | "setModel"
   | "setConfigOption"
   | "prompt"
   | "cancel"

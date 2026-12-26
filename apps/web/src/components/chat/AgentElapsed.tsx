@@ -2,7 +2,7 @@ import {
   workflowMemberCachedLabel,
   type RuntimeSubagent,
 } from "@infinitus/client-runtime/state/subagentRuntime";
-import { isOrchestrationV2WorkActive } from "@infinitus/contracts";
+import { isOrchestrationV2WorkActive } from "@infinitus/contracts/orchestrationV2";
 import { deriveSubagentElapsedMs } from "@infinitus/shared/orchestrationTiming";
 import { msg, useMessages } from "gt-react";
 import type { MessageResolver } from "~/i18n/messages";

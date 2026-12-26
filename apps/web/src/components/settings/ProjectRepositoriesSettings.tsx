@@ -8,13 +8,13 @@ import {
   getBrowseParentPath,
   suggestedTrackedFolders,
 } from "@infinitus/client-runtime/state/projects";
+import { AuthOrchestrationOperateScope } from "@infinitus/contracts/auth";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import {
-  AuthOrchestrationOperateScope,
   PROJECT_TRACKED_FOLDERS_MAX,
-  type EnvironmentId,
   type ProjectTrackedFolder,
-  type WorkspaceFolderState,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/project";
+import type { WorkspaceFolderState } from "@infinitus/contracts/workspaceFolders";
 import { FolderIcon, PlusIcon } from "lucide-react";
 import { msg, T, useGT, useMessages, Var, type Msg } from "gt-react";
 import { useId, useState } from "react";

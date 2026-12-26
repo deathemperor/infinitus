@@ -1,9 +1,7 @@
-import {
-  ProviderInstanceId,
-  RunId,
-  type OrchestrationV2ThreadProjection,
-  type ServerProvider,
-} from "@infinitus/contracts";
+import { RunId } from "@infinitus/contracts/baseSchemas";
+import type { OrchestrationV2ThreadProjection } from "@infinitus/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@infinitus/contracts/providerInstance";
+import type { ServerProvider } from "@infinitus/contracts/server";
 import { describe, expect, it } from "vite-plus/test";
 import {
   resolveModelSwitchChange,

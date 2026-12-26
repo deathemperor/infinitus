@@ -1,4 +1,5 @@
-import { type OrchestrationV2UserInputQuestion, TrimmedNonEmptyString } from "@infinitus/contracts";
+import { TrimmedNonEmptyString } from "@infinitus/contracts/baseSchemas";
+import type { OrchestrationV2UserInputQuestion } from "@infinitus/contracts/orchestrationV2";
 import type { AcpAdapterFlavor } from "@infinitus/provider-acp/server/adapter";
 import * as Schema from "effect/Schema";
 

@@ -1,4 +1,4 @@
-import type { PreviewAnnotationPayload } from "@infinitus/contracts";
+import type { PreviewAnnotationPayload } from "@infinitus/contracts/ipc";
 
 import { dataUrlToFile } from "./imageCompression";
 

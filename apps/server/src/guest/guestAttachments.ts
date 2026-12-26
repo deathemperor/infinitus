@@ -1,7 +1,7 @@
 import {
   GUEST_MESSAGE_MAX_ATTACHMENT_BYTES,
   GUEST_MESSAGE_MAX_ATTACHMENTS,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/guestShare";
 import { splitsSurrogatePair } from "@infinitus/shared/assistantCitations";
 import { imageMimeType } from "@infinitus/shared/image";
 import { markdownDestinationHostPath } from "@infinitus/shared/markdownLinks";

@@ -2,11 +2,9 @@ import {
   managedRuntimeModeDenial,
   providerRuntimeModeLimitMessage,
 } from "@infinitus/client-runtime/contract-labels";
-import type {
-  ManagedPolicySummary,
-  ProviderRuntimeModeLimit,
-  RuntimeMode,
-} from "@infinitus/contracts";
+import type { ManagedPolicySummary } from "@infinitus/contracts/managedPolicy";
+import type { RuntimeMode } from "@infinitus/contracts/providerPolicy";
+import type { ProviderRuntimeModeLimit } from "@infinitus/contracts/server";
 import { mSource, msg } from "gt-react-native";
 
 import type { MessageResolver } from "../../i18n/messages";

@@ -1,6 +1,6 @@
-import type { VcsListRefsResult } from "@infinitus/contracts";
+import type { VcsListRefsResult } from "@infinitus/contracts/git";
 import * as Option from "effect/Option";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 
 export function isPaginatedBranchesNextPagePending<E>(
   results: ReadonlyArray<AsyncResult.AsyncResult<VcsListRefsResult, E>>,

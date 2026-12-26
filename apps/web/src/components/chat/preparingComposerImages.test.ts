@@ -1,5 +1,6 @@
 import { scopeThreadRef } from "@infinitus/client-runtime/environment";
-import { EnvironmentId, ProviderDriverKind, ThreadId } from "@infinitus/contracts";
+import { EnvironmentId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import { ProviderDriverKind } from "@infinitus/contracts/providerInstance";
 import { expect, it } from "vite-plus/test";
 
 import { composerTargetKey, useComposerDraftStore } from "../../composerDraftStore";

@@ -1,4 +1,4 @@
-import type { UsageProviderKind } from "@infinitus/contracts";
+import type { UsageProviderKind } from "@infinitus/contracts/usage";
 import type { DailyTotals } from "@infinitus/shared/usageMerge";
 
 import { PROVIDER_ORDER } from "./usageProviders";

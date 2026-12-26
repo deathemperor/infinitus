@@ -1,4 +1,5 @@
-import { CommandId, ProviderInstanceId, ThreadId } from "@infinitus/contracts";
+import { CommandId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import { ProviderInstanceId } from "@infinitus/contracts/providerInstance";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

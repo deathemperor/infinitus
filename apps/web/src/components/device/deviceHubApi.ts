@@ -1,6 +1,6 @@
 import { withDeviceHubQuery } from "@infinitus/client-runtime/state/deviceHubAccess";
 import type { DeviceHubAccess } from "@infinitus/client-runtime/state/deviceHubAccess";
-import type { DevicePlatform } from "@infinitus/contracts";
+import type { DevicePlatform } from "@infinitus/contracts/device";
 
 export interface DeviceAxElement {
   readonly id: string;

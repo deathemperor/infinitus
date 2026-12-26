@@ -1,13 +1,15 @@
 import { thrownErrorMessage } from "@infinitus/client-runtime/errors";
 
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
+import type {
+  DesktopSnapShotShortcutAvailability,
+  DesktopSnapShotSetupAction,
+} from "@infinitus/contracts/ipc";
 import {
   isModifierPairShortcut,
   type ClientSettingsPatch,
-  type DesktopSnapShotShortcutAvailability,
-  type DesktopSnapShotSetupAction,
   type SnapShotShortcut,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/settings";
 import { PlayIcon } from "lucide-react";
 import { settlePromise } from "@infinitus/client-runtime/state/runtime";
 import * as Cause from "effect/Cause";
