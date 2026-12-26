@@ -1,8 +1,8 @@
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import type {
   BrowserNavigationTarget,
-  EnvironmentId,
   PreviewUrlResolution,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/previewAutomation";
 import { isLoopbackHost, normalizePreviewUrl } from "@infinitus/shared/preview";
 import {
   isLocalLoopbackHost,

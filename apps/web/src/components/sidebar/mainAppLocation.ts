@@ -17,9 +17,13 @@ export function isAppModalPage(pathname: string) {
 export function isSidebarUtilityPage(pathname: string) {
   return (
     pathname.startsWith("/projects/") ||
+<<<<<<< HEAD
     /^\/(pull-requests|issues|workflows)\/?$/.test(pathname) ||
     // Fork: the Accounts, Stats and Utilization pages in the same row.
     /^\/(accounts|stats|utilization)\/?$/.test(pathname)
+=======
+    /^\/(pull-requests|issues|workflows|wrapped)\/?$/.test(pathname)
+>>>>>>> upstream-sync-05d967080d-upstream-renamed
   );
 }
 

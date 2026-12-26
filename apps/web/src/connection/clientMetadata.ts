@@ -1,10 +1,16 @@
 import type {
   AuthClientMetadataDeviceType,
   AuthClientPresentationMetadata,
+<<<<<<< HEAD
   ClientOs,
   DesktopBridge,
 } from "@infinitus/contracts";
 import { PRODUCT_NAME } from "@infinitus/shared/productName";
+=======
+} from "@infinitus/contracts/auth";
+import type { ClientOs } from "@infinitus/contracts/baseSchemas";
+import type { DesktopBridge } from "@infinitus/contracts/ipc";
+>>>>>>> upstream-sync-05d967080d-upstream-renamed
 
 export interface BrowserIdentity {
   readonly userAgent: string;

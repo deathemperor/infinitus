@@ -1,9 +1,9 @@
+import type { ChatAttachment } from "@infinitus/contracts/chatAttachment";
 import {
-  type ChatAttachment,
   isCompactionCommandMessage,
   type OrchestrationV2Actor,
   type OrchestrationV2CreationSource,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/orchestrationV2";
 import { assistantCitationsToPlainText } from "@infinitus/shared/assistantCitations";
 import { isAttachmentOnlyBootstrapPrompt } from "@infinitus/shared/composerContextReferences";
 import { voiceMessageDuration } from "@infinitus/shared/speech";

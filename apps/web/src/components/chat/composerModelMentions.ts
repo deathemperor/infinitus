@@ -1,5 +1,5 @@
 import { rankComposerModelMentions } from "@infinitus/client-runtime/composer-model-mentions";
-import type { ProviderInstanceId } from "@infinitus/contracts";
+import type { ProviderInstanceId } from "@infinitus/contracts/providerInstance";
 
 import { isProviderInstancePickerReady, type ProviderInstanceEntry } from "../../providerInstances";
 import type { ComposerCommandItem } from "./ComposerCommandMenu";

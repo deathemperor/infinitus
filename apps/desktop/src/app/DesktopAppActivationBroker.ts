@@ -4,8 +4,12 @@ import {
   type DesktopAppActivationFailure,
   type DesktopAppActivationRequest,
   type DesktopAppActivationResponse,
+<<<<<<< HEAD
 } from "@infinitus/contracts";
 import { PRODUCT_NAME } from "@infinitus/shared/productName";
+=======
+} from "@infinitus/contracts/desktopAppActivation";
+>>>>>>> upstream-sync-05d967080d-upstream-renamed
 
 interface PendingActivation {
   readonly request: DesktopAppActivationRequest;

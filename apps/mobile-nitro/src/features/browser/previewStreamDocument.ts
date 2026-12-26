@@ -1,5 +1,5 @@
 import type { DeviceHubAccess } from "@infinitus/client-runtime/device/hub-access";
-import type { PreviewStreamHostSetup } from "@infinitus/contracts";
+import type { PreviewStreamHostSetup } from "@infinitus/contracts/preview";
 import type {
   PreviewStreamControl,
   PreviewStreamDownload,

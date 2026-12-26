@@ -1,9 +1,6 @@
-import {
-  AuthTerminalOperateScope,
-  type DesktopPortForward,
-  type EnvironmentId,
-  type ThreadId,
-} from "@infinitus/contracts";
+import { AuthTerminalOperateScope } from "@infinitus/contracts/auth";
+import type { EnvironmentId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import type { DesktopPortForward } from "@infinitus/contracts/ipc";
 import { useAtomValue } from "@effect/atom-react";
 import { useMessages, useGT } from "gt-react";
 import { CableIcon, ClipboardCopyIcon, ExternalLinkIcon, SquareIcon } from "lucide-react";

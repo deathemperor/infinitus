@@ -1,4 +1,4 @@
-import type { EnvironmentId, ThreadId } from "@infinitus/contracts";
+import type { EnvironmentId, ThreadId } from "@infinitus/contracts/baseSchemas";
 import type { ClientSettings } from "@infinitus/contracts/settings";
 import { msg, type Msg } from "gt-react";
 

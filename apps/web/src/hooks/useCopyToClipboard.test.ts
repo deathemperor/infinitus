@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 
-import { EnvironmentId, ThreadId, type ThreadPullRequestLink } from "@infinitus/contracts";
+import { EnvironmentId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import type { ThreadPullRequestLink } from "@infinitus/contracts/threadPullRequest";
 import { COMPOSER_CONTEXT_CLIPBOARD_MIME } from "@infinitus/shared/composerContextClipboard";
 
 import { toastManager } from "../components/ui/toast";

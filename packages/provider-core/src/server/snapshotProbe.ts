@@ -1,8 +1,8 @@
+import type { CustomModelSetting, ModelCapabilities } from "@infinitus/contracts/model";
+import type { ProviderDriverKind } from "@infinitus/contracts/providerInstance";
+import type { RuntimeMode } from "@infinitus/contracts/providerPolicy";
+import type { ServerProviderUsageLimits } from "@infinitus/contracts/providerUsageLimits";
 import type {
-  CustomModelSetting,
-  ProviderDriverKind,
-  ModelCapabilities,
-  RuntimeMode,
   ServerProvider,
   ServerProviderAuth,
   ServerProviderSkill,
@@ -10,8 +10,7 @@ import type {
   ServerProviderModel,
   ServerProviderUpdateRequiredModel,
   ServerProviderState,
-  ServerProviderUsageLimits,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/server";
 import * as Effect from "effect/Effect";
 import * as PlatformError from "effect/PlatformError";
 import * as Schema from "effect/Schema";

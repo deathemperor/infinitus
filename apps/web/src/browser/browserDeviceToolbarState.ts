@@ -1,4 +1,4 @@
-import type { PreviewViewportSetting } from "@infinitus/contracts";
+import type { PreviewViewportSetting } from "@infinitus/contracts/preview";
 
 export async function commitViewportAndAspectRatio(
   setting: PreviewViewportSetting,

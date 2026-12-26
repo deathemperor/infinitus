@@ -1,8 +1,9 @@
-import { sessionHasLegacyPermissions, type EnvironmentId } from "@infinitus/contracts";
+import { sessionHasLegacyPermissions } from "@infinitus/contracts/auth";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import type { AnyRouter } from "@tanstack/react-router";
 import { msg } from "gt-react";
 import * as Schema from "effect/Schema";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 
 import { getLocalStorageItem, setLocalStorageItem } from "../hooks/useLocalStorage";
 import type { MessageResolver } from "../i18n/messages";
@@ -119,5 +120,7 @@ export function startPermissionUpdateNotices(router: AnyRouter, m: MessageResolv
   return () => {
     stopShowing();
     stopWithdrawing();
+    for (const withdraw of shown.values()) withdraw();
+    shown.clear();
   };
 }

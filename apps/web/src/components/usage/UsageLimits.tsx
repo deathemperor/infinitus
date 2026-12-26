@@ -1,13 +1,13 @@
+import { AuthProvidersManageScope } from "@infinitus/contracts/auth";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import {
-  AuthProvidersManageScope,
-  type EnvironmentId,
   type ProviderConsumeResetCreditOutcome,
   ProviderConsumeResetCreditInput,
-  ServerProvider,
   ServerProviderResetCredits,
   ServerProviderUsageWindow,
-  UsageProviderKind,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/providerUsageLimits";
+import { ServerProvider } from "@infinitus/contracts/server";
+import { UsageProviderKind } from "@infinitus/contracts/usage";
 import { useAtomValue } from "@effect/atom-react";
 import { normalizeProviderAccentColor } from "@infinitus/client-runtime/state/provider-instance-display";
 import { resetCreditFailureText } from "@infinitus/client-runtime/state/usage";
@@ -290,16 +290,24 @@ export function useResetCredit(
   const consume = useAtomCommand(serverEnvironment.consumeResetCredit, { reportFailure: false });
   const m = useMessages();
   const [confirming, setConfirming] = useState(false);
-  const [busy, setBusy] = useState(false);
+  const [busyKey, setBusyKey] = useState<string | null>(null);
   const [status, setStatus] = useState<string | null>(null);
 
   const redeem = async () => {
     setConfirming(false);
+<<<<<<< HEAD
     if (!readEnvironmentScope(environmentId, AuthProvidersManageScope)) return;
     setBusy(true);
     setStatus(null);
     const result = await consume({ environmentId, input });
     setBusy(false);
+=======
+    if (!choice || !readEnvironmentScope(environmentId, AuthProvidersManageScope)) return;
+    setBusyKey(choice.key);
+    setStatus(null);
+    const result = await consume({ environmentId, input: choice.input });
+    setBusyKey(null);
+>>>>>>> upstream-sync-05d967080d-upstream-renamed
     if (result._tag === "Success") {
       setStatus(
         result.value.warning ??
@@ -314,7 +322,26 @@ export function useResetCredit(
     setStatus(resetCreditFailureText(result, m));
   };
 
+<<<<<<< HEAD
   return { canManageProviders, confirming, setConfirming, busy, status, redeem };
+=======
+  const confirm = (next: ResetCreditChoice) => {
+    if (!readEnvironmentScope(environmentId, AuthProvidersManageScope)) return;
+    setChoice(next);
+    setConfirming(true);
+  };
+
+  return {
+    canManageProviders,
+    choice,
+    confirming,
+    setConfirming,
+    confirm,
+    busyKey,
+    status,
+    redeem,
+  };
+>>>>>>> upstream-sync-05d967080d-upstream-renamed
 }
 
 /** Require confirmation because redemption spends credits. Mount outside popovers, which stack above
@@ -431,6 +458,7 @@ export function ResetCredits({
   readonly credits: ServerProviderResetCredits;
   readonly now: number;
 }) {
+<<<<<<< HEAD
   if (!credits.kinds?.length) {
     return (
       <ResetCreditLine environmentId={environmentId} input={input} credits={credits} now={now} />
@@ -470,11 +498,24 @@ function ResetCreditLine({
     input,
     kind,
   );
+=======
+  const {
+    canManageProviders,
+    choice,
+    confirming,
+    setConfirming,
+    confirm,
+    busyKey,
+    status,
+    redeem,
+  } = useResetCredit(environmentId);
+>>>>>>> upstream-sync-05d967080d-upstream-renamed
   const gt = useGT();
   const m = useMessages();
   if (credits.availableCount === 0 && status === null) return null;
   const hold = resetHoldText(credits, now, m);
   return (
+<<<<<<< HEAD
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
       <span className="tabular-nums">
         {kind ? `${resetKindTitle(kind)} · ` : ""}
@@ -493,6 +534,24 @@ function ResetCreditLine({
         </Button>
       ) : null}
       {hold ? <span>{hold}</span> : null}
+=======
+    <div className="flex flex-col gap-1 text-xs text-muted-foreground">
+      {resetCreditChoices(credits, input, now, false, m).map((choice) => (
+        <div key={choice.key} className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <span className="tabular-nums">{choice.summary}</span>
+          {choice.availableCount > 0 ? (
+            <Button
+              size="xs"
+              variant="outline"
+              disabled={busyKey !== null || !canManageProviders}
+              onClick={() => confirm(choice)}
+            >
+              {busyKey === choice.key ? gt`Using…` : choice.actionLabel}
+            </Button>
+          ) : null}
+        </div>
+      ))}
+>>>>>>> upstream-sync-05d967080d-upstream-renamed
       {status ? <span className="text-foreground">{status}</span> : null}
       {/* The provider's own name for the offer is a sentence; it gets its own line. */}
       {credits.label && credits.availableCount > 0 ? (

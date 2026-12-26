@@ -1,13 +1,10 @@
 import { scopedThreadKey } from "@infinitus/client-runtime/environment";
 import type { EnvironmentThreadShell } from "@infinitus/client-runtime/state/models";
-import { threadCanStartHandoff } from "@infinitus/client-runtime/state/peerLinks";
-import type {
-  EnvironmentId,
-  ProjectId,
-  ScopedThreadRef,
-  ThreadWorkspaceDestination,
-} from "@infinitus/contracts";
-import { Atom } from "effect/reactivity";
+import { threadCanChangeProject } from "@infinitus/client-runtime/state/peerLinks";
+import type { EnvironmentId, ProjectId } from "@infinitus/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
+import type { ThreadWorkspaceDestination } from "@infinitus/contracts/rpc";
+import * as Atom from "effect/reactivity/Atom";
 
 import {
   dispatchCommandPalette,
@@ -32,7 +29,7 @@ export interface ThreadWorkspaceDialogRequest {
   readonly id: number;
   readonly thread: ScopedThreadRef;
   readonly mode: "project" | "scratch";
-  /** Preselected destination, set when the thread was dropped on a project folder. */
+  /** Listed first, set when the thread was dropped on a project folder. */
   readonly projectId?: ProjectId;
 }
 
@@ -83,17 +80,12 @@ export function closeThreadWorkspaceDialog(request: ThreadWorkspaceDialogRequest
   }
 }
 
-export function readCanMoveThreadWorkspace(environmentId: EnvironmentId) {
-  return appAtomRegistry.get(canMoveThreadWorkspaceAtom(environmentId));
-}
-
 /** The limits "Move to project" in the thread menu and a drop on a project folder share. */
 export function canMoveThreadWorkspace(
   thread: Pick<EnvironmentThreadShell, "environmentId" | "lineage" | "handoff">,
 ) {
   return (
-    thread.lineage.relationshipToParent !== "subagent" &&
-    threadCanStartHandoff(thread.handoff) &&
-    readCanMoveThreadWorkspace(thread.environmentId)
+    threadCanChangeProject(thread) &&
+    appAtomRegistry.get(canMoveThreadWorkspaceAtom(thread.environmentId))
   );
 }

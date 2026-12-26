@@ -1,10 +1,9 @@
 import * as Dialog from "../../components/ui/Dialog";
+import type { EnvironmentId, ThreadId } from "@infinitus/contracts/baseSchemas";
 import {
   ComposerContextId,
   COMPOSER_CONTEXT_TERMINAL_TEXT_MAX_CHARS,
-  type EnvironmentId,
-  type ThreadId,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/composerContext";
 import { formatComposerContextReference } from "@infinitus/shared/composerContextReferences";
 import { useMessages, msg, T, useGT } from "gt-react-native";
 import { useState } from "react";

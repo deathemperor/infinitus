@@ -1,4 +1,5 @@
-import { type AuthEnvironmentScope, EnvironmentHttpApi } from "@infinitus/contracts";
+import type { AuthEnvironmentScope } from "@infinitus/contracts/auth";
+import { EnvironmentHttpApi } from "@infinitus/contracts/environmentHttp";
 import * as Cause from "effect/Cause";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";

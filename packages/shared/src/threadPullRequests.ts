@@ -1,4 +1,7 @@
-import type { ThreadLinkedPullRequest, ThreadPullRequestLink } from "@infinitus/contracts";
+import type {
+  ThreadLinkedPullRequest,
+  ThreadPullRequestLink,
+} from "@infinitus/contracts/threadPullRequest";
 
 import { parseUrl } from "./url.ts";
 

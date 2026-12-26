@@ -1,4 +1,4 @@
-import { ProjectId } from "@infinitus/contracts";
+import { ProjectId } from "@infinitus/contracts/baseSchemas";
 import { describe, expect, it } from "vite-plus/test";
 
 import { pullRequestCandidateForIssueLink } from "./pullRequestNavigation";

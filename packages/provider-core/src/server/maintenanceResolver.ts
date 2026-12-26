@@ -8,11 +8,8 @@ import type {
   ProviderMaintenanceCapabilities,
   ProviderMaintenanceCommandAction,
 } from "@infinitus/provider-core/server/maintenance";
-import {
-  ProviderDriverKind,
-  type ServerProvider,
-  type ServerProviderVersionAdvisory,
-} from "@infinitus/contracts";
+import { ProviderDriverKind } from "@infinitus/contracts/providerInstance";
+import type { ServerProvider, ServerProviderVersionAdvisory } from "@infinitus/contracts/server";
 import { stripAppImageRuntimeEnv } from "@infinitus/shared/appImageRuntimeEnv";
 import { compareSemverVersions, satisfiesSemverRange } from "@infinitus/shared/semver";
 import * as HostProcess from "@infinitus/shared/HostProcess";
@@ -1224,6 +1221,7 @@ export const resolveHomebrewProviderMaintenance = Effect.fn("resolveHomebrewProv
       // does first. Every keg of this brew shares the one update lock, hence the one key.
       refreshLatestVersionSource: {
         key: ["homebrew-update", brewPath].join("\0"),
+        lockKey: HOMEBREW_UPDATE_LOCK_KEY,
         run: Effect.gen(function* () {
           // Brew reports the opt-out itself, since brew.env can set it too.
           const config = yield* runProbe(brewPath, ["config"], context.env);
@@ -1523,7 +1521,22 @@ export const resolveProviderMaintenanceCapabilitiesEffect = Effect.fn(
       env,
       platform: yield* HostProcess.Platform,
     };
-    const capabilities = yield* resolver.resolve(context);
+    const resolved = yield* resolver.resolve(context);
+    const update = resolved.update;
+    // The updater runs in the server's environment, which can lack the package manager that
+    // installed the provider.
+    const canRunUpdate =
+      update === null ||
+      (yield* resolveCommandPath(update.executable, {
+        env: { ...stripAppImageRuntimeEnv(yield* HostProcess.Environment), ...update.env },
+      })) !== null;
+    const capabilities = canRunUpdate
+      ? resolved
+      : makeManualOnlyProviderMaintenanceCapabilities({
+          provider: resolved.provider,
+          packageName: resolved.packageName,
+          installPath: realCommandPath,
+        });
     return {
       ...capabilities,
       commandPath:

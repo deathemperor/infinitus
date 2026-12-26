@@ -1,4 +1,5 @@
-import type { EnvironmentId, ScopedThreadRef } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
 import { normalizeMarkdownLinkDestination } from "@infinitus/shared/markdownLinks";
 import {
   flattenThemeColor,

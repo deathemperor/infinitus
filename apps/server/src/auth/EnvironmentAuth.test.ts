@@ -5,7 +5,7 @@ import { PRODUCT_NAME } from "@infinitus/shared/productName";
 import {
   AuthAdministrativeClientScopes,
   connectDeviceVerificationCode,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/auth";
 import { expect, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

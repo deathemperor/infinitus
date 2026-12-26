@@ -1,4 +1,4 @@
-import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@infinitus/contracts";
+import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@infinitus/contracts/settings";
 import {
   noCompatibilityPolicy,
   type ProviderCompatibilityLookup,

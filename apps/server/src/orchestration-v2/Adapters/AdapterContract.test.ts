@@ -1,9 +1,5 @@
-import {
-  ClaudeSettings,
-  CodexSettings,
-  ProviderDriverKind,
-  ProviderInstanceId,
-} from "@infinitus/contracts";
+import { ProviderDriverKind, ProviderInstanceId } from "@infinitus/contracts/providerInstance";
+import { ClaudeSettings, CodexSettings } from "@infinitus/contracts/settings";
 import {
   AcpProviderCapabilities,
   makeAcpAdapter,

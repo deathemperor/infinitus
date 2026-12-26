@@ -1,4 +1,5 @@
-import { ServerSettings, SourceControlProviderKind } from "@infinitus/contracts";
+import { ServerSettings } from "@infinitus/contracts/settings";
+import { SourceControlProviderKind } from "@infinitus/contracts/sourceControl";
 import * as HostProcess from "@infinitus/shared/HostProcess";
 import { assert, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";

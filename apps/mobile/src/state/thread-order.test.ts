@@ -1,6 +1,6 @@
 import type { EnvironmentThreadShell } from "@infinitus/client-runtime/state/shell";
-import { EnvironmentId, ThreadId } from "@infinitus/contracts";
-import type { Atom } from "effect/reactivity";
+import { EnvironmentId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import type * as Atom from "effect/reactivity/Atom";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 
 import { createPendingThreadOrder } from "../features/threads/threadOrder";

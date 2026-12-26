@@ -12,8 +12,8 @@ import type {
   PullRequestMergeability,
   PullRequestReviewThread,
   PullRequestViewerPermissions,
-} from "@infinitus/contracts";
-import { SourceControlProviderKind } from "@infinitus/contracts";
+} from "@infinitus/contracts/pullRequest";
+import { SourceControlProviderKind } from "@infinitus/contracts/sourceControl";
 import {
   PullRequestProviderError,
   type ProviderChangeRequest,

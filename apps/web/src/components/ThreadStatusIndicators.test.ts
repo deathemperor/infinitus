@@ -1,5 +1,6 @@
-import { SourceControlProviderKind } from "@infinitus/contracts";
-import { ProjectId, type VcsStatusResult } from "@infinitus/contracts";
+import { ProjectId } from "@infinitus/contracts/baseSchemas";
+import type { VcsStatusResult } from "@infinitus/contracts/git";
+import { SourceControlProviderKind } from "@infinitus/contracts/sourceControl";
 import { describe, expect, it } from "@effect/vitest";
 
 import {
