@@ -1,7 +1,9 @@
 import { RegistryContext } from "@effect/atom-react";
-import { EnvironmentId, ThreadId, type DeviceServiceState } from "@infinitus/contracts";
+import { EnvironmentId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import type { DeviceServiceState } from "@infinitus/contracts/device";
 import { scopedThreadKey } from "@infinitus/client-runtime/environment";
-import { AsyncResult, Atom } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 import { expect, it, vi } from "vite-plus/test";
 import { page } from "vite-plus/test/browser";
 import { useEffect } from "react";

@@ -1,5 +1,6 @@
 import { assert, describe, it } from "@effect/vitest";
-import { ProviderDriverKind, ProviderInstanceId, type ServerProvider } from "@infinitus/contracts";
+import { ProviderDriverKind, ProviderInstanceId } from "@infinitus/contracts/providerInstance";
+import type { ServerProvider } from "@infinitus/contracts/server";
 import * as ModelManifest from "./ModelManifest.ts";
 import {
   applyProviderCompatibility,

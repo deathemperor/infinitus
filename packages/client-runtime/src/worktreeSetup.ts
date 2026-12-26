@@ -1,4 +1,5 @@
-import type { OrchestrationV2Run, WorktreeSetupSnapshot } from "@infinitus/contracts";
+import type { OrchestrationV2Run } from "@infinitus/contracts/orchestrationV2";
+import type { WorktreeSetupSnapshot } from "@infinitus/contracts/worktreeSetup";
 import * as DateTime from "effect/DateTime";
 
 type SetupRun = Pick<OrchestrationV2Run, "startedAt" | "status" | "userMessageId" | "requestedAt">;

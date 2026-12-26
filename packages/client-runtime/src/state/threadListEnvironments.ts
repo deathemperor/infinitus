@@ -1,11 +1,11 @@
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { EnvironmentMachineKind } from "@infinitus/contracts/environment";
 import {
   resolveEnvironmentMachineKind,
-  type EnvironmentId,
-  type EnvironmentMachineKind,
   type ServerConfig,
   type ServerProvider,
-} from "@infinitus/contracts";
-import { Atom } from "effect/reactivity";
+} from "@infinitus/contracts/server";
+import * as Atom from "effect/reactivity/Atom";
 
 export type ThreadListProvider = Pick<
   ServerProvider,

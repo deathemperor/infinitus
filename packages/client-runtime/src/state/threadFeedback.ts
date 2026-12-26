@@ -1,5 +1,6 @@
 import { thrownErrorMessage } from "../errors/translatable.ts";
-import { MessageId, type ProviderUploadFeedbackResult } from "@infinitus/contracts";
+import { MessageId } from "@infinitus/contracts/baseSchemas";
+import type { ProviderUploadFeedbackResult } from "@infinitus/contracts/provider";
 
 import {
   isAtomCommandInterrupted,

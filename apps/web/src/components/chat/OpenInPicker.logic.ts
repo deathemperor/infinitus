@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 
 import type { RemoteOpenMode } from "../../remoteOpen";
 

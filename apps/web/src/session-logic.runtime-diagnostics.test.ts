@@ -1,4 +1,5 @@
-import { RunId, ThreadId, TurnItemId, type OrchestrationV2TurnItem } from "@infinitus/contracts";
+import { RunId, ThreadId, TurnItemId } from "@infinitus/contracts/baseSchemas";
+import type { OrchestrationV2TurnItem } from "@infinitus/contracts/orchestrationV2";
 import * as DateTime from "effect/DateTime";
 import { describe, expect, it } from "vite-plus/test";
 
@@ -79,7 +80,7 @@ describe("runtime diagnostics in the v2 work log", () => {
     );
 
     expect(workEntryDisplayLabel(entry, undefined)).toBe("Retrying provider (2/5)");
-    expect(entry.detail).toBe(`${retainedMessage} Retrying in 1.5s.`);
+    expect(entry.detail).toBe(`${retainedMessage} Waiting 1.5s before retry.`);
   });
 
   it("keeps a diagnostic separate from adjacent tool summaries", () => {

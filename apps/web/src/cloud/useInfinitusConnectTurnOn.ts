@@ -1,15 +1,12 @@
-import {
-  AuthRelayReadScope,
-  AuthRelayWriteScope,
-  type EnvironmentId,
-  managedCapabilityDenial,
-} from "@infinitus/contracts";
+import { AuthRelayReadScope, AuthRelayWriteScope } from "@infinitus/contracts/auth";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import { managedCapabilityDenial } from "@infinitus/contracts/managedPolicy";
 
 import { useManagedPolicy } from "../state/managedPolicy";
 import { useEnvironmentCanConfigureRelay, useEnvironmentScope } from "../state/session";
 import { useCloudLinkState } from "./cloudLinkState";
 import { hasCloudPublicConfig } from "./publicConfig";
-import { resolveInfinitusConnectTurnOn } from "./t3ConnectState";
+import { resolveInfinitusConnectTurnOn } from "@infinitus/client-runtime/t3-connect-state";
 
 /** Whether this client can turn on T3 Connect for `environmentId`, and if not, why. */
 export function useInfinitusConnectTurnOn(environmentId: EnvironmentId | null) {

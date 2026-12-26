@@ -2,9 +2,9 @@ import {
   AuthEnvironmentMaintainScope,
   sessionGrantsScope,
   type AuthSessionState,
-  type ExecutionEnvironmentCapabilities,
-  type ServerProvider,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/auth";
+import type { ExecutionEnvironmentCapabilities } from "@infinitus/contracts/environment";
+import type { ServerProvider } from "@infinitus/contracts/server";
 import {
   CLI_RELEASES_PAGE_URL,
   cliReleaseChannelOf,

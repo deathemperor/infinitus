@@ -1,8 +1,6 @@
-import {
-  AuthOrchestrationReadScope,
-  EnvironmentHttpApi,
-  requiredScopesForProjectMutation,
-} from "@infinitus/contracts";
+import { AuthOrchestrationReadScope } from "@infinitus/contracts/auth";
+import { EnvironmentHttpApi } from "@infinitus/contracts/environmentHttp";
+import { requiredScopesForProjectMutation } from "@infinitus/contracts/settings";
 import * as Effect from "effect/Effect";
 import * as HttpApiBuilder from "effect/http-api/HttpApiBuilder";
 

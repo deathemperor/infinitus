@@ -1,10 +1,10 @@
 import {
   AuthOrchestrationOperateScope,
   EnvironmentAuthorizationError,
-  EnvironmentId,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/auth";
+import { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import * as Cause from "effect/Cause";
-import { AtomRegistry } from "effect/reactivity";
+import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import { afterEach, beforeEach, vi } from "vite-plus/test";

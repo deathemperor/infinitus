@@ -1,5 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
-import { threadIssueKeyOf, type ScopedThreadRef, type ThreadIssueLink } from "@infinitus/contracts";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
+import { threadIssueKeyOf, type ThreadIssueLink } from "@infinitus/contracts/issue";
 import { formatCount } from "@infinitus/shared/usageFormat";
 import { useGT, useLocale, plural, part } from "gt-react";
 import { MessageSquareIcon } from "lucide-react";

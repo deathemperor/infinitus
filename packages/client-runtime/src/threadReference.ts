@@ -1,8 +1,6 @@
-import type {
-  ComposerContextClipboardFragment,
-  ScopedThreadRef,
-  ThreadPullRequestLink,
-} from "@infinitus/contracts";
+import type { ComposerContextClipboardFragment } from "@infinitus/contracts/composerContextClipboard";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
+import type { ThreadPullRequestLink } from "@infinitus/contracts/threadPullRequest";
 import { threadContextRecord } from "@infinitus/shared/composerContextReferences";
 import { hostedThreadLink } from "@infinitus/shared/threadLinks";
 

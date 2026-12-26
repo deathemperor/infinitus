@@ -1,4 +1,5 @@
-import { EnvironmentId, type PersistedSavedEnvironmentRecord } from "@infinitus/contracts";
+import { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { PersistedSavedEnvironmentRecord } from "@infinitus/contracts/ipc";
 import { fromLenientJson } from "@infinitus/shared/schemaJson";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

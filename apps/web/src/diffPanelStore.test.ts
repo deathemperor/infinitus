@@ -1,4 +1,4 @@
-import { EnvironmentId, RunId, ThreadId, TurnItemId } from "@infinitus/contracts";
+import { EnvironmentId, RunId, ThreadId, TurnItemId } from "@infinitus/contracts/baseSchemas";
 import * as DateTime from "effect/DateTime";
 import { scopedThreadKey } from "@infinitus/client-runtime/environment";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
@@ -66,6 +66,14 @@ describe("diffPanelStore", () => {
       filePath: "src/app.ts",
     });
     expect(persistWrite).toHaveBeenCalledOnce();
+
+    store.selectBranchBaseRef(ref, "origin/dev");
+    store.selectTurn(ref, latestTurnId);
+    store.reconcileTurnSelection(ref, []);
+    expect(selectThreadDiffPanelSelection(useDiffPanelStore.getState(), ref)).toEqual({
+      kind: "branch",
+      baseRef: "origin/dev",
+    });
   });
 
   it("refreshes a live tool-call target when its source item completes", () => {

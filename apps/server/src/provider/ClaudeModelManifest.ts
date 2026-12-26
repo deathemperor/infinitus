@@ -1,4 +1,4 @@
-import { TrimmedNonEmptyString } from "@infinitus/contracts";
+import { TrimmedNonEmptyString } from "@infinitus/contracts/baseSchemas";
 import { compareSemverVersions, parseSemver } from "@infinitus/shared/semver";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

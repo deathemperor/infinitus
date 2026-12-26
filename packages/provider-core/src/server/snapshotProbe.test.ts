@@ -1,5 +1,5 @@
 import { describe, expect, it } from "@effect/vitest";
-import type { ModelCapabilities } from "@infinitus/contracts";
+import type { ModelCapabilities } from "@infinitus/contracts/model";
 import * as HostProcess from "@infinitus/shared/HostProcess";
 import { createModelCapabilities } from "@infinitus/shared/model";
 import * as Effect from "effect/Effect";

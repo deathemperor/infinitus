@@ -6,8 +6,10 @@ import {
   blockedAssetUrlState,
   EMPTY_ASSET_URL_ATOM,
 } from "@infinitus/client-runtime/state/assets";
-import type { AssetCreateUrlResult, AssetResource, EnvironmentId } from "@infinitus/contracts";
-import { AsyncResult, Atom } from "effect/reactivity";
+import type { AssetCreateUrlResult, AssetResource } from "@infinitus/contracts/assets";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 
 import { assetEnvironment } from "~/state/assets";
 import { useFilesystemReadAccess } from "~/state/filesystem";

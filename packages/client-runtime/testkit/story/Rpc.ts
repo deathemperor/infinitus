@@ -1,15 +1,14 @@
+import { ClientActivityReportInput } from "@infinitus/contracts/background";
+import { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import { WS_METHODS } from "@infinitus/contracts/rpc";
 import {
-  ClientActivityReportInput,
-  DEFAULT_SERVER_SETTINGS,
-  EnvironmentId,
   ServerConfig,
   ServerConfigStreamEvent,
-  WS_METHODS,
   compactProviderModelCapabilities,
-  encodeSparseServerSettings,
   type ServerConfig as ServerConfigType,
   type ServerConfigStreamEvent as ServerConfigStreamEventType,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/server";
+import { DEFAULT_SERVER_SETTINGS, encodeSparseServerSettings } from "@infinitus/contracts/settings";
 import { splitSocketFrame } from "@infinitus/shared/socketFrameParts";
 import { expect } from "@effect/vitest";
 import * as Clock from "effect/Clock";

@@ -3,11 +3,8 @@ import {
   createPeerPairingCodeCommand,
 } from "@infinitus/client-runtime/state/peerPairingCode";
 import { runAtomCommand, squashAtomCommandFailure } from "@infinitus/client-runtime/state/runtime";
-import type {
-  AuthMcpClientAccess,
-  AuthPairingCredentialResult,
-  EnvironmentId,
-} from "@infinitus/contracts";
+import type { AuthMcpClientAccess, AuthPairingCredentialResult } from "@infinitus/contracts/auth";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import * as Result from "effect/Result";
 
 import { connectionAtomRuntime } from "../connection/runtime";

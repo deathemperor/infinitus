@@ -1,4 +1,5 @@
-import type { ThreadId, WorktreeSetupSnapshot } from "@infinitus/contracts";
+import type { ThreadId } from "@infinitus/contracts/baseSchemas";
+import type { WorktreeSetupSnapshot } from "@infinitus/contracts/worktreeSetup";
 import {
   holdWorktreeSetupSnapshot,
   worktreeSetupSettledTurn,

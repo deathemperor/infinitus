@@ -1,4 +1,4 @@
-import type { ResourceTelemetryProcess } from "@infinitus/contracts";
+import type { ResourceTelemetryProcess } from "@infinitus/contracts/resourceTelemetry";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

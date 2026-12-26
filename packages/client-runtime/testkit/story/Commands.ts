@@ -1,18 +1,21 @@
+import type {
+  AuthEnvironmentScope,
+  AuthSessionState,
+  EnvironmentAuthorizationError,
+} from "@infinitus/contracts/auth";
+import type { EnvironmentId, ProjectId } from "@infinitus/contracts/baseSchemas";
+import type { ScopedProjectRef } from "@infinitus/contracts/environment";
 import {
   PeerLink,
   PeerLinkSummary,
+  type PeerLinkSummary as PeerLinkSummaryType,
+} from "@infinitus/contracts/peerLink";
+import {
   ProjectReadFileError,
   ProjectReadFileResult,
-  WS_METHODS,
-  type AuthEnvironmentScope,
-  type AuthSessionState,
-  type EnvironmentAuthorizationError,
-  type EnvironmentId,
-  type PeerLinkSummary as PeerLinkSummaryType,
-  type ProjectId,
   type ProjectReadFileResult as ProjectReadFileResultType,
-  type ScopedProjectRef,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/project";
+import { WS_METHODS } from "@infinitus/contracts/rpc";
 import { expect } from "@effect/vitest";
 import * as Cause from "effect/Cause";
 import * as Deferred from "effect/Deferred";
@@ -22,7 +25,9 @@ import * as Fiber from "effect/Fiber";
 import * as Schema from "effect/Schema";
 import type * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
-import { AsyncResult, Atom, AtomRegistry } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
+import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 
 import {
   requestGuarded,
@@ -654,7 +659,7 @@ export const Commands = {
         overlay,
         options.saved
           ? { data, saved: true, confirmingQuery: readFileAtom(ctx, hostRef, file) }
-          : { data, saved: false },
+          : { data, saved: false, replaces: [], changedOnDisk: false },
       );
     }),
 

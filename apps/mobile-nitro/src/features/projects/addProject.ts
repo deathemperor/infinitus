@@ -14,8 +14,8 @@ import {
   squashAtomCommandFailure,
 } from "@infinitus/client-runtime/state/runtime";
 import type { EnvironmentConnectionPhase } from "@infinitus/client-runtime/connection";
-import type { EnvironmentId, ProjectId } from "@infinitus/contracts";
-import { Atom } from "effect/reactivity";
+import type { EnvironmentId, ProjectId } from "@infinitus/contracts/baseSchemas";
+import * as Atom from "effect/reactivity/Atom";
 import { msg } from "gt-i18n";
 import type { StackNavigationProp } from "nitro-ui-navigation";
 

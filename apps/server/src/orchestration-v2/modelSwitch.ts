@@ -1,9 +1,9 @@
+import type { ModelSelection } from "@infinitus/contracts/modelSelection";
 import {
   isCompactionCommandMessage,
-  type ModelSelection,
   type OrchestrationV2ThreadProjection,
   type OrchestrationV2TurnItem,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/orchestrationV2";
 import { modelSelectionsEqual } from "@infinitus/shared/model";
 import { runRanAfter } from "@infinitus/shared/orchestrationV2ThreadError";
 

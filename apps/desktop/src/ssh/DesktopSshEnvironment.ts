@@ -3,7 +3,7 @@ import type {
   DesktopSshEnvironmentBootstrap,
   DesktopSshEnvironmentTarget,
   DesktopSshEnvironmentEnsureOptions,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/ipc";
 import { CLI_RELEASE_BASE_URL_ENV } from "@infinitus/shared/cliRelease";
 import * as NetService from "@infinitus/shared/Net";
 import * as SshAuth from "@infinitus/ssh/auth";

@@ -1,14 +1,13 @@
+import type { ApplicationProjectEvent } from "@infinitus/contracts/applicationEvent";
+import { IsoDateTime, ProjectId } from "@infinitus/contracts/baseSchemas";
+import { ThreadEnvMode } from "@infinitus/contracts/environment";
+import { ModelSelection } from "@infinitus/contracts/modelSelection";
+import type { OrchestrationProjectShell } from "@infinitus/contracts/orchestrationProject";
 import {
-  type ApplicationProjectEvent,
-  IsoDateTime,
-  ModelSelection,
-  type OrchestrationProjectShell,
   StoredProjectIcon,
-  ProjectId,
   ProjectScript,
   ProjectTrackedFolders,
-  ThreadEnvMode,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/project";
 import * as Context from "effect/Context";
 import * as NodeSqliteClient from "@infinitus/shared/nodeSqliteClient";
 import { isWindowsAbsolutePath, normalizeProjectPathForComparison } from "@infinitus/shared/path";

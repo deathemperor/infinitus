@@ -1,10 +1,7 @@
 import { scopeThreadRef } from "@infinitus/client-runtime/environment";
-import {
-  type EnvironmentId,
-  INCOGNITO_BROWSER_PROFILE_ID,
-  type PreviewSessionSnapshot,
-  ThreadId,
-} from "@infinitus/contracts";
+import { type EnvironmentId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import { INCOGNITO_BROWSER_PROFILE_ID } from "@infinitus/contracts/browserProfile";
+import type { PreviewSessionSnapshot } from "@infinitus/contracts/preview";
 import { beforeEach, describe, expect, it } from "vite-plus/test";
 
 import { type ClosedViewEntry, useClosedViewStore } from "./closedViewStore";

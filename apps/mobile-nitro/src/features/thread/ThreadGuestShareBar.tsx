@@ -6,14 +6,11 @@ import {
   runAtomCommand,
   squashAtomCommandFailure,
 } from "@infinitus/client-runtime/state/runtime";
-import {
-  AuthOrchestrationOperateScope,
-  type ChatAttachment,
-  type ScopedThreadRef,
-  type ThreadGuestMessage,
-  type ThreadGuestShare,
-} from "@infinitus/contracts";
-import { Atom } from "effect/reactivity";
+import { AuthOrchestrationOperateScope } from "@infinitus/contracts/auth";
+import type { ChatAttachment } from "@infinitus/contracts/chatAttachment";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
+import type { ThreadGuestMessage, ThreadGuestShare } from "@infinitus/contracts/guestShare";
+import * as Atom from "effect/reactivity/Atom";
 import { msg } from "gt-i18n";
 import { type ReactNode, useEffect, useMemo, useState } from "react";
 import { Text, View } from "nitro-ui-renderer";

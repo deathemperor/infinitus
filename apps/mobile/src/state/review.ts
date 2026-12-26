@@ -1,7 +1,8 @@
 import { createReviewEnvironmentAtoms } from "@infinitus/client-runtime/state/review";
-import type { EnvironmentId, ReviewDiffPreviewSource } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { ReviewDiffPreviewSource } from "@infinitus/contracts/review";
 import * as Effect from "effect/Effect";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 

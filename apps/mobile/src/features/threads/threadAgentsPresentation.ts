@@ -14,8 +14,8 @@ import { REASONING_EFFORT_OPTION_IDS } from "@infinitus/client-runtime/state/thr
 import {
   orchestrationV2SubagentDisplayStatus,
   type OrchestrationV2Subagent,
-  type ServerProvider,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/orchestrationV2";
+import type { ServerProvider } from "@infinitus/contracts/server";
 import { resolveSelectableModel } from "@infinitus/shared/model";
 import { mSource, msg } from "gt-react-native";
 

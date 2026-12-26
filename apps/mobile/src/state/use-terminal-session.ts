@@ -6,13 +6,9 @@ import {
   type KnownTerminalSession,
   type TerminalSessionState,
 } from "@infinitus/client-runtime/state/terminal";
-import {
-  AuthTerminalReadScope,
-  AuthTerminalOperateScope,
-  ThreadId,
-  type EnvironmentId,
-  type TerminalAttachInput,
-} from "@infinitus/contracts";
+import { AuthTerminalReadScope, AuthTerminalOperateScope } from "@infinitus/contracts/auth";
+import { ThreadId, type EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { TerminalAttachInput } from "@infinitus/contracts/terminal";
 import { useMemo } from "react";
 
 import { useEnvironmentQuery } from "./query";
