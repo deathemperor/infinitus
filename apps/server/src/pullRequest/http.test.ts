@@ -1,14 +1,13 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
+import type { AuthEnvironmentScope } from "@infinitus/contracts/auth";
+import { AuthSessionId, ProjectId } from "@infinitus/contracts/baseSchemas";
 import {
-  AuthSessionId,
-  type AuthEnvironmentScope,
   EnvironmentAuthenticatedAuth,
   EnvironmentAuthenticatedPrincipal,
   EnvironmentHttpApi,
-  ProjectId,
-  PullRequestDiffResult,
-  SourceControlProviderKind,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/environmentHttp";
+import { PullRequestDiffResult } from "@infinitus/contracts/pullRequest";
+import { SourceControlProviderKind } from "@infinitus/contracts/sourceControl";
 import { fakePullRequestProvider } from "@infinitus/source-control-testing/fakeSourceControlDriver";
 import { expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";

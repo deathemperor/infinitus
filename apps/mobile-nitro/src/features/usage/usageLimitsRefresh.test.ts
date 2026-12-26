@@ -1,7 +1,8 @@
-import { EnvironmentId } from "@infinitus/contracts";
+import { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import { refreshUsageLimits } from "@infinitus/client-runtime/state/usage";
 import * as Cause from "effect/Cause";
-import { AsyncResult, AtomRegistry } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import { expect, it, vi } from "vite-plus/test";
 
 type RefreshResult = AsyncResult.AsyncResult<void, string>;

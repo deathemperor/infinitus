@@ -1,4 +1,4 @@
-import type { ScheduledTaskWebhookEndpoint } from "@infinitus/contracts";
+import type { ScheduledTaskWebhookEndpoint } from "@infinitus/contracts/scheduledTask";
 import { isLocalLoopbackHost } from "@infinitus/shared/hostClassification";
 import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";

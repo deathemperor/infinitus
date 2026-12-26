@@ -1,4 +1,5 @@
-import { ProviderDriverKind, type ServerProvider } from "@infinitus/contracts";
+import { ProviderDriverKind } from "@infinitus/contracts/providerInstance";
+import type { ServerProvider } from "@infinitus/contracts/server";
 import { MuseSettings } from "../settings.ts";
 import * as HostProcess from "@infinitus/shared/HostProcess";
 import * as Effect from "effect/Effect";

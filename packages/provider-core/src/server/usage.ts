@@ -1,11 +1,11 @@
+import type { ProviderInstanceId } from "@infinitus/contracts/providerInstance";
+import type { ServerSettings } from "@infinitus/contracts/settings";
 import type {
-  ProviderInstanceId,
-  ServerSettings,
   UsageProviderKind,
   UsageReadError,
   UsageSource,
   UsageTokenTotals,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/usage";
 import type * as Effect from "effect/Effect";
 import type * as Schema from "effect/Schema";
 

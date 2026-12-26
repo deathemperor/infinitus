@@ -1,6 +1,10 @@
 import { useAtomValue } from "@effect/atom-react";
+<<<<<<< HEAD
 import type { EnvironmentIdentificationMode } from "@infinitus/contracts";
 import type { ReactElement } from "react";
+=======
+import type { EnvironmentIdentificationMode } from "@infinitus/contracts/settings";
+>>>>>>> upstream-sync-e54af8940f-upstream-renamed
 import { useId } from "react";
 
 import { APP_STAGE_LABEL } from "../branding";

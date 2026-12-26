@@ -1,8 +1,14 @@
 import { resolveFilesystemReadAccess } from "@infinitus/client-runtime/state/filesystem";
 import { isScratchProject } from "@infinitus/client-runtime/state/projects";
 import type { EnvironmentProject } from "@infinitus/client-runtime/state/shell";
+<<<<<<< HEAD
 import type { ProjectReadFileResult } from "@infinitus/contracts";
 import { DEFAULT_SERVER_SETTINGS } from "@infinitus/contracts";
+=======
+import type { ProjectReadFileResult } from "@infinitus/contracts/project";
+import { DEFAULT_SERVER_SETTINGS } from "@infinitus/contracts/settings";
+import { T3_PROJECT_FILE_NAME } from "@infinitus/contracts/t3ProjectFile";
+>>>>>>> upstream-sync-e54af8940f-upstream-renamed
 import { resolveNewThreadEnvMode, resolveProjectSettings } from "@infinitus/shared/projectSettings";
 import { parseT3ProjectFile } from "@infinitus/shared/t3ProjectFile";
 
@@ -67,11 +73,17 @@ export function useNewTaskProjectDefaults(project: EnvironmentProject | null) {
   const defaultWorkspaceModeSettled =
     projectSettings.sources.defaultThreadEnvMode !== "environment" ||
     (!t3ProjectFileQuery.isPending && !fileAccessPending);
+  const retryFailedProjectFile = () => {
+    if (t3ProjectFileQuery.error !== null && !t3ProjectFileQuery.isPending) {
+      t3ProjectFileQuery.refresh();
+    }
+  };
   return {
     serverConfig,
     isScratch,
     projectSettings,
     defaultWorkspaceMode,
     defaultWorkspaceModeSettled,
+    retryFailedProjectFile,
   };
 }

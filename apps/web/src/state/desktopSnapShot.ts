@@ -1,7 +1,8 @@
 import { thrownErrorMessage } from "@infinitus/client-runtime/errors";
-import type { DesktopSnapShotState } from "@infinitus/contracts";
+import type { DesktopSnapShotState } from "@infinitus/contracts/ipc";
 import * as Option from "effect/Option";
-import { Atom, type AtomRegistry } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
+import type * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import { msg, type M } from "gt-react";
 
 import { getDesktopSnapShotBridge } from "../lib/desktopSnapShot";

@@ -8,6 +8,7 @@ import * as Cause from "effect/Cause";
 import * as Exit from "effect/Exit";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
+import { TrimmedNonEmptyString } from "@infinitus/contracts/baseSchemas";
 import type {
   PullRequestActor,
   PullRequestCheckStatus,
@@ -17,8 +18,7 @@ import type {
   PullRequestReviewThread,
   PullRequestReviewerCandidate,
   PullRequestState,
-} from "@infinitus/contracts";
-import { TrimmedNonEmptyString } from "@infinitus/contracts";
+} from "@infinitus/contracts/pullRequest";
 import { decodeJsonResult } from "@infinitus/shared/schemaJson";
 
 import { dedupeChecks } from "@infinitus/source-control-core/server/pullRequestChecks";

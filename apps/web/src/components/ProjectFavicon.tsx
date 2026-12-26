@@ -3,7 +3,8 @@ import {
   getProjectFaviconResourceKey,
   isProjectFaviconFallbackUrl,
 } from "@infinitus/shared/projectFavicon";
-import type { ProjectIconOverride, ThreadGroup } from "@infinitus/contracts";
+import type { ThreadGroup } from "@infinitus/contracts/orchestrationV2";
+import type { ProjectIconOverride } from "@infinitus/contracts/project";
 import { FolderCodeIcon, ListTreeIcon } from "lucide-react";
 import type { ComponentType, ReactNode } from "react";
 import { createElement, lazy, Suspense, useState } from "react";
@@ -241,7 +242,7 @@ function ProjectFaviconFallback({
       <span
         aria-hidden="true"
         className={cn(
-          "inline-flex size-3.5 shrink-0 items-center justify-center leading-none [container-type:size]",
+          "inline-flex size-3.5 shrink-0 items-center justify-center leading-none [container-type:size] container-unskipped",
           className,
         )}
       >

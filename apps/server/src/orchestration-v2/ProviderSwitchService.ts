@@ -1,9 +1,6 @@
-import {
-  ModelSelection,
-  OrchestrationV2ThreadProjection,
-  ProviderSessionId,
-  ThreadId,
-} from "@infinitus/contracts";
+import { ProviderSessionId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import { ModelSelection } from "@infinitus/contracts/modelSelection";
+import { OrchestrationV2ThreadProjection } from "@infinitus/contracts/orchestrationV2";
 import { modelSelectionsEqual } from "@infinitus/shared/model";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";

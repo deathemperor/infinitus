@@ -1,9 +1,10 @@
 import { useAtomValue } from "@effect/atom-react";
 import { resolveProviderMentionSkillsForCwd } from "@infinitus/client-runtime/providerSkills";
-import { EnvironmentId, type ScopedThreadRef, ThreadId } from "@infinitus/contracts";
+import { EnvironmentId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 import { useMemo } from "react";
 
 import { serverEnvironment } from "../../state/server.ts";
@@ -100,6 +101,17 @@ const modelMentionsAtom = Atom.family((key: string) => {
       : models;
   }).pipe(Atom.withLabel("nitro:model-mentions"));
 });
+
+/** The models `text` names, as the environment's providers label them. */
+export function useMentionedModels(
+  environmentId: EnvironmentId,
+  text: string,
+): ReadonlyArray<MentionModel> {
+  const sources = useMemo(() => mentionedModelSources(text), [text]);
+  return useAtomValue(
+    sources.length > 0 ? modelMentionsAtom([environmentId, ...sources].join("\n")) : noModelsAtom,
+  );
+}
 
 export function hasMentionCandidates(text: string): boolean {
   const candidates = mentionCandidates(text);

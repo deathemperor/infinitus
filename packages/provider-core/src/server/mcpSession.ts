@@ -1,11 +1,8 @@
-import type {
-  EnvironmentId,
-  ProjectId,
-  ProviderInstanceId,
-  ResolvedMcpServer,
-  ThreadId,
-} from "@infinitus/contracts";
-import type * as Effect from "effect/Effect";
+import type { ResolvedMcpServer } from "@infinitus/contracts/agentTools";
+import type { EnvironmentId, ProjectId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import type { OrchestrationV2AppThread } from "@infinitus/contracts/orchestrationV2";
+import type { ProviderInstanceId } from "@infinitus/contracts/providerInstance";
+import * as Effect from "effect/Effect";
 
 /**
  * Sent by MCP clients that cannot defer tools themselves. `"deferred"` lists a core set plus
@@ -55,6 +52,13 @@ export const EMPTY_MCP_PROVIDER_SESSION_TOOLS: McpProviderSessionTools = {
   fingerprint: "",
 };
 
+/** Where an agent runs and what it would pass to a command server it starts itself. T3 adds the thread. */
+export interface McpCommandHost {
+  readonly agent: string;
+  readonly cwd: string;
+  readonly environment: NodeJS.ProcessEnv;
+}
+
 export interface McpProviderSessionConfig {
   readonly environmentId: EnvironmentId;
   readonly threadId: ThreadId;
@@ -67,15 +71,24 @@ export interface McpProviderSessionConfig {
   readonly browserToolsAvailable: boolean;
   readonly capabilities?: ReadonlySet<string>;
   readonly agentDeviceEnvironment?: Readonly<Record<string, string>>;
-  /** True while a delegated task this thread started will wake it with its result. */
+  /** True while a delegated task, or a pull request watch the current goal asked for, will wake this thread. */
   readonly hasPendingWake?: Effect.Effect<boolean>;
+  /** Recheck gateway routes before deciding whether a live process can serve this turn. */
+  readonly refreshGatewayTools?: (
+    thread: OrchestrationV2AppThread,
+  ) => Effect.Effect<McpProviderSessionConfig | undefined>;
+  /** Set while T3 can start command servers itself; see `withCommandsOnFirstUse`. */
+  readonly relayCommands?: (
+    session: McpProviderSessionConfig,
+    host: McpCommandHost,
+  ) => Effect.Effect<McpProviderSessionConfig>;
   /** The user's servers and skill switches; absent means none. */
   readonly tools?: McpProviderSessionTools;
   readonly mcpProject?:
     | { readonly id: ProjectId; readonly servers: ReadonlySet<string> }
     | undefined;
   /**
-   * Labs MCP gateway: whether T3 must sign this routed server in again before it can serve it.
+   * MCP gateway: whether T3 must sign this routed server in again before it can serve it.
    * Only then should Settings offer sign-in for a failed startup.
    */
   readonly gatewaySignInRequired?: (server: string) => Effect.Effect<boolean>;
@@ -98,6 +111,7 @@ export function withAgentDeviceEnvironment(
 }
 
 /**
+<<<<<<< HEAD
  * Fork: the device variables plus the session's identity, which the
  * Infinitus CLI reads inside a thread's terminal. `base` untouched without either.
  */
@@ -116,3 +130,13 @@ export function withProviderSessionEnvironment(
     ? withDevice
     : { ...withDevice, T3_THREAD_ID: config.threadId, T3_ENVIRONMENT_ID: config.environmentId };
 }
+=======
+ * The session to give an agent: its command servers become T3 addresses that start the command on
+ * the first call. Read other things, such as which servers the user added, from the original.
+ */
+export const withCommandsOnFirstUse = (
+  session: McpProviderSessionConfig | undefined,
+  host: McpCommandHost,
+): Effect.Effect<McpProviderSessionConfig | undefined> =>
+  session?.relayCommands?.(session, host) ?? Effect.succeed(session);
+>>>>>>> upstream-sync-e54af8940f-upstream-renamed

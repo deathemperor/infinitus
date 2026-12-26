@@ -1,10 +1,6 @@
 import { scopedThreadKey, scopeThreadRef } from "@infinitus/client-runtime/environment";
-import {
-  type EnvironmentId,
-  type PreviewEvent,
-  type PreviewSessionSnapshot,
-  ThreadId,
-} from "@infinitus/contracts";
+import { type EnvironmentId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import type { PreviewEvent, PreviewSessionSnapshot } from "@infinitus/contracts/preview";
 import { beforeEach, describe, expect, it } from "vite-plus/test";
 
 import {

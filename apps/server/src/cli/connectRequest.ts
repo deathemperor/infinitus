@@ -1,11 +1,16 @@
+<<<<<<< HEAD
 import { hostRequestCode } from "@infinitus/shared/hostRequest";
 import { CONNECT_NAME, PRODUCT_NAME } from "@infinitus/shared/productName";
+=======
+import { hostRequestCode, maskHostRequestAddress } from "@infinitus/shared/hostRequest";
+>>>>>>> upstream-sync-e54af8940f-upstream-renamed
 import * as RelayClient from "@infinitus/shared/relayClient";
 import * as Console from "effect/Console";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
-import { Command, Flag } from "effect/cli";
+import * as Command from "effect/cli/Command";
+import * as Flag from "effect/cli/Flag";
 import * as CliError from "effect/cli/CliError";
 
 import packageJson from "../../package.json" with { type: "json" };
@@ -13,6 +18,9 @@ import * as BootService from "../cloud/bootService.ts";
 import * as EnvironmentKeys from "../cloud/environmentKeys.ts";
 import * as HostEnrollment from "../cloud/HostEnrollment.ts";
 import { hasCloudPublicConfig, relayUrlConfig } from "../cloud/publicConfig.ts";
+import * as ServerConfig from "../config.ts";
+import { isServerOwnershipHeld } from "../serverOwnership.ts";
+import { readPersistedServerRuntimeState } from "../serverRuntimeState.ts";
 import { projectLocationFlags } from "./config.ts";
 import { acquireRelayClientForLink, requireConnectAllowed, runCloudCommand } from "./connect.ts";
 import { resolveHostCliHint } from "./invocation.ts";
@@ -64,6 +72,7 @@ const ensureBackgroundServer = Effect.fn("cli.connect.request_service")(function
   baseDir: Option.Option<string>,
 ) {
   const serveCommand = yield* resolveHostCliHint("serve", baseDir);
+  const { serverRuntimeStatePath } = yield* ServerConfig.ServerConfig;
   return yield* (yield* BootService.BootService).status.pipe(
     Effect.flatMap((service) =>
       service.supported
@@ -79,8 +88,14 @@ const ensureBackgroundServer = Effect.fn("cli.connect.request_service")(function
           ),
     ),
     Effect.catch((error) =>
-      Effect.succeed(
-        `Background service not ready: ${error.message} Start \`${serveCommand}\` to finish linking.`,
+      // `t3 doctor` holds the ownership lock too, but only a server publishes a runtime record.
+      readPersistedServerRuntimeState(serverRuntimeStatePath).pipe(
+        Effect.map((record) =>
+          Option.isSome(record) && isServerOwnershipHeld(serverRuntimeStatePath)
+            ? "T3 Code is running here. Keep it running so it can link after approval."
+            : `Start \`${serveCommand}\` to finish linking.`,
+        ),
+        Effect.map((nextStep) => `Background service not ready: ${error.message} ${nextStep}`),
       ),
     ),
   );
@@ -99,6 +114,10 @@ export const requestHostEnrollment = Effect.fn("cli.connect.request_host")(funct
   yield* requireConnectAllowed;
   const address = flags.address.trim();
   if (!ADDRESS_PATTERN.test(address)) return yield* fail("Enter a valid email address.");
+  // `--json` prints the address masked, and masking a masked address changes nothing.
+  if (address === maskHostRequestAddress(address)) {
+    return yield* fail(`${address} is masked. Enter the full email address.`);
+  }
   // An existing link stays. Unlinking first is an explicit choice.
   if (yield* HostEnrollment.isLinkedLocally) {
     return yield* Console.log(flags.json ? ALREADY_LINKED_JSON : ALREADY_LINKED);

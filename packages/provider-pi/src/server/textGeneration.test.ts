@@ -1,5 +1,5 @@
 import { assert, it } from "@effect/vitest";
-import { ProviderInstanceId } from "@infinitus/contracts";
+import { ProviderInstanceId } from "@infinitus/contracts/providerInstance";
 import { createModelSelection } from "@infinitus/shared/model";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";

@@ -1,11 +1,9 @@
+import { EnvironmentId, MessageId, ThreadId } from "@infinitus/contracts/baseSchemas";
 import {
-  EnvironmentId,
-  MessageId,
   OrchestrationMessageContext,
-  ThreadId,
   type PreviewAnnotationContextRecord,
-  type PreviewAnnotationPayload,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/composerContext";
+import type { PreviewAnnotationPayload } from "@infinitus/contracts/ipc";
 import * as Schema from "effect/Schema";
 import { describe, expect, it } from "vite-plus/test";
 

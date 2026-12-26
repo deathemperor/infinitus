@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vite-plus/test";
+<<<<<<< HEAD
 import { type DesktopUpdateState, EnvironmentId } from "@infinitus/contracts";
+=======
+import type { DesktopUpdateState } from "@infinitus/contracts/ipc";
+>>>>>>> upstream-sync-e54af8940f-upstream-renamed
 
 import {
   countRunningLocalTurns,

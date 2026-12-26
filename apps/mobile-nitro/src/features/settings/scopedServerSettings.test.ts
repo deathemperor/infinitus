@@ -1,13 +1,12 @@
 import { describe, expect, it } from "@effect/vitest";
+import { EnvironmentId, ProjectId } from "@infinitus/contracts/baseSchemas";
+import type { ServerConfig } from "@infinitus/contracts/server";
 import {
   DEFAULT_SERVER_SETTINGS,
-  EnvironmentId,
   MAX_SIDEBAR_AUTO_SETTLE_AFTER_DAYS,
   MIN_SIDEBAR_AUTO_SETTLE_AFTER_DAYS,
-  ProjectId,
-  type ServerConfig,
   type ServerSettings,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/settings";
 
 import {
   clampAutoSettleDays,

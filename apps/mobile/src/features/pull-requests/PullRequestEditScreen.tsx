@@ -4,8 +4,8 @@ import { sourceControlClients } from "@infinitus/client-runtime/source-control-c
 import { changeRequestTermKind } from "../../lib/changeRequestTerm";
 import { squashAtomCommandFailure } from "@infinitus/client-runtime/state/runtime";
 import { useAtomValue } from "@effect/atom-react";
-import type { PullRequestComment } from "@infinitus/contracts";
-import { AsyncResult } from "effect/reactivity";
+import type { PullRequestComment } from "@infinitus/contracts/pullRequest";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useMessages, useGT, select } from "gt-react-native";
 import { useRef, useState } from "react";
 import { AppText as Text, AppTextInput as TextInput } from "../../components/ui/AppText";

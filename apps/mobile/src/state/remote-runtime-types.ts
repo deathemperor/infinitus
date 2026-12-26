@@ -1,6 +1,7 @@
 import { type EnvironmentConnectionPhase } from "@infinitus/client-runtime/connection";
 import type { MarkedText } from "@infinitus/client-runtime/errors";
-import { EnvironmentId, ThreadId, type ServerConfig } from "@infinitus/contracts";
+import { EnvironmentId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import type { ServerConfig } from "@infinitus/contracts/server";
 
 export interface EnvironmentRuntimeState {
   readonly connectionState: EnvironmentConnectionPhase;

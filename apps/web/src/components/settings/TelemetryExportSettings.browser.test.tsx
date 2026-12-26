@@ -1,5 +1,6 @@
 import { render } from "../../../test/render";
-import { DEFAULT_SERVER_SETTINGS, type ServerObservability } from "@infinitus/contracts";
+import type { ServerObservability } from "@infinitus/contracts/server";
+import { DEFAULT_SERVER_SETTINGS } from "@infinitus/contracts/settings";
 import { setLocale } from "gt-react";
 import { expect, it, vi } from "vite-plus/test";
 import { page } from "vite-plus/test/browser";

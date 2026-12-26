@@ -1,4 +1,4 @@
-import { IsoDateTime, ProjectId, ThreadId } from "@infinitus/contracts";
+import { IsoDateTime, ProjectId, ThreadId } from "@infinitus/contracts/baseSchemas";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

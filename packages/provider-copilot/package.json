@@ -1,0 +1,24 @@
+{
+  "name": "@infinitus/provider-copilot",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./client": "./src/client.ts",
+    "./settings": "./src/settings.ts",
+    "./server": "./src/server.ts"
+  },
+  "dependencies": {
+    "@infinitus/contracts": "workspace:*",
+    "@infinitus/provider-acp": "workspace:*",
+    "@infinitus/provider-core": "workspace:*",
+    "@infinitus/shared": "workspace:*",
+    "@microsoft/copilot-sdk": "2.0.16",
+    "effect": "catalog:"
+  },
+  "devDependencies": {
+    "@effect/vitest": "catalog:",
+    "@infinitus/provider-testing": "workspace:*",
+    "@types/node": "catalog:",
+    "vite-plus": "catalog:"
+  }
+}

@@ -1,10 +1,7 @@
 import { withHttpsScheme } from "@infinitus/client-runtime/pull-request-references";
 import { sourceControlClients } from "@infinitus/client-runtime/source-control-clients";
-import {
-  SOURCE_CONTROL_MEDIA_ASSET,
-  type AssetResource,
-  type EnvironmentId,
-} from "@infinitus/contracts";
+import { SOURCE_CONTROL_MEDIA_ASSET, type AssetResource } from "@infinitus/contracts/assets";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 
 import type { AssetUrlState } from "../../state/assets.ts";
 

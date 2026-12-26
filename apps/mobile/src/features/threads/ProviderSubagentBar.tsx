@@ -2,11 +2,8 @@ import {
   formatProviderSubagentStatus,
   type ProviderSubagentStatus,
 } from "@infinitus/client-runtime/state/thread-execution";
-import {
-  isOrchestrationV2WorkActive,
-  type EnvironmentId,
-  type ThreadId,
-} from "@infinitus/contracts";
+import type { EnvironmentId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import { isOrchestrationV2WorkActive } from "@infinitus/contracts/orchestrationV2";
 import { useGT, useMessages } from "gt-react-native";
 import { useState } from "react";
 import { View } from "react-native";

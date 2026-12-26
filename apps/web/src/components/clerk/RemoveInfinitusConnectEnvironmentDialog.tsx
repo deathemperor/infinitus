@@ -1,5 +1,5 @@
 import { Discovery } from "@infinitus/client-runtime/relay";
-import type { EnvironmentId } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import { T, useGT, Var } from "gt-react";
 import { useState } from "react";
 

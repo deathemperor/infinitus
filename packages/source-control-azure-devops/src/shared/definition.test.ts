@@ -1,4 +1,4 @@
-import { SourceControlProviderKind } from "@infinitus/contracts";
+import { SourceControlProviderKind } from "@infinitus/contracts/sourceControl";
 import type { ChangeRequestProjectIdentity } from "@infinitus/source-control-core/shared/definition";
 import {
   makeSourceControlDefinitionRegistry,

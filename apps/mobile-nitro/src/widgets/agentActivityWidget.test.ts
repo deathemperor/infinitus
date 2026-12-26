@@ -1,4 +1,4 @@
-import { EnvironmentId, ThreadId } from "@infinitus/contracts";
+import { EnvironmentId, ThreadId } from "@infinitus/contracts/baseSchemas";
 import type { RelayAgentActivityAggregateState } from "@infinitus/contracts/relay";
 import { describe, expect, it } from "vite-plus/test";
 import {

@@ -1,4 +1,4 @@
-import type { DpopFailureReason } from "@infinitus/contracts";
+import type { DpopFailureReason } from "@infinitus/contracts/baseSchemas";
 import {
   T3CHAT_PLAN_TUNNEL_LIMITS,
   type RelayEnvironmentStatusResponse,

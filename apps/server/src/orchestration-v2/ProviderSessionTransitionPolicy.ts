@@ -1,9 +1,6 @@
-import type {
-  ModelSelection,
-  ProviderDriverKind,
-  ProviderInteractionMode,
-  RuntimeMode,
-} from "@infinitus/contracts";
+import type { ModelSelection } from "@infinitus/contracts/modelSelection";
+import type { ProviderDriverKind } from "@infinitus/contracts/providerInstance";
+import type { ProviderInteractionMode, RuntimeMode } from "@infinitus/contracts/providerPolicy";
 import { modelSelectionsEqual } from "@infinitus/shared/model";
 
 import type { ProviderContinuationIdentity } from "@infinitus/provider-core/server/driver";

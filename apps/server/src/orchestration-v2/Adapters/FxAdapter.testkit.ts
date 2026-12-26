@@ -6,7 +6,7 @@ import {
   FX_DRIVER_KIND,
   makeFxAdapter,
 } from "@infinitus/provider-fx/testing";
-import { ProviderInstanceId } from "@infinitus/contracts";
+import { ProviderInstanceId } from "@infinitus/contracts/providerInstance";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";

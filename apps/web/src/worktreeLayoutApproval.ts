@@ -1,12 +1,8 @@
 import { managedCapabilityDenial } from "@infinitus/client-runtime/contract-labels";
 import { runAtomCommand, squashAtomCommandFailure } from "@infinitus/client-runtime/state/runtime";
-import {
-  AuthFilesystemReadScope,
-  AuthTerminalOperateScope,
-  type EnvironmentId,
-  type ProjectId,
-  type WorktreeLayoutCommand,
-} from "@infinitus/contracts";
+import { AuthFilesystemReadScope, AuthTerminalOperateScope } from "@infinitus/contracts/auth";
+import type { EnvironmentId, ProjectId } from "@infinitus/contracts/baseSchemas";
+import type { WorktreeLayoutCommand } from "@infinitus/contracts/workspaceFolders";
 import { getMessages, msg } from "gt-react";
 
 import { appAtomRegistry } from "./rpc/atomRegistry";

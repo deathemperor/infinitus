@@ -2,12 +2,10 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Schema from "effect/Schema";
 
-import {
-  NonNegativeInt,
-  ProviderDriverKind,
-  settingsSecretLiteral,
-  TextGenerationError,
-} from "@infinitus/contracts";
+import { NonNegativeInt } from "@infinitus/contracts/baseSchemas";
+import { TextGenerationError } from "@infinitus/contracts/git";
+import { ProviderDriverKind } from "@infinitus/contracts/providerInstance";
+import { settingsSecretLiteral } from "@infinitus/contracts/settingsSecretValue";
 import { brokenVersionDetail } from "@infinitus/provider-core/server/compatibility";
 import type { OpenCodeSettings } from "../settings.ts";
 import { getModelSelectionStringOptionValue } from "@infinitus/shared/model";
