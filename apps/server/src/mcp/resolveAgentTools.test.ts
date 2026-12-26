@@ -1,10 +1,7 @@
-import {
-  DEFAULT_SERVER_SETTINGS,
-  ProjectId,
-  ProviderInstanceId,
-  type ServerProvider,
-  type ServerSettings,
-} from "@infinitus/contracts";
+import { ProjectId } from "@infinitus/contracts/baseSchemas";
+import { ProviderInstanceId } from "@infinitus/contracts/providerInstance";
+import type { ServerProvider } from "@infinitus/contracts/server";
+import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@infinitus/contracts/settings";
 import { isAgentMcpServerOff } from "@infinitus/shared/agentTools";
 import { describe, expect, it } from "vite-plus/test";
 

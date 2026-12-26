@@ -258,6 +258,7 @@ export function runAcpMcpStdioBridge(options: AcpMcpStdioBridgeOptions): Effect.
   return Effect.gen(function* () {
     let sessionId: string | null = null;
     let protocolVersion: string | null = null;
+    let sessionGeneration = 0;
     const running = new Set<Fiber.Fiber<void>>();
     // 2026-07-28 cancels a request by closing its HTTP stream; the server ignores `notifications/cancelled`.
     const sessionless = new Map<unknown, Fiber.Fiber<void>>();
@@ -269,9 +270,12 @@ export function runAcpMcpStdioBridge(options: AcpMcpStdioBridgeOptions): Effect.
 
     const handleServerPayload = Effect.fn("AcpMcpStdioBridge.handleServerPayload")(function* (
       payload: unknown,
+      requestGeneration: number,
     ): Effect.fn.Return<void> {
       for (const entry of Array.isArray(payload) ? payload : [payload]) {
-        protocolVersion = protocolVersionOf(entry) ?? protocolVersion;
+        if (requestGeneration === sessionGeneration) {
+          protocolVersion = protocolVersionOf(entry) ?? protocolVersion;
+        }
         yield* writeMessage(entry);
       }
     });
@@ -291,6 +295,13 @@ export function runAcpMcpStdioBridge(options: AcpMcpStdioBridgeOptions): Effect.
       "AcpMcpStdioBridge.forward",
     )(
       function* (line: string, envelope: JsonRpcEnvelope) {
+        // Re-initializing starts a new session; MCP rejects initialize carrying a prior session id.
+        if (envelope.method === "initialize") {
+          sessionGeneration += 1;
+          sessionId = null;
+          protocolVersion = null;
+        }
+        const requestGeneration = sessionGeneration;
         const requestProtocolVersion = protocolVersionClaimOf(envelope) ?? protocolVersion;
         const response = yield* Effect.tryPromise({
           try: (signal) =>
@@ -314,7 +325,9 @@ export function runAcpMcpStdioBridge(options: AcpMcpStdioBridgeOptions): Effect.
             }),
           catch: bridgeError,
         });
-        sessionId = response.headers.get("mcp-session-id") ?? sessionId;
+        if (requestGeneration === sessionGeneration) {
+          sessionId = response.headers.get("mcp-session-id") ?? sessionId;
+        }
         if (!response.ok) {
           if (envelope.id !== undefined) {
             yield* respondWithError(
@@ -324,7 +337,9 @@ export function runAcpMcpStdioBridge(options: AcpMcpStdioBridgeOptions): Effect.
           }
           return yield* discardResponseBody(response);
         }
-        yield* Stream.runForEach(responsePayloads(response, bridgeError), handleServerPayload);
+        yield* Stream.runForEach(responsePayloads(response, bridgeError), (payload) =>
+          handleServerPayload(payload, requestGeneration),
+        );
       },
       (effect, _line, envelope) =>
         effect.pipe(

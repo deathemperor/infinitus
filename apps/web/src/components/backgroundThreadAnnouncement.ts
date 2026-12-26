@@ -1,4 +1,5 @@
-import type { OrchestrationV2RunStatus, RunId } from "@infinitus/contracts";
+import type { RunId } from "@infinitus/contracts/baseSchemas";
+import type { OrchestrationV2RunStatus } from "@infinitus/contracts/orchestrationV2";
 import {
   backgroundWorkHoldsCompletion,
   monitorHoldsWakeCompletion,

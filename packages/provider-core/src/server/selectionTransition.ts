@@ -1,4 +1,5 @@
-import type { ModelSelection, OrchestrationV2ProviderCapabilities } from "@infinitus/contracts";
+import type { ModelSelection } from "@infinitus/contracts/modelSelection";
+import type { OrchestrationV2ProviderCapabilities } from "@infinitus/contracts/orchestrationV2";
 
 export interface ProviderSelectionTransitionInput {
   readonly current: ModelSelection;

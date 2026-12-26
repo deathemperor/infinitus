@@ -1,11 +1,10 @@
-import {
-  EnvironmentId,
-  ProjectId,
-  type PullRequestFilesViewedResult,
-  type PullRequestRef,
-} from "@infinitus/contracts";
-import { Cause } from "effect";
-import { AsyncResult } from "effect/reactivity";
+import { EnvironmentId, ProjectId } from "@infinitus/contracts/baseSchemas";
+import type {
+  PullRequestFilesViewedResult,
+  PullRequestRef,
+} from "@infinitus/contracts/pullRequest";
+import * as Cause from "effect/Cause";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import {

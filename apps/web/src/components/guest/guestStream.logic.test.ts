@@ -1,17 +1,16 @@
 import {
-  ChatAttachmentId,
   EventId,
   GuestMessageId,
   GuestShareId,
   MessageId,
-  ProviderDriverKind,
   RunId,
   TurnItemId,
-  type GuestShareView,
-  type GuestStreamEvent,
-  type OrchestrationV2TurnItem,
-  type ThreadGuestMessage,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/baseSchemas";
+import { ChatAttachmentId } from "@infinitus/contracts/chatAttachment";
+import type { ThreadGuestMessage } from "@infinitus/contracts/guestShare";
+import type { GuestShareView, GuestStreamEvent } from "@infinitus/contracts/guestStream";
+import type { OrchestrationV2TurnItem } from "@infinitus/contracts/orchestrationV2";
+import { ProviderDriverKind } from "@infinitus/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
 import { describe, expect, it } from "vite-plus/test";
 

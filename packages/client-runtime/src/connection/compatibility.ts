@@ -7,7 +7,7 @@ import {
   ORCHESTRATION_PROTOCOL_VERSION,
   SETTINGS_SECRET_REFERENCES_CAPABILITY,
   type ExecutionEnvironmentDescriptor,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/environment";
 
 import { ConnectionBlockedError } from "./model.ts";
 

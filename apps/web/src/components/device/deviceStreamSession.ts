@@ -7,9 +7,10 @@ import {
   type DeviceStreamStatus,
 } from "@infinitus/client-runtime/device/stream";
 import type { DeviceHubAccess } from "@infinitus/client-runtime/state/deviceHubAccess";
-import type { DevicePlatform, EnvironmentId } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { DevicePlatform } from "@infinitus/contracts/device";
 import type { M } from "gt-react";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 
 import { refreshDeviceHubAccess } from "~/state/device";
 import { deviceStreamScreenAtom } from "./deviceStreamScreen";

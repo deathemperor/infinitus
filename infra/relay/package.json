@@ -9,20 +9,22 @@
     "push:android:watch": "node scripts/android-push-watch.ts",
     "tunnels:census": "node scripts/tunnel-census.ts",
     "destroy": "alchemy destroy",
-    "test": "vp test run --config ../../vite.config.ts --dir .",
     "test:live": "vp test run --config ../../vite.config.ts stories/LiveStage.e2e.test.ts"
   },
   "dependencies": {
     "@alchemy.run/axiom": "catalog:",
     "@alchemy.run/cloudflare": "catalog:",
     "@alchemy.run/drizzle": "catalog:",
+<<<<<<< HEAD
     "@alchemy.run/neon": "catalog:",
     "@clerk/backend": "catalog:",
+=======
+    "@alchemy.run/planetscale": "catalog:",
+>>>>>>> upstream-sync-05d967080d-upstream-renamed
     "@distilled.cloud/axiom": "catalog:",
     "@distilled.cloud/cloudflare": "catalog:",
     "@effect/sql-pg": "catalog:",
     "@effect/sql-sqlite-do": "catalog:",
-    "@infinitus/client-runtime": "workspace:*",
     "@infinitus/contracts": "workspace:*",
     "@infinitus/shared": "workspace:*",
     "@noble/curves": "catalog:",

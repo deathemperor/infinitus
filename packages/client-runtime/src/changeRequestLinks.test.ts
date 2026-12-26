@@ -1,9 +1,6 @@
-import {
-  EnvironmentId,
-  ProjectId,
-  type RepositoryIdentity,
-  SourceControlProviderKind,
-} from "@infinitus/contracts";
+import { EnvironmentId, ProjectId } from "@infinitus/contracts/baseSchemas";
+import type { RepositoryIdentity } from "@infinitus/contracts/environment";
+import { SourceControlProviderKind } from "@infinitus/contracts/sourceControl";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

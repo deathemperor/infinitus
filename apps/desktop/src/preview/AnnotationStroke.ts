@@ -1,4 +1,4 @@
-import type { PreviewAnnotationPoint, PreviewAnnotationRect } from "@infinitus/contracts";
+import type { PreviewAnnotationPoint, PreviewAnnotationRect } from "@infinitus/contracts/ipc";
 
 // Setting a path's `d` makes Chromium parse the whole string again, so a long
 // stroke is drawn as a run of paths and only the last one is rewritten per move.

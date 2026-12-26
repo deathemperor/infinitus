@@ -1,7 +1,13 @@
+<<<<<<< HEAD
 import { PRODUCT_NAME } from "@infinitus/shared/productName";
 import { OrchestratorMcpFailure } from "@infinitus/contracts";
+=======
+import { OrchestratorMcpFailure } from "@infinitus/contracts/orchestratorMcp";
+>>>>>>> upstream-sync-05d967080d-upstream-renamed
 import * as Schema from "effect/Schema";
-import { McpSchema, Tool, Toolkit } from "effect/ai";
+import * as McpSchema from "effect/ai/McpSchema";
+import * as Tool from "effect/ai/Tool";
+import * as Toolkit from "effect/ai/Toolkit";
 
 import {
   FeedbackAwaitingApproval,

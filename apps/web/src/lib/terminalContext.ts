@@ -1,4 +1,4 @@
-import type { ThreadId } from "@infinitus/contracts";
+import type { ThreadId } from "@infinitus/contracts/baseSchemas";
 import { msg } from "gt-react";
 import {
   formatComposerContextReference,

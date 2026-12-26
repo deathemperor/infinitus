@@ -1,6 +1,11 @@
 import * as Schema from "effect/Schema";
+<<<<<<< HEAD
 import { Argument, Flag } from "effect/cli";
 import { PRODUCT_NAME } from "@infinitus/shared/productName";
+=======
+import * as Argument from "effect/cli/Argument";
+import * as Flag from "effect/cli/Flag";
+>>>>>>> upstream-sync-05d967080d-upstream-renamed
 
 import type { RuntimeMode } from "../config.ts";
 

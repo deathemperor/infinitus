@@ -1,5 +1,11 @@
 {
+<<<<<<< HEAD
   "claudeSystemAppendBytes": 7010,
   "codexAdditionalContextBytes": 8809,
   "mcpToolListJsonBytes": 65274
+=======
+  "claudeSystemAppendBytes": 6968,
+  "codexAdditionalContextBytes": 8759,
+  "mcpToolListJsonBytes": 65347
+>>>>>>> upstream-sync-05d967080d-upstream-renamed
 }

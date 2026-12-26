@@ -1,4 +1,5 @@
-import type { DesktopUpdateRemoteOutcome, DesktopUpdateState } from "@infinitus/contracts";
+import type { DesktopUpdateState } from "@infinitus/contracts/ipc";
+import type { DesktopUpdateRemoteOutcome } from "@infinitus/contracts/resourceTelemetry";
 
 export type RemoteDesktopUpdateStep =
   | { readonly action: "check" }

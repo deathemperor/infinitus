@@ -1,5 +1,9 @@
+<<<<<<< HEAD
 import { ORCHESTRATION_PROTOCOL_HEADER } from "@infinitus/contracts";
 import { DESKTOP_DEV_URL_SCHEME, DESKTOP_URL_SCHEME } from "@infinitus/shared/desktopIdentity";
+=======
+import { ORCHESTRATION_PROTOCOL_HEADER } from "@infinitus/contracts/environment";
+>>>>>>> upstream-sync-05d967080d-upstream-renamed
 
 export const browserApiCorsAllowedMethods = ["GET", "POST", "OPTIONS"] as const;
 export const browserApiCorsAllowedHeaders = [
@@ -11,9 +15,11 @@ export const browserApiCorsAllowedHeaders = [
   "dpop",
   "if-none-match",
   "if-modified-since",
+  // Disk-image previews probe with a suffix range (`bytes=-512`), which is not CORS-safelisted.
+  "range",
   ORCHESTRATION_PROTOCOL_HEADER,
 ] as const;
-export const browserApiCorsExposedHeaders = ["etag"] as const;
+export const browserApiCorsExposedHeaders = ["etag", "content-range", "content-encoding"] as const;
 
 export const DESKTOP_RENDERER_ORIGINS = [
   `${DESKTOP_URL_SCHEME}://app`,

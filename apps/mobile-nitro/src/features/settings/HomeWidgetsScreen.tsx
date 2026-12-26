@@ -3,15 +3,16 @@ import { errorDisplayMessage } from "@infinitus/client-runtime/errors";
 import {
   isAtomCommandInterrupted,
   runAtomCommand,
-  squashAtomCommandFailure,
+  atomCommandFailureMessage,
 } from "@infinitus/client-runtime/state/runtime";
-import { AuthOrchestrationOperateScope, type HomeWidget } from "@infinitus/contracts";
+import { AuthOrchestrationOperateScope } from "@infinitus/contracts/auth";
+import type { HomeWidget } from "@infinitus/contracts/homeWidget";
 import * as Cause from "effect/Cause";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { msg } from "gt-i18n";
 import { Text, View } from "nitro-ui-renderer";
 
-import { useMessages } from "../../i18n/messages.ts";
+import { m as mNow, useMessages } from "../../i18n/messages.ts";
 import { openAppLink } from "../../navigation/rootNavigation.ts";
 import { appAtomRegistry } from "../../state/registry.ts";
 import { serverEnvironment, useEnvironmentScope } from "../../state/server.ts";
@@ -98,7 +99,7 @@ function EnvironmentWidgets(props: { readonly target: SettingsTarget }) {
       input: { id: widget.id },
     });
     if (outcome._tag === "Failure" && !isAtomCommandInterrupted(outcome)) {
-      void showAlert(m(msg("Could not delete widget")), String(squashAtomCommandFailure(outcome)));
+      void showAlert(m(msg("Could not delete widget")), atomCommandFailureMessage(outcome, mNow));
     }
   };
 

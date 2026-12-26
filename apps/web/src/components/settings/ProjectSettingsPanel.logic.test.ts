@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
+<<<<<<< HEAD
 import {
   EnvironmentId,
   ProjectId,
@@ -6,6 +7,10 @@ import {
   ThreadId,
 } from "@infinitus/contracts";
 import { PRODUCT_NAME } from "@infinitus/shared/productName";
+=======
+import { EnvironmentId, ProjectId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import { SourceControlProviderKind } from "@infinitus/contracts/sourceControl";
+>>>>>>> upstream-sync-05d967080d-upstream-renamed
 import { planProjectRemoval } from "@infinitus/client-runtime/state/projects";
 
 import { buildSidebarProjectSnapshots } from "../../sidebarProjectGrouping";
@@ -99,7 +104,7 @@ describe("scopeProjectSettingsGroup", () => {
   });
 });
 
-describe("project removal confirmation", () => {
+describe("project removal", () => {
   const local = {
     id: ProjectId.make("shared-id"),
     environmentId: EnvironmentId.make("local"),
@@ -122,6 +127,7 @@ describe("project removal confirmation", () => {
       members: [local],
       groupMemberCount: 2,
       hasOtherMembers: false,
+      checkouts: [local, remote],
       displayName: "Repo",
       threads: [
         { id: parentId, environmentId: local.environmentId, projectId: local.id, lineage: listed },
@@ -154,5 +160,26 @@ describe("project removal confirmation", () => {
     expect(plan.confirmationMessage).toBe(
       `Remove checkout "Repo" and delete its 1 thread?\nPath: /work/repo\nEnvironment: Local\nThose threads and any archived threads are deleted from ${PRODUCT_NAME}. Provider sessions are kept.\nOther entries in this grouped project are unaffected.\nThis action cannot be undone.`,
     );
+  });
+
+  it("moves unsent work only to a checkout that is still there, on its own machine first", () => {
+    const clone = { ...remote, id: ProjectId.make("clone") };
+    const checkouts = [local, remote, clone];
+    const { draftMoves } = planProjectRemoval({
+      members: checkouts,
+      groupMemberCount: 3,
+      hasOtherMembers: false,
+      checkouts,
+      displayName: "Repo",
+      threads: [],
+    });
+    expect(draftMoves([remote])).toEqual([{ from: remote, to: clone }]);
+    // Removing the project stopped at its last checkout, which then takes the work of the others.
+    expect(draftMoves([remote, clone])).toEqual([
+      { from: remote, to: local },
+      { from: clone, to: local },
+    ]);
+    // With all gone nothing moves, so no files upload to a machine that lost the project.
+    expect(draftMoves(checkouts).map(({ to }) => to)).toEqual([undefined, undefined, undefined]);
   });
 });

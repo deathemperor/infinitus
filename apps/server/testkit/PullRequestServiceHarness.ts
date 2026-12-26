@@ -1,13 +1,10 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import {
-  CommandId,
-  EventId,
-  type OrchestrationProjectShell,
-  type RepositoryIdentity,
-  type ServerSettings,
-  SourceControlProviderKind,
-} from "@infinitus/contracts";
+import { CommandId, EventId } from "@infinitus/contracts/baseSchemas";
+import type { RepositoryIdentity } from "@infinitus/contracts/environment";
+import type { OrchestrationProjectShell } from "@infinitus/contracts/orchestrationProject";
+import type { ServerSettings } from "@infinitus/contracts/settings";
+import { SourceControlProviderKind } from "@infinitus/contracts/sourceControl";
 import * as IdAllocator from "@infinitus/provider-core/server/IdAllocator";
 import type { PullRequestProviderApi } from "@infinitus/source-control-core/server/PullRequestProvider";
 import * as SourceControlRateLimit from "@infinitus/source-control-core/server/SourceControlRateLimit";

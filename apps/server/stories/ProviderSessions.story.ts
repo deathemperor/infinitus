@@ -1,5 +1,5 @@
 import { assert, describe, it } from "@effect/vitest";
-import { ProviderDriverKind } from "@infinitus/contracts";
+import { ProviderDriverKind } from "@infinitus/contracts/providerInstance";
 import { makeProviderFailure } from "@infinitus/provider-core/server/failure";
 
 import { Provider, Story, Thread } from "../testkit/story/Story.ts";

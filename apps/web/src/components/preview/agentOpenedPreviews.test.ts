@@ -1,12 +1,10 @@
 import { scopedThreadKey, scopeThreadRef } from "@infinitus/client-runtime/environment";
-import {
-  type DeviceServiceState,
-  type EnvironmentId,
-  type PreviewSessionSnapshot,
-  type ServerConfig,
-  ThreadId,
-} from "@infinitus/contracts";
-import { Atom, AtomRegistry } from "effect/reactivity";
+import { type EnvironmentId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import type { DeviceServiceState } from "@infinitus/contracts/device";
+import type { PreviewSessionSnapshot } from "@infinitus/contracts/preview";
+import type { ServerConfig } from "@infinitus/contracts/server";
+import * as Atom from "effect/reactivity/Atom";
+import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import { browserMiniPlayerSource, usePreviewMiniPlayerStore } from "../../previewMiniPlayerStore";

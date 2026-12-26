@@ -1,4 +1,4 @@
-import type { ThreadId, TurnItemId } from "@infinitus/contracts";
+import type { ThreadId, TurnItemId } from "@infinitus/contracts/baseSchemas";
 import * as Context from "effect/Context";
 import * as NodeSqliteClient from "@infinitus/shared/nodeSqliteClient";
 import * as DateTime from "effect/DateTime";

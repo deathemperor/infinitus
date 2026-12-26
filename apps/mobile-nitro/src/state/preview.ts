@@ -5,18 +5,18 @@ import { PREVIEW_STREAM_BASE_PATH } from "@infinitus/client-runtime/preview/serv
 import { createPreviewEnvironmentAtoms } from "@infinitus/client-runtime/state/preview";
 import { createPreviewTunnelUrlReader } from "@infinitus/client-runtime/state/previewTunnel";
 import { resolveDeviceHubAccess } from "@infinitus/client-runtime/state/deviceHubAccess";
-import {
-  allowsPreviewTunnel,
-  type EnvironmentId,
-  type PreviewEvent,
-  type PreviewListResult,
-  type PreviewSessionSnapshot,
-  type ThreadId,
-} from "@infinitus/contracts";
+import type { EnvironmentId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import { allowsPreviewTunnel } from "@infinitus/contracts/managedPolicy";
+import type {
+  PreviewEvent,
+  PreviewListResult,
+  PreviewSessionSnapshot,
+} from "@infinitus/contracts/preview";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
-import { AsyncResult, Atom } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 
 import { connectionAtomRuntime } from "../connection/runtime.ts";
 import { useMessages } from "../i18n/messages.ts";

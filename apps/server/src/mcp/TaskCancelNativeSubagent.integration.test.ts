@@ -6,14 +6,13 @@ import {
   MessageId,
   NodeId,
   ProjectId,
-  ProviderDriverKind,
-  ProviderInstanceId,
   RuntimeRequestId,
   ThreadId,
   TurnItemId,
-  type OrchestrationV2DomainEvent,
-  type ServerProvider,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/baseSchemas";
+import type { OrchestrationV2DomainEvent } from "@infinitus/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@infinitus/contracts/providerInstance";
+import type { ServerProvider } from "@infinitus/contracts/server";
 import type * as ProviderAdapter from "@infinitus/provider-core/server/ProviderAdapter";
 import { checkpointWorkspace } from "@infinitus/provider-testing/replayWorkspace";
 import * as DateTime from "effect/DateTime";

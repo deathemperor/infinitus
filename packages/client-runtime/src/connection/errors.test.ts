@@ -1,4 +1,4 @@
-import { EnvironmentAuthInvalidError } from "@infinitus/contracts";
+import { EnvironmentAuthInvalidError } from "@infinitus/contracts/environmentHttp";
 import { RelayEnvironmentConnectNotAuthorizedError } from "@infinitus/contracts/relay";
 import { describe, expect, it } from "@effect/vitest";
 import { CONNECT_NAME } from "@infinitus/shared/productName";

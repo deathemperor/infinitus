@@ -1,20 +1,23 @@
+import { EasDeviceHostConfig, SimlockDeviceHostConfig } from "@infinitus/contracts/device";
+import type {
+  ProviderInstanceConfig,
+  ProviderInstanceId,
+} from "@infinitus/contracts/providerInstance";
 import {
   AntigravitySettings,
   ClaudeSettings,
   CloudSpeechCredentials,
   CodexSettings,
-  EasDeviceHostConfig,
-  type ProviderInstanceConfig,
-  type ProviderInstanceId,
-  type ServerSettings,
-  type SettingsSecretValue,
-  SimlockDeviceHostConfig,
   TextGeneratorConfig,
   UsageLimitSourceConfig,
-  type UsageLimitSourceId,
-  isSecretReference,
   secretSettingsFields,
-} from "@infinitus/contracts";
+  type ServerSettings,
+} from "@infinitus/contracts/settings";
+import {
+  type SettingsSecretValue,
+  isSecretReference,
+} from "@infinitus/contracts/settingsSecretValue";
+import type { UsageLimitSourceId } from "@infinitus/contracts/usageLimitSourceId";
 import * as Predicate from "effect/Predicate";
 import { acpRegistryClient } from "@infinitus/provider-acp-registry/client";
 import { cursorClient } from "@infinitus/provider-cursor/client";

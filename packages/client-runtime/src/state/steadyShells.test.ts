@@ -1,12 +1,10 @@
-import {
-  EnvironmentId,
-  type OrchestrationV2ShellSnapshot,
-  RuntimeRequestId,
-  type ServerConfig,
-  ThreadId,
-} from "@infinitus/contracts";
+import { EnvironmentId, RuntimeRequestId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import type { OrchestrationV2ShellSnapshot } from "@infinitus/contracts/orchestrationV2";
+import type { ServerConfig } from "@infinitus/contracts/server";
 import * as Option from "effect/Option";
-import { AsyncResult, Atom, AtomRegistry } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
+import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
 import {

@@ -1,4 +1,5 @@
-import type { ProviderDriverKind, ProviderInstanceId, ServerProvider } from "@infinitus/contracts";
+import type { ProviderDriverKind, ProviderInstanceId } from "@infinitus/contracts/providerInstance";
+import type { ServerProvider } from "@infinitus/contracts/server";
 import type * as Stream from "effect/Stream";
 import type { ManagedServerProvider } from "@infinitus/provider-core/server/snapshot";
 
