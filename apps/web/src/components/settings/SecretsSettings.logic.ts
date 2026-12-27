@@ -1,21 +1,24 @@
+import { EasDeviceHostConfig, SimlockDeviceHostConfig } from "@infinitus/contracts/device";
 import {
-  CLOUD_SPEECH_LABELS,
-  CloudSpeechProvider,
-  EasDeviceHostConfig,
-  isSecretReference,
-  secretReferencesInSettings,
   type ServerSettings,
-  SimlockDeviceHostConfig,
   TextGeneratorConfig,
   UsageLimitSourceConfig,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/settings";
+import {
+  isSecretReference,
+  secretReferencesInSettings,
+} from "@infinitus/contracts/settingsSecretValue";
+import { CLOUD_SPEECH_LABELS, CloudSpeechProvider } from "@infinitus/contracts/speech";
 import { getProviderClient } from "@infinitus/client-runtime/provider-clients";
 import { sourceControlClients } from "@infinitus/client-runtime/source-control-clients";
 import { mSource, msg } from "gt-react";
 
 import type { MessageResolver } from "../../i18n/messages";
 
-import { deriveProviderSettingsFields, type SettingsFormDefinition } from "./ProviderSettingsForm";
+import {
+  deriveProviderSettingsFields,
+  type SettingsFormDefinition,
+} from "@infinitus/client-runtime/provider-settings-form";
 
 type SecretUseSettings = Pick<
   ServerSettings,

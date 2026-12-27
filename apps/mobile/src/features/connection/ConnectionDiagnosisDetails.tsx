@@ -9,9 +9,9 @@ import {
   presentConnectionDiagnosis,
   type EnvironmentPresentation,
 } from "@infinitus/client-runtime/connection";
-import type { EnvironmentId } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import Constants from "expo-constants";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { View } from "react-native";
 import { tryOpenExternalUrl } from "../../lib/openExternalUrl";
 

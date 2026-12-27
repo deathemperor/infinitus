@@ -1,4 +1,5 @@
-import type { EnvironmentId, PullRequestRef } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { PullRequestRef } from "@infinitus/contracts/pullRequest";
 import { squashAtomCommandFailure } from "@infinitus/client-runtime/state/runtime";
 import { useAtomValue } from "@effect/atom-react";
 import { useMessages, msg } from "gt-react";

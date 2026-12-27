@@ -1,5 +1,6 @@
 import { pastedSecretReference } from "@infinitus/client-runtime/secret-request";
-import { EnvironmentId, MessageId, ThreadId, type AssistantCitation } from "@infinitus/contracts";
+import type { AssistantCitation } from "@infinitus/contracts/assistantCitations";
+import { EnvironmentId, MessageId, ThreadId } from "@infinitus/contracts/baseSchemas";
 import { serializeAssistantCitation } from "@infinitus/shared/assistantCitations";
 import { composerMathRanges } from "@infinitus/shared/composerInlineTokens";
 import { describe, expect, it } from "vite-plus/test";

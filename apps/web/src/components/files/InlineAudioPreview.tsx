@@ -1,4 +1,5 @@
-import type { AssetResource, EnvironmentId } from "@infinitus/contracts";
+import type { AssetResource } from "@infinitus/contracts/assets";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import { use, useEffect, useRef, useState } from "react";
 
 import { useAssetUrlState } from "~/assets/assetUrls";

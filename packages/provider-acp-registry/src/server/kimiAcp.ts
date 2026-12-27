@@ -1,4 +1,4 @@
-import type { OrchestrationV2ProviderFailure } from "@infinitus/contracts";
+import type { OrchestrationV2ProviderFailure } from "@infinitus/contracts/orchestrationV2";
 import { makeProviderFailure } from "@infinitus/provider-core/server/failure";
 import * as HostProcess from "@infinitus/shared/HostProcess";
 import { directoryCandidateNames } from "@infinitus/shared/directoryEntries";

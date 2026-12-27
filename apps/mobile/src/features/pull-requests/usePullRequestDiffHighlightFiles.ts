@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { EnvironmentId } from "@infinitus/contracts";
+import { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import * as Option from "effect/Option";
 
 import { environmentCatalog } from "../../connection/catalog";

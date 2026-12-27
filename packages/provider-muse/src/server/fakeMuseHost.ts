@@ -1,12 +1,8 @@
 import type { ProcessExit } from "@muse-code/sdk";
-import {
-  type ModelSelection,
-  type OrchestrationV2ProviderThread,
-  ProviderDriverKind,
-  ProviderInstanceId,
-  ProviderSessionId,
-  ThreadId,
-} from "@infinitus/contracts";
+import { ProviderSessionId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import type { ModelSelection } from "@infinitus/contracts/modelSelection";
+import type { OrchestrationV2ProviderThread } from "@infinitus/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@infinitus/contracts/providerInstance";
 import type * as ProviderAdapter from "@infinitus/provider-core/server/ProviderAdapter";
 import * as AdapterHarness from "@infinitus/provider-testing/adapterHarness";
 import * as HostProcess from "@infinitus/shared/HostProcess";

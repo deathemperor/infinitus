@@ -11,13 +11,11 @@ import type { KnownTerminalSession } from "@infinitus/client-runtime/state/termi
 import {
   AuthTerminalOperateScope,
   AuthTerminalReadScope,
-  DEFAULT_TERMINAL_ID,
-  type EnvironmentId,
   sessionGrantsScope,
-  type TerminalWriteInput,
-  type ThreadId,
-} from "@infinitus/contracts";
-import { AsyncResult } from "effect/reactivity";
+} from "@infinitus/contracts/auth";
+import type { EnvironmentId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import { DEFAULT_TERMINAL_ID, type TerminalWriteInput } from "@infinitus/contracts/terminal";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { msg } from "gt-i18n";
 import { useMemo, useRef, useState } from "react";
 import { type StackNavigationProp, useNavigation, useRoute } from "nitro-ui-navigation";
@@ -134,9 +132,12 @@ function useTerminalThread(threadRef: {
   readonly threadId: ThreadId;
 }) {
   const shell = useAtomValue(environmentThreadShells.threadShellAtom(threadRef));
-  const thread = useAtomValue(environmentThreadDetails.threadAtom(threadRef));
+  const detailProjectId = useAtomValue(
+    environmentThreadDetails.threadOutlineAtom(threadRef),
+    (thread) => thread?.projection.thread.projectId,
+  );
   const detailWorktreePath = useAtomValue(environmentThreadDetails.worktreePathAtom(threadRef));
-  const projectId = shell?.projectId ?? thread?.projection.thread.projectId ?? null;
+  const projectId = shell?.projectId ?? detailProjectId ?? null;
   const project = useAtomValue(projectAtomOrNone(threadRef.environmentId, projectId));
   return {
     project,

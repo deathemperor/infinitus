@@ -1,4 +1,4 @@
-import { EnvironmentId } from "@infinitus/contracts";
+import { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import { expect, it, vi } from "vite-plus/test";
 
 vi.mock(import("../state/session"), () => ({ useEnvironmentScope: () => true }));

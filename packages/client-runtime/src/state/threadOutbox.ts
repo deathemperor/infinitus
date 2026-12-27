@@ -1,13 +1,11 @@
+import type { EnvironmentId, ProjectId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import type { ModelSelection } from "@infinitus/contracts/modelSelection";
 import {
   DEFAULT_PROVIDER_INTERACTION_MODE,
   DEFAULT_RUNTIME_MODE,
-  type EnvironmentId,
-  type ModelSelection,
-  type ProjectId,
   type ProviderInteractionMode,
   type RuntimeMode,
-  type ThreadId,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/providerPolicy";
 import * as DateTime from "effect/DateTime";
 
 import { isTransportConnectionErrorMessage } from "../errors/transport.ts";

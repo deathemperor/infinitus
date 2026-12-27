@@ -1,4 +1,5 @@
-import type { EnvironmentId, ProjectId, ServerSettings } from "@infinitus/contracts";
+import type { EnvironmentId, ProjectId } from "@infinitus/contracts/baseSchemas";
+import type { ServerSettings } from "@infinitus/contracts/settings";
 
 export type AutoSettleSettings = Pick<
   ServerSettings,

@@ -1,5 +1,6 @@
 import { expect, it } from "vite-plus/test";
-import { AuthMcpClientAccess, RuntimeMode } from "@infinitus/contracts";
+import { AuthMcpClientAccess } from "@infinitus/contracts/auth";
+import { RuntimeMode } from "@infinitus/contracts/providerPolicy";
 
 import {
   agentRedirectUrl,

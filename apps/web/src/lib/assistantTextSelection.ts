@@ -1,4 +1,4 @@
-import { type AssistantCitation } from "@infinitus/contracts";
+import type { AssistantCitation } from "@infinitus/contracts/assistantCitations";
 
 import { MARKDOWN_CHROME_SELECTOR, mathWrapperOf } from "@infinitus/shared/markdownClipboard";
 

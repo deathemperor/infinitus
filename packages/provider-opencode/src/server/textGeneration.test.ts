@@ -1,8 +1,6 @@
-import {
-  ProviderInstanceId,
-  settingsSecretLiteral,
-  TextGenerationError,
-} from "@infinitus/contracts";
+import { TextGenerationError } from "@infinitus/contracts/git";
+import { ProviderInstanceId } from "@infinitus/contracts/providerInstance";
+import { settingsSecretLiteral } from "@infinitus/contracts/settingsSecretValue";
 import { OpenCodeSettings } from "../settings.ts";
 import type { OpencodeClient } from "@opencode-ai/sdk/v2";
 import * as NodeServices from "@effect/platform-node/NodeServices";

@@ -2,9 +2,9 @@ import {
   type AuthMcpApprovalDecision,
   type AuthMcpApprovalDetails,
   type AuthMcpClientAccess,
-  isRuntimeModeAbove,
   parseMcpApprovalCode,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/auth";
+import { isRuntimeModeAbove } from "@infinitus/contracts/providerPolicy";
 import { isLoopbackHost } from "@infinitus/shared/preview";
 
 /**

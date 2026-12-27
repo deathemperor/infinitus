@@ -1,5 +1,5 @@
 import { T, msg, useMessages } from "gt-react";
-import { pipe } from "effect/Function";
+import * as Function from "effect/Function";
 import {
   feedbackCardPreview,
   feedbackConversationHint,
@@ -14,11 +14,9 @@ import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@infinitus/client-runtime/state/runtime";
-import type {
-  AgentFeedbackPreview,
-  EnvironmentId,
-  OrchestrationV2ProjectedTurnItem,
-} from "@infinitus/contracts";
+import type { AgentFeedbackPreview } from "@infinitus/contracts/agentFeedback";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { OrchestrationV2ProjectedTurnItem } from "@infinitus/contracts/orchestrationV2";
 import { CheckIcon, ChevronDownIcon, LockIcon, MessageSquareIcon, MinusIcon } from "lucide-react";
 import { useAtomValue } from "@effect/atom-react";
 import { useRef, useState } from "react";
@@ -109,7 +107,7 @@ function PendingFeedbackRequest(props: {
       setSubmitting(false);
     });
     if (result._tag === "Success" || isAtomCommandInterrupted(result)) return;
-    pipe(
+    Function.pipe(
       squashAtomCommandFailure(result),
       (failure) => feedbackRequestFailureMessage(failure, m),
       setError,

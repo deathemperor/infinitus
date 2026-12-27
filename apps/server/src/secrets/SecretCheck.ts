@@ -1,4 +1,5 @@
-import type { SecretReference, SecretSourceCheckResult } from "@infinitus/contracts";
+import type { SecretReference } from "@infinitus/contracts/secretReference";
+import type { SecretSourceCheckResult } from "@infinitus/contracts/settingsSecretValue";
 import * as SecretResolver from "@infinitus/secret-provider-core/server/SecretResolver";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

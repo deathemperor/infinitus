@@ -1,4 +1,4 @@
-import type { DesktopPreviewPointerEvent } from "@infinitus/contracts";
+import type { DesktopPreviewPointerEvent } from "@infinitus/contracts/ipc";
 import { create } from "zustand";
 
 interface BrowserPointerStoreState {

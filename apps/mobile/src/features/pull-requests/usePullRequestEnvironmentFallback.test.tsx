@@ -1,6 +1,6 @@
 import type { EnvironmentConnectionPhase } from "@infinitus/client-runtime/connection";
 import type { EnvironmentProject } from "@infinitus/client-runtime/state/models";
-import { EnvironmentId } from "@infinitus/contracts";
+import { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import { act, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { expect, it, vi } from "vite-plus/test";

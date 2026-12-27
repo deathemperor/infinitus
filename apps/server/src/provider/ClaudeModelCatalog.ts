@@ -1,11 +1,10 @@
-import {
-  type CustomModelSetting,
-  type ModelCapabilities,
-  type ModelSelection,
-  ProviderDriverKind,
-  type ServerProviderModel,
-  type ServerProviderUpdateRequiredModel,
-} from "@infinitus/contracts";
+import type { CustomModelSetting, ModelCapabilities } from "@infinitus/contracts/model";
+import type { ModelSelection } from "@infinitus/contracts/modelSelection";
+import { ProviderDriverKind } from "@infinitus/contracts/providerInstance";
+import type {
+  ServerProviderModel,
+  ServerProviderUpdateRequiredModel,
+} from "@infinitus/contracts/server";
 import type { ModelInfo as ClaudeModelInfo } from "@anthropic-ai/claude-agent-sdk";
 import * as Option from "effect/Option";
 import {

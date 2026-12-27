@@ -1,9 +1,8 @@
+import type { EnvironmentId, ThreadId } from "@infinitus/contracts/baseSchemas";
 import type {
-  EnvironmentId,
   OrchestrationGetFullThreadDiffResult,
   OrchestrationGetTurnDiffResult,
-  ThreadId,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/checkpointDiff";
 
 export type CheckpointDiffResult =
   | OrchestrationGetTurnDiffResult

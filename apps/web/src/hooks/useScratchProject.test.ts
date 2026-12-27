@@ -1,5 +1,5 @@
-import type { EnvironmentId } from "@infinitus/contracts";
-import { AtomRegistry } from "effect/reactivity";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import { describe, expect, it } from "vite-plus/test";
 
 import { createScratchProjectActions } from "./useScratchProject";

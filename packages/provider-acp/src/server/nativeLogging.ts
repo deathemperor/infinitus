@@ -1,4 +1,5 @@
-import type { ProviderDriverKind, ThreadId } from "@infinitus/contracts";
+import type { ThreadId } from "@infinitus/contracts/baseSchemas";
+import type { ProviderDriverKind } from "@infinitus/contracts/providerInstance";
 import { causeErrorTag } from "@infinitus/shared/observability";
 import * as Cause from "effect/Cause";
 import * as SecureRandom from "effect/crypto/SecureRandom";

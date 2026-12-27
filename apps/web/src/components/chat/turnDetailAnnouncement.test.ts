@@ -1,4 +1,5 @@
-import { MessageId, RunId, type ScreenReaderAnnouncements } from "@infinitus/contracts";
+import { MessageId, RunId } from "@infinitus/contracts/baseSchemas";
+import type { ScreenReaderAnnouncements } from "@infinitus/contracts/settings";
 import { describe, expect, it } from "vite-plus/test";
 
 import type { TimelineEntry, WorkLogEntry } from "../../session-logic";

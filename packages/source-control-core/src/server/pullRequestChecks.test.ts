@@ -1,4 +1,4 @@
-import type { PullRequestCheck, PullRequestCheckStatus } from "@infinitus/contracts";
+import type { PullRequestCheck, PullRequestCheckStatus } from "@infinitus/contracts/pullRequest";
 import { describe, expect, it } from "vite-plus/test";
 
 import { dedupeChecks } from "./pullRequestChecks.ts";

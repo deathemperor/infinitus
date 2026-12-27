@@ -1,5 +1,5 @@
 import type { EnvironmentThreadShell } from "@infinitus/client-runtime/state/shell";
-import type { ThreadPullRequestLink } from "@infinitus/contracts";
+import type { ThreadPullRequestLink } from "@infinitus/contracts/threadPullRequest";
 import { sourceControlClients } from "@infinitus/client-runtime/source-control-clients";
 import { changeRequestTermKind } from "../../lib/changeRequestTerm";
 import {

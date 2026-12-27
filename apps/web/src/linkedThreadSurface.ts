@@ -1,5 +1,5 @@
 import type { LinkedThreadTarget } from "@infinitus/client-runtime/linked-thread";
-import { EnvironmentId, ThreadId } from "@infinitus/contracts";
+import { EnvironmentId, ThreadId } from "@infinitus/contracts/baseSchemas";
 
 /** A linked environment's thread as a right panel tab, read through `viaEnvironmentId`. */
 export type LinkedThreadSurface = {

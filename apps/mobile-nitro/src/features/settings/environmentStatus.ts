@@ -10,7 +10,7 @@ import {
   presentConnectionDiagnosis,
 } from "@infinitus/client-runtime/connection";
 import type { SupervisorConnectionState } from "@infinitus/client-runtime/connection";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 
 import type { MessageResolver } from "../../i18n/messages.ts";
 import { t3Platform } from "../../platform/native.ts";

@@ -1,4 +1,4 @@
-import { isLocalEditorFileUrl } from "@infinitus/contracts";
+import { isLocalEditorFileUrl } from "@infinitus/contracts/editor";
 import { fileBasename, isAbsolutePath, workspaceRelativeFilePath } from "@infinitus/shared/path";
 import {
   inlineCodeFilePathCandidate,

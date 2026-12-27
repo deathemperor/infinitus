@@ -1,4 +1,4 @@
-import type { WorktreeLayoutCommandKind } from "@infinitus/contracts";
+import type { WorktreeLayoutCommandKind } from "@infinitus/contracts/workspaceFolders";
 import { msg, T, useMessages, Var } from "gt-react";
 import { useSyncExternalStore } from "react";
 

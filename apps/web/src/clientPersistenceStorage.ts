@@ -1,4 +1,4 @@
-import { ClientSettingsSchema, type ClientSettings } from "@infinitus/contracts";
+import { ClientSettingsSchema, type ClientSettings } from "@infinitus/contracts/settings";
 
 import { getLocalStorageItem, setLocalStorageItem } from "./hooks/useLocalStorage";
 

@@ -1,10 +1,9 @@
-import { AuthDiagnosticsReadScope } from "@infinitus/contracts";
-import { AuthEnvironmentMaintainScope } from "@infinitus/contracts";
+import { AuthDiagnosticsReadScope, AuthEnvironmentMaintainScope } from "@infinitus/contracts/auth";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import type {
-  EnvironmentId,
   ResourceTelemetryHistoryInput,
   ResourceTelemetrySnapshot,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/resourceTelemetry";
 import * as Cause from "effect/Cause";
 import { msg, useMessages } from "gt-react";
 

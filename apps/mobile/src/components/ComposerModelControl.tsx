@@ -1,4 +1,5 @@
-import type { ModelSelection, ProviderDriverKind } from "@infinitus/contracts";
+import type { ModelSelection } from "@infinitus/contracts/modelSelection";
+import type { ProviderDriverKind } from "@infinitus/contracts/providerInstance";
 import { useGT, useMessages } from "gt-react-native";
 import {
   buildTraitsTriggerDisplay,
