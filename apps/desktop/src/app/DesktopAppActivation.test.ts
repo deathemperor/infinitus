@@ -4,12 +4,11 @@ import * as NodeNet from "node:net";
 import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
 
-import {
-  ProjectId,
-  ThreadId,
-  type DesktopAppActivationRequest,
-  type DesktopAppActivationResponse,
-} from "@infinitus/contracts";
+import { ProjectId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import type {
+  DesktopAppActivationRequest,
+  DesktopAppActivationResponse,
+} from "@infinitus/contracts/desktopAppActivation";
 import { resolveDesktopAppControlAddress } from "@infinitus/shared/desktopAppControl";
 import * as HostProcess from "@infinitus/shared/HostProcess";
 import { it } from "@effect/vitest";

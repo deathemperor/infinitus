@@ -1,9 +1,9 @@
-import type {
-  PreviewAutomationResizeInput,
-  PreviewViewportPresetId,
-  PreviewViewportSetting,
-} from "@infinitus/contracts";
-import { PREVIEW_VIEWPORT_PRESET_IDS } from "@infinitus/contracts";
+import {
+  type PreviewViewportPresetId,
+  type PreviewViewportSetting,
+  PREVIEW_VIEWPORT_PRESET_IDS,
+} from "@infinitus/contracts/preview";
+import type { PreviewAutomationResizeInput } from "@infinitus/contracts/previewAutomation";
 
 export interface PreviewViewportPreset {
   readonly id: PreviewViewportPresetId;

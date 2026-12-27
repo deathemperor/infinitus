@@ -1,5 +1,6 @@
 import {
   pullRequestListKey,
+  sortByUpdatedAtDesc,
   type PullRequestListControls,
 } from "@infinitus/client-runtime/pull-request-list";
 import {
@@ -7,15 +8,14 @@ import {
   combinePullRequestFilters,
   parsePullRequestQuery,
 } from "@infinitus/client-runtime/pull-request-query";
-import {
-  ProjectId,
-  type EnvironmentId,
-  type PullRequestDiffStat,
-  type PullRequestListEntry,
-  type PullRequestListInput,
-  type PullRequestListResult,
-  type PullRequestListStatsInput,
-} from "@infinitus/contracts";
+import { ProjectId, type EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type {
+  PullRequestDiffStat,
+  PullRequestListEntry,
+  PullRequestListInput,
+  PullRequestListResult,
+  PullRequestListStatsInput,
+} from "@infinitus/contracts/pullRequest";
 
 export { pullRequestListKey };
 
@@ -138,23 +138,20 @@ export function withShownPullRequestStats(
   return changed ? next : entries;
 }
 
-function compareUpdatedAtDesc(left: PullRequestListEntry, right: PullRequestListEntry): number {
-  const rightTime = Date.parse(right.updatedAt);
-  const leftTime = Date.parse(left.updatedAt);
-  return (Number.isNaN(rightTime) ? 0 : rightTime) - (Number.isNaN(leftTime) ? 0 : leftTime);
-}
-
 export function mergePullRequestListEntries(
   previous: ReadonlyArray<PullRequestListEntry>,
   incoming: ReadonlyArray<PullRequestListEntry>,
 ): ReadonlyArray<PullRequestListEntry> {
-  const entries = new Map(previous.map((entry) => [pullRequestListKey(entry), entry]));
+  const entries = new Map<string, PullRequestListEntry>();
+  for (const entry of previous) {
+    entries.set(pullRequestListKey(entry), entry);
+  }
   for (const entry of incoming) {
     const key = pullRequestListKey(entry);
     const held = entries.get(key);
     if (!held || (entry.observedAt ?? 0) >= (held.observedAt ?? 0)) entries.set(key, entry);
   }
-  return [...entries.values()].sort(compareUpdatedAtDesc);
+  return sortByUpdatedAtDesc([...entries.values()]);
 }
 
 export interface PullRequestListPages {
@@ -276,7 +273,7 @@ export function mergeEnvironmentPullRequestPages(
     }
   }
   return {
-    entries: entries.sort(compareUpdatedAtDesc),
+    entries: sortByUpdatedAtDesc(entries),
     viewers,
     localSearchHosts,
     errors,

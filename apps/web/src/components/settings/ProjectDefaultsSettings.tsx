@@ -1,9 +1,7 @@
 import { managedRuntimeModeDenial } from "@infinitus/client-runtime/contract-labels";
-import {
-  DEFAULT_SERVER_SETTINGS,
-  type ModelSelection,
-  type WorktreeSubmodules,
-} from "@infinitus/contracts";
+import type { WorktreeSubmodules } from "@infinitus/contracts/environment";
+import type { ModelSelection } from "@infinitus/contracts/modelSelection";
+import { DEFAULT_SERVER_SETTINGS } from "@infinitus/contracts/settings";
 import { createModelSelection, pickModelSelection } from "@infinitus/shared/model";
 import { resolveProjectSettings } from "@infinitus/shared/projectSettings";
 import { useNavigate } from "@tanstack/react-router";
@@ -108,6 +106,7 @@ export function ProjectDefaultsSettings({ category }: { category: ProjectSetting
     providers,
     fallbackSelection?.instanceId,
     fallbackSelection?.model,
+    { keepHiddenSelection: settings.fallbackModelSelection !== null && !mixedFallback },
   );
   const mixedPermissions = useScopedSettingsMixed(["defaultRuntimeMode"]);
   const PermissionIcon = runtimeModeConfig[settings.defaultRuntimeMode].icon;
@@ -129,7 +128,11 @@ export function ProjectDefaultsSettings({ category }: { category: ProjectSetting
     ? resolveProjectSettings(target.settings, null, null, null).settings
     : null;
 
-  const modelDisabledReason = useScopedModelDisabledReason(settings, entries);
+  const modelDisabledReason = useScopedModelDisabledReason(
+    "defaultModelSelection",
+    settings,
+    entries,
+  );
   const effortDisabledReason = selection
     ? modelDisabledReason(selection.instanceId, selection.model)
     : null;

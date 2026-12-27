@@ -1,4 +1,4 @@
-import type { EnvironmentId, ThreadId } from "@infinitus/contracts";
+import type { EnvironmentId, ThreadId } from "@infinitus/contracts/baseSchemas";
 
 export interface TerminalGridSize {
   readonly cols: number;

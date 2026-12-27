@@ -1,4 +1,5 @@
-import type { ProviderDriverKind, ServerProviderCompatibilityAdvisory } from "@infinitus/contracts";
+import type { ProviderDriverKind } from "@infinitus/contracts/providerInstance";
+import type { ServerProviderCompatibilityAdvisory } from "@infinitus/contracts/server";
 import * as Effect from "effect/Effect";
 
 /** Rates a detected provider version against the host's compatibility policy. */

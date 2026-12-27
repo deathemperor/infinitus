@@ -1,5 +1,6 @@
 import { type KnownTerminalSession } from "@infinitus/client-runtime/state/terminal";
-import { DEFAULT_TERMINAL_ID, type ProjectScript } from "@infinitus/contracts";
+import type { ProjectScript } from "@infinitus/contracts/project";
+import { DEFAULT_TERMINAL_ID } from "@infinitus/contracts/terminal";
 import { fileBasename, isWindowsAbsolutePath } from "@infinitus/shared/path";
 import { nextTerminalId } from "@infinitus/shared/terminalLabels";
 import { resolveTerminalSessionLabel } from "@infinitus/shared/terminalLabelsCopy";

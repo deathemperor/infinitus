@@ -1,18 +1,17 @@
 import { assert, describe, it } from "@effect/vitest";
 import {
   MessageId,
-  type ModelSelection,
   NodeId,
-  type ProviderApprovalDecision,
-  ProviderInstanceId,
   ProviderSessionId,
-  type ProviderTurnId,
   RunAttemptId,
   RunId,
-  type RuntimeMode,
-  type RuntimeRequestId,
   ThreadId,
-} from "@infinitus/contracts";
+  type ProviderTurnId,
+  type RuntimeRequestId,
+} from "@infinitus/contracts/baseSchemas";
+import type { ModelSelection } from "@infinitus/contracts/modelSelection";
+import { ProviderInstanceId } from "@infinitus/contracts/providerInstance";
+import type { ProviderApprovalDecision, RuntimeMode } from "@infinitus/contracts/providerPolicy";
 import { AcpScript, makeAcpContractDriver } from "@infinitus/provider-acp/testing";
 import * as AdapterContract from "@infinitus/provider-testing/adapterContract";
 import * as AdapterHarness from "@infinitus/provider-testing/adapterHarness";

@@ -1,4 +1,4 @@
-import { TextGenerationError } from "@infinitus/contracts";
+import { TextGenerationError } from "@infinitus/contracts/git";
 import { FxSettings } from "../settings.ts";
 import * as HostProcess from "@infinitus/shared/HostProcess";
 import type * as SecureRandom from "effect/crypto/SecureRandom";

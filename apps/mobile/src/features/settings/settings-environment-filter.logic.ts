@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 
 /**
  * Toggles one connected environment in the Settings scope. `null` means every environment.

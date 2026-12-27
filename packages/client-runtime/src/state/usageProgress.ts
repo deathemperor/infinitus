@@ -1,4 +1,4 @@
-import type { UsageProviderKind, UsageSummary } from "@infinitus/contracts";
+import type { UsageProviderKind, UsageSummary } from "@infinitus/contracts/usage";
 import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 

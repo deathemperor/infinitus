@@ -1,5 +1,6 @@
 import { scopedThreadKey } from "@infinitus/client-runtime/environment";
-import type { AssistantCitation, ScopedThreadRef } from "@infinitus/contracts";
+import type { AssistantCitation } from "@infinitus/contracts/assistantCitations";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
 import { isMacPlatform } from "@infinitus/shared/keybindings";
 import { create } from "zustand";
 

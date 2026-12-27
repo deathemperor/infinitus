@@ -4,7 +4,7 @@ import {
   type IssueComment,
   type IssueEvent,
   type IssueState,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/issue";
 import {
   IssueTrackerError,
   type IssueScopeTarget,

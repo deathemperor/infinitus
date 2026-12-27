@@ -1,4 +1,4 @@
-import type { PullRequestDetail } from "@infinitus/contracts";
+import type { PullRequestDetail } from "@infinitus/contracts/pullRequest";
 import { Menu } from "../../components/ui/Menu";
 import { PullRequestCardRow } from "./PullRequestControls";
 import type { PullRequestAgentTask } from "@infinitus/client-runtime/pull-request-agent-tasks";

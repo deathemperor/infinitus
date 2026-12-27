@@ -1,4 +1,5 @@
-import type { EnvironmentId, UsageLimitsReport } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { UsageLimitsReport } from "@infinitus/contracts/providerUsageLimits";
 import type { TimestampFormat } from "@infinitus/contracts/settings";
 import { limitsNotice } from "@infinitus/shared/usageLimitsCopy";
 import { mSource, msg, T, useGT, useMessages, plural, part } from "gt-react";

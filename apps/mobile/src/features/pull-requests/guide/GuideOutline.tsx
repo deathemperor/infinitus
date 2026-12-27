@@ -1,5 +1,5 @@
 import { Button } from "../../../components/ui/Button";
-import type { PullRequestReviewGuide } from "@infinitus/contracts";
+import type { PullRequestReviewGuide } from "@infinitus/contracts/pullRequestReviewGuide";
 import { stopFilePaths } from "@infinitus/client-runtime/review-guide-tour";
 import { useGT, plural, part } from "gt-react-native";
 import { Pressable, View } from "react-native";

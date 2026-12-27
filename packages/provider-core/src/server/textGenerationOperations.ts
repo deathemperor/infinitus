@@ -2,11 +2,9 @@ import type * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 
-import {
-  type ChatAttachment,
-  type ModelSelection,
-  TextGenerationError,
-} from "@infinitus/contracts";
+import type { ChatAttachment } from "@infinitus/contracts/chatAttachment";
+import { TextGenerationError } from "@infinitus/contracts/git";
+import type { ModelSelection } from "@infinitus/contracts/modelSelection";
 import { formatGeneratedBranchName, sanitizeFeatureBranchName } from "@infinitus/shared/git";
 import { extractJsonObject } from "@infinitus/shared/schemaJson";
 
@@ -220,6 +218,7 @@ export function fromRunner(
     return {
       title: yield* generatedThreadTitle(generated.title),
       ...(generated.needsRefinement ? { needsRefinement: true } : {}),
+      ...("declined" in generated && generated.declined ? { declined: true } : {}),
     };
   });
 

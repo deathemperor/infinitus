@@ -4,8 +4,9 @@ import {
   SshConnectionTarget,
   RelayConnectionTarget,
 } from "@infinitus/client-runtime/connection";
-import { EnvironmentId } from "@infinitus/contracts";
-import { Atom, AtomRegistry } from "effect/reactivity";
+import { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import * as Atom from "effect/reactivity/Atom";
+import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import { describe, expect, it } from "vite-plus/test";
 
 import { createLocalEnvironmentIdAtom } from "./primaryEnvironment";

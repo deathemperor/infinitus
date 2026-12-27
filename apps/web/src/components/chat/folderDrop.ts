@@ -1,10 +1,8 @@
 import type { PreparedConnection } from "@infinitus/client-runtime/connection";
-import {
-  PRIMARY_LOCAL_ENVIRONMENT_ID,
-  type EnvironmentId,
-  type ProviderRuntimeModeLimit,
-  type RuntimeMode,
-} from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import { PRIMARY_LOCAL_ENVIRONMENT_ID } from "@infinitus/contracts/ipc";
+import type { RuntimeMode } from "@infinitus/contracts/providerPolicy";
+import type { ProviderRuntimeModeLimit } from "@infinitus/contracts/server";
 
 import { desktopLocalBackendId, isDesktopLocalConnectionTarget } from "~/connection/desktopLocal";
 import { isLoopbackHostname } from "~/environments/primary/target";

@@ -1,10 +1,8 @@
 import { msg } from "gt-i18n";
 import { detailFromError, translatableDetail } from "../errors/translatable.ts";
-import type {
-  DesktopSshEnvironmentTarget,
-  EnvironmentId,
-  ExecutionEnvironmentDescriptor,
-} from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { ExecutionEnvironmentDescriptor } from "@infinitus/contracts/environment";
+import type { DesktopSshEnvironmentTarget } from "@infinitus/contracts/ipc";
 import { resolveRemotePairingTarget } from "@infinitus/shared/remote";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";

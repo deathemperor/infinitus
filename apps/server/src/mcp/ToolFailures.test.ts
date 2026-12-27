@@ -1,5 +1,5 @@
 import { expect, it } from "@effect/vitest";
-import { OrchestratorMcpFailure } from "@infinitus/contracts";
+import { OrchestratorMcpFailure } from "@infinitus/contracts/orchestratorMcp";
 
 import * as ToolFailures from "./ToolFailures.ts";
 

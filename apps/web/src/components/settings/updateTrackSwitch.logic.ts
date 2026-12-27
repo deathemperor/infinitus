@@ -1,5 +1,9 @@
 import { thrownErrorMessage } from "@infinitus/client-runtime/errors";
-import type { DesktopBridge, DesktopUpdateChannel, DesktopUpdateState } from "@infinitus/contracts";
+import type {
+  DesktopBridge,
+  DesktopUpdateChannel,
+  DesktopUpdateState,
+} from "@infinitus/contracts/ipc";
 import { acceptsTrackSwitchRelease } from "@infinitus/shared/cliRelease";
 import { mSource, getMessages, msg } from "gt-react";
 

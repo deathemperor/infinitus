@@ -1,4 +1,5 @@
-import { DesktopSshEnvironmentTargetSchema, EnvironmentId } from "@infinitus/contracts";
+import { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import { DesktopSshEnvironmentTargetSchema } from "@infinitus/contracts/ipc";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 

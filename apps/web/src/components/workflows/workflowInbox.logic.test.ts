@@ -1,4 +1,4 @@
-import type { WorkflowRunsSnapshot } from "@infinitus/contracts";
+import type { WorkflowRunsSnapshot } from "@infinitus/contracts/workflow";
 import { describe, expect, it } from "vite-plus/test";
 
 import { workflowInboxNext, workflowInboxRows } from "./workflowInbox.logic";

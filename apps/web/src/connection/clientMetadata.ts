@@ -1,9 +1,9 @@
 import type {
   AuthClientMetadataDeviceType,
   AuthClientPresentationMetadata,
-  ClientOs,
-  DesktopBridge,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/auth";
+import type { ClientOs } from "@infinitus/contracts/baseSchemas";
+import type { DesktopBridge } from "@infinitus/contracts/ipc";
 
 export interface BrowserIdentity {
   readonly userAgent: string;

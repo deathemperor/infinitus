@@ -1,4 +1,4 @@
-import type { UsageTokenTotals } from "@infinitus/contracts";
+import type { UsageTokenTotals } from "@infinitus/contracts/usage";
 
 import {
   tokenCount,
