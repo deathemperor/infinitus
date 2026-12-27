@@ -1,9 +1,6 @@
-import {
-  SOURCE_CONTROL_MEDIA_ASSET,
-  type AssetResource,
-  type ChatFileAttachment,
-  type EnvironmentId,
-} from "@infinitus/contracts";
+import { SOURCE_CONTROL_MEDIA_ASSET, type AssetResource } from "@infinitus/contracts/assets";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { ChatFileAttachment } from "@infinitus/contracts/chatAttachment";
 import { videoMimeType } from "@infinitus/shared/video";
 
 import type { DraftComposerFileAttachment } from "./composerImages";

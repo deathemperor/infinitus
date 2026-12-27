@@ -1,4 +1,5 @@
-import { EnvironmentId, type ScopedThreadRef, ThreadId } from "@infinitus/contracts";
+import { EnvironmentId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
 import { describe, expect, it } from "@effect/vitest";
 
 import { messageLinkTarget, threadLinkRef } from "./messageLinks.ts";

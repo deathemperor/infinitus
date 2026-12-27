@@ -1,12 +1,8 @@
 import { useMessages, msg } from "gt-react";
 import { thrownErrorMessage } from "@infinitus/client-runtime/errors";
 
-import {
-  type EnvironmentId,
-  type ProviderInteractionMode,
-  type RunId,
-  type RuntimeMode,
-} from "@infinitus/contracts";
+import type { EnvironmentId, RunId } from "@infinitus/contracts/baseSchemas";
+import type { ProviderInteractionMode, RuntimeMode } from "@infinitus/contracts/providerPolicy";
 import type { EnvironmentThreadShell } from "@infinitus/client-runtime/state/shell";
 import {
   isAtomCommandInterrupted,

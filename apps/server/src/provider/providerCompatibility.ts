@@ -1,12 +1,11 @@
+import { TrimmedNonEmptyString } from "@infinitus/contracts/baseSchemas";
+import type { ProviderDriverKind, ProviderInstanceId } from "@infinitus/contracts/providerInstance";
+import { ProviderSetupError } from "@infinitus/contracts/providerSetup";
 import {
-  ProviderSetupError,
-  TrimmedNonEmptyString,
   ServerProviderCompatibilityStatus,
-  type ProviderDriverKind,
-  type ProviderInstanceId,
   type ServerProvider,
   type ServerProviderCompatibilityAdvisory,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/server";
 import { brokenVersionDetail } from "@infinitus/provider-core/server/compatibility";
 import { satisfiesSemverRange } from "@infinitus/shared/semver";
 import * as Schema from "effect/Schema";

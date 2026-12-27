@@ -1,9 +1,9 @@
 import { PrimaryConnectionTarget } from "@infinitus/client-runtime/connection";
+import { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import {
   DEFAULT_READ_ALOUD_SETTINGS,
   EMPTY_SPEECH_SYNTHESIS_CATALOG,
-  EnvironmentId,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/readAloud";
 import * as Option from "effect/Option";
 import { expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";

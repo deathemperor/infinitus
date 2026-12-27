@@ -1,4 +1,4 @@
-import type { ScheduledTaskWebhookFilter } from "@infinitus/contracts";
+import type { ScheduledTaskWebhookFilter } from "@infinitus/contracts/scheduledTask";
 
 import {
   hasWebhookWildcard,

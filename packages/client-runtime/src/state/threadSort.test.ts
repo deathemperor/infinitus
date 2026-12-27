@@ -1,4 +1,4 @@
-import { RunId } from "@infinitus/contracts";
+import { RunId } from "@infinitus/contracts/baseSchemas";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

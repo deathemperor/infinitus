@@ -1,4 +1,4 @@
-import { ThreadId, TurnItemId } from "@infinitus/contracts";
+import { ThreadId, TurnItemId } from "@infinitus/contracts/baseSchemas";
 import { assert, it } from "@effect/vitest";
 import * as NodeSqliteClient from "@infinitus/shared/nodeSqliteClient";
 import * as Effect from "effect/Effect";

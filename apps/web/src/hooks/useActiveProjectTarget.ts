@@ -1,5 +1,6 @@
 import { scopeThreadRef } from "@infinitus/client-runtime/environment";
-import type { EnvironmentId, ScopedThreadRef } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
 
 import { useProjects } from "~/state/entities";
 

@@ -1,4 +1,10 @@
-import { CommandId, IsoDateTime, NonNegativeInt, ProjectId, ThreadId } from "@infinitus/contracts";
+import {
+  CommandId,
+  IsoDateTime,
+  NonNegativeInt,
+  ProjectId,
+  ThreadId,
+} from "@infinitus/contracts/baseSchemas";
 import * as NodeSqliteClient from "@infinitus/shared/nodeSqliteClient";
 import * as SqlClient from "effect/sql/SqlClient";
 import * as SqlSchema from "effect/sql/SqlSchema";

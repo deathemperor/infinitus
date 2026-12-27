@@ -1,4 +1,4 @@
-import { DESKTOP_UPDATE_RESTART_MARKER_FILE } from "@infinitus/contracts";
+import { DESKTOP_UPDATE_RESTART_MARKER_FILE } from "@infinitus/contracts/desktopBootstrap";
 import * as Clock from "effect/Clock";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";

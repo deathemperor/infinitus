@@ -1,10 +1,10 @@
+import type { ResourceTelemetryProcessCategory } from "@infinitus/contracts/resourceTelemetry";
 import type {
-  ResourceTelemetryProcessCategory,
   ServerProcessDiagnosticsEntry,
   ServerProcessDiagnosticsResult,
   ServerProcessSignal,
   ServerSignalProcessResult,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/server";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -72,6 +72,7 @@ export const make = Effect.fn("makeProcessDiagnostics")(function* () {
           rssBytes: entry.residentBytes,
           elapsed: formatElapsed(entry.runTimeMs),
           command: entry.command || entry.name || "unknown",
+          name: entry.command || entry.name || "unknown",
           depth: Math.max(0, entry.depth - 1),
           childPids: entry.childPids,
         }));

@@ -1,4 +1,4 @@
-import type { OrchestrationV2Subagent } from "@infinitus/contracts";
+import type { OrchestrationV2Subagent } from "@infinitus/contracts/orchestrationV2";
 import * as DateTime from "effect/DateTime";
 
 const ACTIVE_SUBAGENT_STATUSES = new Set<OrchestrationV2Subagent["status"]>([

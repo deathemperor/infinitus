@@ -1,4 +1,5 @@
-import { ThreadId, type DesktopPreviewTabState } from "@infinitus/contracts";
+import { ThreadId } from "@infinitus/contracts/baseSchemas";
+import type { DesktopPreviewTabState } from "@infinitus/contracts/ipc";
 import { describe, expect, it } from "vite-plus/test";
 
 import { buildReportInput } from "./usePreviewBridge";

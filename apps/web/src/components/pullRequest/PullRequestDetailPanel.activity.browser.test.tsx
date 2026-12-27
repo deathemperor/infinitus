@@ -1,12 +1,12 @@
-import {
-  EnvironmentId,
-  ProjectId,
-  SourceControlProviderKind,
-  type PullRequestActivity,
-  type PullRequestDetail,
-  type PullRequestRef,
-} from "@infinitus/contracts";
-import { AsyncResult, Atom } from "effect/reactivity";
+import { EnvironmentId, ProjectId } from "@infinitus/contracts/baseSchemas";
+import type {
+  PullRequestActivity,
+  PullRequestDetail,
+  PullRequestRef,
+} from "@infinitus/contracts/pullRequest";
+import { SourceControlProviderKind } from "@infinitus/contracts/sourceControl";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 import { expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
 

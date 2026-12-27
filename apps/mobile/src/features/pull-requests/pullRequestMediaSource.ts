@@ -1,5 +1,6 @@
 import { sourceControlClients } from "@infinitus/client-runtime/source-control-clients";
-import { SOURCE_CONTROL_MEDIA_ASSET, type EnvironmentId } from "@infinitus/contracts";
+import { SOURCE_CONTROL_MEDIA_ASSET } from "@infinitus/contracts/assets";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import type { FilePreviewItem } from "../../components/ui/FilePreviewModal.types";
 import type { AssetUrlState } from "../../state/asset-url-state";
 

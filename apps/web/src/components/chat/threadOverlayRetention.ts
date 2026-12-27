@@ -1,7 +1,7 @@
 import { parseScopedThreadKey, scopedThreadKey } from "@infinitus/client-runtime/environment";
 
-import type { ScopedThreadRef } from "@infinitus/contracts";
-import { Atom } from "effect/reactivity";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
+import * as Atom from "effect/reactivity/Atom";
 
 import { appAtomRegistry } from "../../rpc/atomRegistry";
 import { isThreadPoppedOut } from "../../threadPopoutStore";
@@ -27,8 +27,12 @@ export function registerChatOverlay(retain: Retainer) {
   chatRetainers.push(retain);
 }
 
+export const retainChatOverlays: Retainer = (shown) => {
+  for (const retain of chatRetainers) retain(shown);
+};
+
 export function dismissChatOverlays(threadKey: string) {
-  for (const retain of chatRetainers) retain((key) => key !== threadKey);
+  retainChatOverlays((key) => key !== threadKey);
 }
 
 /**

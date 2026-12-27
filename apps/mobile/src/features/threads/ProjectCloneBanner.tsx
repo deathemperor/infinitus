@@ -1,5 +1,8 @@
 import { Button } from "../../components/ui/Button";
-import { projectCloneDisplayName, type ProjectCloneSnapshot } from "@infinitus/contracts";
+import {
+  projectCloneDisplayName,
+  type ProjectCloneSnapshot,
+} from "@infinitus/contracts/projectClone";
 import { projectCloneProgressSummary } from "@infinitus/client-runtime/contract-labels";
 import { T, useGT, useMessages, Var } from "gt-react-native";
 import { View } from "react-native";

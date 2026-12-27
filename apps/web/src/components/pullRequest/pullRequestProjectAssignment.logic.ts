@@ -2,7 +2,8 @@ import {
   pullRequestRepositoryKey,
   type AssignableProject,
 } from "@infinitus/client-runtime/pull-request-list-merge";
-import type { EnvironmentId, EnvironmentMachineKind, ProjectId } from "@infinitus/contracts";
+import type { EnvironmentId, ProjectId } from "@infinitus/contracts/baseSchemas";
+import type { EnvironmentMachineKind } from "@infinitus/contracts/environment";
 
 export interface PickableEnvironment {
   readonly environmentId: EnvironmentId;

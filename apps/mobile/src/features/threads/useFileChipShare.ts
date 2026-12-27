@@ -2,9 +2,9 @@ import * as Dialog from "../../components/ui/Dialog";
 import { errorDisplayMessage } from "@infinitus/client-runtime/errors";
 import { resolveAssetUrl } from "@infinitus/client-runtime/state/assets";
 import { settlePromise, squashAtomCommandFailure } from "@infinitus/client-runtime/state/runtime";
-import type { EnvironmentId, ThreadId } from "@infinitus/contracts";
+import type { EnvironmentId, ThreadId } from "@infinitus/contracts/baseSchemas";
 import * as Option from "effect/Option";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Haptics from "expo-haptics";
 import { useMessages, msg, useGT } from "gt-react-native";
 

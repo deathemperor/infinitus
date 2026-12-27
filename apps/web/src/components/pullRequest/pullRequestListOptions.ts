@@ -1,4 +1,7 @@
-import type { PullRequestInvolvement, PullRequestListState } from "@infinitus/contracts";
+import type {
+  PullRequestInvolvement,
+  PullRequestListState,
+} from "@infinitus/contracts/pullRequest";
 import {
   CalendarArrowDownIcon,
   CalendarArrowUpIcon,

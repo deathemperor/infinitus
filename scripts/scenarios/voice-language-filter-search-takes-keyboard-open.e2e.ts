@@ -1,4 +1,4 @@
-import type { EnvironmentSpeechModel, EnvironmentSpeechStatus } from "@infinitus/contracts";
+import type { EnvironmentSpeechModel, EnvironmentSpeechStatus } from "@infinitus/contracts/speech";
 import { expect } from "e2e";
 
 import { test, WEB } from "./t3.ts";

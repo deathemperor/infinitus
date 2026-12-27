@@ -11,13 +11,9 @@ import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@infinitus/client-runtime/state/runtime";
-import {
-  AuthAccessWriteScope,
-  type AuthMcpClientAccess,
-  type EnvironmentId,
-  type OrchestrationV2ProjectedTurnItem,
-  type ProjectId,
-} from "@infinitus/contracts";
+import { AuthAccessWriteScope, type AuthMcpClientAccess } from "@infinitus/contracts/auth";
+import type { EnvironmentId, ProjectId } from "@infinitus/contracts/baseSchemas";
+import type { OrchestrationV2ProjectedTurnItem } from "@infinitus/contracts/orchestrationV2";
 import * as Result from "effect/Result";
 import { T, msg, useGT, useMessages } from "gt-react";
 import { CheckIcon, LockIcon, MinusIcon, MonitorUpIcon } from "lucide-react";

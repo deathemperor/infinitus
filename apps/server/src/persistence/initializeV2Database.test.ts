@@ -6,7 +6,7 @@ import * as NodeSqlite from "node:sqlite";
 
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import { ThreadId } from "@infinitus/contracts";
+import { ThreadId } from "@infinitus/contracts/baseSchemas";
 import * as NodeSqliteClient from "@infinitus/shared/nodeSqliteClient";
 import * as Effect from "effect/Effect";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";

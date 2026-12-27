@@ -1,12 +1,9 @@
-import type {
-  EnvironmentId,
-  OrchestrationProjectShell,
-  OrchestrationV2ShellSnapshot,
-  ProjectId,
-  ScopedProjectRef,
-  ServerConfig,
-} from "@infinitus/contracts";
-import { Atom } from "effect/reactivity";
+import type { EnvironmentId, ProjectId } from "@infinitus/contracts/baseSchemas";
+import type { ScopedProjectRef } from "@infinitus/contracts/environment";
+import type { OrchestrationProjectShell } from "@infinitus/contracts/orchestrationProject";
+import type { OrchestrationV2ShellSnapshot } from "@infinitus/contracts/orchestrationV2";
+import type { ServerConfig } from "@infinitus/contracts/server";
+import * as Atom from "effect/reactivity/Atom";
 
 import type { EnvironmentProject } from "./models.ts";
 import { scopeProject } from "./models.ts";

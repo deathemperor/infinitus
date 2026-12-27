@@ -1,4 +1,5 @@
-import type { ProviderDriverKind, ServerProvider } from "@infinitus/contracts";
+import type { ProviderDriverKind } from "@infinitus/contracts/providerInstance";
+import type { ServerProvider } from "@infinitus/contracts/server";
 import { mSource, msg } from "gt-react";
 import { BotIcon, type LucideIcon } from "lucide-react";
 import type { MessageResolver } from "../../i18n/messages";

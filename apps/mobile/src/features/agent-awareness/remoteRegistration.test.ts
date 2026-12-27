@@ -10,10 +10,10 @@ import * as Deferred from "effect/Deferred";
 import * as Exit from "effect/Exit";
 import * as Fiber from "effect/Fiber";
 import * as Layer from "effect/Layer";
-import { FetchHttpClient } from "effect/http";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import { ManagedRelay } from "@infinitus/client-runtime/relay";
 
-import type { EnvironmentId, ThreadId } from "@infinitus/contracts";
+import type { EnvironmentId, ThreadId } from "@infinitus/contracts/baseSchemas";
 import type { RelayAgentActivityAggregateState } from "@infinitus/contracts/relay";
 import { verifyDpopProof } from "@infinitus/shared/dpop";
 import * as Dpop from "../cloud/dpop";

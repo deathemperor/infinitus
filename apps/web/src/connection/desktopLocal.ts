@@ -3,7 +3,7 @@ import {
   PRIMARY_LOCAL_ENVIRONMENT_ID,
   type DesktopBridge,
   type DesktopEnvironmentBootstrap,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/ipc";
 
 const DESKTOP_LOCAL_CONNECTION_ID_PREFIX = "local:";
 

@@ -1,7 +1,7 @@
 import type {
   DesktopPreviewAnnotationTheme,
   DesktopPreviewRecordingInput,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/ipc";
 
 import {
   DEFAULT_RECORDING_INPUT_OPTIONS,

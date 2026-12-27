@@ -16,7 +16,7 @@ import type {
   IssueReaction,
   IssueReactionContent,
   IssueState,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/issue";
 import { decodeJsonResult } from "@infinitus/shared/schemaJson";
 import type { TrackerIssueSummary } from "@infinitus/source-control-core/server/IssueTracker";
 

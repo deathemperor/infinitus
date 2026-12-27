@@ -1,9 +1,9 @@
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import type {
-  EnvironmentId,
   PullRequestDetailView,
   PullRequestRef,
   PullRequestConversationThread,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/pullRequest";
 import { canResolvePullRequestThread } from "@infinitus/client-runtime/pull-request-editing";
 import { useMessages, msg, useGT } from "gt-react";
 import { useState } from "react";

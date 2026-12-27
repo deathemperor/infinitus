@@ -1,8 +1,6 @@
-import {
-  DEFAULT_SERVER_SETTINGS,
-  type ScopedProjectRef,
-  type T3ProjectFile,
-} from "@infinitus/contracts";
+import type { ScopedProjectRef } from "@infinitus/contracts/environment";
+import { DEFAULT_SERVER_SETTINGS } from "@infinitus/contracts/settings";
+import type { T3ProjectFile } from "@infinitus/contracts/t3ProjectFile";
 import { resolveNewThreadEnvMode, resolveProjectSettings } from "@infinitus/shared/projectSettings";
 
 import type { DraftSessionState } from "../composerDraftStore";

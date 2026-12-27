@@ -1,13 +1,9 @@
-import {
-  AntigravitySettings,
-  ClaudeSettings,
-  CodexSettings,
-  isProviderDriverKind,
-  ProviderDriverKind,
-} from "@infinitus/contracts";
+import { isProviderDriverKind, ProviderDriverKind } from "@infinitus/contracts/providerInstance";
+import { AntigravitySettings, ClaudeSettings, CodexSettings } from "@infinitus/contracts/settings";
 import { acpRegistryClient } from "@infinitus/provider-acp-registry/client";
 import { makeProviderClientRegistry, type ProviderIcon } from "@infinitus/provider-core/client";
 import { modelShortName } from "@infinitus/provider-core/modelShortName";
+import { copilotClient } from "@infinitus/provider-copilot/client";
 import { cursorClient } from "@infinitus/provider-cursor/client";
 import { fxClient } from "@infinitus/provider-fx/client";
 import { kiroClient } from "@infinitus/provider-kiro/client";
@@ -65,6 +61,7 @@ export const providerClients = makeProviderClientRegistry([
   cursorClient,
   fxClient,
   openCodeClient,
+  copilotClient,
   {
     driverKind: ProviderDriverKind.make("antigravity"),
     label: "Antigravity",

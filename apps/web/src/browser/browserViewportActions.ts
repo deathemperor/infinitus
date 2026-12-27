@@ -1,6 +1,7 @@
 import { thrownErrorMessage } from "@infinitus/client-runtime/errors";
 import { runAtomCommand, squashAtomCommandFailure } from "@infinitus/client-runtime/state/runtime";
-import type { PreviewViewportSetting, ScopedThreadRef } from "@infinitus/contracts";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
+import type { PreviewViewportSetting } from "@infinitus/contracts/preview";
 import * as Schema from "effect/Schema";
 import { getMessages, msg } from "gt-react";
 

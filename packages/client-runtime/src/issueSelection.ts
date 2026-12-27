@@ -2,7 +2,7 @@ import type {
   IssueAssigneeCandidate,
   IssueDetail,
   IssueLabelCandidate,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/issue";
 import { foldSearchText } from "@infinitus/shared/path";
 import { foldPullRequestCompletionSearch } from "@infinitus/shared/pullRequestComposerTrigger";
 

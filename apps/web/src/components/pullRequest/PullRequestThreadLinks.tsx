@@ -4,12 +4,9 @@ import { useAtomValue } from "@effect/atom-react";
 import { scopeThreadRef } from "@infinitus/client-runtime/environment";
 import { visibleLinkedThreads } from "@infinitus/client-runtime/state/threads";
 import { settlePromise, squashAtomCommandFailure } from "@infinitus/client-runtime/state/runtime";
-import type {
-  EnvironmentId,
-  PullRequestRef,
-  ScopedThreadRef,
-  ThreadId,
-} from "@infinitus/contracts";
+import type { EnvironmentId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
+import type { PullRequestRef } from "@infinitus/contracts/pullRequest";
 import { MessageSquareIcon } from "lucide-react";
 import { useMessages, Select, msg, T, useGT, select, plural, part } from "gt-react";
 import { useState } from "react";
