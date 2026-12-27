@@ -1,4 +1,5 @@
-import type { EnvironmentId, OrchestrationV2Run, RunId } from "@infinitus/contracts";
+import type { EnvironmentId, RunId } from "@infinitus/contracts/baseSchemas";
+import type { OrchestrationV2Run } from "@infinitus/contracts/orchestrationV2";
 import { useSyncExternalStore } from "react";
 
 import type { Thread } from "../../types";

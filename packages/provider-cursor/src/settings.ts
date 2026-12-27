@@ -1,8 +1,6 @@
-import {
-  CustomModelSetting,
-  makeProviderSettingsSchema,
-  TrimmedString,
-} from "@infinitus/contracts";
+import { TrimmedString } from "@infinitus/contracts/baseSchemas";
+import { CustomModelSetting } from "@infinitus/contracts/model";
+import { makeProviderSettingsSchema } from "@infinitus/contracts/settings";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 

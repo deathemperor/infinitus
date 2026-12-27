@@ -1,3 +1,4 @@
+import type { ThreadId, TurnItemId } from "@infinitus/contracts/baseSchemas";
 import {
   McpAppRequestError,
   type McpAppCallToolInput,
@@ -7,10 +8,8 @@ import {
   type McpAppToolInfo,
   type McpAppToolInfoInput,
   type McpAppUpdateModelContextInput,
-  type OrchestrationV2AppThread,
-  type ThreadId,
-  type TurnItemId,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/mcpApps";
+import type { OrchestrationV2AppThread } from "@infinitus/contracts/orchestrationV2";
 import { mcpAppToolCallableByApp, type McpAppReference } from "@infinitus/shared/mcpApp";
 import { mcpAppFromToolItem } from "@infinitus/shared/toolOutput";
 import * as Context from "effect/Context";

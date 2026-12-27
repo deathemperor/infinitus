@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import { errorDisplayMessage } from "@infinitus/client-runtime/errors";
 import type { AtomCommandResult } from "@infinitus/client-runtime/state/runtime";
 import {

@@ -1,4 +1,4 @@
-import type { ScopedThreadRef } from "@infinitus/contracts";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,

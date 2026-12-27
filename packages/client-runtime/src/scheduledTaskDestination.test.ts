@@ -1,4 +1,4 @@
-import { EnvironmentId, ProjectId, ThreadId } from "@infinitus/contracts";
+import { EnvironmentId, ProjectId, ThreadId } from "@infinitus/contracts/baseSchemas";
 import { describe, expect, it } from "vite-plus/test";
 
 import { scheduledTaskDestinationRows } from "./scheduledTaskDestination.ts";

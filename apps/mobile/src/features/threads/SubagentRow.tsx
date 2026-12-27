@@ -6,15 +6,14 @@ import {
 } from "@infinitus/client-runtime/state/provider-instance-display";
 import { resolveSubagentMetadata } from "@infinitus/client-runtime/state/subagent-display";
 import { formatSubagentEffort } from "@infinitus/client-runtime/state/thread-execution";
+import type { EnvironmentId, ProjectId } from "@infinitus/contracts/baseSchemas";
+import type { OrchestrationProjectShell } from "@infinitus/contracts/orchestrationProject";
 import type {
-  EnvironmentId,
-  OrchestrationProjectShell,
   OrchestrationV2Subagent,
   OrchestrationV2ThreadShell,
-  ProjectId,
-  ProviderInstanceId,
-  ServerConfig,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/orchestrationV2";
+import type { ProviderInstanceId } from "@infinitus/contracts/providerInstance";
+import type { ServerConfig } from "@infinitus/contracts/server";
 import { msg, T, useMessages, Var } from "gt-react-native";
 import type { ComponentProps, ReactNode } from "react";
 import { View } from "react-native";

@@ -1,4 +1,4 @@
-import type { ContextMenuItem } from "@infinitus/contracts";
+import type { ContextMenuItem } from "@infinitus/contracts/ipc";
 import { type M, getMessages, msg } from "gt-react";
 
 type ExternalLinkContextMenuAction =

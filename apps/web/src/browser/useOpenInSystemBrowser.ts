@@ -1,5 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
-import { AuthTerminalOperateScope, type EnvironmentId } from "@infinitus/contracts";
+import { AuthTerminalOperateScope } from "@infinitus/contracts/auth";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import { isWildcardHost } from "@infinitus/shared/hostClassification";
 import { isLoopbackHost } from "@infinitus/shared/preview";
 import { msg, useMessages } from "gt-react";

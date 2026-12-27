@@ -12,7 +12,7 @@ import {
   type MessageLike,
 } from "dbus-next";
 import * as Schema from "effect/Schema";
-import type { SnapShotKeyChord } from "@infinitus/contracts";
+import type { SnapShotKeyChord } from "@infinitus/contracts/settings";
 import { HYPRLAND_CAPTURE_ACTION, portalShortcutTrigger } from "./linuxCaptureSession.ts";
 import { PRODUCT_NAME } from "@infinitus/shared/productName";
 export { portalShortcutTrigger } from "./linuxCaptureSession.ts";

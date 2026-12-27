@@ -1,7 +1,8 @@
-import { EnvironmentId, type PeerLinkSummary } from "@infinitus/contracts";
+import { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { PeerLinkSummary } from "@infinitus/contracts/peerLink";
 import { PrimaryConnectionTarget } from "@infinitus/client-runtime/connection";
 import * as DateTime from "effect/DateTime";
-import { Option } from "effect";
+import * as Option from "effect/Option";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { page } from "vite-plus/test/browser";
 
@@ -21,7 +22,6 @@ vi.mock(import("../../state/environments"), async (original) => ({
   ...(await original()),
   useEnvironments: () => ({
     isReady: true,
-    networkStatus: "online" as const,
     environments: [
       {
         environmentId: EnvironmentId.make("desk"),

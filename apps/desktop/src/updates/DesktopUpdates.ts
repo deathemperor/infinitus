@@ -2,13 +2,15 @@ import {
   DESKTOP_UPDATE_RESTART_MARKER_FILE,
   DESKTOP_UPDATE_IN_PROGRESS_MARKER_FILE,
   DESKTOP_UPDATE_IN_PROGRESS_TTL_MS,
+} from "@infinitus/contracts/desktopBootstrap";
+import {
   DesktopUpdateChannelSchema,
   type DesktopRuntimeInfo,
   type DesktopUpdateActionResult,
   type DesktopUpdateChannel,
   type DesktopUpdateCheckResult,
   type DesktopUpdateState,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/ipc";
 import { errorTag } from "@infinitus/shared/observability";
 import { PRODUCT_NAME } from "@infinitus/shared/productName";
 import * as Cause from "effect/Cause";
@@ -31,10 +33,12 @@ import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
 import { msg } from "gt-i18n";
 
+import * as DesktopAlwaysOn from "../backend/DesktopAlwaysOn.ts";
 import * as DesktopBackendManager from "../backend/DesktopBackendManager.ts";
 import * as DesktopBackendPool from "../backend/DesktopBackendPool.ts";
 import * as DesktopConfig from "../app/DesktopConfig.ts";
 import * as DesktopEnvironment from "../app/DesktopEnvironment.ts";
+import * as DesktopNetworkCost from "../app/DesktopNetworkCost.ts";
 import * as DesktopObservability from "../app/DesktopObservability.ts";
 import * as DesktopState from "../app/DesktopState.ts";
 import * as ElectronPowerMonitor from "../electron/ElectronPowerMonitor.ts";
@@ -113,6 +117,11 @@ const DesktopUpdateInstallRecord = Schema.fromJsonString(
 );
 const decodeInstallRecord = Schema.decodeUnknownEffect(DesktopUpdateInstallRecord);
 const encodeInstallRecord = Schema.encodeEffect(DesktopUpdateInstallRecord);
+
+// Squirrel.Mac's staged install request. Its other fields must survive the rewrite.
+const SquirrelInstallState = Schema.fromJsonString(Schema.Record(Schema.String, Schema.Unknown));
+const decodeSquirrelInstallState = Schema.decodeUnknownEffect(SquirrelInstallState);
+const encodeSquirrelInstallState = Schema.encodeEffect(SquirrelInstallState);
 
 // A null retry time means both attempts were used. Only an explicit retry can try again.
 const DownloadAttempts = Schema.fromJsonString(
@@ -390,6 +399,9 @@ function shouldBroadcastDownloadProgress(
   currentState: DesktopUpdateState,
   nextPercent: number,
 ): boolean {
+  if (currentState.status === "downloaded") {
+    return false;
+  }
   if (currentState.status !== "downloading") {
     return true;
   }
@@ -457,6 +469,8 @@ export const make = Effect.gen(function* () {
   const desktopState = yield* DesktopState.DesktopState;
   const electronUpdater = yield* ElectronUpdater.ElectronUpdater;
   const powerMonitor = yield* ElectronPowerMonitor.ElectronPowerMonitor;
+  const alwaysOn = yield* DesktopAlwaysOn.DesktopAlwaysOn;
+  const networkCost = yield* DesktopNetworkCost.DesktopNetworkCost;
   const electronWindow = yield* ElectronWindow.ElectronWindow;
   const environment = yield* DesktopEnvironment.DesktopEnvironment;
   const fileSystem = yield* FileSystem.FileSystem;
@@ -499,12 +513,11 @@ export const make = Effect.gen(function* () {
     Effect.flatMap((state) => electronWindow.sendAll(IpcChannels.UPDATE_STATE_CHANNEL, state)),
   );
 
+  const setStateLocked = (state: DesktopUpdateState) =>
+    Ref.set(updateStateRef, state).pipe(Effect.andThen(PubSub.publish(stateChanges, state)));
+
   const setState = (state: DesktopUpdateState): Effect.Effect<void> =>
-    stateMutex
-      .withPermits(1)(
-        Ref.set(updateStateRef, state).pipe(Effect.andThen(PubSub.publish(stateChanges, state))),
-      )
-      .pipe(Effect.andThen(emitState));
+    stateMutex.withPermits(1)(setStateLocked(state)).pipe(Effect.andThen(emitState));
 
   const updateState = (
     f: (state: DesktopUpdateState) => DesktopUpdateState,
@@ -701,6 +714,7 @@ export const make = Effect.gen(function* () {
     channel: DesktopUpdateChannel,
   ) {
     yield* Effect.annotateCurrentSpan({ channel });
+<<<<<<< HEAD
     yield* applyFeedProvider(channel);
     // The feed electron-updater follows for this track (#924). Its channel
     // setter turns allowDowngrade on, so the downgrade flag is set after it.
@@ -709,6 +723,15 @@ export const make = Effect.gen(function* () {
     yield* electronUpdater.setAllowPrerelease(feed.allowPrerelease);
     yield* electronUpdater.setAllowDowngrade(feed.allowDowngrade);
     yield* electronUpdater.setFullChangelog(feed.allowPrerelease);
+=======
+    const allowsPrerelease = channel === "nightly";
+    yield* electronUpdater.setChannel(channel);
+    yield* electronUpdater.setAllowPrerelease(allowsPrerelease);
+    // An older build can lack migrations this one ran. Only checks for a track switch may offer
+    // one.
+    yield* electronUpdater.setAllowDowngrade(false);
+    yield* electronUpdater.setFullChangelog(allowsPrerelease);
+>>>>>>> upstream-sync-d43d9ad183-upstream-renamed
     yield* logUpdaterInfo("using update channel", {
       channel,
       updaterChannel: feed.channel,
@@ -763,7 +786,11 @@ export const make = Effect.gen(function* () {
       }
       yield* logUpdaterInfo("checking for updates", { reason });
 
-      return yield* runUpdaterCheck(allowDowngrade).pipe(
+      // The release a guarded switch cleared stays on offer until this build leaves its track.
+      const switchPending =
+        state.channel !== desktopUpdateChannelOf(environment.appVersion) &&
+        Option.isSome(yield* Ref.get(releaseFloorRef));
+      return yield* runUpdaterCheck(allowDowngrade || switchPending).pipe(
         Effect.andThen(Ref.set(lastCheckFailedRef, false)),
         Effect.as(true),
         Effect.catchTags({
@@ -1026,6 +1053,31 @@ export const make = Effect.gen(function* () {
       logUpdaterWarning("Could not write the update-in-progress marker.", { errorTag: error._tag }),
     ),
   );
+  // Squirrel.Mac renames the .app to match the update's executable, which differs per channel and
+  // label, then relaunches from the old path and fails. Its installer rereads this file after quit.
+  const keepMacAppName = Effect.gen(function* () {
+    const statePath = environment.path.join(
+      environment.homeDirectory,
+      "Library/Caches",
+      `${environment.appUserModelId}.ShipIt`,
+      "ShipItState.plist",
+    );
+    const tempPath = `${statePath}.t3.tmp`;
+    const state = yield* fileSystem
+      .readFileString(statePath)
+      .pipe(Effect.flatMap(decodeSquirrelInstallState));
+    const contents = yield* encodeSquirrelInstallState({ ...state, useUpdateBundleName: false });
+    yield* fileSystem
+      .writeFileString(tempPath, contents)
+      .pipe(
+        Effect.andThen(fileSystem.rename(tempPath, statePath)),
+        Effect.ensuring(fileSystem.remove(tempPath, { force: true }).pipe(Effect.ignore)),
+      );
+  }).pipe(
+    Effect.catch((error) =>
+      logUpdaterWarning("Could not keep the installed macOS app name.", { errorTag: error._tag }),
+    ),
+  );
   const removeUpdateInProgressMarker = fileSystem
     .remove(updateInProgressMarkerPath, { force: true })
     .pipe(Effect.ignore);
@@ -1236,6 +1288,7 @@ export const make = Effect.gen(function* () {
             yield* handleUpdaterError(preparation.error.value);
             return { accepted: true, completed: false, failed: true };
           }
+          if (environment.platform === "darwin") yield* keepMacAppName;
           yield* electronUpdater.quitAndInstall({
             isSilent: true,
             isForceRunAfter: true,
@@ -1308,10 +1361,37 @@ export const make = Effect.gen(function* () {
       (expectedVersion === undefined || retainedVersion === expectedVersion);
     // A cache cleaner can delete the archive; Squirrel.Mac would then fail every install attempt.
     if (retainsExpectedDownload && (yield* downloadedFileMissing)) {
+      const admission = yield* Effect.scoped(
+        admitAfterCheck(
+          Effect.gen(function* () {
+            const current = yield* Ref.get(updateStateRef);
+            if (current.downloadedVersion !== retainedVersion) {
+              return "refused" as const;
+            }
+            const activeAction = yield* Ref.get(activeUpdateActionRef);
+            if (Option.isSome(activeAction)) {
+              return activeAction.value === "check"
+                ? ("wait-for-check" as const)
+                : ("refused" as const);
+            }
+            const nextState = reduceDesktopUpdateStateOnDownloadLost(current);
+            yield* setStateLocked(nextState);
+            return "admitted" as const;
+          }),
+        ),
+      );
+      if (admission === "refused") {
+        return {
+          accepted: false,
+          completed: false,
+          failed: false,
+          state: yield* Ref.get(updateStateRef),
+        };
+      }
+      yield* emitState;
       yield* logUpdaterWarning("the downloaded update file is gone; downloading it again", {
         version: retainedVersion,
       });
-      yield* updateState(reduceDesktopUpdateStateOnDownloadLost);
       const download = yield* downloadAvailableUpdate("explicit", retainedVersion);
       if (!download.completed) {
         return {
@@ -1343,9 +1423,21 @@ export const make = Effect.gen(function* () {
         return;
     }
     const state = yield* Ref.get(updateStateRef);
-    if (state.status === "available" && state.availableVersion !== previousInstallTarget) {
-      yield* downloadAvailableUpdate("background");
+    if (state.status !== "available" || state.availableVersion === previousInstallTarget) return;
+    // The offer stays on screen, so the user can still download it by hand.
+    if (!(yield* alwaysOn.isAlwaysOn())) {
+      yield* logUpdaterInfo("skipping background download on a machine that is not always on", {
+        version: state.availableVersion,
+      });
+      return;
     }
+    if (yield* networkCost.isMetered()) {
+      yield* logUpdaterInfo("skipping background download on a metered network", {
+        version: state.availableVersion,
+      });
+      return;
+    }
+    yield* downloadAvailableUpdate("background");
   });
 
   const forkPoller = (
@@ -1552,10 +1644,29 @@ export const make = Effect.gen(function* () {
     yield* decodeDownloadProgressInfo(raw).pipe(
       Effect.flatMap(
         Effect.fn("desktop.updates.applyDownloadProgress")(function* (progress) {
-          const state = yield* Ref.get(updateStateRef);
           const percent = Math.floor(progress.percent);
-          if (shouldBroadcastDownloadProgress(state, progress.percent) || state.message !== null) {
-            yield* setState(reduceDesktopUpdateStateOnDownloadProgress(state, progress.percent));
+          const outcome = yield* stateMutex.withPermits(1)(
+            Effect.gen(function* () {
+              const state = yield* Ref.get(updateStateRef);
+              if (state.status === "downloaded") {
+                return "ignored" as const;
+              }
+              if (
+                !shouldBroadcastDownloadProgress(state, progress.percent) &&
+                state.message === null
+              ) {
+                return "unchanged" as const;
+              }
+              const nextState = reduceDesktopUpdateStateOnDownloadProgress(state, progress.percent);
+              yield* setStateLocked(nextState);
+              return "updated" as const;
+            }),
+          );
+          if (outcome === "ignored") {
+            return;
+          }
+          if (outcome === "updated") {
+            yield* emitState;
           }
           const milestone = percent - (percent % 10);
           const lastLoggedMilestone = yield* Ref.get(lastLoggedDownloadMilestoneRef);
@@ -1610,10 +1721,23 @@ export const make = Effect.gen(function* () {
           return Effect.void;
         }
         const error = new DesktopUpdateEventHandlingError({ event: "update-downloaded", cause });
-        return logUpdaterWarning(error.message, {
-          errorTag: error._tag,
-          cause: describeUpdateErrorCause(error.cause),
-          event: error.event,
+        return Effect.gen(function* () {
+          const recovered = yield* stateMutex.withPermits(1)(
+            Effect.gen(function* () {
+              const state = yield* Ref.get(updateStateRef);
+              if (state.status !== "downloading") return false;
+              yield* setStateLocked(
+                reduceDesktopUpdateStateOnDownloadFailure(state, error.message),
+              );
+              return true;
+            }),
+          );
+          if (recovered) yield* emitState;
+          yield* logUpdaterWarning(error.message, {
+            errorTag: error._tag,
+            cause: describeUpdateErrorCause(error.cause),
+            event: error.event,
+          });
         });
       }),
     );

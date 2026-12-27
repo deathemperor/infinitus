@@ -5,13 +5,12 @@ import * as Dialog from "./ui/Dialog";
 import { useOpenPullRequest } from "../native/useOpenPullRequest";
 import { SourceFileSurface } from "../features/files/SourceFileSurface";
 import { filePreviewKind } from "@infinitus/shared/filePreview";
+import type { EnvironmentId, ProjectId } from "@infinitus/contracts/baseSchemas";
 import type {
   ComposerContextRecord,
   ElementContextSource,
-  EnvironmentId,
-  ProjectId,
-  ScopedThreadRef,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/composerContext";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
 import { formatAttachmentSize } from "@infinitus/client-runtime/state/attachments";
 import { useFormattingLocale } from "../i18n/formattingLocale";
 import { sourceControlClients } from "@infinitus/client-runtime/source-control-clients";

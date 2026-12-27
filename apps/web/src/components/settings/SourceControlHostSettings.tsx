@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import type { SourceControlDefinition } from "@infinitus/client-runtime/source-control-clients";
 import * as Equal from "effect/Equal";
 import { T } from "gt-react";
@@ -49,7 +49,6 @@ export function SourceControlHostSettings({
         definition={formDefinition}
         value={saved ?? {}}
         idPrefix={`source-control-${definition.kind}-${environmentId}`}
-        variant="settings"
         environmentId={environmentId}
         onChange={(next) => {
           const fields = next ?? {};

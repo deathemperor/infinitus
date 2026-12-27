@@ -1,9 +1,9 @@
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import {
   SimlockDeviceHostConfig,
-  type EnvironmentId,
-  type SettingsSecretValue,
   type SimlockDeviceHostConfig as SimlockDeviceHostConfigType,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/device";
+import type { SettingsSecretValue } from "@infinitus/contracts/settingsSecretValue";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import { mSource, msg, plural, part } from "gt-react";

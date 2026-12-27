@@ -1,5 +1,5 @@
 import { assert } from "@effect/vitest";
-import type { ProviderReplayTranscript } from "@infinitus/contracts";
+import type { ProviderReplayTranscript } from "@infinitus/contracts/orchestrationV2";
 import { normalizeTerminalOutput, terminalOutputPlainText } from "@infinitus/shared/terminalOutput";
 
 import type { OrchestratorV2ScenarioResult } from "../../OrchestratorScenario.ts";
@@ -38,7 +38,7 @@ export function assertCommandOutputStreamingOutput(
   for (const line of ["stream line 2", "stream line 3", "stream line 4", "progress 100%"]) {
     assert.include(live, line);
   }
-  assert.include(liveText, "\u001b[0;32mstream line 2\u001b[0m");
+  assert.include(liveText, "\u001b[32mstream line 2\u001b[0m");
   assert.notInclude(live, "\u001b");
   assert.notInclude(live, "progress 50%");
   const final = terminalOutputPlainText(normalizeTerminalOutput(command.output ?? "").text);

@@ -1,5 +1,6 @@
 import type { SdkCredentialStore } from "@cursor/sdk";
-import { ProviderSetupError, type ProviderInstanceId } from "@infinitus/contracts";
+import type { ProviderInstanceId } from "@infinitus/contracts/providerInstance";
+import { ProviderSetupError } from "@infinitus/contracts/providerSetup";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";

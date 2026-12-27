@@ -1,5 +1,6 @@
 import { scopeThreadRef } from "@infinitus/client-runtime/environment";
-import { EnvironmentId, ThreadId, type ComposerContextId } from "@infinitus/contracts";
+import { EnvironmentId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import type { ComposerContextId } from "@infinitus/contracts/composerContext";
 import { formatComposerContextReference } from "@infinitus/shared/composerContextReferences";
 import { parseNewThreadLink } from "@infinitus/client-runtime/prompt-links";
 import { describe, expect, it } from "vite-plus/test";

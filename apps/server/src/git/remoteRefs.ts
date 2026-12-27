@@ -1,4 +1,4 @@
-import { trimAsciiWhitespace } from "@infinitus/contracts";
+import { trimAsciiWhitespace } from "@infinitus/contracts/baseSchemas";
 
 export function parseRemoteNamesInGitOrder(stdout: string): ReadonlyArray<string> {
   const remoteNames: Array<string> = [];
