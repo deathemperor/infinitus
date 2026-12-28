@@ -1,11 +1,8 @@
-import {
-  type EnvironmentId,
-  OrchestratorMcpFailure,
-  type PeerLinkError,
-  type ProviderInteractionMode,
-  type OrchestrationV2LinkedSender,
-  type RuntimeMode,
-} from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { OrchestrationV2LinkedSender } from "@infinitus/contracts/orchestrationV2";
+import { OrchestratorMcpFailure } from "@infinitus/contracts/orchestratorMcp";
+import type { PeerLinkError } from "@infinitus/contracts/peerLink";
+import type { ProviderInteractionMode, RuntimeMode } from "@infinitus/contracts/providerPolicy";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

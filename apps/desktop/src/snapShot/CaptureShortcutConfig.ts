@@ -10,7 +10,7 @@ import type {
   DesktopCaptureConfigApplied,
   DesktopCaptureConfigPreview,
   DesktopCaptureConfigRequest,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/ipc";
 import {
   captureConfigKeys,
   editCaptureConfig,

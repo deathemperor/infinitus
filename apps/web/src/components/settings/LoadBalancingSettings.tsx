@@ -1,4 +1,4 @@
-import { resolveEnvironmentMachineKind } from "@infinitus/contracts";
+import { resolveEnvironmentMachineKind } from "@infinitus/contracts/server";
 import { msg, T, useGT, useMessages } from "gt-react";
 
 import {

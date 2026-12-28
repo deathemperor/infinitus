@@ -1,5 +1,5 @@
 import { Alert, AlertDescription } from "../ui/alert";
-import type { AuthSessionState } from "@infinitus/contracts";
+import type { AuthSessionState } from "@infinitus/contracts/auth";
 import { squashAtomCommandFailure } from "@infinitus/client-runtime/state/runtime";
 import { errorDisplayMessage } from "@infinitus/client-runtime/errors";
 import { type M, msg, T, useGT, useMessages, Var } from "gt-react";

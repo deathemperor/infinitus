@@ -1,4 +1,4 @@
-import type { EnvironmentId, ProjectId } from "@infinitus/contracts";
+import type { EnvironmentId, ProjectId } from "@infinitus/contracts/baseSchemas";
 import { T, useGT, useMessages } from "gt-react";
 import { reviewCommentRangeText } from "~/lib/composerContextRecords";
 import { isMacPlatform } from "~/lib/utils";

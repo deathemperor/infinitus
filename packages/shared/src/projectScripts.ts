@@ -1,4 +1,6 @@
-import type { ProjectId, ProjectScript, ServerSettings } from "@infinitus/contracts";
+import type { ProjectId } from "@infinitus/contracts/baseSchemas";
+import type { ProjectScript } from "@infinitus/contracts/project";
+import type { ServerSettings } from "@infinitus/contracts/settings";
 
 type ProjectScriptSettings = Pick<
   ServerSettings,

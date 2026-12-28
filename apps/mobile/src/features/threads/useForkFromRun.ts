@@ -1,6 +1,6 @@
 import { scopeThreadRef } from "@infinitus/client-runtime/environment";
 import { isAtomCommandInterrupted } from "@infinitus/client-runtime/state/runtime";
-import { type EnvironmentId, type RunId, ThreadId } from "@infinitus/contracts";
+import { type EnvironmentId, type RunId, ThreadId } from "@infinitus/contracts/baseSchemas";
 import * as Haptics from "expo-haptics";
 import { useGT } from "gt-react-native";
 import { useState } from "react";

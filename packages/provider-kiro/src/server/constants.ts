@@ -1,4 +1,5 @@
-import type { OrchestrationV2ProviderCapabilities, RuntimeMode } from "@infinitus/contracts";
+import type { OrchestrationV2ProviderCapabilities } from "@infinitus/contracts/orchestrationV2";
+import type { RuntimeMode } from "@infinitus/contracts/providerPolicy";
 import { AcpProviderCapabilities } from "@infinitus/provider-acp/server/capabilities";
 
 /**

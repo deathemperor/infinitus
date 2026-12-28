@@ -1,4 +1,4 @@
-import type { PullRequestDetail } from "@infinitus/contracts";
+import type { PullRequestDetail } from "@infinitus/contracts/pullRequest";
 import { msg } from "gt-i18n";
 import { View } from "nitro-ui-renderer";
 

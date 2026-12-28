@@ -1,5 +1,5 @@
 import { formatProviderSkillDisplayName } from "@infinitus/shared/inlineSkills";
-import type { ServerProviderSkill } from "@infinitus/contracts";
+import type { ServerProviderSkill } from "@infinitus/contracts/server";
 import {
   dedupeProviderSkillsByName,
   isProviderSkillUserInvocable,

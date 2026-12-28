@@ -1,10 +1,10 @@
+import { requireSettingsSecretLiteral } from "@infinitus/contracts/settingsSecretValue";
 import {
-  requireSettingsSecretLiteral,
   SourceControlProviderError,
   type ChangeRequest,
   type SourceControlProviderAuth,
   type SourceControlProviderDiscoveryItem,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/sourceControl";
 import * as HostProcess from "@infinitus/shared/HostProcess";
 import {
   isExecutableOnPath,

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { DEFAULT_TERMINAL_ID, type ProjectScript } from "@infinitus/contracts";
+import type { ProjectScript } from "@infinitus/contracts/project";
+import { DEFAULT_TERMINAL_ID } from "@infinitus/contracts/terminal";
 
 import { getTerminalLabel } from "@infinitus/shared/terminalLabels";
 

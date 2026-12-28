@@ -1,4 +1,5 @@
-import { AuthFilesystemWriteScope, EnvironmentId, ProjectId } from "@infinitus/contracts";
+import { AuthFilesystemWriteScope } from "@infinitus/contracts/auth";
+import { EnvironmentId, ProjectId } from "@infinitus/contracts/baseSchemas";
 import { describe, it } from "@effect/vitest";
 
 import type { EnvironmentProject } from "../src/state/models.ts";

@@ -1,16 +1,16 @@
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
 import type {
-  EnvironmentId,
   PreviewAppearancePreference,
   PreviewOpenInput,
   PreviewRuntime,
   PreviewSessionSnapshot,
   PreviewViewportSetting,
   PreviewZoomFactor,
-  ScopedThreadRef,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/preview";
 import type { AtomCommandResult } from "@infinitus/client-runtime/state/runtime";
 import * as Cause from "effect/Cause";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 
 import { resolveBrowserDefaults } from "~/browser/browserDefaults";
 import { BrowserSettingsReadError, isBrowserSettingsReadError } from "~/browser/openFileInPreview";

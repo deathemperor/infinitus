@@ -21,12 +21,10 @@ import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@infinitus/client-runtime/state/runtime";
-import {
-  AuthAccessWriteScope,
-  type AuthMcpClientAccess,
-  type EnvironmentId,
-  type OrchestrationV2ProjectedTurnItem,
-} from "@infinitus/contracts";
+import { AuthAccessWriteScope, type AuthMcpClientAccess } from "@infinitus/contracts/auth";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { OrchestrationV2ProjectedTurnItem } from "@infinitus/contracts/orchestrationV2";
+import { textDirection, withTextDirectionMark } from "@infinitus/shared/textDirection";
 import * as Option from "effect/Option";
 import * as Result from "effect/Result";
 import { msg, T, useGT, useMessages, Var } from "gt-react-native";
@@ -152,7 +150,12 @@ function PendingLinkRequest(props: {
             : gt`Link ${{ target: linkDestination(item.url) }} to this environment`}
         </Text>
         {item.reason.trim() ? (
-          <Text className="font-sans text-sm leading-5 text-foreground-muted">{item.reason}</Text>
+          <Text
+            className="font-sans text-sm leading-5 text-foreground-muted"
+            style={{ writingDirection: textDirection(item.reason) }}
+          >
+            {withTextDirectionMark(item.reason)}
+          </Text>
         ) : null}
       </View>
       {error !== null ? (

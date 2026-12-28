@@ -1,5 +1,5 @@
 import * as Dialog from "../../components/ui/Dialog";
-import type { ServerProvider } from "@infinitus/contracts";
+import type { ServerProvider } from "@infinitus/contracts/server";
 import { CHATGPT_USAGE_URL, usesChatGptSharing } from "@infinitus/shared/usageLimits";
 import { T, useGT } from "gt-react-native";
 import { Pressable, View } from "react-native";

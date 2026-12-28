@@ -1,5 +1,6 @@
 import { orderPinnedEnvironmentsFirst } from "@infinitus/client-runtime/state/presentation";
-import type { EnvironmentId, EnvironmentMachineKind } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { EnvironmentMachineKind } from "@infinitus/contracts/environment";
 import * as Arr from "effect/Array";
 import * as Order from "effect/Order";
 

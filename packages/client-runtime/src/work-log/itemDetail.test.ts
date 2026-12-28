@@ -3,12 +3,11 @@ import {
   CheckpointId,
   CheckpointScopeId,
   NodeId,
-  ProviderDriverKind,
-  ProviderInstanceId,
   ThreadId,
   TurnItemId,
-  type OrchestrationV2TurnItem,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/baseSchemas";
+import type { OrchestrationV2TurnItem } from "@infinitus/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@infinitus/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
 
 import {

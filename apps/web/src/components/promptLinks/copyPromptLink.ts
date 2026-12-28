@@ -6,11 +6,9 @@ import {
   isAttachmentOnlyBootstrapPrompt,
   replaceComposerContextReferences,
 } from "@infinitus/shared/composerContextReferences";
-import {
-  type ModelSelection,
-  repositoryGroupingKeyOf,
-  type ServerProvider,
-} from "@infinitus/contracts";
+import { repositoryGroupingKeyOf } from "@infinitus/contracts/environment";
+import type { ModelSelection } from "@infinitus/contracts/modelSelection";
+import type { ServerProvider } from "@infinitus/contracts/server";
 import { trimMessageText } from "@infinitus/shared/model";
 import {
   buildNewThreadLink,

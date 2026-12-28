@@ -1,4 +1,4 @@
-import type { SnapShotShortcut } from "@infinitus/contracts";
+import type { SnapShotShortcut } from "@infinitus/contracts/settings";
 import { snapShotShortcutKeyLabels } from "../../lib/snapShotShortcut";
 import { Kbd, KbdGroup } from "../ui/kbd";
 

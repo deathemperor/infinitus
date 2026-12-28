@@ -1,6 +1,6 @@
 import { resolveAssetUrl } from "@infinitus/client-runtime/state/assets";
 import { executeAtomQuery } from "@infinitus/client-runtime/state/runtime";
-import type { EnvironmentId } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 
 import { appAtomRegistry, subscribeAtomChanges } from "./rpc/atomRegistry";
 import { assetEnvironment } from "./state/assets";

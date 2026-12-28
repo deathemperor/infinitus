@@ -3,7 +3,7 @@ import {
   unpinThreadRepository,
   type PinnedThreadRepository,
 } from "@infinitus/client-runtime/state/thread-repositories";
-import type { ScopedThreadRef } from "@infinitus/contracts";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
 import { create } from "zustand";
 
 const NO_PINS: ReadonlyArray<PinnedThreadRepository> = Object.freeze([]);

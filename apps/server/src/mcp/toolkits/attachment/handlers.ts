@@ -1,9 +1,11 @@
-import { type ChatAttachment, MessageId, OrchestratorMcpFailure } from "@infinitus/contracts";
+import { MessageId } from "@infinitus/contracts/baseSchemas";
+import type { ChatAttachment } from "@infinitus/contracts/chatAttachment";
+import { OrchestratorMcpFailure } from "@infinitus/contracts/orchestratorMcp";
 import { stableStringify } from "@infinitus/shared/relaySigning";
 import * as Digest from "effect/crypto/Digest";
 import * as Effect from "effect/Effect";
 import * as Hex from "effect/encoding/Hex";
-import type { Tool } from "effect/ai";
+import type * as Tool from "effect/ai/Tool";
 import * as AssetSigner from "../../../assets/AssetSigner.ts";
 import * as PendingUploadOwners from "../../../assets/PendingUploadOwners.ts";
 import * as McpInvocationContext from "../../McpInvocationContext.ts";
@@ -147,6 +149,10 @@ export const layer = McpToolAccess.toLayer(
               commandId,
               messageId,
               ...(caller === undefined ? {} : { senderThreadId: caller.id }),
+              // A linked environment's agent has no thread here; the link names it.
+              ...(caller === undefined && scope.client?.senderThread !== undefined
+                ? { linkedSender: scope.client.senderThread }
+                : {}),
               text: input.message ?? "",
               attachments,
               mode: "auto",

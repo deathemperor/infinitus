@@ -1,4 +1,4 @@
-import type { DesktopPreviewRecordingInput } from "@infinitus/contracts";
+import type { DesktopPreviewRecordingInput } from "@infinitus/contracts/ipc";
 
 import { readPreviewAnnotationTheme } from "./annotationTheme";
 

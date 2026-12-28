@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import type { PullRequestDiffResult } from "@infinitus/contracts";
+import type { PullRequestDiffResult } from "@infinitus/contracts/pullRequest";
 import type { ReviewParsedDiff } from "../review/reviewModel";
 import { sourceControlClients } from "@infinitus/client-runtime/source-control-clients";
 import {

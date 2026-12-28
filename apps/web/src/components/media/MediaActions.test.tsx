@@ -1,5 +1,6 @@
-import { EnvironmentId, ThreadId, type AuthSessionState } from "@infinitus/contracts";
-import { AsyncResult } from "effect/reactivity";
+import type { AuthSessionState } from "@infinitus/contracts/auth";
+import { EnvironmentId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { createElement, isValidElement, type ReactNode } from "react";
 import { afterEach, beforeEach, expect, it, vi } from "vite-plus/test";
 

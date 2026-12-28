@@ -1,8 +1,5 @@
-import {
-  AuthFilesystemReadScope,
-  EnvironmentId,
-  type AuthSessionState,
-} from "@infinitus/contracts";
+import { AuthFilesystemReadScope, type AuthSessionState } from "@infinitus/contracts/auth";
+import { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import { beforeEach, expect, it, vi } from "vite-plus/test";
 
 const state = vi.hoisted(() => ({

@@ -3,7 +3,7 @@ import type {
   PullRequestFilterOptions,
   PullRequestListInput,
   PullRequestListResult,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/pullRequest";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as Stream from "effect/Stream";

@@ -1,4 +1,4 @@
-import { CommandId, type ThreadId } from "@infinitus/contracts";
+import { CommandId, type ThreadId } from "@infinitus/contracts/baseSchemas";
 import * as IdAllocator from "@infinitus/provider-core/server/IdAllocator";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";

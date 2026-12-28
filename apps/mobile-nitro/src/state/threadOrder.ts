@@ -1,5 +1,5 @@
 import { createPendingThreadOrderHold } from "@infinitus/client-runtime/state/thread-order-hold";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 
 import { appAtomRegistry } from "./registry.ts";
 import { environmentServerConfigsAtom } from "./threadList.ts";

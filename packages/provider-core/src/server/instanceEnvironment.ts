@@ -1,4 +1,4 @@
-import type { ProviderInstanceEnvironment } from "@infinitus/contracts";
+import type { ProviderInstanceEnvironment } from "@infinitus/contracts/providerInstance";
 import { stripAppImageRuntimeEnv } from "@infinitus/shared/appImageRuntimeEnv";
 import * as HostProcess from "@infinitus/shared/HostProcess";
 import { vendorCliInstallDirectories } from "@infinitus/shared/vendorCliInstall";

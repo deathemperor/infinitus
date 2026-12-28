@@ -1,10 +1,7 @@
 import { useAtomValue } from "@effect/atom-react";
-import {
-  AuthTerminalOperateScope,
-  AuthTerminalReadScope,
-  type ProjectScript,
-  type ScopedThreadRef,
-} from "@infinitus/contracts";
+import { AuthTerminalOperateScope, AuthTerminalReadScope } from "@infinitus/contracts/auth";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
+import type { ProjectScript } from "@infinitus/contracts/project";
 import {
   projectScriptCwd,
   projectScriptRuntimeEnv,
@@ -59,7 +56,7 @@ export function useThreadTerminalMenu(input: {
   const canRead = useEnvironmentScope(environmentId, AuthTerminalReadScope);
   const canOperate = useEnvironmentScope(environmentId, AuthTerminalOperateScope);
   const shell = useAtomValue(environmentThreadShells.quietThreadShellAtom(threadRef));
-  const thread = useAtomValue(environmentThreadDetails.quietThreadAtom(threadRef));
+  const thread = useAtomValue(environmentThreadDetails.threadOutlineAtom(threadRef));
   const detailWorktreePath = useAtomValue(environmentThreadDetails.worktreePathAtom(threadRef));
   const project = useAtomValue(
     projectAtomOrNone(environmentId, shell?.projectId ?? thread?.projection.thread.projectId),

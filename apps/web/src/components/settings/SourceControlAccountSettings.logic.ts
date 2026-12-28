@@ -1,8 +1,8 @@
+import type { RepositoryIdentity } from "@infinitus/contracts/environment";
 import type {
-  RepositoryIdentity,
   SourceControlProviderAuth,
   SourceControlProviderKind,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/sourceControl";
 import {
   type HostCredentialSettings,
   hostAccountsFor,

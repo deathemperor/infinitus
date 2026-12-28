@@ -3,7 +3,7 @@ import {
   createPreviewStreamClient,
   type PreviewStreamClient,
 } from "@infinitus/client-runtime/preview/server-browser-stream";
-import type { EnvironmentId, ThreadId } from "@infinitus/contracts";
+import type { EnvironmentId, ThreadId } from "@infinitus/contracts/baseSchemas";
 import { scopedThreadKey } from "@infinitus/client-runtime/environment";
 import { previewPdfAssetUrl } from "@infinitus/shared/preview";
 import { useSyncExternalStore } from "react";

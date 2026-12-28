@@ -1,8 +1,6 @@
-import {
-  EnvironmentId,
-  ProviderDriverKind,
-  type ServerSelfUpdateCapability,
-} from "@infinitus/contracts";
+import { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { ServerSelfUpdateCapability } from "@infinitus/contracts/environment";
+import { ProviderDriverKind } from "@infinitus/contracts/providerInstance";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

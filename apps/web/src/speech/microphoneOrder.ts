@@ -1,4 +1,4 @@
-import type { ClientSettings, VoiceMicrophoneEntry } from "@infinitus/contracts";
+import type { ClientSettings, VoiceMicrophoneEntry } from "@infinitus/contracts/settings";
 
 import type { BrowserMicrophone } from "./browserMicrophones";
 

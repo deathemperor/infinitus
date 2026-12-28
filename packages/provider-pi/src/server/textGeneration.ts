@@ -4,7 +4,8 @@ import * as Queue from "effect/Queue";
 import * as Schema from "effect/Schema";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import { ProviderDriverKind, TextGenerationError } from "@infinitus/contracts";
+import { TextGenerationError } from "@infinitus/contracts/git";
+import { ProviderDriverKind } from "@infinitus/contracts/providerInstance";
 import { getModelSelectionStringOptionValue } from "@infinitus/shared/model";
 import {
   brokenVersionDetail,

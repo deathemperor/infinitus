@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { ScopedThreadRef } from "@infinitus/contracts";
-import { Atom } from "effect/reactivity";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
+import * as Atom from "effect/reactivity/Atom";
 import type { ReactNode } from "react";
 
 import { environmentThreadDetails } from "../../state/threads";

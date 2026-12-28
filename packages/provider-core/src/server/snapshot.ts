@@ -1,8 +1,6 @@
-import type {
-  ProviderUsageLimitsUpdate,
-  ServerProvider,
-  ServerSettingsError,
-} from "@infinitus/contracts";
+import type { ProviderUsageLimitsUpdate } from "@infinitus/contracts/providerUsageLimits";
+import type { ServerProvider } from "@infinitus/contracts/server";
+import type { ServerSettingsError } from "@infinitus/contracts/settings";
 import type * as Effect from "effect/Effect";
 import type * as Stream from "effect/Stream";
 import type { ProviderMaintenanceCapabilities } from "./maintenance.ts";

@@ -1,5 +1,6 @@
 import { scopeThreadRef } from "@infinitus/client-runtime/environment";
-import type { EnvironmentId, ScopedThreadRef, ThreadId } from "@infinitus/contracts";
+import type { EnvironmentId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
 import { useState } from "react";
 
 function toThreadRef(

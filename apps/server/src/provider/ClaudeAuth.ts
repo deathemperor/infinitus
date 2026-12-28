@@ -1,8 +1,5 @@
-import {
-  type ProviderAuthMethod,
-  type ProviderInstanceId,
-  ProviderSetupError,
-} from "@infinitus/contracts";
+import type { ProviderInstanceId } from "@infinitus/contracts/providerInstance";
+import { type ProviderAuthMethod, ProviderSetupError } from "@infinitus/contracts/providerSetup";
 import type { ProviderAuthController } from "@infinitus/provider-core/server/auth";
 import { collectUint8StreamText } from "@infinitus/provider-core/server/collectStreamText";
 import * as ProviderAuthFlow from "@infinitus/provider-core/server/providerAuthFlow";
