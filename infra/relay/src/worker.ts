@@ -33,6 +33,7 @@ import * as HostRequests from "./environments/HostRequests.ts";
 import * as ManagedEndpointProvider from "./environments/ManagedEndpointProvider.ts";
 import * as ManagedEndpointReleaseQueue from "./environments/ManagedEndpointReleaseQueue.ts";
 import * as ManagedTunnelBinding from "./environments/ManagedTunnelBinding.ts";
+import * as RelayEvents from "./front/RelayEvents.ts";
 import * as HookForwarder from "./hooks/HookForwarder.ts";
 import * as HookInbox from "./hooks/HookInbox.ts";
 import * as HookInboxObject from "./hooks/HookInboxObject.ts";
@@ -583,14 +584,16 @@ export const layer = Api.make(
       ),
     );
 
+    yield* (yield* RelayEvents.RelayEvents).serve(fetch);
+
     return { fetch };
   }).pipe(
     Effect.provide(
       Layer.empty.pipe(
         Layer.provideMerge(Cloudflare.Hyperdrive.ConnectBinding),
-        Layer.provideMerge(Cloudflare.Workers.CronEventSourceLive),
         Layer.provideMerge(Cloudflare.Queues.WriteQueueBinding),
-        Layer.provideMerge(Cloudflare.Queues.EventSourceLive),
+        // Infinitus: Alchemy's `CronEventSourceLive` and `EventSourceLive`, for the front Worker too.
+        Layer.provideMerge(RelayEvents.layer),
         Layer.provideMerge(Cloudflare.R2.ReadWriteBucketBinding),
         Layer.provideMerge(ManagedTunnelBinding.ManagedTunnelBinding),
         Layer.provideMerge(Cloudflare.DNS.ReadWriteDnsHttp),

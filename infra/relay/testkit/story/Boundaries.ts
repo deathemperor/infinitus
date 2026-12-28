@@ -50,6 +50,7 @@ import * as EnvironmentCredentials from "../../src/environments/EnvironmentCrede
 import * as HostRequests from "../../src/environments/HostRequests.ts";
 import * as ManagedEndpointProvider from "../../src/environments/ManagedEndpointProvider.ts";
 import * as ManagedEndpointReleaseQueue from "../../src/environments/ManagedEndpointReleaseQueue.ts";
+import { decideBatch } from "../../src/front/RelayEvents.ts";
 import * as HookForwarder from "../../src/hooks/HookForwarder.ts";
 import * as HookInbox from "../../src/hooks/HookInbox.ts";
 import * as HookInboxStore from "../../src/hooks/HookInboxStore.ts";
@@ -1112,48 +1113,53 @@ export const makeRelayTestContext = Effect.fn("RelayStory.makeContext")(function
     return { processed: batch.length, batch };
   });
 
+  /** Infinitus: runs a consumer the way the relay's object does and returns its decisions. */
+  const decide = Effect.fn("RelayStory.decide")(function* <A, E, R>(
+    queue: string,
+    bodies: ReadonlyArray<unknown>,
+    process: (stream: Stream.Stream<Cloudflare.Queues.Message<unknown>>) => Effect.Effect<A, E, R>,
+  ) {
+    const timestamp = DateTime.toDateUtc(yield* DateTime.now);
+    const messages = bodies.map((body, index) => ({
+      id: `${queue}-msg-${index + 1}`,
+      timestamp,
+      body,
+      attempts: 1,
+    }));
+    const results: Array<A> = [];
+    const decisions = yield* run(
+      Effect.flatMap(Effect.context<R>(), (services) =>
+        decideBatch({ queue, messages }, (stream) =>
+          process(stream).pipe(
+            Effect.map((result) => void results.push(result)),
+            Effect.orDie,
+            Effect.provideContext(services),
+          ),
+        ),
+      ),
+    );
+    return { result: results[0], decisions };
+  });
+
   const drainFcmQueue = Effect.fn("RelayStory.drainFcmQueue")(function* () {
     const batch = fcmJobs.splice(0, fcmJobs.length);
     if (batch.length === 0) return { processed: 0, acked: 0, retried: 0 };
-    let acked = 0;
-    let retried = 0;
-    const nowDate = DateTime.toDateUtc(yield* DateTime.now);
-    const messages: Array<Cloudflare.Queues.Message<unknown>> = batch.map((body, idx) => ({
-      id: `fcm-msg-${idx + 1}`,
-      timestamp: nowDate,
-      body,
-      attempts: 1,
-      ack: () => {
-        acked++;
-      },
-      retry: () => {
-        retried++;
-      },
-    }));
-    yield* run(FcmDeliveryQueueConsumer.processBatch(Stream.fromIterable(messages)));
-    return { processed: batch.length, acked, retried };
+    const { decisions } = yield* decide("fcm", batch, FcmDeliveryQueueConsumer.processBatch);
+    const acked = decisions.filter(({ action }) => action === "ack").length;
+    return { processed: batch.length, acked, retried: batch.length - acked };
   });
 
   /** Runs queued tunnel releases through the real consumer; retried jobs go back on the queue. */
   const drainTunnelReleaseQueue = Effect.fn("RelayStory.drainTunnelReleaseQueue")(function* () {
     const batch = tunnelReleaseJobs.splice(0, tunnelReleaseJobs.length);
-    let retried = 0;
-    const nowDate = DateTime.toDateUtc(yield* DateTime.now);
-    const messages: Array<Cloudflare.Queues.Message<unknown>> = batch.map((body, idx) => ({
-      id: `tunnel-release-msg-${idx + 1}`,
-      timestamp: nowDate,
-      body,
-      attempts: 1,
-      ack: () => {},
-      retry: () => {
-        retried++;
-        tunnelReleaseJobs.push(body);
-      },
-    }));
-    const result = yield* run(
-      ManagedEndpointReleaseQueue.processBatch(Stream.fromIterable(messages)),
+    const { result, decisions } = yield* decide(
+      "tunnel-release",
+      batch,
+      ManagedEndpointReleaseQueue.processBatch,
     );
-    return { ...result, retried };
+    const retried = batch.filter((_, index) => decisions[index]?.action === "retry");
+    tunnelReleaseJobs.push(...retried);
+    return { ...result, retried: retried.length };
   });
 
   const runCron = Effect.fn("RelayStory.runCron")(function* () {

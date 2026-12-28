@@ -45,6 +45,21 @@ export const accountEmailEnabledConfig = Config.String("RELAY_ACCOUNT_EMAIL_ENAB
   Config.map((value) => value === "true"),
 );
 
+const RelayFrontMode = Schema.Literals(["off", "standby", "live"]);
+const decodeRelayFrontMode = Schema.decodeUnknownEffect(RelayFrontMode);
+
+/**
+ * Infinitus: who answers the relay's traffic. `off`, the `Api` Worker itself; `standby`, the same
+ * with the front Worker deployed beside it; `live`, the front, forwarding to the relay's object.
+ */
+export const relayFrontModeConfig = Config.String("RELAY_FRONT_MODE").pipe(
+  Config.withDefault("off"),
+  Config.map((value) => value.trim() || "off"),
+  Config.mapEffect((value) =>
+    decodeRelayFrontMode(value).pipe(Effect.mapError((error) => new Config.ConfigError(error))),
+  ),
+);
+
 export const legacyTunnelGraceMinutesConfig = Config.option(
   Config.schema(
     Schema.NumberFromString.pipe(Schema.check(Schema.isInt(), Schema.isGreaterThan(0))),

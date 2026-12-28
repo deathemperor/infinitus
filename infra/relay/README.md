@@ -32,6 +32,8 @@ credential, or authorization behavior.
 
 - [`alchemy.run.ts`](./alchemy.run.ts) defines the deployed Alchemy stack.
 - [`src/worker.ts`](./src/worker.ts) wires Cloudflare bindings, runtime layers, queues, and HTTP APIs.
+- [`src/front`](./src/front) runs the relay in a Durable Object behind a small front Worker, for
+  Workers Free (Infinitus).
 - [`src/http/Api.ts`](./src/http/Api.ts) contains the relay HTTP handlers and authentication
   boundaries.
 - [`src/environments`](./src/environments) contains environment linking, credentials, endpoint
@@ -128,6 +130,10 @@ DNS-safe sanitization as Alchemy physical resource names, so `prod` uses
 `prod-<digest>.<RELAY_TUNNEL_ZONE_NAME>`; personal stages use
 `<stage>-<digest>.<RELAY_TUNNEL_ZONE_NAME>`. `RELAY_DOMAIN` remains available as an explicit API
 domain override.
+
+`RELAY_FRONT_MODE` (Infinitus) moves the relay behind a front Worker so it fits Workers Free: `off`
+(the default), `standby`, then `live`, one deploy each. Read
+[Running the relay on Workers Free](../../docs/internals/relay-workers-free.md) first.
 
 The stack's `PublishClientConfig` action ([`src/clientConfig.ts`](./src/clientConfig.ts)) writes the
 deployed relay URL and tracing configuration into the repository-root `.env`, so subsequent source

@@ -44,6 +44,8 @@ jobs:
       RELAY_LEGACY_TUNNEL_CLEANUP_MODE: ${{ vars.RELAY_LEGACY_TUNNEL_CLEANUP_MODE }}
       # Unset or true sends account email, which needs Workers Paid.
       RELAY_ACCOUNT_EMAIL_ENABLED: ${{ vars.RELAY_ACCOUNT_EMAIL_ENABLED }}
+      # Unset is off. Order and undo: docs/internals/relay-workers-free.md
+      RELAY_FRONT_MODE: ${{ vars.RELAY_FRONT_MODE }}
       RELAY_ALERT_NOTIFIER_ID: ${{ vars.RELAY_ALERT_NOTIFIER_ID }}
       RELAY_WARNING_NOTIFIER_ID: ${{ vars.RELAY_WARNING_NOTIFIER_ID }}
       CLERK_PUBLISHABLE_KEY: ${{ vars.CLERK_PUBLISHABLE_KEY }}
