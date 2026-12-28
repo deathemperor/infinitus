@@ -1,11 +1,11 @@
 import { it, expect } from "vite-plus/test";
-import { Atom, AtomRegistry, AsyncResult } from "effect/reactivity";
-import {
-  EnvironmentId,
-  UsageDay,
-  type StatsSnapshot,
-  type ServerConfig,
-} from "@infinitus/contracts";
+import * as Atom from "effect/reactivity/Atom";
+import * as AtomRegistry from "effect/reactivity/AtomRegistry";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import { UsageDay } from "@infinitus/contracts/usage";
+import type { StatsSnapshot } from "@infinitus/contracts/stats";
+import type { ServerConfig } from "@infinitus/contracts/server";
 import { statsWindow } from "@infinitus/shared/stats";
 import type { EnvironmentPresentation } from "../connection/presentation.ts";
 import { createStatsAtoms } from "./stats.ts";

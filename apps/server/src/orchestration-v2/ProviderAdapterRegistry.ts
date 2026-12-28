@@ -1,9 +1,7 @@
-import {
-  ProviderInstanceId,
-  ProviderSetupError,
-  type OrchestrationV2ProviderCapabilities,
-  type ServerProvider,
-} from "@infinitus/contracts";
+import type { OrchestrationV2ProviderCapabilities } from "@infinitus/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@infinitus/contracts/providerInstance";
+import { ProviderSetupError } from "@infinitus/contracts/providerSetup";
+import type { ServerProvider } from "@infinitus/contracts/server";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

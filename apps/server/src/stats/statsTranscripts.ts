@@ -1,13 +1,9 @@
 /** Activity facts retained alongside Usage's incremental parse, never prompt/tool text. */
 import * as Schema from "effect/Schema";
-import type {
-  StatsDay,
-  StatsSession,
-  ActivityTallyPayload,
-  UsageProviderKind,
-} from "@infinitus/contracts";
+import type { StatsDay, StatsSession, ActivityTallyPayload } from "@infinitus/contracts/stats";
+import type { UsageProviderKind } from "@infinitus/contracts/usage";
 import { addStatsDays, compactStatsDay, statsDayFormatter } from "@infinitus/shared/stats";
-import { cacheSavingsUsd, priceUsage, type RateTable } from "../usage/usagePricing.ts";
+import { priceUsageWithCacheSavings, type RateTable } from "../usage/usagePricing.ts";
 import type { UsageRecord } from "@infinitus/provider-core/server/usage";
 import type { CodexScanState } from "../provider/Drivers/codexUsage.ts";
 
@@ -269,8 +265,8 @@ export function summarizeStatsSession(input: {
     if (row.usage) {
       const record = row.usage;
       model = record.model;
-      const priced = priceUsage(input.rates, record, input.overrides);
-      const savings = cacheSavingsUsd(input.rates, record, input.overrides);
+      const priced = priceUsageWithCacheSavings(input.rates, record, input.overrides);
+      const savings = priced.cacheSavingsUsd ?? 0;
       const unpriced = priced.costSource === "unpriced" ? 1 : 0;
       const tally = {
         in: record.totals.uncachedInputTokens,

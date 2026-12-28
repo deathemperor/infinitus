@@ -1,4 +1,4 @@
-import type { PreviewAnnotationPoint } from "@infinitus/contracts";
+import type { PreviewAnnotationPoint } from "@infinitus/contracts/ipc";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

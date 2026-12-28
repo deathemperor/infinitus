@@ -1,8 +1,8 @@
-import { AuthSettingsWriteScope } from "@infinitus/contracts";
+import { AuthSettingsWriteScope } from "@infinitus/contracts/auth";
+import type { SshDeviceHostConfig } from "@infinitus/contracts/device";
 import { readEnvironmentScope } from "../../state/session";
 import { useRef, useState } from "react";
 import { squashAtomCommandFailure } from "@infinitus/client-runtime/state/runtime";
-import type { SshDeviceHostConfig } from "@infinitus/contracts";
 import { deviceEnvironment } from "../../state/device";
 import { useAtomCommand } from "../../state/use-atom-command";
 import {

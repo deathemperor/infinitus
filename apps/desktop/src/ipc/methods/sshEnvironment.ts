@@ -5,8 +5,16 @@ import {
   type RemoteEnvironmentAuthError,
 } from "@infinitus/client-runtime/authorization";
 import { fetchRemoteEnvironmentDescriptor } from "@infinitus/client-runtime/environment";
+import { AuthAccessTokenResult, AuthSessionState } from "@infinitus/contracts/auth";
+import { ExecutionEnvironmentDescriptor } from "@infinitus/contracts/environment";
+import { EnvironmentScopeRequiredError } from "@infinitus/contracts/environmentConnectHttp";
 import {
   EnvironmentAuthInvalidError,
+  EnvironmentInternalError,
+  EnvironmentOperationForbiddenError,
+  EnvironmentRequestInvalidError,
+} from "@infinitus/contracts/environmentHttp";
+import {
   DesktopDiscoveredSshHostSchema,
   DesktopSshBearerBootstrapInputSchema,
   DesktopSshBearerRequestInputSchema,
@@ -16,14 +24,7 @@ import {
   DesktopSshHttpBaseUrlInputSchema,
   DesktopSshPasswordPromptCancelledType,
   DesktopSshPasswordPromptResolutionInputSchema,
-  ExecutionEnvironmentDescriptor,
-  EnvironmentInternalError,
-  EnvironmentOperationForbiddenError,
-  EnvironmentRequestInvalidError,
-  EnvironmentScopeRequiredError,
-  AuthAccessTokenResult,
-  AuthSessionState,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/ipc";
 import { SshHttpBridgeError } from "@infinitus/ssh/errors";
 import { resolveLoopbackSshHttpBaseUrl } from "@infinitus/ssh/tunnel";
 import * as Effect from "effect/Effect";

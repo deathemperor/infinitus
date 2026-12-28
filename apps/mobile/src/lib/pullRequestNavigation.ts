@@ -2,7 +2,8 @@ import { parsePullRequestAnchor } from "@infinitus/shared/pullRequestAnchor";
 import { resolveChangeRequestLinkTarget } from "@infinitus/client-runtime/change-request-links";
 import { sourceControlClients } from "@infinitus/client-runtime/source-control-clients";
 import type { EnvironmentProject } from "@infinitus/client-runtime/state/shell";
-import { EnvironmentId, ProjectId, type IssueRef } from "@infinitus/contracts";
+import { EnvironmentId, ProjectId } from "@infinitus/contracts/baseSchemas";
+import type { IssueRef } from "@infinitus/contracts/issue";
 
 /** The PullRequest route for a change request link from a project, or null for the browser. */
 export function nativePullRequestDestination(

@@ -1,4 +1,4 @@
-import { EDITORS, type EditorId } from "@infinitus/contracts";
+import { EDITORS, type EditorId } from "@infinitus/contracts/editor";
 
 import { getLocalFileManagerName } from "~/lib/utils";
 import { mSource, msg } from "gt-react";

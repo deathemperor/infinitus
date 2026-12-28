@@ -1,8 +1,9 @@
-import {
-  type ServerProviderAuth,
-  type ServerProviderModel,
-  type ServerProviderSubProvider,
-} from "@infinitus/contracts";
+import { PRODUCT_NAME } from "@infinitus/shared/productName";
+import type {
+  ServerProviderAuth,
+  ServerProviderModel,
+  ServerProviderSubProvider,
+} from "@infinitus/contracts/server";
 import type { FxSettings } from "../settings.ts";
 import { createModelCapabilities } from "@infinitus/shared/model";
 import { resolveSpawnCommand } from "@infinitus/shared/shell";
@@ -159,7 +160,7 @@ export const buildInitialFxProviderSnapshot = (
       auth: { status: "unknown" },
       message: settings.enabled
         ? "Checking fx CLI availability..."
-        : "fx is disabled in T3 Code settings.",
+        : `fx is disabled in ${PRODUCT_NAME} settings.`,
     }),
   );
 
@@ -369,7 +370,7 @@ export const checkFxProviderStatus = Effect.fn("checkFxProviderStatus")(function
       version: null,
       status: "warning",
       auth: { status: "unknown" },
-      message: "fx is disabled in T3 Code settings.",
+      message: `fx is disabled in ${PRODUCT_NAME} settings.`,
     });
   }
 

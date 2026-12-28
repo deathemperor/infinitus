@@ -3,8 +3,8 @@ import type { AtomCommand } from "@infinitus/client-runtime/state/runtime";
 import {
   AuthOrchestrationOperateScope,
   EnvironmentAuthorizationError,
-  type EnvironmentId,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/auth";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import * as Effect from "effect/Effect";
 import { msg } from "gt-react-native";
 import { withI18nMessage } from "@infinitus/client-runtime/errors";

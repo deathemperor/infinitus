@@ -2,7 +2,7 @@ import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import type { StatsCommit, StatsRepository } from "@infinitus/contracts";
+import type { StatsCommit, StatsRepository } from "@infinitus/contracts/stats";
 import { readDirectoryVolumeId } from "../usage/usageTranscriptReader.ts";
 import type { ProcessRunner } from "../processRunner.ts";
 

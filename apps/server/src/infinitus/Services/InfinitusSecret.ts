@@ -6,7 +6,7 @@ import type {
   InfinitusSecretResult,
   InfinitusUnavailable,
 } from "@infinitus/contracts/infinitus";
-import type { AuthEnvironmentScope } from "@infinitus/contracts";
+import type { AuthEnvironmentScope } from "@infinitus/contracts/auth";
 import * as Context from "effect/Context";
 import type * as Effect from "effect/Effect";
 

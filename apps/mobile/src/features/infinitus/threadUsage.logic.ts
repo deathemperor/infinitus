@@ -1,4 +1,4 @@
-import type { ThreadUsageRollup } from "@infinitus/contracts";
+import type { ThreadUsageRollup } from "@infinitus/contracts/threadUsage";
 import { formatDuration } from "@infinitus/shared/orchestrationTiming";
 import { threadUsageReported } from "@infinitus/shared/threadUsage";
 import { formatDateTimeShort, formatTokens, formatUsd } from "@infinitus/shared/usageFormat";

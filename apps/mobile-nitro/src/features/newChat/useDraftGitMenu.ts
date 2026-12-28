@@ -1,4 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
+import { compactBranchLabel } from "@infinitus/client-runtime/checkout-branch";
 import { runAtomCommand } from "@infinitus/client-runtime/state/runtime";
 import type { EnvironmentProject } from "@infinitus/client-runtime/state/shell";
 import {
@@ -6,8 +7,10 @@ import {
   resolveQuickAction,
   vcsActionLabelText,
 } from "@infinitus/client-runtime/state/vcs";
-import { AuthSourceControlWriteScope, type VcsStatusResult } from "@infinitus/contracts";
-import { AsyncResult, Atom } from "effect/reactivity";
+import { AuthSourceControlWriteScope } from "@infinitus/contracts/auth";
+import type { VcsStatusResult } from "@infinitus/contracts/git";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 import { msg } from "gt-i18n";
 import type { StackNavigationProp } from "nitro-ui-navigation";
 
@@ -21,11 +24,7 @@ import { vcsActionManager, vcsEnvironment } from "../../state/vcs.ts";
 import type { HeaderMenu } from "../../ui/NavigationBar.tsx";
 import { alert, hideToast, showToast } from "../../ui/uikit.ts";
 import { openExistingPullRequest } from "../thread/git/threadGit.ts";
-import {
-  compactBranchLabel,
-  compactStatus,
-  quickActionIcon,
-} from "../thread/git/useThreadGitMenu.ts";
+import { compactStatus, quickActionIcon } from "../thread/git/useThreadGitMenu.ts";
 
 let toastTimer: ReturnType<typeof setTimeout> | undefined;
 

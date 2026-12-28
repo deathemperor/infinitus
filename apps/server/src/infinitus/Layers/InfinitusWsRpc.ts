@@ -1,4 +1,4 @@
-import { InfinitusWsRpcGroup, WS_METHODS } from "@infinitus/contracts";
+import { InfinitusWsRpcGroup, WS_METHODS } from "@infinitus/contracts/rpc";
 import * as Effect from "effect/Effect";
 import * as Stream from "effect/Stream";
 

@@ -1,10 +1,7 @@
-import {
-  ProviderOptionDescriptor,
-  type ProviderInstanceId,
-  type ServerProvider,
-  type ServerProviderModel,
-  type ServerSettings,
-} from "@infinitus/contracts";
+import { ProviderOptionDescriptor } from "@infinitus/contracts/model";
+import type { ProviderInstanceId } from "@infinitus/contracts/providerInstance";
+import type { ServerProvider, ServerProviderModel } from "@infinitus/contracts/server";
+import type { ServerSettings } from "@infinitus/contracts/settings";
 import { createModelCapabilities } from "@infinitus/shared/model";
 import * as Digest from "effect/crypto/Digest";
 import * as Effect from "effect/Effect";

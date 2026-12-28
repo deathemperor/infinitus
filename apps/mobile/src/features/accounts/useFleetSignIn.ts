@@ -11,7 +11,7 @@ import {
   signInStatusCommandArgs,
   signInStatusReply,
 } from "@infinitus/client-runtime/state/infinitusSignIn";
-import type { EnvironmentId } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import * as Redacted from "effect/Redacted";
 import * as WebBrowser from "expo-web-browser";
 import { useCallback, useEffect, useRef, useState } from "react";

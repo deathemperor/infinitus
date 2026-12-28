@@ -32,7 +32,7 @@ const LITERAL_ALLOWED: ReadonlyArray<readonly [file: string, text: string]> = [
   // The user agent a recorded Codex app server answers with, parsed for its version.
   ["apps/server/src/orchestration-v2/Adapters/CodexFakeClient.ts", '"T3 Code/0.200.0'],
   // Matches the runtime line of threads started under upstream's name.
-  ["packages/provider-core/src/server/orchestrationInstructions.ts", "|T3 Code)`"],
+  ["packages/provider-core/src/server/orchestrationInstructions.ts", '[PRODUCT_NAME, "T3 Code"]'],
   [
     "apps/server/src/textGeneration/OpenCode2TextGeneration.fixture.ts",
     "T3 Code generateThreadTitle",
@@ -80,7 +80,7 @@ function sourceFiles(dir: string): string[] {
   return NodeFS.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const full = NodePath.join(dir, entry.name);
     if (entry.isDirectory()) return entry.name === "test" ? [] : sourceFiles(full);
-    return /\.tsx?$/.test(entry.name) && !entry.name.includes(".test.") ? [full] : [];
+    return /\.(tsx?|raw\.\w+)$/.test(entry.name) && !entry.name.includes(".test.") ? [full] : [];
   });
 }
 

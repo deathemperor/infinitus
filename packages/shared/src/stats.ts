@@ -6,7 +6,7 @@ import type {
   StatsSnapshot,
   StatsSummary,
   ActivityTallyPayload,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/stats";
 
 export function statsDayFormatter(timeZone: string) {
   const format = new Intl.DateTimeFormat("en-CA", {

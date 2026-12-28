@@ -1,4 +1,4 @@
-import type { ProjectEntry } from "@infinitus/contracts";
+import type { ProjectEntry } from "@infinitus/contracts/project";
 
 export interface FileTreeNode {
   readonly path: string;

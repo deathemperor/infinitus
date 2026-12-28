@@ -8,15 +8,14 @@ import {
   type SubagentShellTimingSource,
 } from "@infinitus/client-runtime/state/thread-subagents";
 import { resolveActiveThreadRun } from "@infinitus/client-runtime/state/thread-workflows";
+import type { NodeId, ThreadId } from "@infinitus/contracts/baseSchemas";
 import {
   isOrchestrationV2WorkActive,
-  type NodeId,
   type OrchestrationV2Run,
   type OrchestrationV2Subagent,
   type OrchestrationV2ThreadShell,
   type OrchestrationV2TurnItemStatus,
-  type ThreadId,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/orchestrationV2";
 import * as DateTime from "effect/DateTime";
 
 export type PanelSubagentStopTarget = OverviewSubagentStopTarget;

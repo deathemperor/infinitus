@@ -11,19 +11,16 @@ import { assert, describe, it } from "@effect/vitest";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as HostProcess from "@infinitus/shared/HostProcess";
-import {
-  ProviderDriverKind,
-  ProviderInstanceId,
-  UsageDay,
-  type UsageSummaryInput,
-} from "@infinitus/contracts";
+import { ProviderDriverKind, ProviderInstanceId } from "@infinitus/contracts/providerInstance";
+import { UsageDay, type UsageSummaryInput } from "@infinitus/contracts/usage";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
-import { HttpClient, HttpClientResponse } from "effect/http";
+import * as HttpClient from "effect/http/HttpClient";
+import * as HttpClientResponse from "effect/http/HttpClientResponse";
 
 import * as ServerConfig from "../config.ts";
 import { ProcessRunner } from "../processRunner.ts";

@@ -10,7 +10,7 @@ import {
   noIssuePicks,
 } from "@infinitus/client-runtime/issue-selection";
 import { isSelected, toggleSelection } from "@infinitus/client-runtime/pull-request-selection";
-import type { IssueAssigneeCandidate } from "@infinitus/contracts";
+import type { IssueAssigneeCandidate } from "@infinitus/contracts/issue";
 import { useMessages, msg, useGT } from "gt-react-native";
 import { useEffectEvent, useEffect, useState } from "react";
 

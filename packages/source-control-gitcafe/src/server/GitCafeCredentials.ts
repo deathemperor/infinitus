@@ -1,7 +1,7 @@
 import {
   requireSettingsSecretLiteral,
   type SettingsSecretUnresolvedError,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/settingsSecretValue";
 import { normalizeHost } from "@infinitus/source-control-core/server/pullRequestUtils";
 import * as Cache from "effect/Cache";
 import * as Context from "effect/Context";

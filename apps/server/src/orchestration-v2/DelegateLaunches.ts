@@ -1,11 +1,8 @@
-import type {
-  OrchestrationV2TurnItem,
-  ProviderInstanceId,
-  RunAttemptId,
-  ServerProvider,
-  ServerProviderUsageWindow,
-  ThreadId,
-} from "@infinitus/contracts";
+import type { RunAttemptId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import type { OrchestrationV2TurnItem } from "@infinitus/contracts/orchestrationV2";
+import type { ProviderInstanceId } from "@infinitus/contracts/providerInstance";
+import type { ServerProviderUsageWindow } from "@infinitus/contracts/providerUsageLimits";
+import type { ServerProvider } from "@infinitus/contracts/server";
 import type { ProviderInstance } from "@infinitus/provider-core/server/driver";
 import {
   type UsageReport,
@@ -55,6 +52,7 @@ const pressureCodes = new Set([
   "api_error_529",
   "overloaded",
   "rate_limit",
+  "provider.rate-limit",
 ]);
 
 type LimitSignal =

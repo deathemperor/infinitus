@@ -2,7 +2,7 @@ import {
   type AccountRowModel,
   INFINITUS_COMMAND_TIMEOUT_MESSAGE,
 } from "@infinitus/client-runtime/state/infinitusAccounts";
-import { EnvironmentId } from "@infinitus/contracts";
+import { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import type { InfinitusSnapshot } from "@infinitus/contracts/infinitus";
 import * as Cause from "effect/Cause";
 import { describe, expect, it } from "vite-plus/test";

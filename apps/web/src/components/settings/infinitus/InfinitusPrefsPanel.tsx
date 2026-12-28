@@ -5,7 +5,7 @@
  *
  * @module InfinitusPrefsPanel
  */
-import type { EnvironmentId } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import type { InfinitusPref, InfinitusSnapshot } from "@infinitus/contracts/infinitus";
 import { Fragment, useEffect, useReducer, useState, type ReactNode } from "react";
 

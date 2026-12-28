@@ -1,5 +1,5 @@
-import type { MessageId } from "@infinitus/contracts";
-import { Atom } from "effect/reactivity";
+import type { MessageId } from "@infinitus/contracts/baseSchemas";
+import * as Atom from "effect/reactivity/Atom";
 
 import { appAtomRegistry } from "./atom-registry";
 

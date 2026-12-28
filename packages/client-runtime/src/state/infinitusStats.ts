@@ -9,13 +9,13 @@ import {
   type ActivityTallyPayload,
   type StatsDay,
   type StatsSummary,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/stats";
 export {
   STATS_PERIODS,
   type StatsPeriod,
   type StatsDay,
   type StatsSummary,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/stats";
 
 const decodeSummary = Schema.decodeUnknownOption(SummaryPayload);
 

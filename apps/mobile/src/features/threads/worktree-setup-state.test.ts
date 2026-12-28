@@ -1,4 +1,5 @@
-import { MessageId, ThreadId, type WorktreeSetupSnapshot } from "@infinitus/contracts";
+import { MessageId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import type { WorktreeSetupSnapshot } from "@infinitus/contracts/worktreeSetup";
 import { resolveVisibleWorktreeSetup } from "@infinitus/client-runtime/worktree-setup";
 import { describe, expect, it } from "vite-plus/test";
 import * as DateTime from "effect/DateTime";

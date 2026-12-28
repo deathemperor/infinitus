@@ -1,8 +1,5 @@
 import { assert } from "@effect/vitest";
-import type {
-  OrchestrationV2ThreadProjection,
-  ProviderReplayTranscript,
-} from "@infinitus/contracts";
+import type { ProviderReplayTranscript } from "@infinitus/contracts/orchestrationV2";
 
 import type { OrchestratorV2ScenarioResult } from "../../OrchestratorScenario.ts";
 import {
@@ -11,12 +8,8 @@ import {
   assertUserMessagesInclude,
   OPENCODE_BACKGROUND_WAKE_PROMPT,
   projectionFor,
+  runTexts,
 } from "../shared.ts";
-
-const runTexts = (projection: OrchestrationV2ThreadProjection, runId: string | undefined) =>
-  projection.turnItems.flatMap((item) =>
-    item.runId === runId && item.type === "assistant_message" ? [item.text.trim()] : [],
-  );
 
 export function assertOpenCodeBackgroundWakeOutput(
   result: OrchestratorV2ScenarioResult,

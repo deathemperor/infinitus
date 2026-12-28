@@ -1,9 +1,9 @@
-import {
-  type AuthClientPresentationMetadata,
-  type DesktopSshEnvironmentBootstrap,
-  type DesktopSshEnvironmentTarget,
-  EnvironmentId,
-} from "@infinitus/contracts";
+import type { AuthClientPresentationMetadata } from "@infinitus/contracts/auth";
+import { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type {
+  DesktopSshEnvironmentBootstrap,
+  DesktopSshEnvironmentTarget,
+} from "@infinitus/contracts/ipc";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import type * as Option from "effect/Option";
@@ -48,7 +48,11 @@ export class RelayDeviceIdentity extends Context.Service<
  * in analytics even when nobody is signed in.
  */
 export class AnalyticsDevice extends Context.Reference<{
+  /** A client with its own telemetry level supplies it. Without it, the host's level decides. */
+  readonly enabled?: () => boolean;
   readonly id: Effect.Effect<Option.Option<string>>;
+  /** Names of the Labs toggles that are on in this client. Empty unless the client is at Full. */
+  readonly labs?: () => ReadonlyArray<string>;
 }>("@infinitus/client-runtime/platform/capabilities/AnalyticsDevice", {
   defaultValue: () => ({ id: Effect.succeedNone }),
 }) {}

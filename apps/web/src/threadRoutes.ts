@@ -1,7 +1,8 @@
 import { scopeThreadRef } from "@infinitus/client-runtime/environment";
 import type { EnvironmentShellStatus } from "@infinitus/client-runtime/state/shell";
 import type { EnvironmentThreadState } from "@infinitus/client-runtime/state/threads";
-import type { EnvironmentId, ScopedThreadRef, ThreadId } from "@infinitus/contracts";
+import type { EnvironmentId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
 import * as Option from "effect/Option";
 import type { DraftId } from "./composerDraftStore";
 
@@ -39,6 +40,18 @@ export function resolveThreadRouteRenderState(input: {
   environmentUnreachable?: boolean;
 }): ThreadRouteRenderState {
   if (input.draftThreadExists || (input.serverThreadExists && !input.serverThreadDeleted)) {
+    return "ready";
+  }
+  // Lists leave some threads out, and only a live list proves one is gone. Until then a saved
+  // conversation opens as a listed thread does.
+  const saved = Option.getOrUndefined(input.unlistedThreadDetail.data)?.thread;
+  if (
+    !input.bootstrapComplete &&
+    !input.serverThreadExists &&
+    input.unlistedThreadDetail.status !== "deleted" &&
+    saved?.deletedAt === null &&
+    saved.archivedAt === null
+  ) {
     return "ready";
   }
   if (input.environmentUnreachable) {

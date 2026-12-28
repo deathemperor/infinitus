@@ -1,7 +1,11 @@
 // The fork's startup-sync cases (the retired `mod+[` / `mod+]` defaults of
 // #840 giving way to upstream's history keys), beside upstream's
 // `keybindings.test.ts`; the fixtures are copies of that file's.
-import { KeybindingCommand, KeybindingRule, KeybindingsConfig } from "@infinitus/contracts";
+import {
+  KeybindingCommand,
+  KeybindingRule,
+  KeybindingsConfig,
+} from "@infinitus/contracts/keybindings";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";

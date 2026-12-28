@@ -1,4 +1,5 @@
-import { EnvironmentId, ThreadId, ScheduledTaskId, type ScheduledTask } from "@infinitus/contracts";
+import { EnvironmentId, ThreadId, ScheduledTaskId } from "@infinitus/contracts/baseSchemas";
+import type { ScheduledTask } from "@infinitus/contracts/scheduledTask";
 import { expect, it, vi } from "vite-plus/test";
 
 const state = vi.hoisted(() => ({ allowed: true, toggle: vi.fn(), run: vi.fn() }));

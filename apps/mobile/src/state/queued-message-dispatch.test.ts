@@ -1,4 +1,4 @@
-import { MessageId } from "@infinitus/contracts";
+import { MessageId } from "@infinitus/contracts/baseSchemas";
 import { afterEach, describe, expect, it } from "vite-plus/test";
 
 import { appAtomRegistry } from "./atom-registry";

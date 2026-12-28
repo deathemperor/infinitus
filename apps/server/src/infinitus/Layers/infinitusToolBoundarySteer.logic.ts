@@ -2,8 +2,8 @@ import type {
   OrchestrationV2DomainEvent,
   OrchestrationV2Run,
   OrchestrationV2TurnItem,
-  RunId,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/orchestrationV2";
+import type { RunId } from "@infinitus/contracts/baseSchemas";
 
 /**
  * The turn items whose end is a step of the running turn: the tools. A

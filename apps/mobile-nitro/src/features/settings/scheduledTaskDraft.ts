@@ -1,30 +1,21 @@
+import type { EnvironmentId, ProjectId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import type { ModelSelection } from "@infinitus/contracts/modelSelection";
+import type { ProviderInstanceId } from "@infinitus/contracts/providerInstance";
+import type { RuntimeMode } from "@infinitus/contracts/providerPolicy";
 import {
-  DEFAULT_SERVER_SETTINGS,
   scheduledTaskThreadMode,
-  type EnvironmentId,
-  type ModelSelection,
-  type ProjectId,
-  type ProviderInstanceId,
-  type RuntimeMode,
   type ScheduledTask,
   type ScheduledTaskSendMode,
   type ScheduledTaskThreadMode,
-  type ServerConfig,
-  type ServerProviderModel,
-  type ThreadId,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/scheduledTask";
+import type { ServerProviderModel } from "@infinitus/contracts/server";
 import { webhookFilterDraftsChanged } from "@infinitus/client-runtime/scheduled-task-webhook";
 import { withImplicitFastModeDefault } from "@infinitus/shared/model";
-import {
-  resolveProjectSettings,
-  type LegacyProjectSettingsFields,
-} from "@infinitus/shared/projectSettings";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 import { msg } from "gt-i18n";
 
 import type { MessageResolver } from "../../i18n/messages.ts";
 import { appAtomRegistry } from "../../state/registry.ts";
-import { buildModelOptions, isModelSelectionUnavailable } from "../modelPicker/modelOptions.ts";
 import { DEFAULT_SCHEDULE, scheduleDraftForTask, type ScheduleDraft } from "./scheduledTaskForm.ts";
 
 export type ScheduledTaskWorkspace = "worktree" | "root" | "existing_worktree";
@@ -95,31 +86,6 @@ export function withImplicitFastModeSelection(
     ? withImplicitFastModeDefault(capabilities, selection.options)
     : selection.options;
   return options === selection.options ? selection : { ...selection, options };
-}
-
-function defaultableSelection(
-  config: ServerConfig | null,
-  selection: ModelSelection | null | undefined,
-  projectId: ProjectId | null,
-): ModelSelection | null {
-  if (!selection) return null;
-  return isModelSelectionUnavailable(config, selection, projectId) ? null : selection;
-}
-
-export function scheduledTaskDefaultModel(
-  config: ServerConfig | null,
-  project: (LegacyProjectSettingsFields & { readonly id: ProjectId }) | null,
-): ModelSelection | null {
-  const settings = config?.settings ?? DEFAULT_SERVER_SETTINGS;
-  const projectId = project?.id ?? null;
-  const configured = resolveProjectSettings(settings, projectId, project).settings
-    .defaultModelSelection;
-  const preferred =
-    defaultableSelection(config, configured, projectId) ??
-    defaultableSelection(config, settings.defaultModelSelection, projectId);
-  if (preferred) return preferred;
-  const options = buildModelOptions(config, null, projectId);
-  return options.find((option) => option.isDefault)?.selection ?? options[0]?.selection ?? null;
 }
 
 export function resolveWorktreeBranchLabel(

@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentIdentificationMode } from "@infinitus/contracts";
+import type { EnvironmentIdentificationMode } from "@infinitus/contracts/settings";
 import type { ReactElement } from "react";
 import { useId } from "react";
 

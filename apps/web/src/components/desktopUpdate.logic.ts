@@ -3,14 +3,14 @@ import type {
   DesktopBridge,
   DesktopUpdateActionResult,
   DesktopUpdateState,
-  EnvironmentId,
-  OrchestrationV2ThreadShell,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/ipc";
 import { desktopUpdateChannelOf } from "@infinitus/shared/cliRelease";
 import { mSource, msg, part, plural } from "gt-react";
 
 import type { MessageResolver } from "../i18n/messages";
 import { channelSwitchLabel } from "./sidebar/updateEverything.logic";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { OrchestrationV2ThreadShell } from "@infinitus/contracts/orchestrationV2";
 
 export type DesktopUpdateButtonAction = "download" | "install" | "none";
 

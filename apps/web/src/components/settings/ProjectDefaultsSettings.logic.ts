@@ -1,4 +1,6 @@
-import type { ModelSelection, ProjectId, ServerProvider } from "@infinitus/contracts";
+import type { ProjectId } from "@infinitus/contracts/baseSchemas";
+import type { ModelSelection } from "@infinitus/contracts/modelSelection";
+import type { ServerProvider } from "@infinitus/contracts/server";
 import type { UnifiedSettings } from "@infinitus/contracts/settings";
 import { mSource, msg } from "gt-react";
 

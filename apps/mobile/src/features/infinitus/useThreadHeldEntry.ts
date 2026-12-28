@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
 import { heldEntryFor } from "@infinitus/client-runtime/state/infinitusThreadHold";
-import type { EnvironmentId, ThreadId } from "@infinitus/contracts";
+import type { EnvironmentId, ThreadId } from "@infinitus/contracts/baseSchemas";
 
 import { infinitusEnvironment } from "../../state/infinitus";
 import { useEnvironmentQuery } from "../../state/query";

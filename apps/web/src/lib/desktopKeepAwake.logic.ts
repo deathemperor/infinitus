@@ -1,4 +1,5 @@
-import type { EnvironmentId, OrchestrationV2RunStatus } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { OrchestrationV2RunStatus } from "@infinitus/contracts/orchestrationV2";
 
 /**
  * Fork (#1075): whether the desktop shell should hold off sleep: the setting is on and any thread

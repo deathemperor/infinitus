@@ -7,12 +7,10 @@ import {
   threadChipCopyTarget,
   type ThreadReferenceCopyTarget,
 } from "@infinitus/client-runtime/thread-reference";
-import type {
-  ComposerContextClipboardFragment,
-  EnvironmentId,
-  ScopedThreadRef,
-  ThreadPullRequestLink,
-} from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { ComposerContextClipboardFragment } from "@infinitus/contracts/composerContextClipboard";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
+import type { ThreadPullRequestLink } from "@infinitus/contracts/threadPullRequest";
 import {
   COMPOSER_CONTEXT_CLIPBOARD_MIME,
   encodeComposerContextFragment,
@@ -113,7 +111,16 @@ function pullRequestCopyTarget(url: string, resolve: MessageResolver): ActiveRef
         },
       )} link`,
     ),
-    paletteSearchTerms: ["copy", "pull request", "pr", "mr", "link", "url", "reference"],
+    paletteSearchTerms: [
+      "copy",
+      "pull request",
+      "pr",
+      "merge request",
+      "mr",
+      "link",
+      "url",
+      "reference",
+    ],
     successTitle: resolve(
       msg`${select(
         { term },

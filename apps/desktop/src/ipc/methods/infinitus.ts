@@ -1,4 +1,4 @@
-import { DesktopCaptureGestureEvent, DesktopDeepLink } from "@infinitus/contracts";
+import { DesktopCaptureGestureEvent, DesktopDeepLink } from "@infinitus/contracts/ipc";
 import {
   InfinitusDesktopPrefs,
   InfinitusEngineControlInput,

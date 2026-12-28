@@ -1,7 +1,8 @@
 import { useAtomSet } from "@effect/atom-react";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 import { thrownErrorMessage } from "@infinitus/client-runtime/errors";
-import { AuthProvidersManageScope, PROVIDER_DISPLAY_NAMES } from "@infinitus/contracts";
+import { AuthProvidersManageScope } from "@infinitus/contracts/auth";
+import { PROVIDER_DISPLAY_NAMES } from "@infinitus/contracts/model";
 import {
   isAtomCommandInterrupted,
   settlePromise,
@@ -17,7 +18,8 @@ import { useAtomCommand } from "~/state/use-atom-command";
 import {
   getProviderUpdateRunToastView,
   type ProviderUpdateRun,
-} from "./ProviderUpdateLaunchNotification.logic";
+  updateProvidersOn,
+} from "@infinitus/client-runtime/provider-update-all";
 import { Button } from "./ui/button";
 import { stackedThreadToast, toastManager } from "./ui/toast";
 import { SharedTooltipTrigger } from "./ui/shared-tooltip";
@@ -112,25 +114,7 @@ export function useProviderUpdates() {
       runs: readonly ProviderUpdateRun[],
     ) => void;
   } = {}) => {
-    const batches = await Promise.all(
-      machines.map(async ({ environmentId, label, candidates }) => {
-        const runs = await Promise.all(
-          candidates.map(async (candidate): Promise<ProviderUpdateRun> => ({
-            environmentId,
-            machineLabel: label,
-            driver: candidate.driver,
-            instanceId: candidate.instanceId,
-            result: await updateProvider({
-              environmentId,
-              input: { provider: candidate.driver, instanceId: candidate.instanceId },
-            }),
-          })),
-        );
-        onMachineFinished?.(environmentId, runs);
-        return runs;
-      }),
-    );
-    const runs = batches.flat();
+    const runs = await updateProvidersOn(machines, updateProvider, onMachineFinished);
     const view = quiet ? null : getProviderUpdateRunToastView(runs, m);
     if (view) {
       toastManager.add(

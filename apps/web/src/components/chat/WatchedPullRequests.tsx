@@ -1,15 +1,12 @@
 import { pullRequestAuthorPriority } from "@infinitus/client-runtime/thread-pull-requests";
 import { useAtomValue } from "@effect/atom-react";
-import type {
-  EnvironmentId,
-  PullRequestSummary,
-  OrchestrationV2PendingBackgroundTask,
-  PullRequestRef,
-  ScopedThreadRef,
-  ThreadPullRequestLink,
-} from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
+import type { OrchestrationV2PendingBackgroundTask } from "@infinitus/contracts/orchestrationV2";
+import type { PullRequestSummary, PullRequestRef } from "@infinitus/contracts/pullRequest";
+import type { ThreadPullRequestLink } from "@infinitus/contracts/threadPullRequest";
 import { pullRequestWatchTaskId } from "@infinitus/shared/orchestrationV2PendingBackgroundWork";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 import { useGT, useMessages, plural, part } from "gt-react";
 import { useState, type MouseEvent } from "react";
 

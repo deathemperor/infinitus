@@ -2,21 +2,18 @@ import {
   applyTerminalAttachStreamEvent,
   EMPTY_TERMINAL_SESSION_STATE,
 } from "@infinitus/client-runtime/state/terminal";
-import {
-  EnvironmentId,
-  ThreadId,
-  TerminalProcessChangedError,
-  type ScopedThreadRef,
-  type FilesystemEntryMetadata,
-  type ResolvedKeybindingsConfig,
-  type TerminalSummary,
-} from "@infinitus/contracts";
-import { Cause } from "effect";
+import { EnvironmentId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
+import type { FilesystemEntryMetadata } from "@infinitus/contracts/filesystem";
+import type { ResolvedKeybindingsConfig } from "@infinitus/contracts/keybindings";
+import { TerminalProcessChangedError, type TerminalSummary } from "@infinitus/contracts/terminal";
+import * as Cause from "effect/Cause";
 import {
   compileResolvedKeybindingsConfig,
   DEFAULT_KEYBINDINGS,
 } from "@infinitus/shared/keybindings";
-import { Atom, AsyncResult } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import type { GhosttyTerminalSurfaceOptions } from "@infinitus/terminal-ghostty/surface";
 import { AppAtomRegistryProvider, appAtomRegistry } from "../rpc/atomRegistry";
 import { useRightPanelStore } from "../rightPanelStore";

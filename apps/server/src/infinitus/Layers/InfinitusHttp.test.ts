@@ -1,25 +1,21 @@
 import * as NodeHttpServer from "@effect/platform-node/NodeHttpServer";
 import {
   EnvironmentVoiceBodyLimit,
-  type AuthEnvironmentScope,
-  AuthSessionId,
-  DEFAULT_SERVER_SETTINGS,
   EnvironmentAuthenticatedAuth,
   EnvironmentAuthenticatedPrincipal,
   EnvironmentHttpApi,
-  ProjectId,
-  ProviderDriverKind,
-  ProviderInstanceId,
-  RunId,
-  ThreadId,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/environmentHttp";
+import type { AuthEnvironmentScope } from "@infinitus/contracts/auth";
+import { AuthSessionId, ProjectId, RunId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import { DEFAULT_SERVER_SETTINGS } from "@infinitus/contracts/settings";
+import { ProviderDriverKind, ProviderInstanceId } from "@infinitus/contracts/providerInstance";
 import { it as effectIt } from "@effect/vitest";
 import type * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
-import { HttpApiTest } from "effect/http-api";
+import * as HttpApiTest from "effect/http-api/HttpApiTest";
 import { describe, expect } from "vite-plus/test";
 
 import * as ProjectStore from "../../orchestration-v2/ProjectStore.ts";

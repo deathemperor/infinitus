@@ -3,13 +3,10 @@ import {
   scopedThreadKey,
   scopeProjectRef,
 } from "@infinitus/client-runtime/environment";
-import {
-  type EnvironmentId,
-  INCOGNITO_BROWSER_PROFILE_ID,
-  type PreviewSessionSnapshot,
-  type ScopedProjectRef,
-  type ScopedThreadRef,
-} from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import { INCOGNITO_BROWSER_PROFILE_ID } from "@infinitus/contracts/browserProfile";
+import type { ScopedProjectRef, ScopedThreadRef } from "@infinitus/contracts/environment";
+import type { PreviewSessionSnapshot } from "@infinitus/contracts/preview";
 import { create } from "zustand";
 import { useShallow } from "zustand/react/shallow";
 

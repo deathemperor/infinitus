@@ -3,9 +3,10 @@ import type {
   PreparedConnection,
 } from "@infinitus/client-runtime/connection";
 import { connectionCatalogDisplayUrl } from "@infinitus/client-runtime/connection";
-import type { EnvironmentId, ServerConfig } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { ServerConfig } from "@infinitus/contracts/server";
 import * as Option from "effect/Option";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 
 import type { SavedRemoteConnection } from "../lib/connection";
 import type { EnvironmentRuntimeState } from "./remote-runtime-types";

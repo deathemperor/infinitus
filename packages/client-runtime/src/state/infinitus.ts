@@ -1,10 +1,10 @@
-import { WS_METHODS } from "@infinitus/contracts";
+import { WS_METHODS } from "@infinitus/contracts/rpc";
 import type {
   InfinitusAccount,
   InfinitusFleet,
   InfinitusSnapshot,
 } from "@infinitus/contracts/infinitus";
-import type { Atom } from "effect/reactivity";
+import type * as Atom from "effect/reactivity/Atom";
 
 import {
   createEnvironmentRpcCommand,

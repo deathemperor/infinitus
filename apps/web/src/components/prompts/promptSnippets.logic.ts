@@ -2,10 +2,10 @@ import {
   MAX_PROMPT_SNIPPETS_PER_PROJECT,
   MAX_PROMPT_SNIPPET_NAME_LENGTH,
   MAX_PROMPT_SNIPPET_TEXT_LENGTH,
-  type ProjectId,
   type PromptSnippet,
   type ServerSettings,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/settings";
+import type { ProjectId } from "@infinitus/contracts/baseSchemas";
 
 /** The project's saved snippets, empty when it has none or was cleared. */
 export function snippetsForProject(

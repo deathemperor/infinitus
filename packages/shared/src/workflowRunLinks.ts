@@ -1,4 +1,4 @@
-import { EnvironmentId } from "@infinitus/contracts";
+import { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import * as Schema from "effect/Schema";
 
 const isEnvironmentId = Schema.is(EnvironmentId);

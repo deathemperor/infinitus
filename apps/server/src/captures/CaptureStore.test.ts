@@ -1,4 +1,4 @@
-import { ProjectId } from "@infinitus/contracts";
+import { ProjectId } from "@infinitus/contracts/baseSchemas";
 import { MAX_CAPTURES_PER_PROJECT, type CaptureId } from "@infinitus/contracts/captures";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";

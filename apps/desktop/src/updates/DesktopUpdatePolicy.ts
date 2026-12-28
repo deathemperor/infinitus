@@ -9,14 +9,14 @@ import {
   managedUpdatesMessage,
   type ManagedPolicyDocument,
   type ManagedUpdatesMode,
-} from "@infinitus/contracts";
-import { PRODUCT_NAME } from "@infinitus/shared/productName";
+} from "@infinitus/contracts/managedPolicy";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 
 import * as DesktopManagedPolicy from "../app/DesktopManagedPolicy.ts";
 import * as DesktopObservability from "../app/DesktopObservability.ts";
+import { PRODUCT_NAME } from "@infinitus/shared/productName";
 
 export interface UpdatePolicy {
   readonly mode: ManagedUpdatesMode;

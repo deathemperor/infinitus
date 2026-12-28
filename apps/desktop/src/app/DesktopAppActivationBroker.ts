@@ -4,7 +4,7 @@ import {
   type DesktopAppActivationFailure,
   type DesktopAppActivationRequest,
   type DesktopAppActivationResponse,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/desktopAppActivation";
 import { PRODUCT_NAME } from "@infinitus/shared/productName";
 
 interface PendingActivation {

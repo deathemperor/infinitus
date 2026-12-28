@@ -1,20 +1,20 @@
-import { SourceControlProviderKind } from "@infinitus/contracts";
+import { EnvironmentId, ProjectId } from "@infinitus/contracts/baseSchemas";
+import type {
+  PullRequestDetail,
+  PullRequestListEntry,
+  PullRequestListInput,
+  PullRequestListResult,
+  PullRequestSummary,
+} from "@infinitus/contracts/pullRequest";
+import { SourceControlProviderKind } from "@infinitus/contracts/sourceControl";
 import { it as effectIt } from "@effect/vitest";
 import type { EnvironmentProject } from "@infinitus/client-runtime/state/shell";
 import type { PullRequestAnswerHandlers } from "@infinitus/client-runtime/state/pull-requests";
-import {
-  EnvironmentId,
-  ProjectId,
-  type PullRequestDetail,
-  type PullRequestListEntry,
-  type PullRequestListInput,
-  type PullRequestListResult,
-  type PullRequestSummary,
-} from "@infinitus/contracts";
 import * as Cause from "effect/Cause";
 import * as TestClock from "effect/testing/TestClock";
 import * as Effect from "effect/Effect";
-import { AsyncResult, Atom } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 const listAnswers = vi.hoisted(() => new Map<string, unknown>());
@@ -311,6 +311,7 @@ describe("pull request list answers across a reload", () => {
       );
       const conflicting = read(row);
       expect(conflicting.mergeability).toBe("conflicting");
+      expect(read(row)).toBe(conflicting);
       expect(read({ ...row, host: "other.example.com" }).mergeability).toBe("unknown");
       expect(read({ ...row, baseBranch: "release" }).mergeability).toBe("unknown");
       expect(read({ ...row, observedAt: 30 }).mergeability).toBe("unknown");

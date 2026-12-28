@@ -2,7 +2,7 @@ import {
   AuthStandardClientScopes,
   EnvironmentAuthorizationError,
   type AuthEnvironmentScope,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/auth";
 import {
   PairingApprovalIssueFailed,
   PairingApprovalNotFound,

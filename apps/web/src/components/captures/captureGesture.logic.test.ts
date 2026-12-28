@@ -1,4 +1,4 @@
-import type { EnvironmentId, ProjectId } from "@infinitus/contracts";
+import type { EnvironmentId, ProjectId } from "@infinitus/contracts/baseSchemas";
 import { describe, expect, it } from "vite-plus/test";
 
 import { captureGestureFailureMessage, resolveCaptureGestureProject } from "./captureGesture.logic";

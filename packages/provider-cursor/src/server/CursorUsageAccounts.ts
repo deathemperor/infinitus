@@ -1,4 +1,4 @@
-import type { ProviderInstanceId } from "@infinitus/contracts";
+import type { ProviderInstanceId } from "@infinitus/contracts/providerInstance";
 import * as ProviderHost from "@infinitus/provider-core/server/ProviderHost";
 import type { ProviderUsageScan } from "@infinitus/provider-core/server/usage";
 import { writeFileStringAtomically } from "@infinitus/shared/atomicWrite";

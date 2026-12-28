@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
 import { limitStopKey, limitStopLine } from "@infinitus/client-runtime/state/infinitusLimitStops";
-import type { EnvironmentId, ThreadId } from "@infinitus/contracts";
+import type { EnvironmentId, ThreadId } from "@infinitus/contracts/baseSchemas";
 import type { InfinitusLimitStop } from "@infinitus/contracts/infinitus";
 
 import { infinitusLimitStopsAtom } from "../../state/infinitus";

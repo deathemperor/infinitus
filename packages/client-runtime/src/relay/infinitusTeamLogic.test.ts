@@ -1,4 +1,4 @@
-import { EnvironmentId } from "@infinitus/contracts";
+import { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import type { TeamMemberRow } from "@infinitus/contracts/relayInfinitusTeam";
 import { describe, expect, it } from "@effect/vitest";
 

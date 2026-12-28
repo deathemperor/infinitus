@@ -1,5 +1,6 @@
 import { expect, it } from "@effect/vitest";
-import { RunId, type ServerSelfUpdateInput, ThreadId } from "@infinitus/contracts";
+import { RunId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import type { ServerSelfUpdateInput } from "@infinitus/contracts/server";
 import * as Effect from "effect/Effect";
 
 import * as ServerSelfUpdate from "./selfUpdate.ts";

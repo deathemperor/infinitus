@@ -1,4 +1,4 @@
-import type { ProviderAuthState, ProviderInstallState } from "@infinitus/contracts";
+import type { ProviderAuthState, ProviderInstallState } from "@infinitus/contracts/providerSetup";
 import { describe, expect, it } from "vite-plus/test";
 
 import { settleAuthorizationPage, settleProviderInstall } from "./CodexSetupSection.logic";

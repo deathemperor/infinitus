@@ -6,10 +6,9 @@ import {
   MAX_PROMPT_SNIPPETS_PER_PROJECT,
   MAX_PROMPT_SNIPPET_NAME_LENGTH,
   MAX_PROMPT_SNIPPET_TEXT_LENGTH,
-  type EnvironmentId,
-  type ProjectId,
   type PromptSnippet,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/settings";
+import type { EnvironmentId, ProjectId } from "@infinitus/contracts/baseSchemas";
 import { PencilIcon, PlusIcon, Trash2Icon } from "lucide-react";
 import { useState } from "react";
 

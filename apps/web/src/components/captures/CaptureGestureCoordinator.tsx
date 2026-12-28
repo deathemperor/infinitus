@@ -1,4 +1,4 @@
-import type { DesktopCaptureGestureEvent } from "@infinitus/contracts";
+import type { DesktopCaptureGestureEvent } from "@infinitus/contracts/ipc";
 import { useEffect, useRef } from "react";
 
 import { useStableCallback } from "../../hooks/useStableCallback";

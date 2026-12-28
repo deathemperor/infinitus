@@ -1,4 +1,5 @@
-import type { AuthEnvironmentScope, AuthSessionId } from "@infinitus/contracts";
+import type { AuthEnvironmentScope } from "@infinitus/contracts/auth";
+import type { AuthSessionId } from "@infinitus/contracts/baseSchemas";
 import { InfinitusManifest, InfinitusPrefs } from "@infinitus/contracts/infinitus";
 import { resolveWorktreeT3Home } from "@infinitus/shared/devHome";
 import * as HostProcess from "@infinitus/shared/HostProcess";
@@ -11,7 +12,7 @@ import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
-import { HttpServer } from "effect/http";
+import * as HttpServer from "effect/http/HttpServer";
 
 import * as EnvironmentAuth from "../../auth/EnvironmentAuth.ts";
 import { type RuntimeMode, ServerConfig } from "../../config.ts";

@@ -1,11 +1,8 @@
 import { parseScopedThreadKey } from "@infinitus/client-runtime/environment";
-import {
-  AuthPreviewOperateScope,
-  type DesktopPreviewBridge,
-  type DesktopPreviewOpenLinkEvent,
-  type EnvironmentId,
-  FILL_PREVIEW_VIEWPORT,
-} from "@infinitus/contracts";
+import { AuthPreviewOperateScope } from "@infinitus/contracts/auth";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { DesktopPreviewBridge, DesktopPreviewOpenLinkEvent } from "@infinitus/contracts/ipc";
+import { FILL_PREVIEW_VIEWPORT } from "@infinitus/contracts/preview";
 import { useAtomValue } from "@effect/atom-react";
 import { runAtomCommand } from "@infinitus/client-runtime/state/runtime";
 import { type ComponentProps, useState } from "react";

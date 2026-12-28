@@ -1,4 +1,5 @@
-import type { EnvironmentId, SshDeviceHostConfig } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { SshDeviceHostConfig } from "@infinitus/contracts/device";
 import { msg } from "gt-react";
 
 import { translatableError } from "@infinitus/client-runtime/errors";

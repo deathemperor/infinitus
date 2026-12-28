@@ -1,4 +1,5 @@
-import { CommandId, type OrchestrationV2TurnItem } from "@infinitus/contracts";
+import { CommandId } from "@infinitus/contracts/baseSchemas";
+import type { OrchestrationV2TurnItem } from "@infinitus/contracts/orchestrationV2";
 import { makeDrainableWorker } from "@infinitus/shared/DrainableWorker";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";

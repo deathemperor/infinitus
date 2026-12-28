@@ -1,13 +1,10 @@
-import {
-  T3_PROJECT_FILE_NAMES,
-  type EnvironmentId,
-  type ProjectReadFileResult,
-  type T3ProjectFile,
-} from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { ProjectReadFileResult } from "@infinitus/contracts/project";
+import { T3_PROJECT_FILE_NAMES, type T3ProjectFile } from "@infinitus/contracts/t3ProjectFile";
 import { parseT3ProjectFile } from "@infinitus/shared/t3ProjectFile";
 import { executeAtomQuery } from "@infinitus/client-runtime/state/runtime";
 import * as Option from "effect/Option";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 
 import {
   getProjectFileQueryAtom,
@@ -42,10 +39,13 @@ export async function readT3ProjectFile(
 ): Promise<T3ProjectFile | null> {
   for (const fileName of T3_PROJECT_FILE_NAMES) {
     const query = getProjectFileQueryAtom(environmentId, workspaceRoot, fileName);
+    const current = appAtomRegistry.get(query);
     // A refresh that fails, or stalls on a reconnecting host, keeps the last file read.
-    const lastRead = Option.getOrNull(AsyncResult.value(appAtomRegistry.get(query)));
+    const lastRead = Option.getOrNull(AsyncResult.value(current));
     const refreshWait = AbortSignal.timeout(REFRESH_WAIT_MS);
     const result = await executeAtomQuery(appAtomRegistry, query, {
+      // This read settles on a cached failure and unmounts before revalidate-on-mount can retry it.
+      refresh: AsyncResult.isFailure(current) && !current.waiting,
       reportDefect: false,
       reportFailure: false,
       signal:

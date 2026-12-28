@@ -1,4 +1,5 @@
-import { RunId, ThreadId, type OrchestrationV2ThreadShell } from "@infinitus/contracts";
+import { RunId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import type { OrchestrationV2ThreadShell } from "@infinitus/contracts/orchestrationV2";
 import type { InfinitusAccount, InfinitusSnapshot } from "@infinitus/contracts/infinitus";
 import * as DateTime from "effect/DateTime";
 import { describe, expect, it } from "vite-plus/test";

@@ -4,7 +4,7 @@
  * text never reaches a log or span, only its length. The renderer pulls: reads queue here
  * and the coordinator drains on mount and each ping, so none is sent to an unmounted page.
  */
-import type { DesktopCaptureGestureEvent } from "@infinitus/contracts";
+import type { DesktopCaptureGestureEvent } from "@infinitus/contracts/ipc";
 import type { InfinitusDesktopPrefs } from "@infinitus/contracts/infinitus";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

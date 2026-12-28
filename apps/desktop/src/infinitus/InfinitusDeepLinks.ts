@@ -4,7 +4,7 @@
  * `settings/<page>`. The `app` host stays the renderer origin and Clerk callback. macOS
  * delivers a cold launch's `open-url` before `ready`, so the renderer pulls the latest link.
  */
-import type { DesktopDeepLink } from "@infinitus/contracts";
+import type { DesktopDeepLink } from "@infinitus/contracts/ipc";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

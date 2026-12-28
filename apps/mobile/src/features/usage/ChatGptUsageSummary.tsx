@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import { CHATGPT_USAGE_URL } from "@infinitus/shared/usageLimits";
 import { collectExternalUsageLinks } from "@infinitus/shared/usageLimitsCopy";
 import { T, useMessages, Var } from "gt-react-native";
