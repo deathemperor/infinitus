@@ -65,8 +65,10 @@ token needs Workers Routes Edit on the API zone before `live`.
    throughout. Messages wait for the seconds it takes to recreate a consumer. Cloudflare can take up
    to 15 minutes to spread a cron change, so a run may be skipped or happen twice; the jobs allow
    both.
-3. Leave the paid plan only after `live` has run for a while, with
-   `RELAY_ACCOUNT_EMAIL_ENABLED=false` already deployed.
+3. Leave the paid plan only after `live` has run for a few days, with
+   `RELAY_ACCOUNT_EMAIL_ENABLED=false` already deployed. First read the objects' billed time in
+   Cloudflare's analytics: a few minutes to a few hours a day is right, and close to 24 h for any
+   one object means something keeps it awake and Free's daily allowance will run out.
 
 **To undo**, set `standby` or `off` and deploy. To give requests back to `Api` at once, delete the
 route over the relay's hostname in the Cloudflare dashboard: the custom domain is still there.
