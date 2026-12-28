@@ -1,4 +1,4 @@
-import type { TurnItemId } from "@infinitus/contracts";
+import type { TurnItemId } from "@infinitus/contracts/baseSchemas";
 import {
   appendTerminalOutput,
   EMPTY_TERMINAL_OUTPUT,

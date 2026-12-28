@@ -1,4 +1,4 @@
-import { AuthAccessWriteScope } from "@infinitus/contracts";
+import { AuthAccessWriteScope } from "@infinitus/contracts/auth";
 import {
   type InfinitusManifestCommand,
   InfinitusSecretRefused,

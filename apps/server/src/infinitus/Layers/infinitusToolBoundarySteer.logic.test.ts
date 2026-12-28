@@ -2,8 +2,8 @@ import type {
   OrchestrationV2DomainEvent,
   OrchestrationV2Run,
   OrchestrationV2TurnItem,
-} from "@infinitus/contracts";
-import { RunId } from "@infinitus/contracts";
+} from "@infinitus/contracts/orchestrationV2";
+import { RunId } from "@infinitus/contracts/baseSchemas";
 import { describe, expect, it } from "vite-plus/test";
 
 import { toolBoundaryOf, toolBoundarySteerCandidate } from "./infinitusToolBoundarySteer.logic.ts";

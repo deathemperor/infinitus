@@ -1,5 +1,5 @@
 import type { PreparedConnection } from "@infinitus/client-runtime/connection";
-import type { EnvironmentId } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import { isLoopbackHost } from "@infinitus/shared/preview";
 
 import { appAtomRegistry } from "../../rpc/atomRegistry";

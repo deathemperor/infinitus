@@ -2,7 +2,7 @@ import {
   ConnectionTransientError,
   PrimaryConnectionTarget,
 } from "@infinitus/client-runtime/connection";
-import { EnvironmentId, ThreadId } from "@infinitus/contracts";
+import { EnvironmentId, ThreadId } from "@infinitus/contracts/baseSchemas";
 import { ConnectionCatalogDocument, Persistence } from "@infinitus/client-runtime/platform";
 import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";

@@ -1,4 +1,4 @@
-import type { ExecutionEnvironmentCapabilities } from "@infinitus/contracts";
+import type { ExecutionEnvironmentCapabilities } from "@infinitus/contracts/environment";
 import type {
   InfinitusAccount,
   InfinitusAwsLogin,

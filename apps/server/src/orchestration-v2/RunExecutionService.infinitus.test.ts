@@ -1,12 +1,12 @@
 import { assert, describe, it } from "@effect/vitest";
+import { ProviderDriverKind } from "@infinitus/contracts/providerInstance";
 import {
-  ProviderDriverKind,
   ProviderThreadId,
   ProviderTurnId,
   RunAttemptId,
   RunId,
   ThreadId,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/baseSchemas";
 import type * as ProviderAdapter from "@infinitus/provider-core/server/ProviderAdapter";
 import * as Effect from "effect/Effect";
 

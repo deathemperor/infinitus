@@ -1,4 +1,5 @@
-import { CommandId, ThreadId, ThreadUsageRollup } from "@infinitus/contracts";
+import { CommandId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import { ThreadUsageRollup } from "@infinitus/contracts/threadUsage";
 import { makeDrainableWorker } from "@infinitus/shared/DrainableWorker";
 import * as Cause from "effect/Cause";
 import * as SecureRandom from "effect/crypto/SecureRandom";

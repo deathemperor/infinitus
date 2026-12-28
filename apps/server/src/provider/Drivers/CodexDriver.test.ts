@@ -5,12 +5,8 @@ import * as ServerEnvironment from "../../environment/ServerEnvironment.ts";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { expect, it } from "@effect/vitest";
-import {
-  EnvironmentId,
-  ProviderInstanceId,
-  ProviderSessionId,
-  ThreadId,
-} from "@infinitus/contracts";
+import { EnvironmentId, ProviderSessionId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import { ProviderInstanceId } from "@infinitus/contracts/providerInstance";
 import * as HostProcess from "@infinitus/shared/HostProcess";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
@@ -253,6 +249,10 @@ it.layer(layerTest)("CodexDriver", (it) => {
           Effect.forkScoped,
         );
         yield* Deferred.await(startupChecksInterrupted);
+        expect((yield* instance.snapshot.getSnapshot).auth).toMatchObject({
+          status: "unknown",
+          subscriptionSharing: true,
+        });
         const refresh = yield* instance.snapshot.refresh.pipe(Effect.forkChild);
         if (replacementTiming === "during-probe") {
           yield* Deferred.await(probeEntered);

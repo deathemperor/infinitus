@@ -10,7 +10,8 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from "react";
-import { type ScopedThreadRef, type ThreadId } from "@infinitus/contracts";
+import type { ThreadId } from "@infinitus/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
 import {
   CircleAlertIcon,
   CircleCheckIcon,
@@ -47,6 +48,7 @@ export type ThreadToastData = {
   onClose?: (() => void) | undefined;
   dismissAfterVisibleMs?: number;
   hideCopyButton?: boolean;
+  copyText?: string;
   additionalActions?: ReadonlyArray<{
     id: string;
     props: ComponentPropsWithoutRef<"button">;
@@ -376,8 +378,8 @@ function deriveToastBodyDescriptor(toast: {
   const secondaryActionVariant: NonNullable<ThreadToastData["secondaryActionVariant"]> =
     toast.data?.secondaryActionVariant ?? "outline";
   const copyErrorText =
-    toast.type === "error" && typeof toast.description === "string" && !toast.data?.hideCopyButton
-      ? toast.description
+    toast.type === "error" && !toast.data?.hideCopyButton
+      ? (toast.data?.copyText ?? (typeof toast.description === "string" ? toast.description : null))
       : null;
   const hasAdditionalActions = (toast.data?.additionalActions?.length ?? 0) > 0;
   const hasSecondaryAction = toast.data?.secondaryActionProps !== undefined;

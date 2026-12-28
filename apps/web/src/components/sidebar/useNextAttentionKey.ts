@@ -1,4 +1,5 @@
-import type { ResolvedKeybindingsConfig, ScopedThreadRef } from "@infinitus/contracts";
+import type { ResolvedKeybindingsConfig } from "@infinitus/contracts/keybindings";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
 import { scopeThreadRef, scopedThreadKey } from "@infinitus/client-runtime/environment";
 import { limitStopKey } from "@infinitus/client-runtime/state/infinitusLimitStops";
 import { hasUnseenCompletion } from "@infinitus/client-runtime/state/thread-status";

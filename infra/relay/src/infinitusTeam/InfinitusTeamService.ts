@@ -24,7 +24,7 @@ import {
   teamCommandNeedsTap,
   teamGrantAllows,
 } from "@infinitus/contracts/relayInfinitusTeam";
-import type { EnvironmentId } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
 import * as SecureRandom from "effect/crypto/SecureRandom";

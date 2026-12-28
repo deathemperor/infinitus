@@ -1,10 +1,10 @@
+import type { DesktopUpdateState } from "@infinitus/contracts/ipc";
+import type { DesktopUpdateStatusReport } from "@infinitus/contracts/resourceTelemetry";
 import {
   ServerSelfUpdateError,
-  type DesktopUpdateState,
-  type DesktopUpdateStatusReport,
   type ServerSelfUpdateProgressStage,
   type ServerSelfUpdateResult,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/server";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Duration from "effect/Duration";

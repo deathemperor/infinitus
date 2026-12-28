@@ -1,4 +1,7 @@
-import type { OrchestrationV2ProviderTurn, OrchestrationV2TurnItem } from "@infinitus/contracts";
+import type {
+  OrchestrationV2ProviderTurn,
+  OrchestrationV2TurnItem,
+} from "@infinitus/contracts/orchestrationV2";
 
 /**
  * Fork (#834, #927): the tool calls of a provider turn, counted on the normalized turn items,

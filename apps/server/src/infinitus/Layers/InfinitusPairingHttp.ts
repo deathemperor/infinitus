@@ -1,6 +1,6 @@
-import { EnvironmentHttpApi } from "@infinitus/contracts";
+import { EnvironmentHttpApi } from "@infinitus/contracts/environmentHttp";
 import * as Effect from "effect/Effect";
-import { HttpServerRequest } from "effect/http";
+import * as HttpServerRequest from "effect/http/HttpServerRequest";
 import * as HttpApiBuilder from "effect/http-api/HttpApiBuilder";
 
 import { annotateEnvironmentRequest } from "../../auth/http.ts";

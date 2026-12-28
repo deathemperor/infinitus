@@ -1,10 +1,10 @@
-import {
-  type EnvironmentId,
-  type PullRequestRefreshEvent,
-  type PullRequestRefreshScope,
-  type PullRequestRefreshSignal,
-  WS_METHODS,
-} from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type {
+  PullRequestRefreshEvent,
+  PullRequestRefreshScope,
+  PullRequestRefreshSignal,
+} from "@infinitus/contracts/pullRequest";
+import { WS_METHODS } from "@infinitus/contracts/rpc";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

@@ -1,4 +1,4 @@
-import type { ThreadUsageRollup } from "@infinitus/contracts";
+import type { ThreadUsageRollup } from "@infinitus/contracts/threadUsage";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

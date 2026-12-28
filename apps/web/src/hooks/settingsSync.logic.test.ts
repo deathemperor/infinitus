@@ -1,7 +1,7 @@
 // oxlint-disable effecttsgo/node-builtin-import -- One guard reads the Mac app's own catalog source, not runtime code.
 import * as NodeFS from "node:fs";
 import * as NodeURL from "node:url";
-import { EnvironmentId } from "@infinitus/contracts";
+import { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import type { InfinitusPref, InfinitusSnapshot } from "@infinitus/contracts/infinitus";
 import { describe, expect, it } from "vite-plus/test";
 

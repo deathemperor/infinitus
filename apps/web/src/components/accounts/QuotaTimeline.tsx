@@ -12,7 +12,7 @@ import {
   utilizationFiveHourWindows,
   utilizationGenerations,
 } from "@infinitus/client-runtime/state/infinitusUtilization";
-import type { EnvironmentId } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import type { TimestampFormat } from "@infinitus/contracts/settings";
 import * as Schema from "effect/Schema";
 import { ChevronLeftIcon, ChevronRightIcon, FlameIcon } from "lucide-react";

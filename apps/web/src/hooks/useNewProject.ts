@@ -8,7 +8,8 @@ import {
   squashAtomCommandFailure,
 } from "@infinitus/client-runtime/state/runtime";
 import type { EnvironmentProject } from "@infinitus/client-runtime/state/shell";
-import type { EnvironmentId, ScopedProjectRef } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { ScopedProjectRef } from "@infinitus/contracts/environment";
 import { type M, msg, useMessages } from "gt-react";
 
 import { stackedThreadToast, toastManager } from "~/components/ui/toast";

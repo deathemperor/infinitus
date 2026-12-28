@@ -1,15 +1,15 @@
 import * as Dialog from "../../components/ui/Dialog";
 import { useAtomValue } from "@effect/atom-react";
 import type { MenuAction } from "@react-native-menu/menu";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import {
   DEFAULT_PREVIEW_ZOOM_FACTOR,
-  type EnvironmentId,
   FILL_PREVIEW_VIEWPORT,
   PREVIEW_ZOOM_LEVELS,
   type PreviewAdjustInput,
   type PreviewSessionSnapshot,
   type PreviewViewportSetting,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/preview";
 import { PREVIEW_VIEWPORT_PRESETS } from "@infinitus/shared/previewViewport";
 import { msg, useGT, useMessages } from "gt-react-native";
 

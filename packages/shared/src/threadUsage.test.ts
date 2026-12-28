@@ -1,18 +1,20 @@
 import { describe, expect, it } from "@effect/vitest";
 import {
   NodeId,
-  ProviderInstanceId,
   ProviderThreadId,
   ProviderTurnId,
   RunAttemptId,
   RunId,
   ThreadId,
-  type OrchestrationV2ProviderTurn,
-  type OrchestrationV2Run,
-  type OrchestrationV2RunAttempt,
-  type OrchestrationV2ProviderThread,
-  type OrchestrationV2AppThread,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/baseSchemas";
+import { ProviderInstanceId } from "@infinitus/contracts/providerInstance";
+import type {
+  OrchestrationV2ProviderTurn,
+  OrchestrationV2Run,
+  OrchestrationV2RunAttempt,
+  OrchestrationV2ProviderThread,
+  OrchestrationV2AppThread,
+} from "@infinitus/contracts/orchestrationV2";
 import * as DateTime from "effect/DateTime";
 
 import {

@@ -5,7 +5,8 @@ import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
-import { ProviderDriverKind, ProviderInstanceId, type ServerProvider } from "@infinitus/contracts";
+import { ProviderDriverKind, ProviderInstanceId } from "@infinitus/contracts/providerInstance";
+import type { ServerProvider } from "@infinitus/contracts/server";
 import * as HostProcess from "@infinitus/shared/HostProcess";
 import { PRODUCT_NAME } from "@infinitus/shared/productName";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -1518,7 +1519,9 @@ it.layer(
             ),
           );
         };
-        const refresh = (yield* resolveKeg("package-tool")).refreshLatestVersionSource!;
+        const capabilities = yield* resolveKeg("package-tool");
+        const refresh = capabilities.refreshLatestVersionSource!;
+        expect(refresh.lockKey).toBe(capabilities.update?.lockKey);
         // Both kegs take the same update lock, so an explicit check runs one refresh for them.
         expect((yield* resolveKeg("other-tool")).refreshLatestVersionSource!.key).toBe(refresh.key);
 

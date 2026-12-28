@@ -1,7 +1,8 @@
 import { useAtomValue } from "@effect/atom-react";
 import { scopeProjectRef } from "@infinitus/client-runtime/environment";
 import type { EnvironmentThreadShell } from "@infinitus/client-runtime/state/shell";
-import { missingWorkspacePath, type EnvironmentId } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import { missingWorkspacePath } from "@infinitus/contracts/orchestrationV2";
 
 import { useProject } from "../../state/entities";
 import { filesystemEnvironment } from "../../state/filesystem";

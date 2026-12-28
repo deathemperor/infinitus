@@ -1,4 +1,4 @@
-import type { ServerConfig } from "@infinitus/contracts";
+import type { ServerConfig } from "@infinitus/contracts/server";
 import { describe, expect, it } from "vite-plus/test";
 
 import { threadProviderSnapshot } from "./threadProvider.logic";

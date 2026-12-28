@@ -1,6 +1,6 @@
 /// <reference lib="dom" />
 import type { Browser } from "@e2e-dev/web";
-import type { IssueDetail, IssueRef } from "@infinitus/contracts";
+import type { IssueDetail, IssueRef } from "@infinitus/contracts/issue";
 
 export async function stubIssueDetail(browser: Browser) {
   await browser.addInitScript(() => {

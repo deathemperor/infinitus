@@ -26,7 +26,7 @@ import {
   exhaustedBand,
   type ExhaustedBandModel,
 } from "@infinitus/client-runtime/state/infinitusExhausted";
-import type { EnvironmentId } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import type { InfinitusSnapshot } from "@infinitus/contracts/infinitus";
 import * as Cause from "effect/Cause";
 

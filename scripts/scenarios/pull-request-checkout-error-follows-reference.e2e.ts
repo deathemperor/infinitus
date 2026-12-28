@@ -1,5 +1,5 @@
 /// <reference lib="dom" />
-import type { GitResolvePullRequestResult } from "@infinitus/contracts";
+import type { GitResolvePullRequestResult } from "@infinitus/contracts/git";
 import { expect } from "e2e";
 
 import { test, WEB } from "./t3.ts";

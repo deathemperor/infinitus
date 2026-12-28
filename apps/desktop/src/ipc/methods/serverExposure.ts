@@ -1,8 +1,8 @@
 import {
-  AdvertisedEndpoint,
   DesktopServerExposureModeSchema,
   DesktopServerExposureStateSchema,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/ipc";
+import { AdvertisedEndpoint } from "@infinitus/contracts/remoteAccess";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 

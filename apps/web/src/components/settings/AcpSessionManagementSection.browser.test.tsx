@@ -1,13 +1,8 @@
-import {
-  AcpRegistryOperationError,
-  EnvironmentId,
-  ProjectId,
-  ProviderDriverKind,
-  ProviderInstanceId,
-  ThreadId,
-  type ServerProvider,
-} from "@infinitus/contracts";
-import { AsyncResult } from "effect/reactivity";
+import { AcpRegistryOperationError } from "@infinitus/contracts/acpRegistry";
+import { EnvironmentId, ProjectId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import { ProviderDriverKind, ProviderInstanceId } from "@infinitus/contracts/providerInstance";
+import type { ServerProvider } from "@infinitus/contracts/server";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import type { ComponentProps } from "react";
 import { expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";

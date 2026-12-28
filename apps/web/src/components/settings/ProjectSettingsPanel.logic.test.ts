@@ -1,10 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
-import {
-  EnvironmentId,
-  ProjectId,
-  SourceControlProviderKind,
-  ThreadId,
-} from "@infinitus/contracts";
+import { EnvironmentId, ProjectId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import { SourceControlProviderKind } from "@infinitus/contracts/sourceControl";
 import { PRODUCT_NAME } from "@infinitus/shared/productName";
 import { planProjectRemoval } from "@infinitus/client-runtime/state/projects";
 

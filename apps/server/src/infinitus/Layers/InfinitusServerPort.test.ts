@@ -1,4 +1,5 @@
-import { type AuthClientSession, AuthSessionId, EnvironmentId } from "@infinitus/contracts";
+import type { AuthClientSession } from "@infinitus/contracts/auth";
+import { AuthSessionId, EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import {
   InfinitusCommandFailed,
   InfinitusUnavailable,

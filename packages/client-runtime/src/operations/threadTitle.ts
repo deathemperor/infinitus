@@ -1,6 +1,6 @@
 import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
-import type { ChatAttachment } from "@infinitus/contracts";
+import type { ChatAttachment } from "@infinitus/contracts/chatAttachment";
 import { assistantCitationsToPlainText } from "@infinitus/shared/assistantCitations";
 import { replaceComposerContextReferences } from "@infinitus/shared/composerContextReferences";
 import { composerFileLinksToPlainText } from "@infinitus/shared/composerInlineTokens";

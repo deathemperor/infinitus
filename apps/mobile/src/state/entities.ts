@@ -7,14 +7,10 @@ import type {
   EnvironmentThread,
   EnvironmentThreadShell,
 } from "@infinitus/client-runtime/state/shell";
-import {
-  allowsPreviewTunnel,
-  EnvironmentId,
-  ThreadId,
-  type ScopedProjectRef,
-  type ScopedThreadRef,
-  type ServerConfig,
-} from "@infinitus/contracts";
+import { EnvironmentId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import type { ScopedProjectRef, ScopedThreadRef } from "@infinitus/contracts/environment";
+import { allowsPreviewTunnel } from "@infinitus/contracts/managedPolicy";
+import type { ServerConfig } from "@infinitus/contracts/server";
 import { scopeThreadRef } from "@infinitus/client-runtime/environment";
 import { quietThreadShellList } from "@infinitus/client-runtime/state/threads";
 import {
@@ -26,7 +22,8 @@ import {
 } from "@infinitus/shared/threadLinks";
 import { relabelThreadLinks } from "@infinitus/shared/threadLinksCopy";
 import * as Schema from "effect/Schema";
-import { AsyncResult, Atom } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 import { msg, useGT, useMessages } from "gt-react-native";
 
 import { orchestrationEnvironment } from "./orchestration";

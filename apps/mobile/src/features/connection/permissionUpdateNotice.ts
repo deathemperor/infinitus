@@ -1,6 +1,6 @@
 import * as Dialog from "../../components/ui/Dialog";
-import { sessionHasLegacyPermissions } from "@infinitus/contracts";
-import { Atom } from "effect/reactivity";
+import { sessionHasLegacyPermissions } from "@infinitus/contracts/auth";
+import * as Atom from "effect/reactivity/Atom";
 import * as SecureStore from "expo-secure-store";
 import { getMessages, msg } from "gt-react-native";
 

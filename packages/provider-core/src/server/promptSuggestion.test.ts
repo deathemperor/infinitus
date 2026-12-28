@@ -1,5 +1,5 @@
 import { assert, describe, it } from "@effect/vitest";
-import { MessageId } from "@infinitus/contracts";
+import { MessageId } from "@infinitus/contracts/baseSchemas";
 import { ATTACHMENT_ONLY_BOOTSTRAP_PROMPT } from "@infinitus/shared/composerContextReferences";
 
 import { repeatsAttachmentPrompt } from "./promptSuggestion.ts";

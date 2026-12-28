@@ -1,7 +1,7 @@
 import { useAtomValue } from "@effect/atom-react";
 import { offersLinkedEnvironments } from "@infinitus/client-runtime/link-request";
 import { createThreadHandoffEnvironmentAtoms } from "@infinitus/client-runtime/state/peerLinks";
-import type { EnvironmentId } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 import { environmentServerConfigsAtom } from "./server";

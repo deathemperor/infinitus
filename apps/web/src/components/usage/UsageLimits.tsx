@@ -1,13 +1,13 @@
+import { AuthProvidersManageScope } from "@infinitus/contracts/auth";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import {
-  AuthProvidersManageScope,
-  type EnvironmentId,
   type ProviderConsumeResetCreditOutcome,
   ProviderConsumeResetCreditInput,
-  ServerProvider,
   ServerProviderResetCredits,
   ServerProviderUsageWindow,
-  UsageProviderKind,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/providerUsageLimits";
+import { ServerProvider } from "@infinitus/contracts/server";
+import { UsageProviderKind } from "@infinitus/contracts/usage";
 import { useAtomValue } from "@effect/atom-react";
 import { normalizeProviderAccentColor } from "@infinitus/client-runtime/state/provider-instance-display";
 import { resetCreditFailureText } from "@infinitus/client-runtime/state/usage";

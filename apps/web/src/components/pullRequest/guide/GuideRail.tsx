@@ -1,4 +1,4 @@
-import type { PullRequestReviewGuideStop } from "@infinitus/contracts";
+import type { PullRequestReviewGuideStop } from "@infinitus/contracts/pullRequestReviewGuide";
 import { T, useGT, useMessages, plural, part } from "gt-react";
 import { CheckIcon } from "lucide-react";
 

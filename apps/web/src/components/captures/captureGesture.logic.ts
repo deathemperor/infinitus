@@ -1,4 +1,4 @@
-import type { DesktopCaptureGestureFailure } from "@infinitus/contracts";
+import type { DesktopCaptureGestureFailure } from "@infinitus/contracts/ipc";
 
 import type { ActiveProjectRef } from "./useCaptures";
 

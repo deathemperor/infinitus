@@ -1,9 +1,5 @@
-import {
-  EnvironmentId,
-  UsageDay,
-  USAGE_CONTRACT_VERSION,
-  type UsageSummary,
-} from "@infinitus/contracts";
+import { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import { UsageDay, USAGE_CONTRACT_VERSION, type UsageSummary } from "@infinitus/contracts/usage";
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 

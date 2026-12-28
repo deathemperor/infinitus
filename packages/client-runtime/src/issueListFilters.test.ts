@@ -1,6 +1,7 @@
 import { expect, it } from "vite-plus/test";
 
-import { EnvironmentId, IssueListInput, ProjectId } from "@infinitus/contracts";
+import { EnvironmentId, ProjectId } from "@infinitus/contracts/baseSchemas";
+import { IssueListInput } from "@infinitus/contracts/issue";
 import * as Exit from "effect/Exit";
 import * as Schema from "effect/Schema";
 

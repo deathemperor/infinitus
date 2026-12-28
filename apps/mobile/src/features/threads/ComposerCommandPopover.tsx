@@ -2,15 +2,11 @@ import {
   resolveProviderSkillSourceKind,
   type ProviderSkillSourceKind,
 } from "@infinitus/client-runtime/providerSkills";
-import type {
-  PromptSnippet,
-  EnvironmentId,
-  EnvironmentMachineKind,
-  PullRequestContextMetadata,
-  ScopedThreadRef,
-  ServerProviderSkill,
-  ServerProviderSlashCommand,
-} from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { PullRequestContextMetadata } from "@infinitus/contracts/composerContext";
+import type { EnvironmentMachineKind, ScopedThreadRef } from "@infinitus/contracts/environment";
+import type { ServerProviderSkill, ServerProviderSlashCommand } from "@infinitus/contracts/server";
+import type { PromptSnippet } from "@infinitus/contracts/settings";
 import type { ComposerTriggerKind } from "@infinitus/shared/composerTrigger";
 import { formatProviderSkillDisplayName } from "@infinitus/shared/inlineSkills";
 import { type M, msg, useMessages } from "gt-react-native";
@@ -270,8 +266,8 @@ export const ComposerCommandPopover = memo(function ComposerCommandPopover(
     <PopoverSurface>
       {label ? (
         <View className="px-3.5 pt-2.5 pb-1">
-          <Text className="text-3xs font-infinitus-bold tracking-[0.8px] uppercase text-foreground-muted">
-            {label}
+          <Text className="text-3xs font-infinitus-bold tracking-[0.8px] text-foreground-muted">
+            {label.toUpperCase()}
           </Text>
         </View>
       ) : null}

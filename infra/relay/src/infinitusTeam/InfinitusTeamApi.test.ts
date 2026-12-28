@@ -1,7 +1,7 @@
 import * as NodeCryptoLayer from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { describe, expect, it } from "@effect/vitest";
-import { EnvironmentId } from "@infinitus/contracts";
+import { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import {
   RelayApi,
   RelayClientAuth,
@@ -38,6 +38,7 @@ function harness() {
     findActiveManagedForEnvironment: () => Effect.succeed([]),
     setHoldWebhooksWhileOffline: () => Effect.void,
     updateLiveActivityPreference: () => Effect.die("unused updateLiveActivityPreference"),
+    getWithAllocationForUser: () => Effect.die("unused getWithAllocationForUser"),
     listForUser: () => Effect.succeed([]),
     getForUser: (input) =>
       Effect.succeed(

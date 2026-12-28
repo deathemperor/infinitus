@@ -1,7 +1,9 @@
 import { pullRequestReferenceHostTarget } from "@infinitus/client-runtime/change-request-links";
 import { scopeProjectRef } from "@infinitus/client-runtime/environment";
-import { EnvironmentId, ProjectId, type ScopedThreadRef } from "@infinitus/contracts";
-import { AsyncResult, type AtomRegistry } from "effect/reactivity";
+import { EnvironmentId, ProjectId } from "@infinitus/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import type * as AtomRegistry from "effect/reactivity/AtomRegistry";
 
 import {
   readPullRequestDetailSnapshot,

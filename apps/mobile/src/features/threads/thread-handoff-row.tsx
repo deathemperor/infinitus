@@ -3,7 +3,7 @@ import { useAtomValue } from "@effect/atom-react";
 import { scopeThreadRef } from "@infinitus/client-runtime/environment";
 import {
   resolveHandoffEndpoints,
-  resolveModelSwitchChange,
+  resolveModelSwitchLabel,
   type HandoffEndpoints,
 } from "@infinitus/client-runtime/handoff";
 import { resolveModelShortName } from "@infinitus/client-runtime/provider-clients";
@@ -12,16 +12,14 @@ import {
   resolveProviderInstanceDisplayName,
   shouldShowInstanceBadge,
 } from "@infinitus/client-runtime/state/provider-instance-display";
-import { resolveEnvironmentMachineKind } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import type {
-  EnvironmentId,
-  ModelSelection,
   OrchestrationV2ModelSwitch,
   OrchestrationV2ProjectedTurnItem,
-  ProviderInstanceId,
-  ServerProvider,
-} from "@infinitus/contracts";
-import { Atom } from "effect/reactivity";
+} from "@infinitus/contracts/orchestrationV2";
+import type { ProviderInstanceId } from "@infinitus/contracts/providerInstance";
+import { resolveEnvironmentMachineKind, type ServerProvider } from "@infinitus/contracts/server";
+import * as Atom from "effect/reactivity/Atom";
 import { useGT } from "gt-react-native";
 import { useMemo } from "react";
 import { Pressable, View, type ColorValue } from "react-native";
@@ -112,31 +110,15 @@ export function ThreadMovedDivider(props: {
   );
 }
 
-/** A same-harness model or effort change. Shows only what changed. */
-export function ThreadModelSwitchDivider(props: {
+/** A same-harness model or effort change, under the message that made it. Shows only what changed. */
+export function ThreadModelSwitchNote(props: {
   environmentId: EnvironmentId;
   modelSwitch: OrchestrationV2ModelSwitch;
-  iconColor: ColorValue;
 }) {
   const providers = useAtomValue(serverEnvironment.providersValueAtom(props.environmentId)) ?? [];
-  const change = resolveModelSwitchChange(props.modelSwitch, providers);
-  if (change === null) return null;
-  const describe = (selection: ModelSelection, effort: string | undefined) => {
-    const provider = providers.find((candidate) => candidate.instanceId === selection.instanceId);
-    const model = provider?.models.find((candidate) => candidate.slug === selection.model);
-    const modelName =
-      (model ? resolveModelShortName(model, provider?.driver) : undefined) ??
-      model?.name ??
-      selection.model;
-    return [change.modelChanged ? modelName : null, effort].filter(Boolean).join(" ");
-  };
-  const { from, to } = props.modelSwitch;
-  return (
-    <ThreadContextDivider
-      label={`${describe(from, change.effort?.from)} → ${describe(to, change.effort?.to)}`}
-      iconColor={props.iconColor}
-    />
-  );
+  const label = resolveModelSwitchLabel(props.modelSwitch, providers);
+  if (label === null) return null;
+  return <Text className="mt-1 pr-0.5 text-right text-xs text-foreground-muted">{label}</Text>;
 }
 
 export function ThreadHandoffRow(props: {

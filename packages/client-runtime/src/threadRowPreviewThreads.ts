@@ -2,14 +2,14 @@ import { presentThreadShell, type EnvironmentProject } from "./state/models.ts";
 import type { EnvironmentThreadShell } from "./state/shell.ts";
 import {
   type EnvironmentId,
-  IssueTrackerKind,
-  type OrchestrationV2ThreadShell,
   ProjectId,
-  type ProviderInstanceId,
   RunId,
   RuntimeRequestId,
   ThreadId,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/baseSchemas";
+import { IssueTrackerKind } from "@infinitus/contracts/issue";
+import type { OrchestrationV2ThreadShell } from "@infinitus/contracts/orchestrationV2";
+import type { ProviderInstanceId } from "@infinitus/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
 import { mSource, msg, type M } from "gt-i18n";
 

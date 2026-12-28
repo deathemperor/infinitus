@@ -1,5 +1,6 @@
 import { scopeThreadRef } from "@infinitus/client-runtime/environment";
-import { EnvironmentId, MessageId, ThreadId } from "@infinitus/contracts";
+import { EnvironmentId, MessageId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import { messageMatcher } from "@infinitus/shared/paletteSearch";
 import { countThreadSearchOccurrences } from "@infinitus/shared/threadSearch";
 import { describe, expect, it, vi } from "vite-plus/test";
 
@@ -153,6 +154,18 @@ describe("findForMessageMatch", () => {
     const cut = "Please fix the sidebar…";
     expect(findForMessageMatch({ snippet: cut }, "fix configuracion").query).toBe("fix");
     expect(findForMessageMatch({ snippet: cut }, "fix sidebar").query).toBe("sidebar");
+  });
+
+  it("keeps touching hits of an unquoted query apart, so find keeps the query as typed", () => {
+    for (const [snippet, query, occurrences] of [
+      ["errorerror, then error.", "error", 3],
+      ["waiting...... done...", "...", 3],
+    ] as const) {
+      const match = messageMatcher(query)(snippet)!;
+      const find = findForMessageMatch({ snippet, quality: match.quality }, query);
+      expect(find.query).toBe(query);
+      expect(countThreadSearchOccurrences(snippet, find.query)).toBe(occurrences);
+    }
   });
 
   it("starts at the snippet's hit, which the message can hold earlier too", () => {

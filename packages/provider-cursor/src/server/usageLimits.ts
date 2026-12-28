@@ -1,4 +1,4 @@
-import type { ServerProviderUsageWindow } from "@infinitus/contracts";
+import type { ServerProviderUsageWindow } from "@infinitus/contracts/providerUsageLimits";
 import type { CursorSettings } from "../settings.ts";
 import { CURSOR_USAGE_WINDOWS } from "@infinitus/shared/usageLimits";
 import * as DateTime from "effect/DateTime";

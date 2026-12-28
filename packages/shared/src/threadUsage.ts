@@ -3,8 +3,8 @@ import type {
   OrchestrationV2ProviderTurn,
   OrchestrationV2Run,
   OrchestrationV2ThreadProjection,
-  ThreadUsageRollup,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/orchestrationV2";
+import type { ThreadUsageRollup } from "@infinitus/contracts/threadUsage";
 import * as DateTime from "effect/DateTime";
 
 /**

@@ -4,13 +4,8 @@ import {
   deriveThreadFeedPresentation,
   type ThreadFeedEntry,
 } from "@infinitus/client-runtime/work-log/thread-feed";
-import {
-  MessageId,
-  type OrchestrationV2ProjectedTurnItem,
-  RunId,
-  ThreadId,
-  TurnItemId,
-} from "@infinitus/contracts";
+import { MessageId, RunId, ThreadId, TurnItemId } from "@infinitus/contracts/baseSchemas";
+import type { OrchestrationV2ProjectedTurnItem } from "@infinitus/contracts/orchestrationV2";
 import { describe, expect, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 

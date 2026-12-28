@@ -5,7 +5,7 @@ import {
   createThreadRowProviderInstanceResolver,
   type ThreadRowProviderInstance,
 } from "@infinitus/client-runtime/state/thread-provider-instance";
-import type { EnvironmentId } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 
 import type { ThreadListProvider } from "../../state/thread-list-environments";
 

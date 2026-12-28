@@ -8,11 +8,13 @@ import {
   ProviderThreadId,
   RunId,
   ThreadId,
-  type OrchestrationV2CheckpointScope,
+} from "@infinitus/contracts/baseSchemas";
+import type { OrchestrationV2CheckpointScope } from "@infinitus/contracts/orchestrationV2";
+import {
   VcsProcessExitError,
   VcsProcessTimeoutError,
   VcsUnsupportedOperationError,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/vcs";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";

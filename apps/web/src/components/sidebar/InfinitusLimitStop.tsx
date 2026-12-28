@@ -1,4 +1,4 @@
-import type { EnvironmentId, ThreadId } from "@infinitus/contracts";
+import type { EnvironmentId, ThreadId } from "@infinitus/contracts/baseSchemas";
 import type { InfinitusLimitStop } from "@infinitus/contracts/infinitus";
 import type { TimestampFormat } from "@infinitus/contracts/settings";
 import { limitStopKey, limitStopLine } from "@infinitus/client-runtime/state/infinitusLimitStops";

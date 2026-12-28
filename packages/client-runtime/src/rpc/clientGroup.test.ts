@@ -1,11 +1,11 @@
+import { ThreadId } from "@infinitus/contracts/baseSchemas";
 import {
   ORCHESTRATION_V2_WS_METHODS,
   OrchestrationV2ShellStreamItem,
   OrchestrationV2ThreadShell,
-  ThreadId,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/orchestrationV2";
 import * as Predicate from "effect/Predicate";
-import { RpcSchema } from "effect/rpc";
+import * as RpcSchema from "effect/rpc/RpcSchema";
 import * as Schema from "effect/Schema";
 import { describe, expect, it } from "vite-plus/test";
 

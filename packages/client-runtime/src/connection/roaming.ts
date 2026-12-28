@@ -1,4 +1,4 @@
-import type { ExecutionEnvironmentDescriptor } from "@infinitus/contracts";
+import type { ExecutionEnvironmentDescriptor } from "@infinitus/contracts/environment";
 import { deriveWsBaseUrl, normalizeHttpBaseUrl } from "@infinitus/shared/advertisedEndpoint";
 
 import { BearerConnectionProfile } from "./catalog.ts";

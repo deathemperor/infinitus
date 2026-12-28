@@ -1,4 +1,4 @@
-import { AuthMcpClientAccess } from "@infinitus/contracts";
+import { AuthMcpClientAccess } from "@infinitus/contracts/auth";
 import { T, useMessages } from "gt-react";
 import { useId } from "react";
 

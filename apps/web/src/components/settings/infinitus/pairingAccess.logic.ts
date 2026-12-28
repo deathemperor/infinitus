@@ -1,6 +1,6 @@
 import type { PairingApprovalRequest } from "@infinitus/contracts/infinitusPairing";
 import * as Cause from "effect/Cause";
-import type { AsyncResult } from "effect/reactivity";
+import type * as AsyncResult from "effect/reactivity/AsyncResult";
 
 /**
  * What the pairing-requests stream tells this client (#730). Only an administrative session (the

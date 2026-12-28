@@ -1,9 +1,9 @@
 import { createAdvertisedEndpoint } from "@infinitus/shared/advertisedEndpoint";
-import {
-  ExecutionEnvironmentDescriptor,
-  type AdvertisedEndpoint,
-  type AdvertisedEndpointProvider,
-} from "@infinitus/contracts";
+import { ExecutionEnvironmentDescriptor } from "@infinitus/contracts/environment";
+import type {
+  AdvertisedEndpoint,
+  AdvertisedEndpointProvider,
+} from "@infinitus/contracts/remoteAccess";
 import {
   buildTailscaleHttpsBaseUrl,
   isTailscaleIpv4Address,

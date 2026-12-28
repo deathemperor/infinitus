@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
 import { signInDismissSupported } from "@infinitus/client-runtime/state/infinitusAccounts";
-import type { EnvironmentId } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import * as Redacted from "effect/Redacted";
 import * as Clipboard from "expo-clipboard";
 import * as WebBrowser from "expo-web-browser";

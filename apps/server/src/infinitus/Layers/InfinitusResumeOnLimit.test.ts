@@ -1,13 +1,11 @@
-import {
-  DEFAULT_SERVER_SETTINGS,
-  RunId,
-  ThreadId,
-  type OrchestrationV2DomainEvent,
-  type OrchestrationV2Run,
-  type OrchestrationV2ServerCommand,
-  type OrchestrationV2ThreadShell,
-  type ServerSettings,
-} from "@infinitus/contracts";
+import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@infinitus/contracts/settings";
+import { RunId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import type {
+  OrchestrationV2DomainEvent,
+  OrchestrationV2Run,
+  OrchestrationV2ServerCommand,
+  OrchestrationV2ThreadShell,
+} from "@infinitus/contracts/orchestrationV2";
 import type {
   InfinitusAccount,
   InfinitusLimitStop,

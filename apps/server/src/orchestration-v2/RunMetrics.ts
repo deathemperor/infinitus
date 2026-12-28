@@ -1,9 +1,8 @@
+import type { RunId, ThreadId } from "@infinitus/contracts/baseSchemas";
 import type {
   OrchestrationV2Run,
   OrchestrationV2StoredEvent,
-  RunId,
-  ThreadId,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/orchestrationV2";
 import * as DateTime from "effect/DateTime";
 import type * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";

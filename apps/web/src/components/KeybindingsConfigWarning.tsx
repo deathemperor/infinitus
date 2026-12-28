@@ -1,9 +1,7 @@
 import { thrownErrorMessage } from "@infinitus/client-runtime/errors";
-import {
-  AuthOrchestrationOperateScope,
-  type EditorId,
-  type EnvironmentId,
-} from "@infinitus/contracts";
+import { AuthOrchestrationOperateScope } from "@infinitus/contracts/auth";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { EditorId } from "@infinitus/contracts/editor";
 import { squashAtomCommandFailure } from "@infinitus/client-runtime/state/runtime";
 import { useMessages, T, useGT, Var } from "gt-react";
 

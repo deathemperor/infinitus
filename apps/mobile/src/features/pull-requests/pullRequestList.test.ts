@@ -1,10 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
-import {
-  EnvironmentId,
-  SourceControlProviderKind,
-  type PullRequestListEntry,
-  type PullRequestListResult,
-} from "@infinitus/contracts";
+import { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { PullRequestListEntry, PullRequestListResult } from "@infinitus/contracts/pullRequest";
+import { SourceControlProviderKind } from "@infinitus/contracts/sourceControl";
 import {
   appendPullRequestListPage,
   DEFAULT_PR_LIST_CONTROLS,

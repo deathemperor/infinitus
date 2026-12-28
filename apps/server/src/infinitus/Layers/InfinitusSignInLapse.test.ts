@@ -1,4 +1,5 @@
-import { ThreadId, type OrchestrationV2DomainEvent } from "@infinitus/contracts";
+import { ThreadId } from "@infinitus/contracts/baseSchemas";
+import type { OrchestrationV2DomainEvent } from "@infinitus/contracts/orchestrationV2";
 import {
   InfinitusCommandFailed,
   type InfinitusCommandInput,

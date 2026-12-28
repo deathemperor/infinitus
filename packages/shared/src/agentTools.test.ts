@@ -1,12 +1,11 @@
+import type { McpServerConfig } from "@infinitus/contracts/agentTools";
+import { AuthProvidersManageScope, AuthSettingsWriteScope } from "@infinitus/contracts/auth";
+import { ProjectId } from "@infinitus/contracts/baseSchemas";
 import {
-  AuthProvidersManageScope,
-  AuthSettingsWriteScope,
   DEFAULT_SERVER_SETTINGS,
-  ProjectId,
   requiredScopesForServerSettingsPatch,
   ServerSettings,
-  type McpServerConfig,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/settings";
 import { describe, expect, it } from "vite-plus/test";
 
 import { applyThreadToolOverrides } from "./agentTools.ts";

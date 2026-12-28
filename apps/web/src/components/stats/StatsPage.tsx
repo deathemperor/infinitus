@@ -16,7 +16,9 @@ import {
   type StatsSummary,
 } from "@infinitus/client-runtime/state/infinitusStats";
 import { runAtomCommand } from "@infinitus/client-runtime/state/runtime";
-import type { EnvironmentId, StatsRequest, UsageDay } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { StatsRequest } from "@infinitus/contracts/stats";
+import type { UsageDay } from "@infinitus/contracts/usage";
 import { mergeStats, statsDayFormatter } from "@infinitus/shared/stats";
 import * as Schema from "effect/Schema";
 import { useState } from "react";

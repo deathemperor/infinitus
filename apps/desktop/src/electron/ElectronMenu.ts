@@ -1,4 +1,4 @@
-import type { ContextMenuItem, ContextMenuSource } from "@infinitus/contracts";
+import type { ContextMenuItem, ContextMenuSource } from "@infinitus/contracts/ipc";
 import * as HostProcess from "@infinitus/shared/HostProcess";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

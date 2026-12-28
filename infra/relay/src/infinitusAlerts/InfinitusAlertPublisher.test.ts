@@ -46,6 +46,7 @@ const config = RelayConfiguration.RelayConfiguration.of({
   cloudMintPublicKey: keyPair.publicKey,
   managedEndpointBaseDomain: undefined,
   managedEndpointNamespace: undefined,
+  managedEndpointConnectorTokenKey: Redacted.make("unused"),
 });
 const environmentId = "env-1";
 const alert: RelayInfinitusAlert = {
@@ -155,6 +156,7 @@ function harness(input?: {
           findActiveManagedForEnvironment: () => Effect.succeed([]),
           setHoldWebhooksWhileOffline: () => Effect.void,
           updateLiveActivityPreference: () => Effect.die("unused updateLiveActivityPreference"),
+          getWithAllocationForUser: () => Effect.die("unused getWithAllocationForUser"),
           listForUser: () => Effect.die("unused listForUser"),
           getForUser: () => Effect.die("unused getForUser"),
           revokeForUser: () => Effect.die("unused revokeForUser"),

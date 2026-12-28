@@ -1,4 +1,5 @@
-import type { EnvironmentId, OrchestrationV2RunStatus } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { OrchestrationV2RunStatus } from "@infinitus/contracts/orchestrationV2";
 import { describe, expect, it } from "vite-plus/test";
 
 import { keepAwakeWanted } from "./desktopKeepAwake.logic";

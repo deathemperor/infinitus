@@ -1,4 +1,5 @@
-import { type EnvironmentId, sessionGrantsScope } from "@infinitus/contracts";
+import { sessionGrantsScope } from "@infinitus/contracts/auth";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import {
   AUTH_SCOPE_OPTIONS,
   sessionPermissionsUnavailableMessage,

@@ -1,6 +1,7 @@
 import type { SignInRowModel } from "@infinitus/client-runtime/state/infinitusAccounts";
 
-import { formatRelativeTimeLabel } from "../../timestampFormat";
+import { formatRelativeTimeLabel } from "@infinitus/client-runtime/relative-time";
+import { mSource } from "gt-react";
 
 /** The one-line status under a sign-in's name: how long it has been lapsed
     while idle, then what the running login is doing. The page a waiting
@@ -8,7 +9,7 @@ import { formatRelativeTimeLabel } from "../../timestampFormat";
 export function signInStatus(row: SignInRowModel): string {
   switch (row.phase) {
     case "idle": {
-      const since = row.failedAt === null ? "" : formatRelativeTimeLabel(row.failedAt);
+      const since = row.failedAt === null ? "" : formatRelativeTimeLabel(row.failedAt, mSource);
       return since === "" ? "Lapsed" : `Lapsed ${since}`;
     }
     case "starting":

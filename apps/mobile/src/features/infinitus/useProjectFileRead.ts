@@ -1,9 +1,9 @@
 import {
   LEGACY_T3_PROJECT_FILE_NAME,
   T3_PROJECT_FILE_NAME,
-  type EnvironmentId,
-  type ProjectReadFileResult,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/t3ProjectFile";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { ProjectReadFileResult } from "@infinitus/contracts/project";
 
 import { projectEnvironment } from "../../state/projects";
 import { useEnvironmentQuery } from "../../state/query";
@@ -16,7 +16,12 @@ import { useEnvironmentQuery } from "../../state/query";
 export function useProjectFileRead(
   project: { readonly environmentId: EnvironmentId; readonly workspaceRoot: string } | null,
   canReadFiles: boolean,
-): { readonly data: ProjectReadFileResult | null; readonly isPending: boolean } {
+): {
+  readonly data: ProjectReadFileResult | null;
+  readonly isPending: boolean;
+  readonly error: string | null;
+  readonly refresh: () => void;
+} {
   const target = canReadFiles && project !== null && project.workspaceRoot !== "" ? project : null;
   const readFile = (relativePath: string) =>
     target === null
@@ -36,5 +41,10 @@ export function useProjectFileRead(
         ? currentData
         : (legacyData ?? currentData),
     isPending: current.isPending || legacy.isPending,
+    error: current.error ?? legacy.error,
+    refresh: () => {
+      if (current.error !== null) current.refresh();
+      if (legacy.error !== null) legacy.refresh();
+    },
   };
 }

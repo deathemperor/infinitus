@@ -1,5 +1,8 @@
+import { formatCompactRelativeTime } from "@infinitus/client-runtime/relative-time";
+import { mSource } from "gt-react";
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentId, ScopedThreadRef } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
 import { scopeThreadRef, scopedThreadKey } from "@infinitus/client-runtime/environment";
 import { limitStopLine } from "@infinitus/client-runtime/state/infinitusLimitStops";
 import * as Schema from "effect/Schema";
@@ -11,7 +14,7 @@ import { useNowMinute } from "../../hooks/useNowMinute";
 import { useClientSettings } from "../../hooks/useSettings";
 import { useDelegatedUnderParent } from "../../state/entities";
 import { infinitusLimitStopsAtom } from "../../state/infinitus";
-import { formatElapsedDurationLabel, formatShortTimestamp } from "../../timestampFormat";
+import { formatShortTimestamp } from "../../timestampFormat";
 import type { SidebarThreadSummary } from "../../types";
 import { cn } from "~/lib/utils";
 import { collectNeedsAttention, type NeedsAttentionStatus } from "./sidebarNeedsAttention.logic";
@@ -98,7 +101,7 @@ export function SidebarNeedsAttention(props: {
             const where = [projectName, environmentLabel].filter(
               (part): part is string => part !== null,
             );
-            const waited = formatElapsedDurationLabel(entry.since, nowMs);
+            const waited = formatCompactRelativeTime(entry.since, mSource, nowMs);
             return (
               <li key={threadKey} className="list-none" data-needs-attention-thread={threadKey}>
                 <button

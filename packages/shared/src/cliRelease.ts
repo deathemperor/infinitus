@@ -1,6 +1,6 @@
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import type { DesktopUpdateChannel } from "@infinitus/contracts";
+import type { DesktopUpdateChannel } from "@infinitus/contracts/ipc";
 
 import { compareSemverVersions } from "./semver.ts";
 

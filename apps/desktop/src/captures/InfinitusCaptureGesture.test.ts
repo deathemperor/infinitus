@@ -1,4 +1,4 @@
-import type { DesktopCaptureGestureEvent } from "@infinitus/contracts";
+import type { DesktopCaptureGestureEvent } from "@infinitus/contracts/ipc";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import {

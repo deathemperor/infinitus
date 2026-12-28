@@ -3,7 +3,7 @@ import {
   infinitusCapabilityAcross,
   infinitusCapabilityOf,
 } from "@infinitus/client-runtime/state/infinitusAccounts";
-import type { EnvironmentId } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 
 import { isElectron } from "../../env";
 import {

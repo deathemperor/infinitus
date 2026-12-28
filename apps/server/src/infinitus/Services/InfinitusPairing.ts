@@ -1,4 +1,7 @@
-import type { AuthEnvironmentScope, EnvironmentAuthorizationError } from "@infinitus/contracts";
+import type {
+  AuthEnvironmentScope,
+  EnvironmentAuthorizationError,
+} from "@infinitus/contracts/auth";
 import type {
   PairingApprovalCreated,
   PairingApprovalDecideResult,

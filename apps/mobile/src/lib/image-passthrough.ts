@@ -1,7 +1,7 @@
 import {
   isProviderSendTurnSupportedImageMimeType,
   PROVIDER_SEND_TURN_MAX_IMAGE_BYTES,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/chatAttachment";
 
 /**
  * Largest still image sent byte for byte. A full-resolution phone screenshot is a 5-10 MB PNG,

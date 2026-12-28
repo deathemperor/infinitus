@@ -6,7 +6,8 @@ import {
   squashAtomCommandFailure,
 } from "@infinitus/client-runtime/state/runtime";
 import { threadErrorText } from "@infinitus/client-runtime/state/threads";
-import type { EnvironmentId, ThreadGuestShare, ThreadId } from "@infinitus/contracts";
+import type { EnvironmentId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import type { ThreadGuestShare } from "@infinitus/contracts/guestShare";
 import { msg, T, useGT, useMessages } from "gt-react-native";
 import * as DateTime from "effect/DateTime";
 import { useMemo, useState } from "react";

@@ -1,8 +1,6 @@
-import type {
-  OrchestrationThreadSearchMatch,
-  OrchestrationV2SearchThreadResult,
-  ScopedThreadRef,
-} from "@infinitus/contracts";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
+import type { OrchestrationV2SearchThreadResult } from "@infinitus/contracts/orchestrationV2";
+import type { OrchestrationThreadSearchMatch } from "@infinitus/contracts/threadSearch";
 import { parseScopedThreadKey, scopedThreadKey } from "@infinitus/client-runtime/environment";
 import {
   findMessagePhrase,
@@ -251,7 +249,7 @@ export function findForMessageMatch(
   const tokens = messageSearchTokens(query);
   const long = tokens.long.toSorted((a, b) => b.length - a.length);
   const word = long.find((token) => findSearchTokenRanges(snippet, token)[0]) ?? long[0] ?? query;
-  const words = findSearchTokenRanges(snippet, word);
+  const words = findSearchTokenRanges(snippet, word, true);
   const shown =
     (tokens.exact ? findSearchTokenRanges(snippet, query)[0] : undefined) ??
     (together ? findMessagePhrase(snippet, query) : null) ??

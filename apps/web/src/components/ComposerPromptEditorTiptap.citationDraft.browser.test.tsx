@@ -1,4 +1,4 @@
-import { EnvironmentId, MessageId, ThreadId } from "@infinitus/contracts";
+import { EnvironmentId, MessageId, ThreadId } from "@infinitus/contracts/baseSchemas";
 import {
   serializeAssistantCitation,
   withAssistantCitationComment,

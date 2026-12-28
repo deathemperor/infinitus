@@ -1,6 +1,7 @@
 import * as Option from "effect/Option";
 import { describe, expect, it } from "vite-plus/test";
-import { EnvironmentId, type DeviceHostSummary } from "@infinitus/contracts";
+import { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { DeviceHostSummary } from "@infinitus/contracts/device";
 import {
   checkDeviceHostConnections,
   parseDeviceHostDraft,

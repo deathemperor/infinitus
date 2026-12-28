@@ -1,4 +1,4 @@
-import { type EnvironmentId, type MessageId, type ThreadId } from "@infinitus/contracts";
+import type { EnvironmentId, MessageId, ThreadId } from "@infinitus/contracts/baseSchemas";
 import { useAtomValue } from "@effect/atom-react";
 import { type Dispatch, type SetStateAction, useEffect } from "react";
 import { selectHandoffImageResources } from "../../session-logic";

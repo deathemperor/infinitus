@@ -1,5 +1,5 @@
 import { orderDiffFilesForReview } from "@infinitus/client-runtime/diff-file-order";
-import type { PullRequestDiffResult } from "@infinitus/contracts";
+import type { PullRequestDiffResult } from "@infinitus/contracts/pullRequest";
 
 import { msg } from "gt-i18n";
 

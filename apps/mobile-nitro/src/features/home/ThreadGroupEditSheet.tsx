@@ -5,7 +5,7 @@ import {
   groupIconNames,
   groupIconSvg,
 } from "@infinitus/client-runtime/thread-group-editor";
-import { ProjectIconColor, type ProjectIconOverride } from "@infinitus/contracts";
+import { ProjectIconColor, type ProjectIconOverride } from "@infinitus/contracts/project";
 import { PROJECT_ICON_COLORS } from "@infinitus/shared/mobileTheme";
 import { msg } from "gt-i18n";
 import { useNavigation, useRoute } from "nitro-ui-navigation";

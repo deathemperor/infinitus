@@ -1,16 +1,16 @@
 import { ANTIGRAVITY_BUILTIN_SKILL_SCOPE } from "./Drivers/AntigravitySkills.ts";
 import { resolveProviderProbeTimeoutMs } from "@infinitus/provider-core/server/snapshotProbe";
-import {
-  ANTIGRAVITY_DEFAULT_MODEL,
-  ProviderDriverKind,
-  type AntigravitySettings,
-  type ProviderSetupError,
-  type RuntimeMode,
-  type ServerProvider,
-  type ServerProviderModel,
-  type ServerProviderSlashCommand,
-  type ServerProviderUsageLimits,
-} from "@infinitus/contracts";
+import { ANTIGRAVITY_DEFAULT_MODEL } from "@infinitus/contracts/model";
+import { ProviderDriverKind } from "@infinitus/contracts/providerInstance";
+import type { RuntimeMode } from "@infinitus/contracts/providerPolicy";
+import type { ProviderSetupError } from "@infinitus/contracts/providerSetup";
+import type { ServerProviderUsageLimits } from "@infinitus/contracts/providerUsageLimits";
+import type {
+  ServerProvider,
+  ServerProviderModel,
+  ServerProviderSlashCommand,
+} from "@infinitus/contracts/server";
+import type { AntigravitySettings } from "@infinitus/contracts/settings";
 import { createModelCapabilities } from "@infinitus/shared/model";
 import { PRODUCT_NAME } from "@infinitus/shared/productName";
 import * as Clock from "effect/Clock";

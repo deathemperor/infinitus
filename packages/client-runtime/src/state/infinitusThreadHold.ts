@@ -1,4 +1,4 @@
-import type { ThreadId } from "@infinitus/contracts";
+import type { ThreadId } from "@infinitus/contracts/baseSchemas";
 import type { InfinitusHeldThread } from "@infinitus/contracts/infinitus";
 
 /** What the server's holds stream says about one thread: `held` for headroom

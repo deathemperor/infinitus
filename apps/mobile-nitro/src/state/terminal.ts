@@ -7,15 +7,12 @@ import {
   type KnownTerminalSession,
   type TerminalSessionState,
 } from "@infinitus/client-runtime/state/terminal";
-import {
-  AuthTerminalOperateScope,
-  AuthTerminalReadScope,
-  type EnvironmentId,
-  type TerminalAttachInput,
-  ThreadId,
-} from "@infinitus/contracts";
+import { AuthTerminalOperateScope, AuthTerminalReadScope } from "@infinitus/contracts/auth";
+import { type EnvironmentId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import type { TerminalAttachInput } from "@infinitus/contracts/terminal";
 import * as Cause from "effect/Cause";
-import { AsyncResult, Atom } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 import { msg } from "gt-i18n";
 import { useMemo } from "react";
 

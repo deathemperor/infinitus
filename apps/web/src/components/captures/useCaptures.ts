@@ -1,5 +1,6 @@
 import { squashAtomCommandFailure } from "@infinitus/client-runtime/state/runtime";
-import type { EnvironmentId, ProjectId, ResolvedKeybindingsConfig } from "@infinitus/contracts";
+import type { EnvironmentId, ProjectId } from "@infinitus/contracts/baseSchemas";
+import type { ResolvedKeybindingsConfig } from "@infinitus/contracts/keybindings";
 import { useParams } from "@tanstack/react-router";
 import { useEffect } from "react";
 

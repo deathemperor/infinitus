@@ -2,7 +2,7 @@ import type {
   EnvironmentProject,
   EnvironmentThreadShell,
 } from "@infinitus/client-runtime/state/shell";
-import { EnvironmentId, ProjectId, ThreadId } from "@infinitus/contracts";
+import { EnvironmentId, ProjectId, ThreadId } from "@infinitus/contracts/baseSchemas";
 import { describe, expect, it } from "vite-plus/test";
 
 import { isShareFlowRoute, selectShareTargetThreads } from "./share-to-thread";

@@ -1,5 +1,6 @@
 import { serviceTierSpeed } from "@infinitus/client-runtime/model-traits";
-import type { ProviderDriverKind, ProviderOptionDescriptor } from "@infinitus/contracts";
+import type { ProviderOptionDescriptor } from "@infinitus/contracts/model";
+import type { ProviderDriverKind } from "@infinitus/contracts/providerInstance";
 import { getProviderOptionCurrentValue } from "@infinitus/shared/model";
 import { mSource, msg, T } from "gt-react";
 import { ZapIcon } from "lucide-react";

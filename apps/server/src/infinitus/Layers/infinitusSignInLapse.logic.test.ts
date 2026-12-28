@@ -1,4 +1,4 @@
-import type { OrchestrationV2TurnItem } from "@infinitus/contracts";
+import type { OrchestrationV2TurnItem } from "@infinitus/contracts/orchestrationV2";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

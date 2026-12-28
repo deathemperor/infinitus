@@ -1,10 +1,9 @@
 import { it } from "@effect/vitest";
-import {
-  RunId,
-  ThreadId,
-  type OrchestrationV2DomainEvent,
-  type OrchestrationV2Run,
-} from "@infinitus/contracts";
+import { RunId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import type {
+  OrchestrationV2DomainEvent,
+  OrchestrationV2Run,
+} from "@infinitus/contracts/orchestrationV2";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Queue from "effect/Queue";

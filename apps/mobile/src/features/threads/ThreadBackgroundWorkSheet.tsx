@@ -9,7 +9,8 @@ import {
 } from "@infinitus/client-runtime/state/thread-subagents";
 import { pullRequestAuthorPriority } from "@infinitus/client-runtime/thread-pull-requests";
 import { commandDisplayText } from "@infinitus/client-runtime/work-log/command-label";
-import type { EnvironmentId, ThreadId, ThreadPullRequestLink } from "@infinitus/contracts";
+import type { EnvironmentId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import type { ThreadPullRequestLink } from "@infinitus/contracts/threadPullRequest";
 import {
   isPullRequestWatchTask,
   pullRequestWatchTaskId,

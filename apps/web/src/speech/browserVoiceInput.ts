@@ -20,8 +20,9 @@ import type {
   SpeechTranscriptionOptions,
   SpeechStreamText,
   EnvironmentSpeechStatus,
-} from "@infinitus/contracts";
-import type { CloudSpeechModelId, CloudSpeechProvider } from "@infinitus/contracts";
+  CloudSpeechModelId,
+  CloudSpeechProvider,
+} from "@infinitus/contracts/speech";
 import * as Schema from "effect/Schema";
 
 import { readAppleSpeechLocales, resolveAppleSpeechLocale } from "./appleSpeech";

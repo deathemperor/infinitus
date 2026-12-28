@@ -1,10 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
-import {
-  type EnvironmentId,
-  type ThreadId,
-  hostPressureCulprit,
-  hostPressureRanking,
-} from "@infinitus/contracts";
+import type { EnvironmentId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import { hostPressureCulprit, hostPressureRanking } from "@infinitus/contracts/resourceTelemetry";
 import { msg } from "gt-i18n";
 
 import { useMessages } from "../../i18n/messages.ts";
@@ -67,7 +63,11 @@ export function ThreadHostPressureIcon(props: {
 }) {
   const theme = useTheme();
   return (
-    <Pressable onPress={() => showThreadHostPressureNote(props.note)} layout={{ padding: 2 }}>
+    <Pressable
+      onPress={() => showThreadHostPressureNote(props.note)}
+      accessibilityTitle={props.note.detail}
+      layout={{ padding: 2 }}
+    >
       <Icon
         name="exclamationmark.triangle"
         size={11}

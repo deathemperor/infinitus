@@ -1,4 +1,4 @@
-import type { ResolvedKeybindingsConfig } from "@infinitus/contracts";
+import type { ResolvedKeybindingsConfig } from "@infinitus/contracts/keybindings";
 import { PenLineIcon } from "lucide-react";
 import { useState, type ComponentType, type ReactNode } from "react";
 

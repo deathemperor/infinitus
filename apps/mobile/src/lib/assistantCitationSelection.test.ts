@@ -5,7 +5,7 @@ import {
   serializeAssistantCitation,
   expandAssistantCitationsForProvider,
 } from "@infinitus/shared/assistantCitations";
-import { EnvironmentId, ThreadId, MessageId } from "@infinitus/contracts";
+import { EnvironmentId, ThreadId, MessageId } from "@infinitus/contracts/baseSchemas";
 
 it("offers distinct source choices within a block and maps recursive folds without merging occurrences", () => {
   const paragraph = `${"x".repeat(40)}**quote**${"x".repeat(40)}`;
