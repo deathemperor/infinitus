@@ -1,4 +1,4 @@
-import type { DeviceHostSummary, DevicePlatform } from "@infinitus/contracts";
+import type { DeviceHostSummary, DevicePlatform } from "@infinitus/contracts/device";
 import {
   Camera,
   ChevronLeft,

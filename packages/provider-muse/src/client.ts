@@ -1,4 +1,4 @@
-import { ProviderDriverKind } from "@infinitus/contracts";
+import { ProviderDriverKind } from "@infinitus/contracts/providerInstance";
 import { defineProviderClient } from "@infinitus/provider-core/client";
 
 import { MuseSettings } from "./settings.ts";

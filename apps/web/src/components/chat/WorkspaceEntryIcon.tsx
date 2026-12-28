@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import { formatAttachmentSize } from "@infinitus/client-runtime/state/attachments";
 import { useFormattingLocale } from "~/i18n/I18nProvider";
 import { useMessages } from "gt-react";

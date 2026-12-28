@@ -1,7 +1,10 @@
-import type { EnvironmentId, SidebarProjectGroupingMode } from "@infinitus/contracts";
-import { DEFAULT_SIDEBAR_PROJECT_SORT_ORDER } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import {
+  type SidebarProjectGroupingMode,
+  DEFAULT_SIDEBAR_PROJECT_SORT_ORDER,
+} from "@infinitus/contracts/settings";
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 import { createContext, createElement, useContext, useState, type PropsWithChildren } from "react";
 
 import type { ThreadListFilters } from "../../persistence/mobile-preferences";

@@ -1,4 +1,5 @@
-import { EnvironmentId, ThreadId, type ScopedThreadRef } from "@infinitus/contracts";
+import { EnvironmentId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
 import { scopedThreadKey } from "@infinitus/client-runtime/environment";
 import { expect, it, vi } from "vite-plus/test";
 import { act, render } from "../../test/render";

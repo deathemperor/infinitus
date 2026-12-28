@@ -1,10 +1,9 @@
-import {
-  AuthSettingsWriteScope,
-  type EnvironmentId,
-  type ProviderApprovalDecision,
-  type ProviderApprovalOption,
-  type RuntimeRequestId,
-} from "@infinitus/contracts";
+import { AuthSettingsWriteScope } from "@infinitus/contracts/auth";
+import type { EnvironmentId, RuntimeRequestId } from "@infinitus/contracts/baseSchemas";
+import type {
+  ProviderApprovalDecision,
+  ProviderApprovalOption,
+} from "@infinitus/contracts/providerPolicy";
 import { PROJECT_APPROVAL_LABEL } from "@infinitus/client-runtime/state/thread-requests";
 import { msg, useGT, useMessages } from "gt-react";
 import { memo } from "react";

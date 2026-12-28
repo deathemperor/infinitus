@@ -1,4 +1,4 @@
-import type { ServerProviderSubProvider } from "@infinitus/contracts";
+import type { ServerProviderSubProvider } from "@infinitus/contracts/server";
 
 export interface SubProviderGroup<Model> {
   readonly subProvider: ServerProviderSubProvider;

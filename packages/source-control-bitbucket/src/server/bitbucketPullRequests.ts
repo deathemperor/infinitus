@@ -2,7 +2,7 @@ import { trimOptionalString } from "@infinitus/source-control-core/server/pullRe
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { GitRefName, PositiveInt, TrimmedNonEmptyString } from "@infinitus/contracts";
+import { GitRefName, PositiveInt, TrimmedNonEmptyString } from "@infinitus/contracts/baseSchemas";
 
 export interface NormalizedBitbucketPullRequestRecord {
   readonly number: number;

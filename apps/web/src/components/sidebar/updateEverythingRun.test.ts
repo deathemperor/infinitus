@@ -1,9 +1,7 @@
-import {
-  EnvironmentId,
-  type ServerConfig,
-  type ServerSelfUpdateOutcome,
-} from "@infinitus/contracts";
-import { AsyncResult, Atom } from "effect/reactivity";
+import { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { ServerConfig, ServerSelfUpdateOutcome } from "@infinitus/contracts/server";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import { appAtomRegistry } from "~/rpc/atomRegistry";
 import { serverEnvironment } from "~/state/server";
@@ -121,6 +119,7 @@ describe("startDesktopUpdateLaunchNotice", () => {
           description: expect.objectContaining({
             props: expect.objectContaining({ children: "Slow: candidate-exited:1" }),
           }),
+          data: expect.objectContaining({ copyText: "Slow: candidate-exited:1" }),
         }),
       );
     } finally {

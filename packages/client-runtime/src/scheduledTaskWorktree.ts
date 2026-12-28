@@ -1,4 +1,6 @@
-import { trimAsciiWhitespace, type VcsRef } from "@infinitus/contracts";
+import { trimAsciiWhitespace } from "@infinitus/contracts/baseSchemas";
+import type { VcsRef } from "@infinitus/contracts/git";
+import { refSearchMatcher, sanitizeNewRefName } from "@infinitus/shared/git";
 
 /** An empty base is automatic: the project's default branch, else `main` or `master`. */
 export function scheduledTaskWorktreeBaseRef(
@@ -14,4 +16,13 @@ export function scheduledTaskWorktreeBaseRef(
     if (match) return match.name;
   }
   return "main";
+}
+
+// Git refs cannot hold ASCII whitespace, so `feature login` searches as `feature-login`.
+export function scheduledTaskBaseBranches<T extends Pick<VcsRef, "name" | "isRemote">>(
+  refs: ReadonlyArray<T>,
+  query: string,
+): T[] {
+  const matches = refSearchMatcher(sanitizeNewRefName(query));
+  return refs.filter((ref) => !ref.isRemote && matches(ref.name));
 }

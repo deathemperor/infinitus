@@ -1,8 +1,6 @@
-import type {
-  ExecutionEnvironmentCapabilities,
-  ThreadId,
-  ThreadPullRequestKey,
-} from "@infinitus/contracts";
+import type { ThreadId } from "@infinitus/contracts/baseSchemas";
+import type { ExecutionEnvironmentCapabilities } from "@infinitus/contracts/environment";
+import type { ThreadPullRequestKey } from "@infinitus/contracts/threadPullRequest";
 import type { EnvironmentThreadShell } from "./state/models.ts";
 import { normalizeThreadPullRequestKey } from "./threadPullRequests.ts";
 

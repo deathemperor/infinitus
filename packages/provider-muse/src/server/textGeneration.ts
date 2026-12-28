@@ -1,10 +1,10 @@
+import { TextGenerationError } from "@infinitus/contracts/git";
 import {
   DEFAULT_TEXT_GENERATION_REASONING_EFFORT,
   MUSE_DEFAULT_MODEL,
-  type ModelSelection,
-  type ServerProviderModel,
-  TextGenerationError,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/model";
+import type { ModelSelection } from "@infinitus/contracts/modelSelection";
+import type { ServerProviderModel } from "@infinitus/contracts/server";
 import type { MuseSettings } from "../settings.ts";
 import { sanitizeBranchFragment, sanitizeFeatureBranchName } from "@infinitus/shared/git";
 import { getModelSelectionStringOptionValue } from "@infinitus/shared/model";
@@ -384,7 +384,10 @@ export const makeMuseTextGeneration = Effect.fn("makeMuseTextGeneration")(functi
       ...buildThreadTitlePrompt(input),
       modelSelection: input.modelSelection,
     });
-    return { title: yield* generatedThreadTitle(generated.title) };
+    return {
+      title: yield* generatedThreadTitle(generated.title),
+      ...("declined" in generated && generated.declined ? { declined: true } : {}),
+    };
   });
   const generateTranscriptionPostProcessing: ProviderTextGeneration["generateTranscriptionPostProcessing"] =
     Effect.fn("MuseTextGeneration.generateTranscriptionPostProcessing")(function* (input) {

@@ -1,8 +1,6 @@
-import type {
-  ModelCapabilities,
-  ProviderDriverKind,
-  ServerProviderModel,
-} from "@infinitus/contracts";
+import type { ModelCapabilities } from "@infinitus/contracts/model";
+import type { ProviderDriverKind } from "@infinitus/contracts/providerInstance";
+import type { ServerProviderModel } from "@infinitus/contracts/server";
 import * as Context from "effect/Context";
 import type * as Effect from "effect/Effect";
 

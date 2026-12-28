@@ -1,4 +1,4 @@
-import { ModelSelection } from "@infinitus/contracts";
+import { ModelSelection } from "@infinitus/contracts/modelSelection";
 import type { UsageSpeed } from "@infinitus/provider-core/server/usage";
 import * as NodeSqliteClient from "@infinitus/shared/nodeSqliteClient";
 import * as Context from "effect/Context";

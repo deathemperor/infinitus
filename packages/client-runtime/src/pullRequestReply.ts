@@ -1,4 +1,4 @@
-import type { PullRequestState } from "@infinitus/contracts";
+import type { PullRequestState } from "@infinitus/contracts/pullRequest";
 
 interface ObservedPullRequest {
   readonly state: PullRequestState;

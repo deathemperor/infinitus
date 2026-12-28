@@ -1,8 +1,8 @@
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import type {
-  EnvironmentId,
   SourceControlAppAccess,
   SourceControlAppAccessInput,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/sourceControl";
 import { appSignInTargetForRemote } from "@infinitus/client-runtime/source-control-clients";
 import type { AtomCommandResult } from "@infinitus/client-runtime/state/runtime";
 import { getMessages, msg } from "gt-react-native";

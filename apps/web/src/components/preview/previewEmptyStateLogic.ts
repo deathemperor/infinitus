@@ -1,4 +1,4 @@
-import type { ProjectScript } from "@infinitus/contracts";
+import type { ProjectScript } from "@infinitus/contracts/project";
 
 export function getConfiguredPreviewUrls(
   scripts: ReadonlyArray<ProjectScript> | undefined,

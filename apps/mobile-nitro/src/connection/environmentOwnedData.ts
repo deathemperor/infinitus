@@ -1,6 +1,6 @@
 import { safeErrorLogAttributes } from "@infinitus/client-runtime/errors";
 import { Persistence } from "@infinitus/client-runtime/platform";
-import type { EnvironmentId } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";

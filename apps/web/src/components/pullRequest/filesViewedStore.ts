@@ -3,11 +3,11 @@ import {
   isAtomCommandInterrupted,
   runAtomCommand,
 } from "@infinitus/client-runtime/state/runtime";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import type {
-  EnvironmentId,
   PullRequestFilesViewedResult,
   PullRequestRef,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/pullRequest";
 
 import { getMessages, msg } from "gt-react";
 

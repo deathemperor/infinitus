@@ -4,7 +4,8 @@ import {
   runAtomCommand,
   squashAtomCommandFailure,
 } from "@infinitus/client-runtime/state/runtime";
-import type { AuthClientPresentationMetadata, EnvironmentId } from "@infinitus/contracts";
+import type { AuthClientPresentationMetadata } from "@infinitus/contracts/auth";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import { msg } from "gt-i18n";
 import { Platform } from "nitro-ui-core";
 

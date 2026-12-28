@@ -1,25 +1,23 @@
-import {
-  resolveIdleCompaction,
-  type ModelSelection,
-  type OrchestrationV2ProviderTurn,
-  type OrchestrationV2ProviderTurnTokenUsage,
-  type OrchestrationV2ProviderThread,
-  type ServerProvider,
-  type ServerSettings,
-  type ThreadTokenUsageSnapshot,
-} from "@infinitus/contracts";
+import type { ModelSelection } from "@infinitus/contracts/modelSelection";
+import type {
+  OrchestrationV2ProviderTurn,
+  OrchestrationV2ProviderTurnTokenUsage,
+  OrchestrationV2ProviderThread,
+} from "@infinitus/contracts/orchestrationV2";
+import type { ThreadTokenUsageSnapshot } from "@infinitus/contracts/providerRuntime";
+import type { ServerProvider } from "@infinitus/contracts/server";
+import { resolveIdleCompaction, type ServerSettings } from "@infinitus/contracts/settings";
 import {
   CLAUDE_RESUME_COMPACTION_NEVER_ANSWER,
-  COMPACTION_SUGGESTION_MIN_TOKENS,
   isClaudeResumeCompactionQuestion,
+  resumeCompactionAvailableAtMs,
 } from "@infinitus/shared/claudeCompaction";
 import * as DateTime from "effect/DateTime";
 
 import { resolvePendingHandoff } from "../handoff.ts";
 import type { ThreadStructure, ThreadStructureTurnItem } from "./models.ts";
 
-// Fallback TTL: Claude's 1h cache plus slack.
-const CLAUDE_RESUME_COMPACTION_FALLBACK_MS = 70 * 60_000;
+export { resumeCompactionAvailableAtMs };
 
 // A typed `/compact`, with or without instructions, is already the compaction. Queueing a
 // bare one ahead of it would run an uninstructed compaction first and charge for two.
@@ -275,24 +273,6 @@ export function hasDismissedResumeCompaction(
         answer === CLAUDE_RESUME_COMPACTION_NEVER_ANSWER,
     );
   });
-}
-
-export function resumeCompactionAvailableAtMs(input: {
-  readonly provider: string | null | undefined;
-  readonly usedTokens: number | null | undefined;
-  readonly updatedAt: string | null | undefined;
-  readonly promptCacheTtlMs?: number | undefined;
-}): number | null {
-  if (
-    input.provider !== "claudeAgent" ||
-    (input.usedTokens ?? 0) < COMPACTION_SUGGESTION_MIN_TOKENS
-  ) {
-    return null;
-  }
-
-  const updatedAt = Date.parse(input.updatedAt ?? "");
-  if (!Number.isFinite(updatedAt)) return null;
-  return updatedAt + (input.promptCacheTtlMs ?? CLAUDE_RESUME_COMPACTION_FALLBACK_MS);
 }
 
 export function shouldOfferResumeCompaction(input: {

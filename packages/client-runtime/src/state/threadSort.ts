@@ -1,4 +1,4 @@
-import type { ProjectId } from "@infinitus/contracts";
+import type { ProjectId } from "@infinitus/contracts/baseSchemas";
 import type {
   SidebarProjectSortOrder,
   SidebarThreadSortOrder,

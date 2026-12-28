@@ -2,18 +2,18 @@ import { describe, expect, it } from "@effect/vitest";
 import { EnvironmentNotRegisteredError } from "@infinitus/client-runtime/connection";
 import { isTransportConnectionErrorMessage } from "@infinitus/client-runtime/errors";
 import { EnvironmentRpcUnavailableError } from "@infinitus/client-runtime/rpc";
+import { EnvironmentAuthorizationError } from "@infinitus/contracts/auth";
 import {
   CommandId,
-  EnvironmentAuthorizationError,
   EnvironmentId,
   MessageId,
-  OrchestrationDispatchCommandError,
   ProjectId,
-  ProviderInstanceId,
   ThreadId,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/baseSchemas";
+import { OrchestrationDispatchCommandError } from "@infinitus/contracts/orchestrationDispatch";
+import { ProviderInstanceId } from "@infinitus/contracts/providerInstance";
 import { mSource } from "gt-react-native";
-import { AtomRegistry } from "effect/reactivity";
+import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import * as RpcClientError from "effect/rpc/RpcClientError";
 import * as Socket from "effect/socket/Socket";
 import { onTestFinished, vi } from "vite-plus/test";

@@ -1,4 +1,5 @@
-import { ProviderDriverKind, type ServerProvider } from "@infinitus/contracts";
+import { ProviderDriverKind } from "@infinitus/contracts/providerInstance";
+import type { ServerProvider } from "@infinitus/contracts/server";
 import { compareSemverVersions } from "@infinitus/shared/semver";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";

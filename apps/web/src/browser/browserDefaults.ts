@@ -2,11 +2,13 @@ import {
   DEFAULT_BROWSER_PROFILE_ID,
   resolveBrowserProfiles,
   type BrowserProfile,
-  type DesktopPreviewTabDefaults,
-  type PreviewAppearancePreference,
-  type PreviewViewportSetting,
-  type PreviewZoomFactor,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/browserProfile";
+import type { DesktopPreviewTabDefaults } from "@infinitus/contracts/ipc";
+import type {
+  PreviewAppearancePreference,
+  PreviewViewportSetting,
+  PreviewZoomFactor,
+} from "@infinitus/contracts/preview";
 
 import {
   ensureClientSettingsHydrated,

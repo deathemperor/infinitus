@@ -1,4 +1,4 @@
-import type { PullRequestContextMetadata } from "@infinitus/contracts";
+import type { PullRequestContextMetadata } from "@infinitus/contracts/composerContext";
 import { sourceControlClients } from "@infinitus/client-runtime/source-control-clients";
 import { useGT, useMessages, select } from "gt-react";
 import { ArrowRightIcon } from "lucide-react";

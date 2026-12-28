@@ -1,5 +1,5 @@
 import { BearerConnectionTarget, SshConnectionTarget } from "@infinitus/client-runtime/connection";
-import { EnvironmentId } from "@infinitus/contracts";
+import { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import { describe, expect, it } from "vite-plus/test";
 
 import { canFallbackLocalFileToPath, folderDropTarget } from "./folderDrop";

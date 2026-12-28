@@ -1,13 +1,10 @@
-import type { SnapShotSource } from "@infinitus/contracts";
+import type { AssetCreateUrlResult, AssetResource } from "@infinitus/contracts/assets";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { SnapShotSource } from "@infinitus/contracts/chatAttachment";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
 
 import type { ComposerFileAttachment } from "../../composerDraftStore";
 import { type ChatFileAttachment, type ChatImageAttachment, isVideoAttachment } from "../../types";
-import type {
-  AssetCreateUrlResult,
-  AssetResource,
-  EnvironmentId,
-  ScopedThreadRef,
-} from "@infinitus/contracts";
 import { imageMimeType } from "@infinitus/shared/image";
 import { videoMimeType } from "@infinitus/shared/video";
 import { getMessages, msg } from "gt-react";

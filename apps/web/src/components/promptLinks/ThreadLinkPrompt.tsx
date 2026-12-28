@@ -1,4 +1,4 @@
-import type { ScopedThreadRef } from "@infinitus/contracts";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
 import { withoutPromptLinkParams } from "@infinitus/shared/promptLinks";
 import { parseThreadLinkPrompt } from "@infinitus/shared/promptLinksCopy";
 import { useLocation, useNavigate } from "@tanstack/react-router";
