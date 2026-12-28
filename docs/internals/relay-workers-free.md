@@ -32,56 +32,63 @@ plan. So the relay can run inside an object, `RelayObject`, behind a front Worke
   send it a batch, and a Worker with no handler acknowledges the batch and loses it.
 - **Several objects, by fixed names.** An object's events share one allowance of outbound calls (50
   on Free) that refills when an event arrives, so each cron and each queue has its own object and
-  cannot spend a request's allowance. It is also why `batchSize` times `maxConcurrency`, times the
-  calls a message makes, stays under 50 in `worker.ts`. Names are fixed because a new object starts
-  a cold isolate.
+  cannot spend a request's allowance. It is also why `live` shrinks the batches
+  (`OBJECT_BATCHES`). Names are fixed because a new object starts a cold isolate.
 - **Queue decisions cross as data.** The object returns ack or retry for each message and the front
   applies them. The object's failures must reject: Alchemy returns a typed failure as an ordinary
   value, which the front would take for success, so `runCron` and `runQueueBatch` only die.
 
 ## When the object fails
 
-- Unreachable, overloaded or reset by a deploy: requests get 503 with `retry-after`, a cron run is
-  recorded as failed, and a batch is retried by the queue's own settings, then dead-lettered.
+- Unreachable, overloaded or reset: requests get 503 with `retry-after`, a cron run is recorded as
+  failed, and a batch is retried by the queue's own settings, then dead-lettered.
 - Requests share one object, so on Free they share its 50 outbound calls until the next event
-  arrives. A burst of calls past that fails as an unreachable upstream would: a webhook is held or
-  refused, a tunnel is not provisioned and the client can retry. If that shows up, give requests
-  more objects by hashing something into the name in `front.ts`.
-- A deploy resets running objects as it does isolates. Nothing the relay needs lives in memory.
+  arrives. A burst past that fails as an unreachable upstream would: a webhook is held or refused,
+  a tunnel is not provisioned and the client can retry. If that shows up, spread requests over more
+  objects by hashing something into the name in `front.ts`.
+- New code or a new secret reaches an object when it next goes idle. A busy one keeps the old
+  version for up to 5 minutes, then Cloudflare resets it and cuts off what it was running. Nothing
+  the relay needs lives in memory.
 - The object has 128 MB and one thread for all requests. A CPU-bound request delays the others,
   which separate isolates used to absorb.
-- The object bridge gives handlers no `waitUntil` or abort signal of their own. Trace export still
-  finishes after the response.
+- Handlers in an object get no abort signal when a client disconnects.
 
 ## Switching
 
-Each step is one deploy (`deploy-relay.yml`, run by hand after changing the GitHub variable).
+Each step is one deploy: change the GitHub variable, then run `deploy-relay.yml` by hand. The deploy
+token needs Workers Routes Edit on the API zone before `live`.
 
-1. `standby`. Creates the front Worker without traffic. Check `/health` on its `workers.dev`
+1. `standby` creates the front Worker without traffic. Check `/health` on its `workers.dev`
    address, which goes through the object to the same database.
-2. `live`. Alchemy updates `Api` first (its crons go), then creates the route and the crons on the
-   front, then re-points the consumers. The hostname always has a Worker behind it. Each consumer is
-   deleted and created again, seconds in which messages wait. Cloudflare can take up to 15 minutes to
-   spread a cron change, and may skip runs until then; both jobs pick up where they left off. The deploy
-   token needs Workers Routes Edit on the API zone.
-3. Leave the paid plan only after `live` has run for a while. `RELAY_ACCOUNT_EMAIL_ENABLED=false`
-   has to be deployed before that.
+2. `live` adds the route, moves the crons and re-points the consumers. Alchemy does these in
+   parallel, in no useful order. That is safe because both Workers can answer everything
+   throughout. Messages wait for the seconds it takes to recreate a consumer. Cloudflare can take up
+   to 15 minutes to spread a cron change, so a run may be skipped or happen twice; the jobs allow
+   both.
+3. Leave the paid plan only after `live` has run for a while, with
+   `RELAY_ACCOUNT_EMAIL_ENABLED=false` already deployed.
 
-**To undo**, set `standby` or `off` and deploy: the same steps in reverse. Never `git revert` this
-feature while the front exists, because Cloudflare refuses to delete an object class another script
-binds to. Deploy `off` first. If a `live` deploy fails at the route, `Api` still has the traffic and
-the queues but not its crons, so deploy `standby` at once.
+**To undo**, set `standby` or `off` and deploy. To give requests back to `Api` at once, delete the
+route over the relay's hostname in the Cloudflare dashboard: the custom domain is still there.
+
+**If a `live` deploy fails half way, run `live` again until it succeeds, and only then go back.**
+Alchemy looks for routes only in zones its state names, and refuses a consumer it does not remember
+creating. A step that finished without being recorded is therefore invisible to `standby` and `off`,
+which can report success with the front still serving. A repeated `live` picks both up.
+
+**Never `git revert` this feature while the front Worker exists.** Cloudflare refuses to delete an
+object class another script binds to. Deploy `off` first.
 
 ## What Free still does not cover
 
-- 100,000 requests a day is for the whole account. Over it, Cloudflare answers for every Worker,
-  the front included.
-- 13,000 GB-s of object time a day is for the account too. One object awake all day is 11,060. The
-  relay's objects are evicted when idle, and nothing in them may hold a timer or a socket open.
-- Queue retention cannot be set on Free. `queues.ts` declares the same 24 h, so a deploy should find
-  nothing to change; whether Cloudflare accepts the value when it creates a queue there is untested.
+- Requests and object time are limited per account, not per Worker. Over the request limit
+  Cloudflare answers for every Worker, the front included. Nothing in `RelayObject` may hold a timer
+  or a socket open: that keeps the object awake and billed.
+- Queues keep messages for 24 h on Free and refuse another value. The delivery and release queues
+  leave it unset so no deploy tries. Losing one to age is harmless: a push is stale after minutes,
+  and the next sweep queues a release again.
 - An account-deletion pass over many environments can pass 50 calls. It fails and the next pass
   continues.
-- Alchemy keeps its deploy state in a Worker of its own (`alchemy-state-store`), which passes 10 ms
-  at times. Its client retries, so deploys should still work; that is not proven. If deploys start failing there, Alchemy's bucket-backed store over R2
-  needs no Worker.
+- Alchemy keeps its deploy state in a Worker of its own (`alchemy-state-store`), which sometimes
+  needs more than 10 ms. Its client retries, so deploys should still work, but nobody has tried. The
+  way out is Alchemy's bucket-backed store over R2, which needs no Worker.

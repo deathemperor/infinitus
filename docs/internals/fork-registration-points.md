@@ -615,9 +615,8 @@ pages under `docs/internals/` keep taking narratives out of these bullets.
   `RelayEvents.layer` stands in for Alchemy's `CronEventSourceLive` and
   `EventSourceLive`, and `serve(fetch)` before the worker's return hosts
   `RelayObject`; upstream's `cron` and `consumeQueueMessages` calls stay as
-  they are, so a new one works in every `RELAY_FRONT_MODE`. The consumers'
-  `batchSize` and `maxConcurrency`, and the 24 h retention of every queue in
-  `queues.ts`, are Workers Free's limits, not upstream's. Rules and traps:
+  they are, so a new one works in every `RELAY_FRONT_MODE`; a new queue also
+  needs its batch limits in `OBJECT_BATCHES`. Rules and traps:
   `docs/internals/relay-workers-free.md`.
 - `infra/relay/src/Config.ts`, `infra/relay/src/deploymentConfig.ts`, `infra/relay/.env.example`, `.github/workflows/deploy-relay.yml`, `infra/relay/README.md` — `RELAY_FRONT_MODE` and the front Worker's log settings (`docs/internals/relay-workers-free.md`).
 - `infra/relay/testkit/story/Boundaries.ts` — `drainFcmQueue` and `drainTunnelReleaseQueue` run their consumer through the fork's `decideBatch`, so the stories cover the decisions the front Worker applies.

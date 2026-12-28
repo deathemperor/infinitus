@@ -1,28 +1,23 @@
 import * as Cloudflare from "@alchemy.run/cloudflare";
 
-// Infinitus: all Workers Free keeps, so every queue already lives with it. Nothing consumes the
-// dead-letter queues, and their jobs carry push tokens and thread titles.
-const RETENTION = { messageRetentionPeriod: 24 * 60 * 60 };
+// Nothing consumes the dead-letter queues, and their jobs carry push tokens and thread titles.
+const DEAD_LETTER_RETENTION_SECONDS = 24 * 60 * 60;
 
 export const RelayApnsDeliveryDeadLetterQueue = Cloudflare.Queues.Queue(
   "RelayApnsDeliveryDeadLetterQueue",
-  RETENTION,
+  { messageRetentionPeriod: DEAD_LETTER_RETENTION_SECONDS },
 );
 
-export const RelayApnsDeliveryQueue = Cloudflare.Queues.Queue("RelayApnsDeliveryQueue", RETENTION);
+export const RelayApnsDeliveryQueue = Cloudflare.Queues.Queue("RelayApnsDeliveryQueue");
 
-export const RelayFcmDeliveryQueue = Cloudflare.Queues.Queue("RelayFcmDeliveryQueue", RETENTION);
+export const RelayFcmDeliveryQueue = Cloudflare.Queues.Queue("RelayFcmDeliveryQueue");
 export const RelayFcmDeliveryDeadLetterQueue = Cloudflare.Queues.Queue(
   "RelayFcmDeliveryDeadLetterQueue",
-  RETENTION,
+  { messageRetentionPeriod: DEAD_LETTER_RETENTION_SECONDS },
 );
 
-// A lost release job is queued again by the next sweep, which still finds the tunnel.
-export const RelayTunnelReleaseQueue = Cloudflare.Queues.Queue(
-  "RelayTunnelReleaseQueue",
-  RETENTION,
-);
+// Release jobs carry only ids, so their dead letters can stay for the default retention.
+export const RelayTunnelReleaseQueue = Cloudflare.Queues.Queue("RelayTunnelReleaseQueue");
 export const RelayTunnelReleaseDeadLetterQueue = Cloudflare.Queues.Queue(
   "RelayTunnelReleaseDeadLetterQueue",
-  RETENTION,
 );

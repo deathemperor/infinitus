@@ -82,6 +82,19 @@ export class RelayEvents extends Context.Service<
   }
 >()("infinitus-relay/front/RelayEvents") {}
 
+/**
+ * In its object a queue's running batches share the 50 outbound calls Workers Free allows. A push
+ * takes one call, and a tunnel release two, or three when it fails.
+ */
+const OBJECT_BATCHES: Record<
+  string,
+  Pick<Cloudflare.Queues.MessagesProps, "batchSize" | "maxConcurrency">
+> = {
+  RelayApnsDeliveryQueue: { batchSize: 10, maxConcurrency: 4 },
+  RelayFcmDeliveryQueue: { batchSize: 40, maxConcurrency: 1 },
+  RelayTunnelReleaseQueue: { batchSize: 4, maxConcurrency: 3 },
+};
+
 /** The Worker that Cloudflare sends crons and queue batches to. Deploy time only. */
 const declareEntryWorker = Effect.gen(function* () {
   const api = yield* Cloudflare.Worker;
@@ -142,7 +155,7 @@ export const layer = Layer.effectContext(
             queueId: source.queueId,
             scriptName: entry.workerName,
             settings: Cloudflare.Queues.toConsumerSettings(
-              props,
+              entry === api ? props : { ...props, ...OBJECT_BATCHES[source.LogicalId] },
             ) as Cloudflare.Queues.ConsumerSettings,
             ...(deadLetterQueue === undefined
               ? {}

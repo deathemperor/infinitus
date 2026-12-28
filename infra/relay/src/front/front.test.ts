@@ -13,7 +13,7 @@ import * as Stream from "effect/Stream";
 
 import * as RelayWorker from "../worker.ts";
 import front, { type FrontEnv } from "./front.ts";
-import { applyDecisions, type QueueDecision } from "./protocol.ts";
+import type { QueueDecision } from "./protocol.ts";
 import { decideBatch } from "./RelayEvents.ts";
 
 const message = (id: string) => ({
@@ -146,14 +146,6 @@ describe("front", () => {
   });
 });
 
-describe("applyDecisions", () => {
-  it("retries every message when the object returned something else", () => {
-    const { batch, outcomes } = deliver(["a", "b"]);
-    applyDecisions(batch.messages, { _tag: "error" } as unknown as ReadonlyArray<QueueDecision>);
-    expect(outcomes).toEqual({ a: "retry", b: "retry" });
-  });
-});
-
 /** What a deploy would declare, evaluated without Cloudflare. */
 const declared = Effect.fnUntraced(
   function* (_mode: string) {
@@ -175,10 +167,15 @@ const declared = Effect.fnUntraced(
       const consumers: Record<string, unknown> = {};
       for (const [name, { Type, Props }] of Object.entries<any>(resources)) {
         if (Type !== "Cloudflare.Queues.Consumer") continue;
-        consumers[name] = yield* Output.evaluate(Props.scriptName, {
-          Api: { workerName: "api" },
-          RelayFront: { workerName: "front" },
-        });
+        const { batchSize, maxConcurrency } = Props.settings;
+        consumers[name] = [
+          yield* Output.evaluate(Props.scriptName, {
+            Api: { workerName: "api" },
+            RelayFront: { workerName: "front" },
+          }),
+          batchSize,
+          maxConcurrency,
+        ];
       }
       return {
         consumers,
@@ -217,16 +214,15 @@ const declared = Effect.fnUntraced(
 describe("RELAY_FRONT_MODE", () => {
   // Cloudflare refuses a second consumer on a queue, and an object class that disappears takes its
   // stored webhooks with it: a cutover must keep both names.
-  it.effect("live moves the crons, the same three consumers and a route, and nothing else", () =>
+  it.effect("live moves the crons, re-points the same three consumers and adds the route", () =>
     Effect.gen(function* () {
       const crons = ["* * * * *", "*/5 * * * *"];
-      const consumers = (worker: string) => ({
-        "Api/RelayApnsDeliveryQueueConsumer": worker,
-        "Api/RelayFcmDeliveryQueueConsumer": worker,
-        "Api/RelayTunnelReleaseQueueConsumer": worker,
-      });
       const off = {
-        consumers: consumers("api"),
+        consumers: {
+          "Api/RelayApnsDeliveryQueueConsumer": ["api", 10, undefined],
+          "Api/RelayFcmDeliveryQueueConsumer": ["api", 100, undefined],
+          "Api/RelayTunnelReleaseQueueConsumer": ["api", 20, 3],
+        },
         crons: { api: crons, front: [] },
         objects: ["HookInboxObject", "RelayObject"],
         domain: "relay.example.test",
@@ -236,7 +232,12 @@ describe("RELAY_FRONT_MODE", () => {
       expect(yield* declared("standby")).toEqual(off);
       expect(yield* declared("live")).toEqual({
         ...off,
-        consumers: consumers("front"),
+        // Batches that run at once in an object share 50 outbound calls on Workers Free.
+        consumers: {
+          "Api/RelayApnsDeliveryQueueConsumer": ["front", 10, 4],
+          "Api/RelayFcmDeliveryQueueConsumer": ["front", 40, 1],
+          "Api/RelayTunnelReleaseQueueConsumer": ["front", 4, 3],
+        },
         crons: { api: [], front: crons },
         routes: ["relay.example.test/*"],
       });

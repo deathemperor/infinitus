@@ -477,13 +477,10 @@ export const layer = Api.make(
       Layer.provide(layerRuntime),
     );
 
-    // Infinitus: behind the front Worker a queue's running batches share the 50 outbound calls
-    // Workers Free allows, so each queue's `batchSize` and `maxConcurrency` stay under that together.
     yield* Cloudflare.Queues.consumeQueueMessages<unknown>(
       apnsDeliveryQueue,
       {
         batchSize: 10,
-        maxConcurrency: 4,
         maxRetries: 5,
         maxWaitTime: "5 seconds",
         retryDelay: "30 seconds",
@@ -499,8 +496,7 @@ export const layer = Api.make(
       fcmDeliveryQueue,
       {
         // Larger batches put a device's bursts of jobs together so stale ones can be skipped.
-        batchSize: 40,
-        maxConcurrency: 1,
+        batchSize: 100,
         maxRetries: 5,
         maxWaitTime: "1 second",
         retryDelay: "30 seconds",
@@ -514,8 +510,7 @@ export const layer = Api.make(
     yield* Cloudflare.Queues.consumeQueueMessages<unknown>(
       tunnelReleaseQueue,
       {
-        // A deletion takes two calls, three when it fails.
-        batchSize: 4,
+        batchSize: 20,
         // Each consumer deletes ~3 tunnels a second; three keep Cloudflare calls well under the
         // account limit while one sweep's 500 jobs drain in about a minute.
         maxConcurrency: 3,
