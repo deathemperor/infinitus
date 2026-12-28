@@ -31,6 +31,7 @@ import * as HostRequests from "./environments/HostRequests.ts";
 import * as ManagedEndpointProvider from "./environments/ManagedEndpointProvider.ts";
 import * as ManagedEndpointReleaseQueue from "./environments/ManagedEndpointReleaseQueue.ts";
 import * as ManagedTunnelBinding from "./environments/ManagedTunnelBinding.ts";
+import * as RelayEvents from "./front/RelayEvents.ts";
 import * as HookForwarder from "./hooks/HookForwarder.ts";
 import * as HookInbox from "./hooks/HookInbox.ts";
 import * as HookInboxObject from "./hooks/HookInboxObject.ts";
@@ -476,10 +477,13 @@ export const layer = Api.make(
       Layer.provide(layerRuntime),
     );
 
+    // Infinitus: behind the front Worker a queue's running batches share the 50 outbound calls
+    // Workers Free allows, so each queue's `batchSize` and `maxConcurrency` stay under that together.
     yield* Cloudflare.Queues.consumeQueueMessages<unknown>(
       apnsDeliveryQueue,
       {
         batchSize: 10,
+        maxConcurrency: 4,
         maxRetries: 5,
         maxWaitTime: "5 seconds",
         retryDelay: "30 seconds",
@@ -495,7 +499,8 @@ export const layer = Api.make(
       fcmDeliveryQueue,
       {
         // Larger batches put a device's bursts of jobs together so stale ones can be skipped.
-        batchSize: 100,
+        batchSize: 40,
+        maxConcurrency: 1,
         maxRetries: 5,
         maxWaitTime: "1 second",
         retryDelay: "30 seconds",
@@ -509,7 +514,8 @@ export const layer = Api.make(
     yield* Cloudflare.Queues.consumeQueueMessages<unknown>(
       tunnelReleaseQueue,
       {
-        batchSize: 20,
+        // A deletion takes two calls, three when it fails.
+        batchSize: 4,
         // Each consumer deletes ~3 tunnels a second; three keep Cloudflare calls well under the
         // account limit while one sweep's 500 jobs drain in about a minute.
         maxConcurrency: 3,
@@ -573,14 +579,16 @@ export const layer = Api.make(
       ),
     );
 
+    yield* (yield* RelayEvents.RelayEvents).serve(fetch);
+
     return { fetch };
   }).pipe(
     Effect.provide(
       Layer.empty.pipe(
         Layer.provideMerge(Cloudflare.Hyperdrive.ConnectBinding),
-        Layer.provideMerge(Cloudflare.Workers.CronEventSourceLive),
         Layer.provideMerge(Cloudflare.Queues.WriteQueueBinding),
-        Layer.provideMerge(Cloudflare.Queues.EventSourceLive),
+        // Infinitus: Alchemy's `CronEventSourceLive` and `EventSourceLive`, for the front Worker too.
+        Layer.provideMerge(RelayEvents.layer),
         Layer.provideMerge(Cloudflare.R2.ReadWriteBucketBinding),
         Layer.provideMerge(ManagedTunnelBinding.ManagedTunnelBinding),
         Layer.provideMerge(Cloudflare.DNS.ReadWriteDnsHttp),

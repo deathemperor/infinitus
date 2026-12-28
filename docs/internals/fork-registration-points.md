@@ -612,6 +612,14 @@ pages under `docs/internals/` keep taking narratives out of these bullets.
   `RELAY_ACCOUNT_EMAIL_ENABLED=false` (`Config.ts`, `AccountEmails.ts`,
   `.env.example`, `deploy-relay.yml`) leaves Email Sending out of the stack,
   the one resource Workers Free does not have.
+  `RelayEvents.layer` stands in for Alchemy's `CronEventSourceLive` and
+  `EventSourceLive`, and `serve(fetch)` before the worker's return hosts
+  `RelayObject`; upstream's `cron` and `consumeQueueMessages` calls stay as
+  they are, so a new one works in every `RELAY_FRONT_MODE`. The consumers'
+  `batchSize` and `maxConcurrency`, and the 24 h retention of every queue in
+  `queues.ts`, are Workers Free's limits, not upstream's. Rules and traps:
+  `docs/internals/relay-workers-free.md`.
+- `infra/relay/src/deploymentConfig.ts` — `RELAY_FRONT_OBSERVABILITY`, the front Worker's logs.
 - `packages/client-runtime/vite.config.ts` — `testTimeout` 15 s, as in web and desktop: the routing benchmark runs at Vitest's 5 s default on our CI runners.
 - `infra/relay/src/persistence/schema.ts` — re-exports
   `../infinitusTeam/schema.ts` (#1592): `Drizzle.Schema` in `db.ts` reads

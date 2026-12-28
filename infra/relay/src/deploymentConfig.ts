@@ -15,6 +15,12 @@ export const RELAY_WORKER_OBSERVABILITY = {
   logs: { enabled: true, invocationLogs: false, headSamplingRate: 0.01 },
 } as const;
 
+/** The front logs only when the relay's object fails, before any span exists: keep every line. */
+export const RELAY_FRONT_OBSERVABILITY = {
+  enabled: true,
+  logs: { enabled: true, invocationLogs: false, headSamplingRate: 1 },
+} as const;
+
 export class RelayPublicDomainLabelTooLongError extends Schema.TaggedError<RelayPublicDomainLabelTooLongError>()(
   "RelayPublicDomainLabelTooLongError",
   {
