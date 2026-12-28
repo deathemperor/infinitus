@@ -384,7 +384,7 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
           .call("pull_request_read", {}, ["pull-requests"], false)
           .pipe(Effect.flip);
         expect(direct.message).toBe(
-          "This tool requires a T3 thread: this MCP client is not running inside one.",
+          "This tool requires a Infinitus thread: this MCP client is not running inside one.",
         );
         const threaded = yield* harness
           .call("list_thread_pull_requests", {}, ["pull-requests"], false)

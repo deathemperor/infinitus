@@ -908,7 +908,7 @@ const launchInExistingTaskFolder = <E>(
       const fixture = makeLaunchFixture({ workspaceRoot: repo });
       yield* Effect.gen(function* () {
         const folders = yield* TaskFolders.TaskFolders;
-        const branch = "t3/aaaa1111";
+        const branch = "infinitus/aaaa1111";
         const plan = yield* folders.plan({ projectId });
         assert(plan !== null);
         const { taskFolder } = yield* folders.create({

@@ -27,9 +27,8 @@ vi.mock("./usePairingRequests", () => ({
 vi.mock("~/state/use-atom-command", () => ({
   useAtomCommand: () => (input: unknown) => fake.decide(input),
 }));
-vi.mock("../settingsLayout", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("../settingsLayout")>()),
-  useRelativeTimeTick: () => Date.now(),
+vi.mock("~/hooks/useNowSecond", () => ({
+  useNowSecond: () => Date.now(),
 }));
 
 import { InfinitusPairingRequestsCard } from "./InfinitusPairingRequestsCard";
