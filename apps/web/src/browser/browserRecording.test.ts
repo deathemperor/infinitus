@@ -1,9 +1,8 @@
+import { EnvironmentId, ThreadId } from "@infinitus/contracts/baseSchemas";
 import {
   DESKTOP_PREVIEW_RECORDING_CAPTURE_TRIGGER,
-  EnvironmentId,
-  ThreadId,
   type DesktopPreviewBridge,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/ipc";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
 const {

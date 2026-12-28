@@ -1,5 +1,5 @@
 import type { ElementType } from "react";
-import type { SourceControlProviderInfo } from "@infinitus/contracts";
+import type { SourceControlProviderInfo } from "@infinitus/contracts/sourceControl";
 import { sourceControlClients } from "@infinitus/client-runtime/source-control-clients";
 import type {
   ChangeRequestTerminology,

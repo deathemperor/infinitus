@@ -1,4 +1,4 @@
-import type { DesktopUpdateChannel, DesktopUpdateReleaseNote } from "@infinitus/contracts";
+import type { DesktopUpdateChannel, DesktopUpdateReleaseNote } from "@infinitus/contracts/ipc";
 
 import { resolveDefaultDesktopUpdateChannel } from "./updateChannels.ts";
 

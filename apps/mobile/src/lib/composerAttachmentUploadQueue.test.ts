@@ -1,4 +1,4 @@
-import { EnvironmentId } from "@infinitus/contracts";
+import { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import { describe, expect, it } from "@effect/vitest";
 import { vi } from "vite-plus/test";
 vi.mock("../state/atom-registry", () => ({ appAtomRegistry: {} }));

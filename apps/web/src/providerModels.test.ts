@@ -1,8 +1,6 @@
-import {
-  ProviderDriverKind,
-  type ModelCapabilities,
-  type ServerProviderModel,
-} from "@infinitus/contracts";
+import type { ModelCapabilities } from "@infinitus/contracts/model";
+import { ProviderDriverKind } from "@infinitus/contracts/providerInstance";
+import type { ServerProviderModel } from "@infinitus/contracts/server";
 import { describe, expect, it } from "vite-plus/test";
 
 import { getProviderModelCapabilities } from "./providerModels";

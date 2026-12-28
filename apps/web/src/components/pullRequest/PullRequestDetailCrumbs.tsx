@@ -1,4 +1,4 @@
-import type { ScopedThreadRef } from "@infinitus/contracts";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
 import { contextMenuSourceOf } from "../../contextMenuSource";
 import { sourceControlClients } from "@infinitus/client-runtime/source-control-clients";
 import { type M, useMessages, T, useGT, select } from "gt-react";

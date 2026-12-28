@@ -1,5 +1,6 @@
 import { useMessages } from "gt-react";
-import type { EnvironmentId, PullRequestRef } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { PullRequestRef } from "@infinitus/contracts/pullRequest";
 import { useSyncExternalStore } from "react";
 
 import { pullRequestEnvironment } from "~/state/pullRequests";

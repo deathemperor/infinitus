@@ -1,9 +1,5 @@
-import {
-  EnvironmentId,
-  ProjectId,
-  SourceControlProviderKind,
-  ThreadId,
-} from "@infinitus/contracts";
+import { EnvironmentId, ProjectId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import { SourceControlProviderKind } from "@infinitus/contracts/sourceControl";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 const state = vi.hoisted(() => ({ openIssue: vi.fn() }));

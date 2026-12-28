@@ -3,7 +3,8 @@ import {
   createAtomCommandScheduler,
   createRuntimeCommand,
 } from "@infinitus/client-runtime/state/runtime";
-import type { DesktopSshEnvironmentTarget, EnvironmentId } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { DesktopSshEnvironmentTarget } from "@infinitus/contracts/ipc";
 import * as Effect from "effect/Effect";
 
 import { connectionAtomRuntime } from "./runtime";

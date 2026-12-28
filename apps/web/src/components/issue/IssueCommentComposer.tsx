@@ -6,7 +6,8 @@ import {
   issueCommentDraftAtom,
 } from "@infinitus/client-runtime/state/issues";
 import { squashAtomCommandFailure } from "@infinitus/client-runtime/state/runtime";
-import type { EnvironmentId, IssueCommentAudience, IssueRef } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { IssueCommentAudience, IssueRef } from "@infinitus/contracts/issue";
 import { useMessages, msg, useGT } from "gt-react";
 import { ArrowUpIcon, ChevronDownIcon } from "lucide-react";
 import { useContext, useRef } from "react";

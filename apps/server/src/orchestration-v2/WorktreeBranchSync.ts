@@ -1,4 +1,4 @@
-import { CommandId } from "@infinitus/contracts";
+import { CommandId } from "@infinitus/contracts/baseSchemas";
 import { randomUuidV4 } from "@infinitus/provider-core/server/randomUuid";
 import * as KeyedLock from "@infinitus/shared/KeyedLock";
 import * as DateTime from "effect/DateTime";

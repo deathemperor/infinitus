@@ -1,7 +1,8 @@
-import { EnvironmentId, ProjectId, ThreadId } from "@infinitus/contracts";
+import { EnvironmentId, ProjectId, ThreadId } from "@infinitus/contracts/baseSchemas";
 import { scopeThreadRef } from "@infinitus/client-runtime/environment";
 import type { EnvironmentProject } from "@infinitus/client-runtime/state/shell";
-import { AsyncResult, type Atom } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import type * as Atom from "effect/reactivity/Atom";
 import { expect, it, vi } from "vite-plus/test";
 
 import { act, render, stubGlobal } from "../../../test/render";

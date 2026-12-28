@@ -4,7 +4,7 @@
  *
  * @module provider-fx/client
  */
-import { ProviderDriverKind } from "@infinitus/contracts";
+import { ProviderDriverKind } from "@infinitus/contracts/providerInstance";
 import { defineProviderClient } from "@infinitus/provider-core/client";
 
 import { FxSettings } from "./settings.ts";

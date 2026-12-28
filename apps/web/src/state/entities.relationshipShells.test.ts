@@ -1,7 +1,7 @@
 import type {
   OrchestrationV2ThreadProjection,
   OrchestrationV2ThreadShell,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/orchestrationV2";
 import { describe, expect, it } from "vite-plus/test";
 
 import { selectThreadRelationshipShells } from "./entities";

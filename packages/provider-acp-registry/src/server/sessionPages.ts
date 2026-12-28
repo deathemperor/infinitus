@@ -1,7 +1,7 @@
 import {
   AcpRegistryOperationError,
   type AcpRegistryListSessionsResult,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/acpRegistry";
 import * as Clock from "effect/Clock";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";

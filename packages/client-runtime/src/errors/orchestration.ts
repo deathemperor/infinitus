@@ -1,7 +1,5 @@
-import {
-  OrchestrationDispatchCommandError,
-  OrchestrationV2ThreadLaunchError,
-} from "@infinitus/contracts";
+import { OrchestrationDispatchCommandError } from "@infinitus/contracts/orchestrationDispatch";
+import { OrchestrationV2ThreadLaunchError } from "@infinitus/contracts/orchestrationV2";
 import * as Schema from "effect/Schema";
 
 const isOrchestrationDispatchCommandError = Schema.is(OrchestrationDispatchCommandError);

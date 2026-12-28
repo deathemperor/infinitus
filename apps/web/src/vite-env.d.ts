@@ -1,6 +1,7 @@
 /// <reference types="vite-plus/client" />
 
-import type { DesktopBridge, ThreadId } from "@infinitus/contracts";
+import type { ThreadId } from "@infinitus/contracts/baseSchemas";
+import type { DesktopBridge } from "@infinitus/contracts/ipc";
 
 interface ImportMetaEnv {
   readonly VITE_HTTP_URL: string;

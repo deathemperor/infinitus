@@ -1,5 +1,9 @@
+<<<<<<< HEAD
 import type { DesktopAppBranding } from "@infinitus/contracts";
 import { PRODUCT_NAME } from "@infinitus/shared/productName";
+=======
+import type { DesktopAppBranding } from "@infinitus/contracts/ipc";
+>>>>>>> upstream-sync-9a958f6d15-upstream-renamed
 import {
   formatAppDisplayName,
   resolveHostedAppChannelLabel,

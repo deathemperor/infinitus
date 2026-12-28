@@ -1,4 +1,5 @@
-import type { ContextMenuItem, ScopedThreadRef } from "@infinitus/contracts";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
+import type { ContextMenuItem } from "@infinitus/contracts/ipc";
 import {
   ArchiveIcon,
   CheckIcon,

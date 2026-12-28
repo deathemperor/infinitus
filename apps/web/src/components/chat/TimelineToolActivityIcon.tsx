@@ -1,6 +1,6 @@
 import type { WorkEntryIconName } from "@infinitus/client-runtime/work-log/entry-icon";
 import { PullRequestGlyph } from "../pullRequest/pullRequestIcons";
-import { type ToolActivityIcon } from "@infinitus/contracts";
+import type { ToolActivityIcon } from "@infinitus/contracts/providerRuntime";
 import { toolActivityFaviconUrl } from "@infinitus/shared/favicon";
 import { getProjectFaviconCacheKey } from "@infinitus/shared/projectFavicon";
 import { use, useState } from "react";

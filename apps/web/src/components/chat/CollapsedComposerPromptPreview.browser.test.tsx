@@ -1,6 +1,6 @@
 import "~/index.css";
 
-import { EnvironmentId, MessageId, ThreadId } from "@infinitus/contracts";
+import { EnvironmentId, MessageId, ThreadId } from "@infinitus/contracts/baseSchemas";
 import { serializeAssistantCitation } from "@infinitus/shared/assistantCitations";
 import { expect, it } from "vite-plus/test";
 

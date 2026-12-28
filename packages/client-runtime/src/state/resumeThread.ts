@@ -5,15 +5,9 @@ import type {
   StartThreadTurnInput,
 } from "../operations/index.ts";
 import type { AtomCommandResult } from "./runtime.ts";
-import type {
-  EnvironmentId,
-  MessageId,
-  ModelSelection,
-  ProviderInteractionMode,
-  RunId,
-  RuntimeMode,
-  ThreadId,
-} from "@infinitus/contracts";
+import type { EnvironmentId, MessageId, RunId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import type { ModelSelection } from "@infinitus/contracts/modelSelection";
+import type { ProviderInteractionMode, RuntimeMode } from "@infinitus/contracts/providerPolicy";
 
 type Command<Input, E> = (request: {
   readonly environmentId: EnvironmentId;

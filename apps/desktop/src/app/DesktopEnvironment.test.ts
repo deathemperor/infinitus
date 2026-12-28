@@ -74,6 +74,7 @@ describe("DesktopEnvironment", () => {
     }),
   );
 
+<<<<<<< HEAD
   it("titles every packaged build plainly; only dev and an upstream nightly carry a stage", () => {
     const branding = (isDevelopment: boolean, appVersion: string) =>
       DesktopEnvironment.resolveDesktopAppBranding({ isDevelopment, appVersion }).displayName;
@@ -84,4 +85,16 @@ describe("DesktopEnvironment", () => {
     assert.equal(branding(true, "0.5.0-alpha.1"), `${PRODUCT_NAME} (Dev)`);
     assert.equal(branding(false, "0.0.40-nightly.20260910.5"), `${PRODUCT_NAME} (Nightly)`);
   });
+=======
+  it.effect("ignores a relative XDG_CONFIG_HOME", () =>
+    Effect.gen(function* () {
+      const environment = yield* makeEnvironment(
+        { platform: "linux", homeDirectory: "/home/alice" },
+        { XDG_CONFIG_HOME: "config" },
+      );
+
+      assert.equal(environment.appDataDirectory, "/home/alice/.config");
+    }),
+  );
+>>>>>>> upstream-sync-9a958f6d15-upstream-renamed
 });

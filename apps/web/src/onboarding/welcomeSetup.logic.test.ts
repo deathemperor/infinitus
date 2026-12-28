@@ -1,11 +1,7 @@
-import {
-  type ProviderAuthState,
-  ProviderDriverKind,
-  type ProviderInstallState,
-  ProviderInstanceId,
-  type ServerProvider,
-  type ServerSettings,
-} from "@infinitus/contracts";
+import { ProviderDriverKind, ProviderInstanceId } from "@infinitus/contracts/providerInstance";
+import type { ProviderAuthState, ProviderInstallState } from "@infinitus/contracts/providerSetup";
+import type { ServerProvider } from "@infinitus/contracts/server";
+import type { ServerSettings } from "@infinitus/contracts/settings";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

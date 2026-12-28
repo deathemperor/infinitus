@@ -1,12 +1,11 @@
+import type { ProjectId, ThreadId } from "@infinitus/contracts/baseSchemas";
+import type { ModelSelection } from "@infinitus/contracts/modelSelection";
+import type { OrchestrationV2ThreadShell } from "@infinitus/contracts/orchestrationV2";
+import type { RuntimeMode } from "@infinitus/contracts/providerPolicy";
 import type {
-  ModelSelection,
-  OrchestrationV2ThreadShell,
-  ProjectId,
-  RuntimeMode,
-  ThreadId,
   ThreadLinkedPullRequest,
   ThreadPullRequestLink,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/threadPullRequest";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -88,9 +87,11 @@ export function gitManagerTestLayer(
 ): Layer.Layer<GitManager.GitManager> {
   return Layer.succeed(GitManager.GitManager, {
     createWorktree: unused("GitManager.createWorktree"),
+    prepareWorktreeCheckout: unused("GitManager.prepareWorktreeCheckout"),
     updateWorktreeSubmodules: () => Effect.void,
     status: unused("GitManager.status"),
     localStatus: unused("GitManager.localStatus"),
+    readNonDefaultBranch: unused("GitManager.readNonDefaultBranch"),
     remoteStatus: unused("GitManager.remoteStatus"),
     branchPullRequest: () => Effect.succeed(null),
     commitPullRequest: () => Effect.succeed(null),
@@ -158,6 +159,7 @@ export function pullRequestServiceTestLayer(
     submitReview: unused("PullRequestService.submitReview"),
     replyToThread: unused("PullRequestService.replyToThread"),
     setThreadResolution: unused("PullRequestService.setThreadResolution"),
+    respondToThread: unused("PullRequestService.respondToThread"),
     setReaction: unused("PullRequestService.setReaction"),
     reviewerCandidates: unused("PullRequestService.reviewerCandidates"),
     requestReviewers: unused("PullRequestService.requestReviewers"),

@@ -1,7 +1,7 @@
 import {
   t3ConnectTroubleshootingUrl,
   type InfinitusConnectTroubleshootingSection,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/environmentHttp";
 import type { RelayEnvironmentStatusResponse } from "@infinitus/contracts/relay";
 import { CONNECT_NAME, PRODUCT_NAME } from "@infinitus/shared/productName";
 import * as DateTime from "effect/DateTime";
@@ -31,7 +31,7 @@ export interface ConnectionDiagnosis {
   readonly hops: ReadonlyArray<ConnectionDiagnosisHop>;
   readonly steps: ReadonlyArray<string>;
   readonly facts: ReadonlyArray<readonly [label: string, value: string]>;
-  /** The troubleshooting guide section for this failure. Null for direct routes, except a pending T3 Connect sign-in. */
+  /** The troubleshooting guide section for this failure. Null for direct routes, except a missing T3 Connect sign-in. */
   readonly moreInfoUrl: string | null;
 }
 
@@ -46,6 +46,7 @@ export interface ConnectionDiagnosisInput {
     "status" | "endpointFailure" | "endpointStatus" | "offlineReason"
   > | null;
   readonly clientVersion?: string | undefined;
+  /** From the last connection; the host may have been updated since. */
   readonly serverVersion?: string | null | undefined;
 }
 
@@ -75,7 +76,7 @@ function locate(input: ConnectionDiagnosisInput): Located | null {
   if (failure?._tag === "ConnectionBlockedError" && failure.serverUpdateRequired) {
     return { hop: "server", cause: "outdated" };
   }
-  if (failure?.reason === "session-pending") {
+  if (failure?.reason === "session-pending" && failure.failureCause === undefined) {
     return { hop: "device", cause: "session_pending" };
   }
   if (failure?.hop !== undefined) {
@@ -111,6 +112,8 @@ function headline(
       return resolve(msg("This device is offline"));
     case "session_pending":
       return resolve(msg("This device is still loading its Infinitus Connect sign-in"));
+    case "sign_in_missing":
+      return resolve(msg("This device's Infinitus Connect sign-in did not load"));
     case "approval_pending":
       return resolve(msg`${{ host }} is waiting for someone to approve this device`);
     case "outdated":
@@ -131,6 +134,8 @@ function headline(
       return resolve(msg`${{ host }} is not linked to your Infinitus Connect account`);
     case "relay_error":
       return resolve(msg("Infinitus Connect returned an error"));
+    case "server_error":
+      return resolve(msg`Infinitus on ${{ host }} returned an error`);
     case "tunnel_pending":
       return resolve(msg`${{ host }}'s tunnel is still being set up`);
     case "tunnel_not_enabled":
@@ -158,6 +163,9 @@ function headline(
     case "device":
       return resolve(msg("This device could not prepare the connection"));
     case "relay":
+      if (failure?.reason === "timeout") {
+        return resolve(msg`${{ host: T3_CONNECT_NAME }} did not answer in time`);
+      }
       return failure?.reason === "authentication"
         ? resolve(msg("Infinitus Connect did not accept this device's sign-in"))
         : resolve(msg("This device can't reach Infinitus Connect"));
@@ -197,6 +205,11 @@ function steps(
       return [
         resolve(msg("Wait a moment. Infinitus retries on its own.")),
         resolve(msg("If it keeps waiting, reload or restart Infinitus on this device.")),
+      ];
+    case "sign_in_missing":
+      return [
+        resolve(msg("Reload or restart Infinitus on this device.")),
+        resolve(msg("If it still does not load, sign in to Infinitus Connect again in Settings.")),
       ];
     case "approval_pending": {
       const code =
@@ -280,6 +293,13 @@ function steps(
         resolve(msg("Wait a few minutes. Infinitus retries on its own.")),
         resolve(msg("If it keeps failing, copy the diagnostics and report it.")),
       ];
+    case "server_error":
+      return [
+        resolve(msg`Retry. If it keeps failing, restart Infinitus on ${{ host }}.`),
+        resolve(
+          msg`If that doesn't help, copy the diagnostics and check Infinitus's log on ${{ host }} for the trace ID.`,
+        ),
+      ];
     case "tunnel_not_enabled":
       return [
         resolve(
@@ -315,6 +335,15 @@ function steps(
         resolve(msg`If it keeps failing, remove ${{ host }} from this device and add it again.`),
       ];
     case "relay":
+      if (failure?.reason === "timeout") {
+        return [
+          resolve(msg("Wait a few minutes. Infinitus retries on its own.")),
+          resolve(
+            msg("A VPN, firewall, or ad blocker on this device can block Infinitus Connect."),
+          ),
+          resolve(msg("Try another network, or add a direct route such as a Tailscale address.")),
+        ];
+      }
       return failure?.reason === "authentication"
         ? [resolve(msg("Sign out of Infinitus Connect and sign in again."))]
         : [
@@ -373,6 +402,7 @@ function helpSection(
     case "clock_skew":
       return "the-clock-is-off";
     case "session_pending":
+    case "sign_in_missing":
     case "approval_pending":
     case "session_expired":
     case "session_revoked":
@@ -387,6 +417,8 @@ function helpSection(
     case "tunnel_down":
     case "tunnel_pending":
       return "the-hosts-tunnel-is-offline";
+    case "server_error":
+      return "t3-code-on-the-host-returned-an-error";
     case "origin_unreachable":
     case "invalid_response":
       return "the-tunnel-works-but-infinitus-does-not-answer";
@@ -497,7 +529,7 @@ export function presentConnectionDiagnosis(
     relayPath ? CONNECT_NAME : resolve(msg({ context: "connection route" })`Direct`),
   );
   add(resolve(msg("App version")), input.clientVersion);
-  add(resolve(msg("Host version")), input.serverVersion);
+  add(resolve(msg("Last known host version")), input.serverVersion);
   add(resolve(msg({ context: "diagnostics field label" })`Error`), failure?.detail);
   add(resolve(msg("Trace ID")), failure?.traceId);
 
@@ -509,7 +541,7 @@ export function presentConnectionDiagnosis(
     steps: steps(host, located, failure, relayPath, resolve),
     facts,
     moreInfoUrl:
-      relayPath || located.cause === "session_pending"
+      relayPath || located.cause === "session_pending" || located.cause === "sign_in_missing"
         ? t3ConnectTroubleshootingUrl(helpSection(located, failure))
         : null,
   };

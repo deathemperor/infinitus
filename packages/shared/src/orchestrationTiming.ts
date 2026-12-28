@@ -1,4 +1,7 @@
-import { isOrchestrationV2WorkActive, type OrchestrationV2Subagent } from "@infinitus/contracts";
+import {
+  isOrchestrationV2WorkActive,
+  type OrchestrationV2Subagent,
+} from "@infinitus/contracts/orchestrationV2";
 
 export function deriveSubagentElapsedMs(
   agent: {

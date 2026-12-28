@@ -1,4 +1,4 @@
-import type { KeybindingCommand } from "@infinitus/contracts";
+import type { KeybindingCommand } from "@infinitus/contracts/keybindings";
 
 import { isContextMenuOpen } from "../contextMenuFallback";
 

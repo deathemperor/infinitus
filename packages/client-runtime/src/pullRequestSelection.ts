@@ -1,7 +1,7 @@
 import {
   PULL_REQUEST_CHANGE_BATCH_LIMIT,
   type PullRequestLabelCandidate,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/pullRequest";
 import { foldPullRequestCompletionSearch } from "@infinitus/shared/pullRequestComposerTrigger";
 
 /** Picks that differ from the host, keyed by candidate. Nothing is sent until the picker closes. */

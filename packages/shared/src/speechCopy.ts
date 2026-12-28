@@ -1,4 +1,4 @@
-import { CLOUD_SPEECH_PROVIDER_NAMES, type CloudSpeechProvider } from "@infinitus/contracts";
+import { CLOUD_SPEECH_PROVIDER_NAMES, type CloudSpeechProvider } from "@infinitus/contracts/speech";
 import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 

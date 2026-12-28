@@ -10,11 +10,8 @@ import {
 } from "@infinitus/client-runtime/link-batch";
 import { offersLinkedEnvironments } from "@infinitus/client-runtime/link-request";
 import { squashAtomCommandFailure } from "@infinitus/client-runtime/state/runtime";
-import {
-  AuthAccessWriteScope,
-  type AuthMcpClientAccess,
-  type EnvironmentId,
-} from "@infinitus/contracts";
+import { AuthAccessWriteScope, type AuthMcpClientAccess } from "@infinitus/contracts/auth";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import * as Result from "effect/Result";
 import { T, useGT, useMessages, plural, part, n } from "gt-react-native";
 import { useMemo, useRef, useState } from "react";
@@ -166,8 +163,7 @@ function LinkSeveralSheet(props: {
         <Text className="font-sans text-sm leading-5 text-foreground-muted">
           <T>
             Agents here can then launch, message and wait on threads on each machine you pick. Each
-            appears under Authorized clients in that machine's Sharing & access, where it can be
-            revoked.
+            appears under Clients in that machine's Sharing & access, where it can be revoked.
           </T>
         </Text>
         {candidates.length === 0 ? (

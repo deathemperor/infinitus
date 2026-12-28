@@ -3,7 +3,7 @@ import {
   deriveWorkflowGroups,
   projectedSubagentsToRuntime,
 } from "@infinitus/client-runtime/state/subagentRuntime";
-import { type OrchestrationV2SubagentWorkflow } from "@infinitus/contracts";
+import type { OrchestrationV2SubagentWorkflow } from "@infinitus/contracts/orchestrationV2";
 import * as DateTime from "effect/DateTime";
 
 import { resolveSubagentRowPresentation, workflowRail } from "./threadAgentsPresentation";

@@ -1,7 +1,7 @@
 import { useAtomValue } from "@effect/atom-react";
 import { parseScopedThreadKey } from "@infinitus/client-runtime/environment";
 import { resolveListedAncestorThreadRef } from "@infinitus/client-runtime/state/threads";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 
 import { scopedThreadKey } from "../../lib/scopedEntities";
 import { environmentThreadShells } from "../../state/threads";

@@ -1,5 +1,6 @@
 import type { MediaReference } from "@infinitus/client-runtime/media-reference";
-import type { AssetResource, EnvironmentId, ThreadId } from "@infinitus/contracts";
+import type { AssetResource } from "@infinitus/contracts/assets";
+import type { EnvironmentId, ThreadId } from "@infinitus/contracts/baseSchemas";
 import type { FileBackedComposerAttachment } from "./composerImages";
 
 export type AttachPreviewFile = (

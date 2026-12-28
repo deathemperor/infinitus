@@ -9,10 +9,9 @@ import {
   NonNegativeInt,
   TrimmedNonEmptyString,
   trimAsciiWhitespace,
-  type SourceControlRepositoryVisibility,
-  type VcsError,
-  type VcsProcessExitFailureKind,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/baseSchemas";
+import type { SourceControlRepositoryVisibility } from "@infinitus/contracts/sourceControl";
+import type { VcsError, VcsProcessExitFailureKind } from "@infinitus/contracts/vcs";
 
 import * as SourceControlHost from "@infinitus/source-control-core/server/SourceControlHost";
 import * as HostProcess from "@infinitus/shared/HostProcess";

@@ -3,7 +3,7 @@ import type { LocalThreadMessage } from "@infinitus/client-runtime/work-log/thre
 import { threadKey } from "@infinitus/client-runtime/state/entities";
 import { asLaunchingThread } from "@infinitus/client-runtime/state/thread-inbox";
 import { pendingThreadCreationShell as sharedPendingThreadCreationShell } from "@infinitus/client-runtime/state/thread-outbox";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 
 import { mSource } from "gt-react-native";
 import type { MessageResolver } from "../i18n/messages";

@@ -1,4 +1,5 @@
-import { EnvironmentId, type PeerLinkSummary } from "@infinitus/contracts";
+import { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { PeerLinkSummary } from "@infinitus/contracts/peerLink";
 import * as DateTime from "effect/DateTime";
 import { describe, expect, it } from "vite-plus/test";
 

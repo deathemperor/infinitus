@@ -1,4 +1,4 @@
-import { ORCHESTRATION_V2_WS_METHODS } from "@infinitus/contracts";
+import { ORCHESTRATION_V2_WS_METHODS } from "@infinitus/contracts/orchestrationV2";
 import { createOrchestrationEnvironmentAtoms } from "@infinitus/client-runtime/state/orchestration";
 import { createEnvironmentRpcCommand } from "@infinitus/client-runtime/state/runtime";
 

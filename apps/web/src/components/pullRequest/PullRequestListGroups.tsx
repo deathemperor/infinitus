@@ -1,4 +1,5 @@
-import type { EnvironmentId, PullRequestAction } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { PullRequestAction } from "@infinitus/contracts/pullRequest";
 import { type EnvironmentPullRequestEntry } from "@infinitus/client-runtime/pull-request-list-merge";
 import { EyeIcon, LayersIcon, PenLineIcon, UsersIcon, type LucideIcon } from "lucide-react";
 import { useMessages } from "gt-react";

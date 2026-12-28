@@ -1,6 +1,6 @@
 import { thrownErrorMessage } from "@infinitus/client-runtime/errors";
 import { settlePromise } from "@infinitus/client-runtime/state/runtime";
-import type { DesktopSshPasswordPromptRequest } from "@infinitus/contracts";
+import type { DesktopSshPasswordPromptRequest } from "@infinitus/contracts/ipc";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Cause from "effect/Cause";
 import { type M, msg, T, useGT, Var, useMessages } from "gt-react";
