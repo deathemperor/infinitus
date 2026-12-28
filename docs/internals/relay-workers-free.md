@@ -71,7 +71,9 @@ token needs Workers Routes Edit on the API zone before `live`.
    one object means something keeps it awake and Free's daily allowance will run out.
 
 **To undo**, set `standby` or `off` and deploy. To give requests back to `Api` at once, delete the
-route over the relay's hostname in the Cloudflare dashboard: the custom domain is still there.
+route over the relay's hostname in the Cloudflare dashboard: the custom domain is still there. On an
+account already on Free, go back to Workers Paid before either one: both give the traffic to `Api`,
+which Free stops for CPU.
 
 **If a `live` deploy fails half way, run `live` again until it succeeds, and only then go back.**
 Alchemy looks for routes only in zones its state names, and refuses a consumer it does not remember
