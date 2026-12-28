@@ -390,7 +390,7 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
           .call("list_thread_pull_requests", {}, ["pull-requests"], false)
           .pipe(Effect.flip);
         expect(threaded.message).toBe(
-          "Pass threadId: this MCP client is not running inside a T3 thread.",
+          "Pass threadId: this MCP client is not running inside a Infinitus thread.",
         );
       }),
     );

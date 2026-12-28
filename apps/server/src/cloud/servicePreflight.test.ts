@@ -59,7 +59,7 @@ it.each([3, SERVICE_LAUNCHER_PROTOCOL])(
 );
 
 const GiB = 1024 ** 3;
-const noMemory = { cacheBytes: 0, updateCommand: "t3 update --yes" };
+const noMemory = { cacheBytes: 0, updateCommand: "infinitus update --yes" };
 const timedOut = {
   id: "update-1",
   fromVersion: "0.1.16",
@@ -105,7 +105,7 @@ it.each([
   });
 
   expect(result.status).toBe(status);
-  if (result.status === "blocked") expect(result.reason).toContain("`t3 update --yes`");
+  if (result.status === "blocked") expect(result.reason).toContain("`infinitus update --yes`");
 });
 
 it.each([
@@ -114,16 +114,16 @@ it.each([
     {
       runningLauncherVersion: "0.1.17-nightly.20261217.6347",
       nextLauncherVersion: "0.1.18-nightly.20261223.6656",
-      restartCommand: "t3 service restart --base-dir /home/me/.t3",
+      restartCommand: "infinitus service restart --base-dir /home/me/.t3",
     },
-    "Run `t3 service restart --base-dir /home/me/.t3`",
+    "Run `infinitus service restart --base-dir /home/me/.t3`",
   ],
   [
     "an old launcher whose service would start an old launcher again",
     {
       runningLauncherVersion: "0.1.17-nightly.20261217.6347",
       nextLauncherVersion: "0.1.17-nightly.20261217.6347",
-      restartCommand: "t3 service restart --base-dir /home/me/.t3",
+      restartCommand: "infinitus service restart --base-dir /home/me/.t3",
     },
     "The running t3@0.1.17-nightly.20261217.6347 service launcher cannot update safely.",
   ],
@@ -246,7 +246,7 @@ it.layer(NodeServices.layer)("service preflight database", (it) => {
       ).pipe(Effect.provideService(HostProcess.HomeDirectory, home));
       const word = hostShellWord(yield* HostProcess.Platform, baseDir);
       expect(reason).toContain(`copy ${databasePath} and any -wal and -shm files`);
-      expect(reason).toContain(`\`t3 update ${version} --yes --base-dir ${word}\``);
+      expect(reason).toContain(`\`infinitus update ${version} --yes --base-dir ${word}\``);
     }),
   );
 

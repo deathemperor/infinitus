@@ -287,7 +287,7 @@ it.layer(NodeServices.layer)("t3 update launcher", (it) => {
       });
 
       assert.deepStrictEqual(Option.getOrUndefined(repointed), launcher);
-      if (throughAlias) assert.equal(yield* fs.readLink(command), "bin/t3");
+      if (throughAlias) assert.equal(yield* fs.readLink(command), "bin/infinitus");
       for (const file of [launcher, script]) {
         assert.equal(yield* fs.readFileString(file), posixLauncherScript(newExe));
       }

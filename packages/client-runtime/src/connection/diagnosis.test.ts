@@ -82,7 +82,7 @@ describe("presentConnectionDiagnosis", () => {
       "direct",
     );
     const diagnosis = diagnose(backoff(failure), "direct");
-    expect(diagnosis?.headline).toBe("T3 Code on Mac mini returned an error");
+    expect(diagnosis?.headline).toBe("Infinitus on Mac mini returned an error");
     expect(diagnosis?.facts).toContainEqual(["HTTP status", "500"]);
   });
 
