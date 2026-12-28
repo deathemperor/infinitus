@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import { collectComposerModelMentions } from "@infinitus/client-runtime/composer-model-mentions";
+import { composerModelMentionSources } from "@infinitus/client-runtime/composer-model-mentions";
 import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import * as Option from "effect/Option";
 import * as Atom from "effect/reactivity/Atom";
@@ -37,9 +37,7 @@ const modelMentionsAtom = Atom.family((key: string) => {
 });
 
 export function useModelMentions(environmentId: EnvironmentId | undefined, markdown: string) {
-  const sources = [
-    ...new Set(collectComposerModelMentions(markdown).map((mention) => mention.source)),
-  ].sort();
+  const sources = composerModelMentionSources(markdown);
   return useAtomValue(
     environmentId && sources.length
       ? modelMentionsAtom([environmentId, ...sources].join("\n"))

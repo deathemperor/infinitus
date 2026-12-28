@@ -1,6 +1,7 @@
 import type { EnvironmentId, ProjectId } from "@infinitus/contracts/baseSchemas";
 import type { ScopedThreadRef } from "@infinitus/contracts/environment";
 import type { ThreadHandoffProjectChoice } from "@infinitus/contracts/rpc";
+import { projectsWithRepository } from "@infinitus/shared/repositoryProjects";
 import { useGT } from "gt-react";
 import { useState } from "react";
 
@@ -35,11 +36,8 @@ export function useHandoffProject(
           ...synced.filter((project) => !projectChoices.some(({ id }) => id === project.id)),
         ]
       : synced;
-  const key = source?.repositoryIdentity?.canonicalKey;
-  const matches =
-    key && !projectChoices
-      ? synced.filter((project) => project.repositoryIdentity?.canonicalKey === key)
-      : [];
+  const identity = source?.repositoryIdentity;
+  const matches = identity && !projectChoices ? projectsWithRepository(synced, identity) : [];
   const project =
     candidates.find(
       (candidate) => picked?.environmentId === targetId && picked?.projectId === candidate.id,
