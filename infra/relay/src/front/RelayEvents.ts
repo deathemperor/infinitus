@@ -5,7 +5,7 @@ import * as Namespace from "alchemy/Namespace";
 import type { FunctionContext } from "alchemy/Runtime/Function";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
-import { flow } from "effect/Function";
+import * as Function from "effect/Function";
 import * as Layer from "effect/Layer";
 import * as Stream from "effect/Stream";
 
@@ -137,7 +137,7 @@ export const layer = Layer.effectContext(
             entry.bind(`Cron(${expression})`, { crons: [expression] }),
           );
         }
-        crons.set(expression, flow(handler as CronHandler, Effect.orDie));
+        crons.set(expression, Function.flow(handler as CronHandler, Effect.orDie));
       },
     );
 
@@ -170,7 +170,7 @@ export const layer = Layer.effectContext(
       }
       queues.push({
         name: yield* source.queueName,
-        handler: flow(handler as QueueHandler, Effect.orDie),
+        handler: Function.flow(handler as QueueHandler, Effect.orDie),
       });
     }) as Cloudflare.Queues.EventSourceService;
 
