@@ -100,7 +100,7 @@ import { useEnvironmentSessionState } from "../../state/session";
 import { useProjects } from "../../state/entities";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { useRelativeTimeState } from "../../hooks/useRelativeTimeState";
-import { ProviderUpdatesAction } from "../ProviderUpdatesAction";
+import { ProviderUpdatesAction, UncheckedProvidersNote } from "../ProviderUpdatesAction";
 import { Alert, AlertDescription, AlertTitle } from "../ui/alert";
 import { Button } from "../ui/button";
 import { ScrollArea } from "../ui/scroll-area";
@@ -126,7 +126,7 @@ import { ProviderSetupSection, useProviderProgramActions } from "./ProviderSetup
 import { ProviderAuthenticationSection } from "./ProviderAuthenticationSection";
 import { CodexSetupSection, CodexManagedRuntimeFields } from "./CodexSetupSection";
 import { providerClients } from "./providerDriverMeta";
-import { useSearchableSetting } from "./settingsSearch";
+import { useSearchableSetting, useSettingsSubsection } from "./settingsSearch";
 import { CompactIdleThreadsRow } from "./SettingsPanels";
 import { durationToSeconds, PROVIDER_HEALTH_INTERVAL_STEP_SECONDS } from "./SettingsPanels.logic";
 import {
@@ -353,6 +353,7 @@ export function EnvironmentProviderSettings({
   readonly readOnly?: boolean;
 }) {
   const resolveNow = useMessages();
+  const subsection = useSettingsSubsection();
   const searchableSetting = useSearchableSetting();
   const gt = useGT();
   const registry = useContext(RegistryContext);
@@ -724,6 +725,7 @@ export function EnvironmentProviderSettings({
       <SettingsSection
         {...searchableSetting("providers")}
         variant="plain"
+        description={<UncheckedProvidersNote />}
         headerAction={
           <div className="flex min-w-0 items-center gap-2">
             <ProviderLastChecked
@@ -808,7 +810,7 @@ export function EnvironmentProviderSettings({
         />
       ) : null}
 
-      <SettingsSection title={gt`Advanced`}>
+      <SettingsSection {...subsection("providers-advanced")}>
         <SettingsRow
           {...searchableSetting("provider-auto-update")}
           settingKeys={["autoUpdateProviders"]}

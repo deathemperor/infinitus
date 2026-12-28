@@ -9,11 +9,15 @@ import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
-import { and, eq, isNull, lt, ne, notExists, or, sql } from "drizzle-orm";
+import { and, eq, exists, inArray, isNull, lt, ne, notExists, or, sql } from "drizzle-orm";
 import { QueryBuilder } from "drizzle-orm/pg-core";
 
 import * as RelayDb from "../db.ts";
-import { relayEnvironmentLinks, relayManagedEndpointAllocations } from "../persistence/schema.ts";
+import {
+  relayDpopProofs,
+  relayEnvironmentLinks,
+  relayManagedEndpointAllocations,
+} from "../persistence/schema.ts";
 import {
   allocationSelection,
   type ManagedEndpointAllocation,
@@ -23,12 +27,20 @@ export interface RelayLinkedEnvironmentRecord extends RelayClientEnvironmentReco
   readonly environmentPublicKey: string;
 }
 
+<<<<<<< HEAD
 export interface AgentAwarenessDeliveryUserRecord {
   readonly userId: string;
   /** What this user calls the environment; empty when the link carries no label. */
   readonly environmentLabel: string;
+=======
+export interface EnvironmentDeliveryPreferences {
+>>>>>>> upstream-sync-1f45a6714a-upstream-renamed
   readonly notificationsEnabled: boolean;
   readonly liveActivitiesEnabled: boolean;
+}
+
+export interface AgentAwarenessDeliveryUserRecord extends EnvironmentDeliveryPreferences {
+  readonly userId: string;
 }
 
 export class EnvironmentLinkUpsertPersistenceError extends Schema.TaggedError<EnvironmentLinkUpsertPersistenceError>()(
@@ -42,18 +54,6 @@ export class EnvironmentLinkUpsertPersistenceError extends Schema.TaggedError<En
 ) {
   override get message(): string {
     return `Failed to persist environment link for user '${this.userId}', environment '${this.environmentId}'`;
-  }
-}
-
-export class EnvironmentLinkUserListPersistenceError extends Schema.TaggedError<EnvironmentLinkUserListPersistenceError>()(
-  "EnvironmentLinkUserListPersistenceError",
-  {
-    environmentId: Schema.String,
-    cause: Schema.Defect(),
-  },
-) {
-  override get message(): string {
-    return `Environment link user query 'list-delivery-users' failed for environment '${this.environmentId}'`;
   }
 }
 
@@ -130,12 +130,13 @@ export class EnvironmentLinks extends Context.Service<
       readonly proof: RelayEnvironmentLinkProofPayload;
       readonly endpoint: RelayManagedEndpoint;
     }) => Effect.Effect<void, EnvironmentLinkUpsertPersistenceError>;
-    readonly listDeliveryUsersForEnvironment: (input: {
-      readonly environmentId: string;
-      readonly environmentPublicKey: string;
+    /** What each of these environments may deliver to the user, by environment id; unlinked ones are absent. */
+    readonly listDeliveryPreferences: (input: {
+      readonly userId: string;
+      readonly environmentIds: ReadonlyArray<string>;
     }) => Effect.Effect<
-      ReadonlyArray<AgentAwarenessDeliveryUserRecord>,
-      EnvironmentLinkUserListPersistenceError
+      ReadonlyMap<string, EnvironmentDeliveryPreferences>,
+      EnvironmentLinkListPersistenceError
     >;
     readonly listForUser: (input: {
       readonly userId: string;
@@ -147,14 +148,19 @@ export class EnvironmentLinks extends Context.Service<
       readonly userId: string;
       readonly environmentId: string;
     }) => Effect.Effect<RelayLinkedEnvironmentRecord | null, EnvironmentLinkLookupPersistenceError>;
-    /** One query for connect and status, which need both rows on every call. */
+    /**
+     * One query for connect and status, which need both rows on every call. `proofSpent` says
+     * whether `unspentProof` was used before, and is false without one.
+     */
     readonly getWithAllocationForUser: (input: {
       readonly userId: string;
       readonly environmentId: string;
+      readonly unspentProof?: { readonly thumbprint: string; readonly jti: string };
     }) => Effect.Effect<
       {
         readonly link: RelayLinkedEnvironmentRecord;
         readonly allocation: ManagedEndpointAllocation | null;
+        readonly proofSpent: boolean;
       } | null,
       EnvironmentLinkLookupPersistenceError
     >;
@@ -330,6 +336,7 @@ const make = Effect.gen(function* () {
         );
     }),
 
+<<<<<<< HEAD
     listDeliveryUsersForEnvironment: Effect.fn(
       "relay.environment_links.list_delivery_users_for_environment",
     )(function* (input) {
@@ -361,6 +368,32 @@ const make = Effect.gen(function* () {
           ),
         );
     }),
+=======
+    listDeliveryPreferences: Effect.fn("relay.environment_links.list_delivery_preferences")(
+      function* (input) {
+        return yield* db
+          .select({
+            environmentId: relayEnvironmentLinks.environmentId,
+            notificationsEnabled: relayEnvironmentLinks.notificationsEnabled,
+            liveActivitiesEnabled: relayEnvironmentLinks.liveActivitiesEnabled,
+          })
+          .from(relayEnvironmentLinks)
+          .where(
+            and(
+              eq(relayEnvironmentLinks.userId, input.userId),
+              inArray(relayEnvironmentLinks.environmentId, [...input.environmentIds]),
+              isNull(relayEnvironmentLinks.revokedAt),
+            ),
+          )
+          .pipe(
+            Effect.map((rows) => new Map(rows.map((row) => [row.environmentId, row]))),
+            Effect.mapError(
+              (cause) => new EnvironmentLinkListPersistenceError({ userId: input.userId, cause }),
+            ),
+          );
+      },
+    ),
+>>>>>>> upstream-sync-1f45a6714a-upstream-renamed
 
     listForUser: Effect.fn("relay.environment_links.list_for_user")(function* (input) {
       return yield* db
@@ -431,8 +464,26 @@ const make = Effect.gen(function* () {
         yield* Effect.annotateCurrentSpan({
           "relay.environment_id": input.environmentId,
         });
+        const { unspentProof } = input;
+        const proofSpent = unspentProof
+          ? exists(
+              new QueryBuilder()
+                .select({ jti: relayDpopProofs.jti })
+                .from(relayDpopProofs)
+                .where(
+                  and(
+                    eq(relayDpopProofs.thumbprint, unspentProof.thumbprint),
+                    eq(relayDpopProofs.jti, unspentProof.jti),
+                  ),
+                ),
+            )
+          : sql`false`;
         return yield* db
-          .select({ link: linkSelection, allocation: allocationSelection })
+          .select({
+            link: linkSelection,
+            allocation: allocationSelection,
+            proofSpent: sql<boolean>`${proofSpent}`,
+          })
           .from(relayEnvironmentLinks)
           .leftJoin(
             relayManagedEndpointAllocations,
@@ -449,7 +500,11 @@ const make = Effect.gen(function* () {
           .pipe(
             Effect.map((rows) =>
               rows[0]
-                ? { link: toLinkedEnvironment(rows[0].link), allocation: rows[0].allocation }
+                ? {
+                    link: toLinkedEnvironment(rows[0].link),
+                    allocation: rows[0].allocation,
+                    proofSpent: rows[0].proofSpent,
+                  }
                 : null,
             ),
             Effect.mapError(

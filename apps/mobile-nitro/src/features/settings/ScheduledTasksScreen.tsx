@@ -16,6 +16,7 @@ import { weekdayShortLabel } from "@infinitus/client-runtime/weekday-label";
 import { scheduledTaskDefaultModel } from "@infinitus/client-runtime/scheduled-task-model";
 import {
   SCHEDULED_TASK_TEMPLATES,
+  scheduledTaskGateScriptExample,
   type ScheduledTaskTemplate,
 } from "@infinitus/client-runtime/scheduled-task-templates";
 import { scheduledTaskWorktreeBaseRef } from "@infinitus/client-runtime/scheduled-task-worktree";
@@ -1329,8 +1330,7 @@ function ScheduledTaskEditor(props: {
             <FormField
               key={base.gateScript}
               label={m(msg("Gate script (optional)"))}
-              // oxlint-disable-next-line t3code/no-untranslated-copy -- example shell command
-              placeholder='test -n "$(git status --porcelain)"'
+              placeholder={scheduledTaskGateScriptExample(config.environment.platform.os)}
               defaultValue={draft.gateScript}
               disabled={disabled}
               onChange={(gateScript) => updateDraft((current) => ({ ...current, gateScript }))}

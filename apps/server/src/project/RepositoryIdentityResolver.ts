@@ -2,8 +2,12 @@ import type { RepositoryIdentity } from "@infinitus/contracts/environment";
 import type { SourceControlProviderError } from "@infinitus/contracts/sourceControl";
 import { parseGitRemoteHost } from "@infinitus/source-control-core/shared/definition";
 import { repositoryPathFromRemoteUrl } from "@infinitus/source-control-core/server/SourceControlProvider";
-import { withoutRemoteUrlCredentials } from "@infinitus/shared/cloneUrl";
-import { canonicalRepositoryPath, normalizeGitRemoteUrl } from "@infinitus/shared/git";
+import { isScpLikeCloneUrl, withoutRemoteUrlCredentials } from "@infinitus/shared/cloneUrl";
+import {
+  canonicalRepositoryPath,
+  canonicalScpRepositoryPath,
+  normalizeGitRemoteUrl,
+} from "@infinitus/shared/git";
 import { isSshRemoteUrl } from "@infinitus/shared/sourceControl";
 import * as Cache from "effect/Cache";
 import * as Context from "effect/Context";
@@ -193,13 +197,17 @@ function pickPrimaryRemote(
 }
 
 function repositoryPathOf(canonicalKey: string, remoteUrl: string): string {
-  const canonicalPath = canonicalKey.split("/").slice(1).join("/");
+  const [host = "", ...segments] = canonicalKey.split("/");
+  const canonicalPath = segments.join("/");
   const displayPath = repositoryPathFromRemoteUrl(remoteUrl);
   if (displayPath === null) return canonicalPath;
+  const scp = isScpLikeCloneUrl(remoteUrl);
+  const expected = canonicalRepositoryPath(canonicalPath);
   // A host that names repositories literally keeps the `.git` the display path drops.
   return (
     [displayPath, `${displayPath}.git`].find(
-      (path) => canonicalRepositoryPath(path) === canonicalRepositoryPath(canonicalPath),
+      (path) =>
+        (scp ? canonicalScpRepositoryPath(host, path) : canonicalRepositoryPath(path)) === expected,
     ) ?? canonicalPath
   );
 }

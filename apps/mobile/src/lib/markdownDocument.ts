@@ -16,7 +16,8 @@ import {
   needsOwnAutolinkParse,
 } from "@infinitus/shared/markdownNativeAutolinks";
 import { isWindowsAbsolutePath, isWindowsDrivePath } from "@infinitus/shared/path";
-import { mathKind, mayContainMath, parseMarkdownWithMath } from "@infinitus/shared/markdownMath";
+import { mayContainMath } from "@infinitus/shared/markdownDisplayMath";
+import { mathKind, parseMarkdownWithMath } from "@infinitus/shared/markdownMath";
 import {
   DIRECTION_MARK,
   hasRightToLeftLetter,

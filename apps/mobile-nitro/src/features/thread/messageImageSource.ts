@@ -1,4 +1,7 @@
-import { classifyMarkdownImageSource } from "@infinitus/client-runtime/markdown-images";
+import {
+  classifyMarkdownImageSource,
+  markdownImageSourceFragment,
+} from "@infinitus/client-runtime/markdown-images";
 import {
   mediaReferenceFileName,
   mediaUrlReference,
@@ -10,12 +13,17 @@ import {
   normalizeMarkdownLinkDestination,
   parseMarkdownFileLink,
 } from "@infinitus/shared/markdownLinks";
-import { mediaMimeTypeFromExtension } from "@infinitus/shared/mediaPreview";
+import { splitFilePathPosition } from "@infinitus/shared/fileLinks";
+import {
+  audioMimeTypeFromExtension,
+  mediaMimeTypeFromExtension,
+} from "@infinitus/shared/mediaPreview";
 import { fileBasename } from "@infinitus/shared/path";
 
 import type { ImageGalleryItem } from "../files/FilePreviews.tsx";
 import { forgeMediaSource } from "../forge/forgeMediaSource.ts";
 import type { MarkdownImage } from "../markdown/markdownDocument.ts";
+import type { MessageAudioSource } from "./MessageAudio.tsx";
 
 const DIRECT_SVG_DATA_URL = /^data:image\/svg\+xml\b/i;
 
@@ -70,6 +78,8 @@ export type ResolvedMessageMedia =
       readonly kind: "file-link";
       readonly href: string;
       readonly label: string;
+      /** The file is a clip: alone on a line it plays in place, as on apps/mobile. */
+      readonly audio?: { readonly name: string; readonly source: MessageAudioSource };
     }
   | {
       readonly kind: "unavailable";
@@ -115,7 +125,17 @@ export function resolveMessageMedia(
     const dot = basename.lastIndexOf(".");
     const ext = dot >= 0 ? basename.slice(dot).toLowerCase() : "";
     if (mediaMimeTypeFromExtension(ext) === null) {
-      return { kind: "file-link", href: normalized, label: alt || basename };
+      const link = { kind: "file-link", href: normalized, label: alt || basename } as const;
+      if (audioMimeTypeFromExtension(ext) === null) return link;
+      const { path } = splitFilePathPosition(classified.path);
+      const resource: AssetResource | null = context.threadId
+        ? { _tag: "media-file", threadId: context.threadId, path }
+        : baseRoot !== null
+          ? { _tag: "draft-workspace-file", cwd: baseRoot, path }
+          : null;
+      if (resource === null) return link;
+      const source = { resource, srcFragment: markdownImageSourceFragment(normalized) };
+      return { ...link, audio: { name: basename, source } };
     }
   }
 
@@ -134,8 +154,11 @@ export function resolveMessageMedia(
       (reference && mediaReferenceFileName(reference)) ||
       fileBasename(uri.split(/[?#]/)[0]!) ||
       "Image";
-    // Only audio resolves to null here; like a local audio embed, it opens as a link.
-    if (media === null) return { kind: "file-link", href: uri, label: title };
+    // Only audio resolves to null here.
+    if (media === null) {
+      const name = (reference && mediaReferenceFileName(reference)) || title;
+      return { kind: "file-link", href: uri, label: title, audio: { name, source: { uri } } };
+    }
     if (media.kind === "video") {
       return { kind: "direct-video", uri, name: media.name, mimeType: media.mimeType, title, alt };
     }

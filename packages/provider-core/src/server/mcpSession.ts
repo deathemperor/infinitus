@@ -1,4 +1,4 @@
-import type { ResolvedMcpServer } from "@infinitus/contracts/agentTools";
+import type { ResolvedMcpServer, ThreadToolOverrides } from "@infinitus/contracts/agentTools";
 import type { EnvironmentId, ProjectId, ThreadId } from "@infinitus/contracts/baseSchemas";
 import type { OrchestrationV2AppThread } from "@infinitus/contracts/orchestrationV2";
 import type { ProviderInstanceId } from "@infinitus/contracts/providerInstance";
@@ -85,7 +85,11 @@ export interface McpProviderSessionConfig {
   /** The user's servers and skill switches; absent means none. */
   readonly tools?: McpProviderSessionTools;
   readonly mcpProject?:
-    | { readonly id: ProjectId; readonly servers: ReadonlySet<string> }
+    | {
+        readonly id: ProjectId;
+        readonly servers: ReadonlySet<string>;
+        readonly toolOverrides?: ThreadToolOverrides | undefined;
+      }
     | undefined;
   /**
    * MCP gateway: whether T3 must sign this routed server in again before it can serve it.
