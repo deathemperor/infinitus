@@ -10,6 +10,23 @@ release cut folds the fragments and `## Unreleased` into the new section.
 ## Unreleased
 
 
+## 0.5.0-alpha.55
+
+### Desktop
+- Brings in upstream T3 Code v0.1.18.
+- GitHub Copilot is a built-in provider: sign in from Infinitus, then fork, rewind and see its plan limits.
+- Claude Opus 5.6 and Sonnet 5.6 are in the model picker.
+- File links in chat open in a dialog you can edit in, instead of covering your panels; "Open file links in" in Settings changes it back.
+- Right-click a file and choose Copy file to paste it into Finder or Slack.
+- `/secret` hands an agent a masked value or a 1Password reference without putting it in the chat.
+- `/wrapped` shows your 2026 in agents, with a card to share.
+- The first start after this update upgrades the thread database, which can take a few minutes on a large one.
+
+### Phone
+- Pin, snooze or settle a whole thread group at once.
+- Add, set up and remove providers and MCP servers from Settings.
+- `/wrapped` and `/secret` work here too.
+
 ## 0.5.0-alpha.54
 
 ### Desktop

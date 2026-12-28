@@ -792,7 +792,8 @@ pages under `docs/internals/` keep taking narratives out of these bullets.
   edit to upstream's section shape: a switch is not row data). The Account
   row says the product name (About is upstream's bare "About"); `SettingsAboutRouteScreen.tsx` and
   `SettingsNotificationsRouteScreen.tsx` (upstream's split of this screen)
-  carry the product-name strings and the product version.
+  carry the product-name strings and the product version; About drops
+  upstream's rating row, which opens T3 Code's store page.
 - `apps/mobile/src/features/settings/lib/legal-document-url.ts` and its
   test — the marketing-site base is `infinitus.run`, not `t3.codes`:
   Settings › App › Legal is the one client surface that shows a legal
