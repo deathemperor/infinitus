@@ -1,8 +1,8 @@
 import {
   AuthOrchestrationOperateScope,
   AuthOrchestrationReadScope,
-  EnvironmentHttpApi,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/auth";
+import { EnvironmentHttpApi } from "@infinitus/contracts/environmentHttp";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as HttpApiBuilder from "effect/http-api/HttpApiBuilder";

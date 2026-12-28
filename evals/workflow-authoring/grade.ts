@@ -11,6 +11,7 @@ import * as Path from "effect/Path";
 import * as Result from "effect/Result";
 import * as Stream from "effect/Stream";
 
+import WorkflowStepMessageMigration from "../../apps/server/src/persistence/Migrations/192_WorkflowStepMessage.ts";
 import WorkflowsMigration from "../../apps/server/src/persistence/Migrations/120_Workflows.ts";
 import WorkflowSkippedRunsMigration from "../../apps/server/src/persistence/Migrations/123_WorkflowSkippedRuns.ts";
 import WorkflowRunIndexesMigration from "../../apps/server/src/persistence/Migrations/124_WorkflowRunIndexes.ts";
@@ -96,6 +97,7 @@ const world = Effect.fn("gradeWorkflow.world")(function* (
       Effect.andThen(WorkflowRunTagIndexMigration),
       Effect.andThen(WorkflowRunReferenceLookupMigration),
       Effect.andThen(WorkflowRunResultPreviewsMigration),
+      Effect.andThen(WorkflowStepMessageMigration),
     ),
     database,
   );

@@ -1,8 +1,5 @@
-import type {
-  ClientSettingsPatch,
-  DesktopSnapShotState,
-  SnapShotSound,
-} from "@infinitus/contracts";
+import type { DesktopSnapShotState } from "@infinitus/contracts/ipc";
+import type { ClientSettingsPatch, SnapShotSound } from "@infinitus/contracts/settings";
 import { mSource, msg } from "gt-react";
 
 import type { MessageResolver } from "../../i18n/messages";

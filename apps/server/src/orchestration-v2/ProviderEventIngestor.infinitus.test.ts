@@ -4,17 +4,14 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import {
-  type ModelSelection,
-  NodeId,
-  type OrchestrationV2AppThread,
-  type OrchestrationV2DomainEvent,
-  type OrchestrationV2TurnItem,
-  ProviderDriverKind,
-  ProviderInstanceId,
-  RunId,
-  TurnItemId,
-} from "@infinitus/contracts";
+import type { ModelSelection } from "@infinitus/contracts/modelSelection";
+import { NodeId, RunId, TurnItemId } from "@infinitus/contracts/baseSchemas";
+import type {
+  OrchestrationV2AppThread,
+  OrchestrationV2DomainEvent,
+  OrchestrationV2TurnItem,
+} from "@infinitus/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@infinitus/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

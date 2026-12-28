@@ -2,7 +2,7 @@ import {
   AuthAccessWriteScope,
   AuthStandardClientScopes,
   AuthOrchestrationReadScope,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/auth";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { it as effectIt } from "@effect/vitest";

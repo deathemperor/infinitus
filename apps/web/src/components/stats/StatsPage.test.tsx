@@ -2,7 +2,8 @@ import type { ReactNode } from "react";
 import { create, type ReactTestRenderer } from "react-test-renderer";
 import { act } from "../../../test/reactTestRenderer";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
-import { EnvironmentId, type StatsRequest, type StatsSnapshot } from "@infinitus/contracts";
+import { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { StatsRequest, StatsSnapshot } from "@infinitus/contracts/stats";
 import { statsWindow } from "@infinitus/shared/stats";
 
 const state = vi.hoisted(() => ({ offline: false, unpriced: false }));

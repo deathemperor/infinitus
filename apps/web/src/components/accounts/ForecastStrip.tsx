@@ -1,7 +1,9 @@
+import { formatRelativeTimeLabel } from "@infinitus/client-runtime/relative-time";
 import type { ForecastModel } from "@infinitus/client-runtime/state/infinitusAccounts";
+import { mSource } from "gt-react";
 
 import { usePrimarySettings } from "../../hooks/useSettings";
-import { formatRelativeTimeLabel, formatUpcomingTimestamp } from "../../timestampFormat";
+import { formatUpcomingTimestamp } from "../../timestampFormat";
 
 /**
  * The fleet-wide run-rate projection above the sections: when the whole fleet
@@ -15,7 +17,7 @@ export function ForecastStrip({ forecast }: { readonly forecast: ForecastModel }
       ? null
       : formatUpcomingTimestamp(forecast.allDeadAt, timestampFormat);
   const computed =
-    forecast.computedAt === null ? null : formatRelativeTimeLabel(forecast.computedAt);
+    forecast.computedAt === null ? null : formatRelativeTimeLabel(forecast.computedAt, mSource);
 
   return (
     <section className="flex flex-col gap-1 rounded-lg border p-3">

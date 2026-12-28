@@ -1,17 +1,20 @@
-import { SourceControlProviderKind } from "@infinitus/contracts";
+import { PRODUCT_NAME } from "@infinitus/shared/productName";
+import {
+  IsoDateTime,
+  NonNegativeInt,
+  TrimmedNonEmptyString,
+} from "@infinitus/contracts/baseSchemas";
+import {
+  resolvePullRequestAuthorFilter,
+  type PullRequestCapabilities,
+  type PullRequestListFilters,
+  type PullRequestStackHead,
+} from "@infinitus/contracts/pullRequest";
+import { SourceControlProviderKind } from "@infinitus/contracts/sourceControl";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import { randomUuidV4 } from "@infinitus/provider-core/server/randomUuid";
-import {
-  IsoDateTime,
-  NonNegativeInt,
-  resolvePullRequestAuthorFilter,
-  TrimmedNonEmptyString,
-  type PullRequestCapabilities,
-  type PullRequestListFilters,
-  type PullRequestStackHead,
-} from "@infinitus/contracts";
 import {
   gitHubActionsJobId,
   PullRequestProviderError,
@@ -1110,7 +1113,9 @@ export const make = Effect.gen(function* () {
       },
     ),
     getViewerPermissions: (input) =>
-      readPull("getViewerPermissions", input).pipe(Effect.map(Json.toViewerPermissions)),
+      readPull("getViewerPermissions", input).pipe(
+        Effect.map((pull) => ({ ...Json.toViewerPermissions(pull), headSha: pull.headOid })),
+      ),
     getDiff: Effect.fn("GitCafePullRequestProvider.getDiff")(function* (input) {
       const page = yield* readDiffPage("getDiff", input, DIFF_FILES_BATCH);
       const details = yield* readDiffFiles(input, page.revision, detailablePaths(page.items));
@@ -1286,7 +1291,10 @@ export const make = Effect.gen(function* () {
           };
         }
         default:
-          return yield* failure(input.action, `GitCafe cannot ${input.action} from T3 Code.`);
+          return yield* failure(
+            input.action,
+            `GitCafe cannot ${input.action} from ${PRODUCT_NAME}.`,
+          );
       }
     }),
     updateChangeRequest: Effect.fn("GitCafePullRequestProvider.updateChangeRequest")(

@@ -4,7 +4,8 @@ import {
   mediaUrlReference,
 } from "@infinitus/client-runtime/media-reference";
 import { resolveMediaSource } from "@infinitus/client-runtime/media-source";
-import type { AssetResource, EnvironmentId, ThreadId } from "@infinitus/contracts";
+import type { AssetResource } from "@infinitus/contracts/assets";
+import type { EnvironmentId, ThreadId } from "@infinitus/contracts/baseSchemas";
 import {
   normalizeMarkdownLinkDestination,
   parseMarkdownFileLink,

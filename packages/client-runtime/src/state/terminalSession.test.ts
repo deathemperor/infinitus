@@ -1,12 +1,11 @@
 import { describe, expect, it } from "vite-plus/test";
 
+import { EnvironmentId, ThreadId } from "@infinitus/contracts/baseSchemas";
 import {
-  EnvironmentId,
   retainTerminalSnapshotHistory,
   terminalSequenceStateAfter,
   TerminalSessionSnapshot,
-  ThreadId,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/terminal";
 
 import {
   applyTerminalAttachStreamEvent,

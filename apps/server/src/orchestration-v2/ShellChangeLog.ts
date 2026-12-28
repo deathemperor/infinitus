@@ -1,4 +1,5 @@
-import type { ApplicationStoredEvent, ThreadId } from "@infinitus/contracts";
+import type { ApplicationStoredEvent } from "@infinitus/contracts/applicationEvent";
+import type { ThreadId } from "@infinitus/contracts/baseSchemas";
 
 import {
   isSubagentTranscriptEvent,

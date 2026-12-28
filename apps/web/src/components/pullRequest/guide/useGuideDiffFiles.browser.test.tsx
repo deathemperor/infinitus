@@ -1,6 +1,9 @@
 import { RegistryContext } from "@effect/atom-react";
-import { EnvironmentId, ProjectId, type PullRequestDiffResult } from "@infinitus/contracts";
-import { AsyncResult, Atom, AtomRegistry } from "effect/reactivity";
+import { EnvironmentId, ProjectId } from "@infinitus/contracts/baseSchemas";
+import type { PullRequestDiffResult } from "@infinitus/contracts/pullRequest";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
+import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import { expect, it, vi } from "vite-plus/test";
 
 import { act, render } from "../../../../test/render";

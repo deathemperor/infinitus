@@ -12,7 +12,8 @@ import {
   type PreviewStreamInput,
   type PreviewStreamSelectMenu,
 } from "@infinitus/client-runtime/preview/server-browser-stream";
-import type { EnvironmentId, PreviewStreamHostSetup } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { PreviewStreamHostSetup } from "@infinitus/contracts/preview";
 import {
   useEffectEvent,
   useImperativeHandle,

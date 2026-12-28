@@ -12,10 +12,13 @@ import { normalizeThreadPullRequestKey } from "@infinitus/client-runtime/thread-
 import {
   AuthOrchestrationOperateScope,
   AuthSourceControlWriteScope,
-  type PullRequestDetail,
-  type PullRequestLinkedThreadsResult,
-} from "@infinitus/contracts";
-import { AsyncResult, Atom } from "effect/reactivity";
+} from "@infinitus/contracts/auth";
+import type {
+  PullRequestDetail,
+  PullRequestLinkedThreadsResult,
+} from "@infinitus/contracts/pullRequest";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 import { msg, select } from "gt-i18n";
 import { type StackNavigationProp, useNavigation } from "nitro-ui-navigation";
 

@@ -223,7 +223,9 @@ pages under `docs/internals/` keep taking narratives out of these bullets.
   setting when empty), with the `customOption` hook on
   `ProviderSettingsFormAnnotation` that
   `apps/web/src/components/settings/ProviderSettingsForm.tsx`'s select draws
-  as a "Custom model ID…" choice opening an input; `ProviderInstanceCard.tsx`
+  as a "Custom model ID…" choice opening an input (the field model is
+  `packages/client-runtime/src/providerSettingsForm.ts`, whose description
+  table keys on `PRODUCT_NAME`); `ProviderInstanceDetail.tsx`
   draws `ClaudeAdvisorProxyNote` under the form. Tests:
   `settings.infinitus.test.ts`, `ClaudeAdapterV2.test.ts`,
   `ProviderSettingsForm.test.ts`; `ProviderInstanceRegistry.test.ts`'s
@@ -482,7 +484,7 @@ pages under `docs/internals/` keep taking narratives out of these bullets.
   `settingsSearch.ts` terms carry `alpha artwork background`. Riding along, all
   upstream code the fork does not touch: `AppSidebarLayout.tsx`'s floating
   sidebar trigger turns white and `ComposerPrimaryActions.tsx` draws the send
-  button on the art. `apps/server/src/cloud/cliAuthHtml.ts`'s
+  button on the art. The CLI sign-in page's
   `.stage-*` CSS is a separate mechanism off `__T3CODE_BUILD_CHANNEL__` and
   is unaffected.
   A theme then picks WHICH scene: `StageArtScene`
@@ -1044,3 +1046,7 @@ pages under `docs/internals/` keep taking narratives out of these bullets.
 - `apps/server/src/orchestration-v2/ThreadLaunchService.test.ts` — the worktree-cap case provides its own git layer to `layerTaskFoldersWithGit`, which stopped bundling one.
 - `apps/server/stories/SteeringAndStop.story.ts` — the queued-turn fairness story steers without a delivery intent: one that names `steer` waits for the next tool boundary here (#1318).
 - `apps/server/src/policy/fixtures/current.json` — carries the fork's manageable settings (`infinitusResumeOnLimit`, `projectPromptSnippets`, `worktreeMaxCount`), which the managed-policy test requires of every setting.
+- `apps/server/src/**/*.raw.{html,js,cjs}` (sign-in, passkey, start-up and device pages) — upstream keeps these as text imported at build time, where `${PRODUCT_NAME}` is not evaluated, so the product name is written out; `scripts/connect-name.guard.test.ts` reads them too.
+- `packages/ssh/src/tunnel.ts`, `scripts/install.sh`, `scripts/install.ps1`, `scripts/build-cli-archive.ts`, `apps/server/src/cloud/servicePreflight.ts` — the program inside a runtime directory is `infinitus`, not `t3`. The rename script leaves a bare `t3` alone, so look for it in each sync's new lines.
+- `packages/shared/src/managedPolicyFile.ts` — the saved remote policy lives under `DEFAULT_HOME_DIR_NAME`, never upstream's home.
+- `packages/shared/src/wrappedReport.ts` — `RANKED` is off: upstream's Wrapped places a person among upstream's users, which would be false under the Infinitus name. The mark and name on its start page and share card are the fork's (`packages/client-runtime/src/state/wrapped.ts`, `apps/web/src/components/wrapped/{infinitusMark,scene,shareCard}.ts`, `WrappedPage.tsx`). The phone draws the story from `wrappedWebBundle.generated.json`: run `node scripts/generate-mobile-wrapped.ts` after the catalogs in each sync.

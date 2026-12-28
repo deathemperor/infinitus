@@ -1,5 +1,5 @@
 import type { EnvironmentThreadShell } from "@infinitus/client-runtime/state/models";
-import type { ServerConfig } from "@infinitus/contracts";
+import type { ServerConfig } from "@infinitus/contracts/server";
 
 /** The provider snapshot a thread runs on, from ITS environment's config. Takes
     one config rather than the whole configs Map so a hook can read it through

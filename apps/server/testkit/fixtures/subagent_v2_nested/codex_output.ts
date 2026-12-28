@@ -1,9 +1,9 @@
 import { assert } from "@effect/vitest";
+import type { ThreadId } from "@infinitus/contracts/baseSchemas";
 import type {
   OrchestrationV2ThreadProjection,
   ProviderReplayTranscript,
-  ThreadId,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/orchestrationV2";
 
 import type { OrchestratorV2ScenarioResult } from "../../OrchestratorScenario.ts";
 import {

@@ -1,9 +1,9 @@
 import { useAtomCommand } from "~/state/use-atom-command";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import type {
-  EnvironmentId,
   PullRequestRef,
   PullRequestReviewerCandidate,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/pullRequest";
 import {
   hostReviewerQuery,
   reviewerCandidateView,

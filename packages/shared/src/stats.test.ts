@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vite-plus/test";
-import { UsageDay, type StatsRequest, type StatsSnapshot } from "@infinitus/contracts";
+import { UsageDay } from "@infinitus/contracts/usage";
+import type { StatsRequest, StatsSnapshot } from "@infinitus/contracts/stats";
 import { mergeStats, statsWindow } from "./stats.ts";
 
 const request: StatsRequest = {

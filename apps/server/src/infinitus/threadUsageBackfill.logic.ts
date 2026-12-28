@@ -1,4 +1,5 @@
-import type { ThreadId, ThreadUsageRollup } from "@infinitus/contracts";
+import type { ThreadId } from "@infinitus/contracts/baseSchemas";
+import type { ThreadUsageRollup } from "@infinitus/contracts/threadUsage";
 
 import type { SessionUsage } from "../usage/UsageService.ts";
 

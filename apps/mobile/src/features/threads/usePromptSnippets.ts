@@ -1,4 +1,5 @@
-import type { EnvironmentId, ProjectId, PromptSnippet } from "@infinitus/contracts";
+import type { EnvironmentId, ProjectId } from "@infinitus/contracts/baseSchemas";
+import type { PromptSnippet } from "@infinitus/contracts/settings";
 import { useMemo } from "react";
 
 import { useServerConfigs } from "../../state/entities";

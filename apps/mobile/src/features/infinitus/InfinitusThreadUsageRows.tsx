@@ -1,4 +1,4 @@
-import type { EnvironmentId, ThreadId } from "@infinitus/contracts";
+import type { EnvironmentId, ThreadId } from "@infinitus/contracts/baseSchemas";
 import { threadUsageFromProjection } from "@infinitus/shared/threadUsage";
 import { useMemo } from "react";
 import { View } from "react-native";

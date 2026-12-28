@@ -1,4 +1,4 @@
-import type { PromptSnippet } from "@infinitus/contracts";
+import type { PromptSnippet } from "@infinitus/contracts/settings";
 import { describe, expect, it } from "vite-plus/test";
 
 import { promptSnippetCommandItems, promptSnippetPreview } from "./promptSnippetItems";

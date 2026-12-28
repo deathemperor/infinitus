@@ -1,8 +1,5 @@
-import {
-  AuthOrchestrationOperateScope,
-  type EnvironmentId,
-  type ThreadId,
-} from "@infinitus/contracts";
+import { AuthOrchestrationOperateScope } from "@infinitus/contracts/auth";
+import type { EnvironmentId, ThreadId } from "@infinitus/contracts/baseSchemas";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,

@@ -1,4 +1,7 @@
-import type { KeybindingCommand, ResolvedKeybindingsConfig } from "@infinitus/contracts";
+import type {
+  KeybindingCommand,
+  ResolvedKeybindingsConfig,
+} from "@infinitus/contracts/keybindings";
 
 import { resolveShortcutCommand, type ShortcutMatchContext } from "../keybindings";
 import { isEditableFocused } from "../lib/editableFocus";

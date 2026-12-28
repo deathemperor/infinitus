@@ -7,7 +7,7 @@ import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
 import * as Tracer from "effect/Tracer";
 
-import { T3_PROJECT_FILE_NAME } from "@infinitus/contracts";
+import { T3_PROJECT_FILE_NAME } from "@infinitus/contracts/t3ProjectFile";
 
 import * as WorkspacePaths from "../workspace/WorkspacePaths.ts";
 import * as ProjectFaviconResolver from "./ProjectFaviconResolver.ts";

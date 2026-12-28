@@ -8,7 +8,8 @@ import {
   PairingApprovalCreated,
   PairingApprovalPollResult,
 } from "@infinitus/contracts/infinitusPairing";
-import { Option, Schema } from "effect";
+import * as Option from "effect/Option";
+import * as Schema from "effect/Schema";
 
 import { buildPairingUrl } from "../connection/pairing";
 

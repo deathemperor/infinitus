@@ -6,7 +6,8 @@ import * as NodePath from "node:path";
 
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { AuthStandardClientScopes, ORCHESTRATION_PROTOCOL_VERSION } from "@infinitus/contracts";
+import { AuthStandardClientScopes } from "@infinitus/contracts/auth";
+import { ORCHESTRATION_PROTOCOL_VERSION } from "@infinitus/contracts/environment";
 import * as NetService from "@infinitus/shared/Net";
 import { PRODUCT_NAME } from "@infinitus/shared/productName";
 import * as HostProcess from "@infinitus/shared/HostProcess";
@@ -19,8 +20,9 @@ import * as Fiber from "effect/Fiber";
 import * as Layer from "effect/Layer";
 import * as Sink from "effect/Sink";
 import * as Stream from "effect/Stream";
-import { FetchHttpClient } from "effect/http";
-import { ChildProcess, ChildProcessSpawner } from "effect/process";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
+import * as ChildProcess from "effect/process/ChildProcess";
+import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as TestClock from "effect/testing/TestClock";
 import * as TestConsole from "effect/testing/TestConsole";
 

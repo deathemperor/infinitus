@@ -1,7 +1,7 @@
 import { parseThreadKey, threadKey } from "@infinitus/client-runtime/state/entities";
 import type { EnvironmentThread } from "@infinitus/client-runtime/state/shell";
-import type { ScopedThreadRef } from "@infinitus/contracts";
-import { Atom } from "effect/reactivity";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
+import * as Atom from "effect/reactivity/Atom";
 
 import { preferencesAtom, preferencesLoadedAtom } from "../../state/preferences.ts";
 import { environmentThreadDetails } from "../../state/threads.ts";

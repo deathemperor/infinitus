@@ -28,6 +28,7 @@ function harness() {
     findActiveManagedForEnvironment: () => Effect.succeed([]),
     setHoldWebhooksWhileOffline: () => Effect.void,
     updateLiveActivityPreference: () => Effect.die("unused updateLiveActivityPreference"),
+    getWithAllocationForUser: () => Effect.die("unused getWithAllocationForUser"),
     listForUser: ({ userId }) =>
       Effect.succeed(
         (LINKS[userId] ?? []).map((l) => ({

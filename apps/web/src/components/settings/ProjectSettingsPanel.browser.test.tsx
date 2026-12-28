@@ -6,14 +6,12 @@ import type {
 import {
   AuthOrchestrationOperateScope,
   AuthSettingsWriteScope,
-  DEFAULT_SERVER_SETTINGS,
-  EnvironmentId,
-  ProjectId,
-  ProviderInstanceId,
   type AuthEnvironmentScope,
   type AuthSessionState,
-} from "@infinitus/contracts";
-import { DEFAULT_CLIENT_SETTINGS } from "@infinitus/contracts/settings";
+} from "@infinitus/contracts/auth";
+import { EnvironmentId, ProjectId } from "@infinitus/contracts/baseSchemas";
+import { ProviderInstanceId } from "@infinitus/contracts/providerInstance";
+import { DEFAULT_SERVER_SETTINGS, DEFAULT_CLIENT_SETTINGS } from "@infinitus/contracts/settings";
 import { DEFAULT_RESOLVED_KEYBINDINGS } from "@infinitus/shared/keybindings";
 import {
   createMemoryHistory,
@@ -23,7 +21,8 @@ import {
   RouterProvider,
 } from "@tanstack/react-router";
 import * as Cause from "effect/Cause";
-import { AsyncResult, Atom } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
 
@@ -86,6 +85,15 @@ vi.mock(import("~/state/entities"), async (original) => ({
   useServerConfigs: (() =>
     new Map(
       environments.map((environment) => [environment.environmentId, environment.serverConfig]),
+    )) as never,
+  useProjectOrganizationEnvironmentIds: (() =>
+    new Set(
+      environments
+        .filter(
+          (environment) =>
+            environment.serverConfig?.environment.capabilities.projectOrganization === true,
+        )
+        .map((environment) => environment.environmentId),
     )) as never,
   waitForProjectRemoval: async () => true,
 }));
@@ -420,6 +428,24 @@ describe("project settings permissions", () => {
     await vi.waitFor(() => expect(state.releaseUploads).toHaveBeenCalledOnce());
     expect(state.clearDraft).toHaveBeenCalledOnce();
     expect(screen.router.state.location.href).toBe(initialHref);
+  });
+
+  it("does not navigate when removal finishes after leaving for another project", async () => {
+    setup();
+    state.projects = [state.projects[0]!];
+    const deletion = deferred<AsyncResult.Success<void>>();
+    state.delete.mockReturnValueOnce(deletion.promise);
+    await using screen = await mountPanel();
+
+    await userEvent.click(page.getByRole("button", { name: "Remove project" }));
+    await vi.waitFor(() => expect(state.delete).toHaveBeenCalledOnce());
+    await screen.router.navigate({ to: "/settings/projects", search: { project: "another" } });
+    await act(async () => deletion.resolve(AsyncResult.success(undefined)));
+
+    await vi.waitFor(() => expect(state.releaseUploads).toHaveBeenCalledOnce());
+    await vi.waitFor(() =>
+      expect(screen.router.state.location.search).toEqual({ project: "another" }),
+    );
   });
 
   it("moves a draft on the removed checkout to a remaining checkout of the group", async () => {

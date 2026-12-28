@@ -1,5 +1,5 @@
 import { scopeProjectRef } from "@infinitus/client-runtime/environment";
-import type { DesktopDeepLink } from "@infinitus/contracts";
+import type { DesktopDeepLink } from "@infinitus/contracts/ipc";
 import { useNavigate } from "@tanstack/react-router";
 import { useEffect, useEffectEvent, useRef } from "react";
 

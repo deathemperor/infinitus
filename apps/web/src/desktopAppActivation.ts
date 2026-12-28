@@ -1,13 +1,13 @@
+import type { EnvironmentId, ProjectId, ThreadId } from "@infinitus/contracts/baseSchemas";
 import type {
   DesktopAppActivationFailure,
   DesktopAppActivationRequest,
   DesktopAppActivationResponse,
-  EnvironmentId,
+} from "@infinitus/contracts/desktopAppActivation";
+import type {
   ExecutionEnvironmentPlatformOs,
-  ProjectId,
   ScopedProjectRef,
-  ThreadId,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/environment";
 import { PRODUCT_NAME } from "@infinitus/shared/productName";
 
 export interface DesktopAppActivationProject {

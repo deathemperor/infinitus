@@ -1,4 +1,4 @@
-import type { ExecutionEnvironmentDescriptor } from "@infinitus/contracts";
+import type { ExecutionEnvironmentDescriptor } from "@infinitus/contracts/environment";
 import { describe, expect, it } from "@effect/vitest";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";

@@ -1,9 +1,6 @@
-import {
-  ProviderDriverKind,
-  ProviderInstanceId,
-  type ProviderOptionSelection,
-  type ServerProviderModel,
-} from "@infinitus/contracts";
+import type { ProviderOptionSelection } from "@infinitus/contracts/model";
+import { ProviderDriverKind, ProviderInstanceId } from "@infinitus/contracts/providerInstance";
+import type { ServerProviderModel } from "@infinitus/contracts/server";
 import { createModelCapabilities } from "@infinitus/shared/model";
 import { useState } from "react";
 import { createPortal } from "react-dom";

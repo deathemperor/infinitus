@@ -1,4 +1,4 @@
-import { AuthAccessWriteScope, AuthStandardClientScopes } from "@infinitus/contracts";
+import { AuthAccessWriteScope, AuthStandardClientScopes } from "@infinitus/contracts/auth";
 import type { InfinitusManifestCommand, InfinitusSnapshot } from "@infinitus/contracts/infinitus";
 import { it as effectIt } from "@effect/vitest";
 import * as Context from "effect/Context";

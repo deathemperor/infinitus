@@ -10,18 +10,18 @@ import {
   type VoiceInputState,
 } from "@infinitus/client-runtime/voice-input";
 import type { PreparedConnection } from "@infinitus/client-runtime/connection";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import { EnvironmentInternalError } from "@infinitus/contracts/environmentHttp";
+import { type ClientSettings, DEFAULT_CLIENT_SETTINGS } from "@infinitus/contracts/settings";
 import type {
   CloudSpeechModelId,
   CloudSpeechProvider,
-  ClientSettings,
-  EnvironmentId,
   EnvironmentSpeechStatus,
   SpeechCustomWords,
   SpeechPostProcessingOptions,
   SpeechStreamText,
   SpeechTranscriptionOptions,
-} from "@infinitus/contracts";
-import { DEFAULT_CLIENT_SETTINGS, EnvironmentInternalError } from "@infinitus/contracts";
+} from "@infinitus/contracts/speech";
 import { resolveSpeechVocabulary } from "@infinitus/shared/speech";
 import * as Schema from "effect/Schema";
 import { useEffect, useSyncExternalStore } from "react";

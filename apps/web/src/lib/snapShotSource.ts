@@ -1,4 +1,7 @@
-import type { SnapShotAccessibilityNode, SnapShotSource } from "@infinitus/contracts";
+import type {
+  SnapShotAccessibilityNode,
+  SnapShotSource,
+} from "@infinitus/contracts/chatAttachment";
 
 export function resizeSnapShotSource(
   source: SnapShotSource,

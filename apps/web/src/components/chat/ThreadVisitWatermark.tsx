@@ -3,8 +3,8 @@ import { scopedThreadKey } from "@infinitus/client-runtime/environment";
 import { parseThreadKey, threadKey } from "@infinitus/client-runtime/state/entities";
 import { threadWokeAt } from "@infinitus/client-runtime/state/thread-settled";
 import { createThreadVisitTracker } from "@infinitus/client-runtime/state/thread-visits";
-import { type ScopedThreadRef } from "@infinitus/contracts";
-import { Atom } from "effect/reactivity";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
+import * as Atom from "effect/reactivity/Atom";
 
 import { environmentCatalog } from "../../connection/catalog";
 import { useThreadHtmlPreviewTheme } from "../../hooks/useHtmlRenderTheme";

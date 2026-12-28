@@ -1,4 +1,4 @@
-import type { UsageProviderKind } from "@infinitus/contracts";
+import type { UsageProviderKind } from "@infinitus/contracts/usage";
 import type { TranscriptUsageFormat } from "@infinitus/provider-core/server/usage";
 import { piUsageFormat } from "@infinitus/provider-pi/server/usage";
 import { grokUsageFormat } from "./grokTranscriptUsage.ts";

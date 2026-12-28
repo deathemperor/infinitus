@@ -3,7 +3,7 @@
 import { describe, expect, it } from "@effect/vitest";
 
 import { UsageAggregator } from "./usageAggregation.ts";
-import { priceUsage, type RateTable } from "./usagePricing.ts";
+import { priceUsageWithCacheSavings, type RateTable } from "./usagePricing.ts";
 import type { UsageRecord } from "@infinitus/provider-core/server/usage";
 
 const rates: RateTable = new Map([
@@ -62,7 +62,7 @@ function aggregate(records: readonly UsageRecord[]) {
 
 describe("UsageAggregator account attribution", () => {
   it("attributes Claude records to the account the hook names, the rest to unattributed or notClaude", () => {
-    const oneRecordUsd = priceUsage(rates, record()).costUsd;
+    const oneRecordUsd = priceUsageWithCacheSavings(rates, record()).costUsd;
     const aggregator = new UsageAggregator({
       timeZone: "UTC",
       sinceDay: "2026-08-01",

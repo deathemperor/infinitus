@@ -1,15 +1,11 @@
+import { ProviderDriverKind, type ProviderInstanceId } from "@infinitus/contracts/providerInstance";
 import {
-  AntigravitySettings,
-  ClaudeSettings,
-  CodexSettings,
-  ProviderDriverKind,
   type ProviderInstallCancelInput,
   type ProviderInstallState,
-  type ProviderInstanceId,
-  ProviderSetupError,
   type ProviderSetupInput,
-} from "@infinitus/contracts";
-import { PRODUCT_NAME } from "@infinitus/shared/productName";
+  ProviderSetupError,
+} from "@infinitus/contracts/providerSetup";
+import { AntigravitySettings, ClaudeSettings, CodexSettings } from "@infinitus/contracts/settings";
 import { resolveCommandPath } from "@infinitus/shared/shell";
 import type { VendorCliInstallDriver } from "@infinitus/shared/vendorCliInstall";
 import * as Context from "effect/Context";
@@ -32,6 +28,7 @@ import {
   mergeProviderInstanceEnvironment,
   withVendorCliInstallPath,
 } from "@infinitus/provider-core/server/instanceEnvironment";
+import { PRODUCT_NAME } from "@infinitus/shared/productName";
 
 const ANTIGRAVITY = ProviderDriverKind.make("antigravity");
 const CODEX = ProviderDriverKind.make("codex");
@@ -221,7 +218,7 @@ const make = Effect.fn("makeProviderInstallation")(function* () {
       new ProviderSetupError({
         instanceId,
         operation,
-        detail: `This instance uses a custom executable. Clear its binary path to manage installation in ${PRODUCT_NAME}.`,
+        detail: `This provider runs a custom executable. Clear Command in its settings to manage installation in ${PRODUCT_NAME}.`,
       });
     // The vendor scripts install into these folders, so their verify step must look there too.
     const env = yield* withVendorCliInstallPath(

@@ -1,4 +1,4 @@
-import type { DesktopUpdateState } from "@infinitus/contracts";
+import type { DesktopUpdateState } from "@infinitus/contracts/ipc";
 import { useMessages } from "gt-react";
 import { useRef } from "react";
 

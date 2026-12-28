@@ -1,4 +1,5 @@
-import type { EnvironmentId, PullRequestLinkedThreadsResult } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { PullRequestLinkedThreadsResult } from "@infinitus/contracts/pullRequest";
 
 import type { DraftId } from "./composerDraftStore";
 import {

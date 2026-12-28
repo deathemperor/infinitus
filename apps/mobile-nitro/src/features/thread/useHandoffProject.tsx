@@ -6,12 +6,10 @@ import {
 import {
   AuthOrchestrationOperateScope,
   AuthSourceControlWriteScope,
-  type EnvironmentId,
-  type ProjectId,
-  type ScopedThreadRef,
-  type ThreadHandoffProjectChoice,
-  type TurnItemId,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/auth";
+import type { EnvironmentId, ProjectId, TurnItemId } from "@infinitus/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
+import type { ThreadHandoffProjectChoice } from "@infinitus/contracts/rpc";
 import { withoutRemoteUrlCredentials } from "@infinitus/shared/cloneUrl";
 import { msg } from "gt-i18n";
 import { useState } from "react";

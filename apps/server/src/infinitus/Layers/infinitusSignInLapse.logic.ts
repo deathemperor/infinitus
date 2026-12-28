@@ -1,4 +1,4 @@
-import type { OrchestrationV2TurnItem } from "@infinitus/contracts";
+import type { OrchestrationV2TurnItem } from "@infinitus/contracts/orchestrationV2";
 import type { InfinitusManifestCommand } from "@infinitus/contracts/infinitus";
 
 // The broker's own output text, matched verbatim; a literal em dash here trips

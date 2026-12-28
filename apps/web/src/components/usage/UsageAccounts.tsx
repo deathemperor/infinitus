@@ -1,7 +1,7 @@
 import { useAtomValue } from "@effect/atom-react";
 import { infinitusCapabilityOf } from "@infinitus/client-runtime/state/infinitusAccounts";
 import type { EnvironmentUsageStatus } from "@infinitus/client-runtime/state/usage-selection";
-import type { UsageAccountAttribution } from "@infinitus/contracts";
+import type { UsageAccountAttribution } from "@infinitus/contracts/usage";
 import { formatCount, formatPercent, formatTokens, formatUsd } from "@infinitus/shared/usageFormat";
 import { CircleHelpIcon } from "lucide-react";
 

@@ -3,13 +3,12 @@ import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import {
   EnvironmentVoiceBodyLimit,
-  AuthStandardClientScopes,
-  type AuthEnvironmentScope,
-  AuthSessionId,
   EnvironmentAuthenticatedAuth,
   EnvironmentAuthenticatedPrincipal,
   EnvironmentHttpApi,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/environmentHttp";
+import { AuthStandardClientScopes, type AuthEnvironmentScope } from "@infinitus/contracts/auth";
+import { AuthSessionId } from "@infinitus/contracts/baseSchemas";
 import { it as effectIt } from "@effect/vitest";
 import type * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -17,7 +16,7 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Stream from "effect/Stream";
-import { HttpApiTest } from "effect/http-api";
+import * as HttpApiTest from "effect/http-api/HttpApiTest";
 import { describe, expect } from "vite-plus/test";
 
 import * as EnvironmentAuth from "../../auth/EnvironmentAuth.ts";

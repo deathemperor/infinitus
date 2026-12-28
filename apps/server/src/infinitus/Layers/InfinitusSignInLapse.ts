@@ -1,4 +1,5 @@
-import type { OrchestrationV2TurnItem, ThreadId } from "@infinitus/contracts";
+import type { OrchestrationV2TurnItem } from "@infinitus/contracts/orchestrationV2";
+import type { ThreadId } from "@infinitus/contracts/baseSchemas";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Duration from "effect/Duration";

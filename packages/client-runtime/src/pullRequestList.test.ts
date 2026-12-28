@@ -1,9 +1,7 @@
 import { describe, expect, it } from "@effect/vitest";
-import {
-  ProjectId,
-  SourceControlProviderKind,
-  type PullRequestListEntry,
-} from "@infinitus/contracts";
+import { ProjectId } from "@infinitus/contracts/baseSchemas";
+import type { PullRequestListEntry } from "@infinitus/contracts/pullRequest";
+import { SourceControlProviderKind } from "@infinitus/contracts/sourceControl";
 
 import {
   DEFAULT_PR_LIST_CONTROLS,

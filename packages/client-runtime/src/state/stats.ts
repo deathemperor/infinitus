@@ -1,6 +1,8 @@
-import type { EnvironmentId, StatsRequest, StatsSnapshot } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { StatsRequest, StatsSnapshot } from "@infinitus/contracts/stats";
 import * as Option from "effect/Option";
-import { AsyncResult, Atom } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 import type { createEnvironmentPresentationAtoms } from "./presentation.ts";
 import type { createServerEnvironmentAtoms } from "./server.ts";
 

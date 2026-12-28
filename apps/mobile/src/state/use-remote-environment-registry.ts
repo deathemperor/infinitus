@@ -2,11 +2,12 @@ import * as Dialog from "../components/ui/Dialog";
 import { errorDisplayMessage } from "@infinitus/client-runtime/errors";
 import { useAtomValue } from "@effect/atom-react";
 import { Discovery } from "@infinitus/client-runtime/relay";
-import type { EnvironmentId } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import { CONNECT_NAME, PRODUCT_NAME } from "@infinitus/shared/productName";
 import * as Cause from "effect/Cause";
 import { getMessages, useMessages, msg, type Msg, type M } from "gt-react-native";
-import { AsyncResult, Atom } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 import { runAtomCommand } from "@infinitus/client-runtime/state/runtime";
 
 import { hasCloudPublicConfig } from "../features/cloud/publicConfig";

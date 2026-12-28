@@ -1,4 +1,5 @@
-import { ThreadId, type AssetResource } from "@infinitus/contracts";
+import { ThreadId } from "@infinitus/contracts/baseSchemas";
+import type { AssetResource } from "@infinitus/contracts/assets";
 import { describe, expect, it } from "vite-plus/test";
 
 import { PREVIEW_URL_REUSE_MARGIN_MS, reusablePreviewUrl } from "./previewUrlReuse.logic";

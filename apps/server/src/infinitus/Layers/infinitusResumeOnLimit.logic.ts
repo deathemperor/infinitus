@@ -1,11 +1,10 @@
+import type { ModelSelection } from "@infinitus/contracts/modelSelection";
+import type { OrchestrationV2ThreadShell } from "@infinitus/contracts/orchestrationV2";
 import type {
-  ModelSelection,
-  OrchestrationV2ThreadShell,
   ProviderInstanceConfigMap,
   ProviderInstanceId,
-  RunId,
-  ThreadId,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/providerInstance";
+import type { RunId, ThreadId } from "@infinitus/contracts/baseSchemas";
 import type {
   InfinitusFleet,
   InfinitusLimitStop,

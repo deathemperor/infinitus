@@ -1,4 +1,5 @@
-import { DEFAULT_SERVER_SETTINGS, ProjectId, type PromptSnippet } from "@infinitus/contracts";
+import { DEFAULT_SERVER_SETTINGS, type PromptSnippet } from "@infinitus/contracts/settings";
+import { ProjectId } from "@infinitus/contracts/baseSchemas";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

@@ -1,12 +1,9 @@
-import {
-  CommandId,
-  MessageId,
-  type OrchestrationV2DomainEvent,
-  type OrchestrationV2ThreadShell,
-  type ProviderInstanceId,
-  type RunId,
-  type ThreadId,
-} from "@infinitus/contracts";
+import { CommandId, MessageId, type RunId, type ThreadId } from "@infinitus/contracts/baseSchemas";
+import type {
+  OrchestrationV2DomainEvent,
+  OrchestrationV2ThreadShell,
+} from "@infinitus/contracts/orchestrationV2";
+import type { ProviderInstanceId } from "@infinitus/contracts/providerInstance";
 import type { InfinitusSnapshot } from "@infinitus/contracts/infinitus";
 import { makeDrainableWorker } from "@infinitus/shared/DrainableWorker";
 import * as Cause from "effect/Cause";

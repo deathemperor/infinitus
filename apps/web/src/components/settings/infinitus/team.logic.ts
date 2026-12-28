@@ -2,7 +2,7 @@ import type {
   InfinitusCommandInput,
   InfinitusManifestCommand,
 } from "@infinitus/contracts/infinitus";
-import { ThreadId } from "@infinitus/contracts";
+import { ThreadId } from "@infinitus/contracts/baseSchemas";
 import { InfinitusTeamExclusions } from "@infinitus/contracts/infinitus";
 import type { TeamCapability, TeamGrantCreate } from "@infinitus/contracts/relayInfinitusTeam";
 import { InfinitusTeamError } from "@infinitus/client-runtime/relay/infinitusTeam";

@@ -2,7 +2,7 @@ import {
   BearerConnectionProfile,
   BearerConnectionTarget,
 } from "@infinitus/client-runtime/connection";
-import { EnvironmentId } from "@infinitus/contracts";
+import { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import * as Option from "effect/Option";
 import { describe, expect, it } from "vite-plus/test";
 

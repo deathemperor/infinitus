@@ -1,6 +1,6 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import { it } from "@effect/vitest";
-import { RunId, ThreadId } from "@infinitus/contracts";
+import { RunId, ThreadId } from "@infinitus/contracts/baseSchemas";
 import * as FileSystem from "effect/FileSystem";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

@@ -1,5 +1,6 @@
 import { providerClients } from "@infinitus/client-runtime/provider-clients";
-import type { EnvironmentId, UsageLimitsReport } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
+import type { UsageLimitsReport } from "@infinitus/contracts/providerUsageLimits";
 import { T, useGT } from "gt-react-native";
 import { Pressable, ScrollView, View } from "react-native";
 

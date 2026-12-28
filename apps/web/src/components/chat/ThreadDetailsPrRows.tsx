@@ -1,11 +1,8 @@
 import { ThreadDetailsMoreButton } from "./ThreadDetailsControl";
-import type {
-  EnvironmentId,
-  ProjectId,
-  ScopedThreadRef,
-  ThreadPullRequestLink,
-  VcsStatusResult,
-} from "@infinitus/contracts";
+import type { EnvironmentId, ProjectId } from "@infinitus/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@infinitus/contracts/environment";
+import type { VcsStatusResult } from "@infinitus/contracts/git";
+import type { ThreadPullRequestLink } from "@infinitus/contracts/threadPullRequest";
 import type { EnvironmentProject } from "@infinitus/client-runtime/state/shell";
 import {
   pullRequestListLines,

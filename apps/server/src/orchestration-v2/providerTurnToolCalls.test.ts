@@ -1,4 +1,4 @@
-import { ProviderTurnId, TurnItemId } from "@infinitus/contracts";
+import { ProviderTurnId, TurnItemId } from "@infinitus/contracts/baseSchemas";
 import { describe, expect, it } from "vite-plus/test";
 
 import { countProviderTurnToolCalls, TOOL_CALL_TURN_ITEM_TYPES } from "./providerTurnToolCalls.ts";

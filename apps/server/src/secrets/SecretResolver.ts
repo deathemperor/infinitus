@@ -1,5 +1,5 @@
 import * as SecretResolverCore from "@infinitus/secret-provider-core/server/SecretResolver";
-import type { ServerSettings } from "@infinitus/contracts";
+import type { ServerSettings } from "@infinitus/contracts/settings";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 

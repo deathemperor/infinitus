@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
-import { type DesktopUpdateState, EnvironmentId } from "@infinitus/contracts";
+import type { DesktopUpdateState } from "@infinitus/contracts/ipc";
+import { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 
 import {
   countRunningLocalTurns,

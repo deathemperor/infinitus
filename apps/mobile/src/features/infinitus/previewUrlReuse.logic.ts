@@ -1,4 +1,4 @@
-import type { AssetResource } from "@infinitus/contracts";
+import type { AssetResource } from "@infinitus/contracts/assets";
 
 /** Time the native download needs to start before the token it carries runs out. */
 export const PREVIEW_URL_REUSE_MARGIN_MS = 60_000;

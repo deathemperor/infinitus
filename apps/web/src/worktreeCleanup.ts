@@ -1,4 +1,4 @@
-import type { VcsRemoveWorktreeResult } from "@infinitus/contracts";
+import type { VcsRemoveWorktreeResult } from "@infinitus/contracts/git";
 import { isSameOrInsideProjectPath } from "@infinitus/shared/path";
 
 import type { Project, ThreadShell } from "./types";

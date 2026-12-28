@@ -1,9 +1,10 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentId } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import type { InfinitusSnapshot, InfinitusUtilization } from "@infinitus/contracts/infinitus";
 import { decodeUtilization } from "@infinitus/client-runtime/state/infinitusUtilization";
 import * as Option from "effect/Option";
-import { AsyncResult, Atom } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 import { mSource } from "gt-react";
 
 import { appAtomRegistry } from "../rpc/atomRegistry";

@@ -1,4 +1,4 @@
-import type { ProviderInstanceConfig } from "@infinitus/contracts";
+import type { ProviderInstanceConfig } from "@infinitus/contracts/providerInstance";
 
 /** Whether the instance routes Claude through a proxy, which the advisor tool does not cross (#1232). */
 function hasAnthropicBaseUrl(instance: ProviderInstanceConfig): boolean {

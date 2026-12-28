@@ -1,8 +1,8 @@
+import type { ResourceTelemetryProcessCategory } from "@infinitus/contracts/resourceTelemetry";
 import type {
-  ResourceTelemetryProcessCategory,
   ServerProcessResourceHistoryInput,
   ServerProcessResourceHistoryResult,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/server";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -41,6 +41,7 @@ export const make = Effect.fn("makeProcessResourceMonitor")(function* () {
             pid: entry.identity.pid,
             ppid: entry.ppid,
             command: entry.command || entry.name || "unknown",
+            name: entry.command || entry.name || "unknown",
             depth: entry.depth,
             isServerRoot: entry.category === "server",
             firstSeenAt: entry.firstSeenAt,

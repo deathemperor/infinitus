@@ -1,4 +1,4 @@
-import type { PromptSnippet } from "@infinitus/contracts";
+import type { PromptSnippet } from "@infinitus/contracts/settings";
 import { useClientSettings, useEnvironmentSettings } from "../../hooks/useSettings";
 import {
   derivePhysicalProjectKey,

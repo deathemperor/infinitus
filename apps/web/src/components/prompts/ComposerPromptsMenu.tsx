@@ -1,4 +1,4 @@
-import type { PromptSnippet } from "@infinitus/contracts";
+import type { PromptSnippet } from "@infinitus/contracts/settings";
 import { useNavigate } from "@tanstack/react-router";
 import { BookmarkIcon, SettingsIcon } from "lucide-react";
 import { memo, useEffect, useRef } from "react";

@@ -2,7 +2,7 @@ import {
   type OrchestrationV2ConversationMessage,
   type OrchestrationV2RunAttempt,
   withMessageSenderNote,
-} from "@infinitus/contracts";
+} from "@infinitus/contracts/orchestrationV2";
 import type { ProviderAdapterSessionRuntime } from "@infinitus/provider-core/server/ProviderAdapter";
 import { projectComposerContextForProvider } from "@infinitus/shared/composerContextReferences";
 import * as Effect from "effect/Effect";

@@ -7,7 +7,7 @@ import {
   type UsageWindowBar,
   withFlip,
 } from "@infinitus/client-runtime/state/infinitusAccounts";
-import type { EnvironmentId } from "@infinitus/contracts";
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ActivityIndicator, Alert, Platform, Pressable, View } from "react-native";
 

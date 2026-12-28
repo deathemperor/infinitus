@@ -4,7 +4,7 @@
  * show in every `git status`, diff panel and worktree.
  * @module CaptureStore
  */
-import type { ProjectId } from "@infinitus/contracts";
+import type { ProjectId } from "@infinitus/contracts/baseSchemas";
 import {
   CaptureList,
   CaptureListFull,
