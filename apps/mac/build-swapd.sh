@@ -18,7 +18,8 @@ set -eu
 # 0.3.4: #63, #65, #67, #69 released.
 # + #71 (0.3.5): an account whose subscription lapsed reads `no-subscription` instead of an endless 403/429 backoff that looked throttled.
 # + #73: Antigravity is a provider: its accounts list, measure, add and switch, with usage read through `agy usage`.
+# 0.3.6: #73 released; no other change.
 cargo install --locked --git https://github.com/deathemperor/swapd \
-    --rev e8fb98d75bd5ec51a7962ae76c13d526b53d5b06 \
+    --rev 3e4ce37ac15f720ae066cf13500bd42e04719ffe \
     --root "$INFINITUS_ENGINE_BUILD_ROOT" swapd
 "$INFINITUS_ENGINE_BUILD_ROOT/bin/swapd" --version

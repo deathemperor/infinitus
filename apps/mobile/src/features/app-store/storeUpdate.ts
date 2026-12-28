@@ -13,7 +13,7 @@ import { whenLaunchSettled } from "../../lib/launchSettled";
 import { tryOpenExternalUrl } from "../../lib/openExternalUrl";
 import { appAtomRegistry } from "../../state/atom-registry";
 
-export const storePlatform = Platform.OS === "ios" ? "ios" : "android";
+const storePlatform = Platform.OS === "ios" ? "ios" : "android";
 
 /** The newer store release this device can install, or null. */
 export const storeUpdateAtom = Atom.make<string | null>(null).pipe(
