@@ -43,6 +43,10 @@ plan. So the relay can run inside an object, `RelayObject`, behind a front Worke
 
 - Unreachable, overloaded or reset by a deploy: requests get 503 with `retry-after`, a cron run is
   recorded as failed, and a batch is retried by the queue's own settings, then dead-lettered.
+- Requests share one object, so on Free they share its 50 outbound calls until the next event
+  arrives. A burst of calls past that fails as an unreachable upstream would: a webhook is held or
+  refused, a tunnel is not provisioned and the client can retry. If that shows up, give requests
+  more objects by hashing something into the name in `front.ts`.
 - A deploy resets running objects as it does isolates. Nothing the relay needs lives in memory.
 - The object has 128 MB and one thread for all requests. A CPU-bound request delays the others,
   which separate isolates used to absorb.
@@ -74,8 +78,10 @@ the queues but not its crons, so deploy `standby` at once.
   the front included.
 - 13,000 GB-s of object time a day is for the account too. One object awake all day is 11,060. The
   relay's objects are evicted when idle, and nothing in them may hold a timer or a socket open.
+- Queue retention cannot be set on Free. `queues.ts` declares the same 24 h, so a deploy should find
+  nothing to change; whether Cloudflare accepts the value when it creates a queue there is untested.
 - An account-deletion pass over many environments can pass 50 calls. It fails and the next pass
   continues.
 - Alchemy keeps its deploy state in a Worker of its own (`alchemy-state-store`), which passes 10 ms
-  at times. Its client retries. If deploys start failing there, Alchemy's bucket-backed store over R2
+  at times. Its client retries, so deploys should still work; that is not proven. If deploys start failing there, Alchemy's bucket-backed store over R2
   needs no Worker.

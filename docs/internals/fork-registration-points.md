@@ -619,7 +619,8 @@ pages under `docs/internals/` keep taking narratives out of these bullets.
   `batchSize` and `maxConcurrency`, and the 24 h retention of every queue in
   `queues.ts`, are Workers Free's limits, not upstream's. Rules and traps:
   `docs/internals/relay-workers-free.md`.
-- `infra/relay/src/deploymentConfig.ts` — `RELAY_FRONT_OBSERVABILITY`, the front Worker's logs.
+- `infra/relay/src/Config.ts`, `infra/relay/src/deploymentConfig.ts`, `infra/relay/.env.example`, `.github/workflows/deploy-relay.yml`, `infra/relay/README.md` — `RELAY_FRONT_MODE` and the front Worker's log settings (`docs/internals/relay-workers-free.md`).
+- `infra/relay/testkit/story/Boundaries.ts` — `drainFcmQueue` and `drainTunnelReleaseQueue` run their consumer through the fork's `decideBatch`, so the stories cover the decisions the front Worker applies.
 - `packages/client-runtime/vite.config.ts` — `testTimeout` 15 s, as in web and desktop: the routing benchmark runs at Vitest's 5 s default on our CI runners.
 - `infra/relay/src/persistence/schema.ts` — re-exports
   `../infinitusTeam/schema.ts` (#1592): `Drizzle.Schema` in `db.ts` reads
