@@ -573,15 +573,41 @@ const migrationEntries = [
     "LatestAuthoredMessageIndex",
     () => import("./Migrations/194_LatestAuthoredMessageIndex.ts"),
   ],
+<<<<<<< HEAD
   [195, "FewerEventIndexWrites", () => import("./Migrations/195_FewerEventIndexWrites.ts")],
+=======
+  [185, "FewerEventIndexWrites", () => import("./Migrations/185_FewerEventIndexWrites.ts")],
+  [186, "ResumingMessageIndex", () => import("./Migrations/186_ResumingMessageIndex.ts")],
+  [
+    187,
+    "RunningNativeSubagentIndex",
+    () => import("./Migrations/187_RunningNativeSubagentIndex.ts"),
+  ],
+  [
+    188,
+    "RefreshMultilineInlineCodeSearchText",
+    () => import("./Migrations/188_RefreshMultilineInlineCodeSearchText.ts"),
+  ],
+  [
+    189,
+    "SharedSessionSubagentIndexes",
+    () => import("./Migrations/189_SharedSessionSubagentIndexes.ts"),
+  ],
+  [190, "LaunchNotices", () => import("./Migrations/190_LaunchNotices.ts")],
+>>>>>>> upstream-sync-b050b3b734-upstream-renamed
 ] as const;
 
 export const migrationManifest = migrationEntries.map(([id, name]) => [id, name] as const);
 
 // Startup screens warn before steps that scan or rewrite every turn item, event, or message.
 const LONG_MIGRATION_IDS: ReadonlySet<number> = new Set([
+<<<<<<< HEAD
   70, 72, 74, 76, 78, 79, 82, 83, 91, 92, 95, 96, 98, 102, 104, 105, 109, 140, 143, 144, 149, 159,
   163, 171, 173, 175, 178, 191, 194, 195,
+=======
+  60, 62, 64, 66, 68, 69, 72, 73, 81, 82, 85, 86, 88, 92, 94, 95, 99, 130, 133, 134, 139, 149, 153,
+  161, 163, 165, 168, 181, 184, 185, 186, 188,
+>>>>>>> upstream-sync-b050b3b734-upstream-renamed
 ]);
 
 // The newest migration that can outlast the fixed 30-minute deadline of older service launchers on

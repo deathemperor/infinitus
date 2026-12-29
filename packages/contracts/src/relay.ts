@@ -358,9 +358,19 @@ export const RelayEnvironmentLinkRequest = Schema.Struct({
   notificationsEnabled: Schema.Boolean,
   liveActivitiesEnabled: Schema.Boolean,
   managedTunnelsEnabled: Schema.Boolean,
+<<<<<<< HEAD
 }).annotate({
   description: `Links an authenticated cloud user to an ${PRODUCT_NAME} environment.`,
 });
+=======
+  renewOnly: Schema.optional(
+    Schema.Boolean.annotate({
+      description:
+        "Set by a host that links itself again on restart. The relay refuses when the account no longer has the link, so a restart cannot undo a removal.",
+    }),
+  ),
+}).annotate({ description: "Links an authenticated cloud user to a T3 environment." });
+>>>>>>> upstream-sync-b050b3b734-upstream-renamed
 export type RelayEnvironmentLinkRequest = typeof RelayEnvironmentLinkRequest.Type;
 
 export const RelayEnvironmentLinkResponse = Schema.Struct({
@@ -383,6 +393,7 @@ export const RelayEnvironmentLinkProofInvalidReason = Schema.Literals([
   "origin_not_allowed",
   "endpoint_not_secure",
   "environment_key_mismatch",
+  "link_removed",
 ]);
 export type RelayEnvironmentLinkProofInvalidReason =
   typeof RelayEnvironmentLinkProofInvalidReason.Type;
@@ -899,6 +910,15 @@ export const RelayEnvironmentUnlinkParams = Schema.Struct({
 });
 export type RelayEnvironmentUnlinkParams = typeof RelayEnvironmentUnlinkParams.Type;
 
+export const RelayEnvironmentUnlinkQuery = Schema.Struct({
+  linkedAt: Schema.optionalKey(
+    TrimmedNonEmptyString.annotate({
+      description:
+        "The `linkedAt` the user saw. A link made since then stays, and the response is `ok: false`.",
+    }),
+  ),
+});
+
 export const RelayEnvironmentConnectResponse = Schema.Struct({
   environmentId: EnvironmentId,
   endpoint: RelayManagedEndpoint,
@@ -1234,6 +1254,7 @@ const RelayClientGroup = HttpApiGroup.make("client")
     HttpApiEndpoint.delete("unlinkEnvironment", "/v1/client/environment-links/:environmentId", {
       headers: RelayBearerRequestHeaders,
       params: RelayEnvironmentUnlinkParams,
+      query: RelayEnvironmentUnlinkQuery,
       success: RelayOkResponse,
       error: RelayAuthAndInternalErrors,
     }).annotate(OpenApi.Summary, "Unlink an environment"),

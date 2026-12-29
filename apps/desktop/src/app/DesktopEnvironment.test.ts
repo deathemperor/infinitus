@@ -3,7 +3,11 @@ import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
+<<<<<<< HEAD
 import { PRODUCT_NAME } from "@infinitus/shared/productName";
+=======
+import * as Option from "effect/Option";
+>>>>>>> upstream-sync-b050b3b734-upstream-renamed
 
 import * as DesktopEnvironment from "./DesktopEnvironment.ts";
 import * as DesktopConfig from "./DesktopConfig.ts";
@@ -74,6 +78,7 @@ describe("DesktopEnvironment", () => {
     }),
   );
 
+<<<<<<< HEAD
   it("titles every packaged build plainly; only dev and an upstream nightly carry a stage", () => {
     const branding = (isDevelopment: boolean, appVersion: string) =>
       DesktopEnvironment.resolveDesktopAppBranding({ isDevelopment, appVersion }).displayName;
@@ -84,4 +89,29 @@ describe("DesktopEnvironment", () => {
     assert.equal(branding(true, "0.5.0-alpha.1"), `${PRODUCT_NAME} (Dev)`);
     assert.equal(branding(false, "0.0.40-nightly.20260910.5"), `${PRODUCT_NAME} (Nightly)`);
   });
+=======
+  // regression: #67749
+  it.effect("expands a home-relative T3CODE_HOME the way the server does", () =>
+    Effect.gen(function* () {
+      const nested = yield* makeEnvironment({}, { T3CODE_HOME: "~/t3-data" });
+      const bare = yield* makeEnvironment({}, { T3CODE_HOME: "~" });
+
+      assert.equal(nested.stateDir, "/Users/alice/t3-data/userdata");
+      assert.equal(bare.stateDir, "/Users/alice/userdata");
+      // The AppImage link handler starts the app with this one.
+      assert.deepEqual(nested.configuredT3Home, Option.some("/Users/alice/t3-data"));
+    }),
+  );
+
+  it.effect("ignores a relative XDG_CONFIG_HOME", () =>
+    Effect.gen(function* () {
+      const environment = yield* makeEnvironment(
+        { platform: "linux", homeDirectory: "/home/alice" },
+        { XDG_CONFIG_HOME: "config" },
+      );
+
+      assert.equal(environment.appDataDirectory, "/home/alice/.config");
+    }),
+  );
+>>>>>>> upstream-sync-b050b3b734-upstream-renamed
 });
