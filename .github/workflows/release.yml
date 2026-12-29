@@ -921,7 +921,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 8
 =======
-    runs-on: blacksmith-8vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 13
 >>>>>>> upstream-sync-b050b3b734-upstream-renamed
     continue-on-error: true
