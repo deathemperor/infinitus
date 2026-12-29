@@ -13,6 +13,7 @@ import {
   subagentResultForRun,
 } from "@infinitus/provider-core/server/subagentProjection";
 import { latestRootProviderFailure } from "@infinitus/shared/orchestrationV2ThreadError";
+import { replaceHiddenModel } from "@infinitus/shared/listedModels";
 import { resolveProjectSettings } from "@infinitus/shared/projectSettings";
 import { resolveNewThreadModelSelection } from "@infinitus/shared/usageLimits";
 import * as Clock from "effect/Clock";
@@ -205,13 +206,21 @@ const make = Effect.gen(function* () {
       }
       const projectId = yield* projectIdOf(input.project);
       const defaults = yield* projectDefaults(projectId);
+      const models = { settings: defaults, providers: yield* providers.getProviders };
       const modelSelection: ModelSelection | undefined =
         input.model === undefined
           ? (resolveNewThreadModelSelection({
-              defaultSelection: defaults.defaultModelSelection,
-              fallbackSelection: defaults.fallbackModelSelection,
-              providers: yield* providers.getProviders,
-              settings: defaults,
+              defaultSelection: replaceHiddenModel(
+                models,
+                projectId,
+                defaults.defaultModelSelection,
+              ),
+              fallbackSelection: replaceHiddenModel(
+                models,
+                projectId,
+                defaults.fallbackModelSelection,
+              ),
+              ...models,
               projectId,
               now: DateTime.toEpochMillis(yield* DateTime.now),
             }).selection ?? undefined)
@@ -370,7 +379,7 @@ const make = Effect.gen(function* () {
           commandId: CommandId.make(
             `workflow:interrupt:${thread}:${target.turnId ?? ""}:${yield* Clock.currentTimeMillis}`,
           ),
-          reason: "Its workflow run was cancelled",
+          reason: options?.reason ?? "Its workflow run was cancelled",
           ...(target.turnId === undefined
             ? {}
             : { runId: target.turnId as RunId, followRestart: true }),

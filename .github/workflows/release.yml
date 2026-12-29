@@ -917,8 +917,13 @@ jobs:
     name: Write release notes
     needs: [preflight]
     if: ${{ !cancelled() && needs.preflight.result == 'success' && needs.preflight.outputs.release_channel != 'preview' && needs.preflight.outputs.previous_tag != '' }}
+<<<<<<< HEAD
     runs-on: ubuntu-24.04
     timeout-minutes: 8
+=======
+    runs-on: blacksmith-8vcpu-ubuntu-2404
+    timeout-minutes: 13
+>>>>>>> upstream-sync-6925883324-upstream-renamed
     continue-on-error: true
     permissions:
       # GitHub's generate-notes endpoint needs write access.
@@ -945,7 +950,7 @@ jobs:
 
       - name: Write release notes
         continue-on-error: true
-        timeout-minutes: 5
+        timeout-minutes: 10
         env:
           GH_TOKEN: ${{ github.token }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}

@@ -1,5 +1,7 @@
+import type { GuideDiffFocus } from "@infinitus/client-runtime/review-guide-tour";
 import type { ScheduledTaskTemplate } from "@infinitus/client-runtime/scheduled-task-templates";
 import type { IssueCandidatesTarget } from "@infinitus/client-runtime/state/issues";
+import type { TextSettingKey } from "@infinitus/client-runtime/settings-text";
 import type { DefaultBranchConfirmableAction } from "@infinitus/client-runtime/state/vcs";
 import type { AssetResource } from "@infinitus/contracts/assets";
 import type {
@@ -92,12 +94,8 @@ export type DetailRoutes = AddProjectRoutes & {
     readonly path?: string;
     /** A draft line comment written on an older head; the next line pressed moves it there. */
     readonly replacingDraftId?: string;
-    /** Lines of `path` drawn selected, as a review guide excerpt opens them. */
-    readonly focus?: {
-      readonly side: "old" | "new";
-      readonly start: number;
-      readonly end: number;
-    };
+    /** Lines of `path` drawn selected, as a guide excerpt or a comment on a line opens them. */
+    readonly focus?: GuideDiffFocus | undefined;
   };
   /** One stop of the pull request's review guide, from the guide it was opened in. */
   PullRequestGuideStop: DetailRoutes["PullRequest"] & {
@@ -326,6 +324,8 @@ export type DetailRoutes = AddProjectRoutes & {
 
 export type ServerSettingsPage = "threads" | "source-control" | "worktrees" | "maintenance";
 
+export type WritingInstructions = "sourceControlWritingStyle" | "reviewGuideInstructions";
+
 export type SettingsRoutes = {
   Settings: undefined;
   Environments: undefined;
@@ -394,10 +394,31 @@ export type SettingsRoutes = {
   AddProviderVariable: { readonly variableId: number };
   AddProviderSignIn: undefined;
   ServerSettings: { readonly page: ServerSettingsPage };
+  /** A long text of the Source control page, for everything the Settings filter selects. */
+  WritingInstructions: { readonly setting: WritingInstructions };
+  /** A text setting's form; `draft` is the unsaved text it opens with again, for the same targets. */
+  TextSetting: {
+    readonly setting: TextSettingKey;
+    readonly draft?: {
+      readonly text: string;
+      readonly opened: { readonly keys: ReadonlyArray<string>; readonly saved: string | null };
+      readonly tried: boolean;
+    };
+  };
+  /** One forge for every environment the Settings filter selects. */
+  SourceControlHost: { readonly kind: SourceControlProviderKind };
   SourceControlProvider: {
     readonly environmentId: EnvironmentId;
     readonly kind: SourceControlProviderKind;
   };
+  /** One of a forge's tokens or fields, over its page. Null adds a token. */
+  SourceControlCredential: {
+    readonly environmentId: EnvironmentId;
+    readonly kind: SourceControlProviderKind;
+    readonly credentialId: string | null;
+  };
+  /** One tracker for every environment the Settings filter selects. */
+  IssueTrackerOverview: { readonly tracker: string; readonly name: string };
   IssueTracker: {
     readonly environmentId: EnvironmentId;
     readonly tracker: string;

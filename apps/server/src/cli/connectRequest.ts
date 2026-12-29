@@ -1,5 +1,9 @@
+<<<<<<< HEAD
 import { hostRequestCode } from "@infinitus/shared/hostRequest";
 import { CONNECT_NAME, PRODUCT_NAME } from "@infinitus/shared/productName";
+=======
+import { hostRequestCode, maskHostRequestAddress } from "@infinitus/shared/hostRequest";
+>>>>>>> upstream-sync-6925883324-upstream-renamed
 import * as RelayClient from "@infinitus/shared/relayClient";
 import * as Console from "effect/Console";
 import * as DateTime from "effect/DateTime";
@@ -110,6 +114,10 @@ export const requestHostEnrollment = Effect.fn("cli.connect.request_host")(funct
   yield* requireConnectAllowed;
   const address = flags.address.trim();
   if (!ADDRESS_PATTERN.test(address)) return yield* fail("Enter a valid email address.");
+  // `--json` prints the address masked, and masking a masked address changes nothing.
+  if (address === maskHostRequestAddress(address)) {
+    return yield* fail(`${address} is masked. Enter the full email address.`);
+  }
   // An existing link stays. Unlinking first is an explicit choice.
   if (yield* HostEnrollment.isLinkedLocally) {
     return yield* Console.log(flags.json ? ALREADY_LINKED_JSON : ALREADY_LINKED);

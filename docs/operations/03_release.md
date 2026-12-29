@@ -1,5 +1,6 @@
 # Release Runbook
 
+<<<<<<< HEAD
 > **This repository does not release this way.** Infinitus ships from a
 > `v<version>` tag on `main` through `.github/workflows/infinitus-release.yml`
 > (version from the root `VERSION` file, notes from `apps/mac/CHANGELOG.md`
@@ -12,6 +13,9 @@
 > relay deployment or AUR package for Infinitus.
 
 Upstream's unified release workflow: `.github/workflows/release.yml`. Beta is a product label, not a release channel—channels remain `stable` and `nightly` (plus `preview` for maintainer test builds).
+=======
+Unified release workflow: `.github/workflows/release.yml`. Beta is a product label, not a release channel—channels remain `stable` and `nightly` (plus `preview` for maintainer test builds). Changing the label strands macOS installs older than `keepMacAppName` in `DesktopUpdates.ts`: they are renamed and do not relaunch, so wait until few remain.
+>>>>>>> upstream-sync-6925883324-upstream-renamed
 
 ## Channels and triggers
 

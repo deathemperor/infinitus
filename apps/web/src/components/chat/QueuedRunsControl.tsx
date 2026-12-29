@@ -11,7 +11,7 @@ import {
   assistantCitationsToPlainText,
   collectAssistantCitations,
 } from "@infinitus/shared/assistantCitations";
-import { collectComposerModelMentions } from "@infinitus/client-runtime/composer-model-mentions";
+import { collectModelMentionsOutsideCodeBlocks } from "@infinitus/client-runtime/composer-model-mentions";
 import { isSlashCommand } from "@infinitus/shared/composerTrigger";
 import {
   isAttachmentOnlyBootstrapPrompt,
@@ -576,7 +576,7 @@ function QueuedMessageText(props: {
   for (const { citation, start, end } of collectAssistantCitations(text)) {
     chips.push({ start, end, node: <AssistantCitationChip key={start} citation={citation} /> });
   }
-  for (const mention of collectComposerModelMentions(text)) {
+  for (const mention of collectModelMentionsOutsideCodeBlocks(text)) {
     chips.push({
       start: mention.start,
       end: mention.end,
