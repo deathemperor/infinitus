@@ -16,6 +16,7 @@ import { weekdayShortLabel } from "@infinitus/client-runtime/weekday-label";
 import { scheduledTaskDefaultModel } from "@infinitus/client-runtime/scheduled-task-model";
 import {
   SCHEDULED_TASK_TEMPLATES,
+  scheduledTaskGateScriptExample,
   type ScheduledTaskTemplate,
 } from "@infinitus/client-runtime/scheduled-task-templates";
 import { scheduledTaskWorktreeBaseRef } from "@infinitus/client-runtime/scheduled-task-worktree";
@@ -762,12 +763,15 @@ function ScheduledTaskEditor(props: {
       { reportFailure: false },
     );
     setSaving(false);
+    submissionPending.current = false;
     if (result._tag === "Failure") {
-      submissionPending.current = false;
       alertFailure(m(msg("Could not save task")), result);
       return;
     }
-    navigation.goBack();
+    if (navigation.isFocused()) navigation.goBack();
+    // A covered editor now edits the task it created, so saving again does not create another.
+    else if (task === null)
+      navigation.setParams({ environmentId: currentEnvId, taskId: result.value.task.id });
   };
 
   const scheduleOptions = [
@@ -1329,8 +1333,7 @@ function ScheduledTaskEditor(props: {
             <FormField
               key={base.gateScript}
               label={m(msg("Gate script (optional)"))}
-              // oxlint-disable-next-line t3code/no-untranslated-copy -- example shell command
-              placeholder='test -n "$(git status --porcelain)"'
+              placeholder={scheduledTaskGateScriptExample(config.environment.platform.os)}
               defaultValue={draft.gateScript}
               disabled={disabled}
               onChange={(gateScript) => updateDraft((current) => ({ ...current, gateScript }))}
