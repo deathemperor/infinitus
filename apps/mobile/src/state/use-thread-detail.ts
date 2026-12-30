@@ -6,7 +6,6 @@ import type {
   ThreadStructure,
   ThreadStructureVisibleTurnItem,
 } from "@infinitus/client-runtime/state/models";
-import type { EnvironmentThread } from "@infinitus/client-runtime/state/shell";
 import {
   EMPTY_ENVIRONMENT_THREAD_STATE,
   type EnvironmentThreadState,
@@ -21,9 +20,6 @@ import * as Atom from "effect/reactivity/Atom";
 import { environmentThreadDetails } from "./threads";
 import { useThreadSelection } from "./use-thread-selection";
 
-const EMPTY_THREAD_PROJECTION_ATOM = Atom.make<EnvironmentThread | null>(null).pipe(
-  Atom.withLabel("mobile-thread-projection:empty"),
-);
 const EMPTY_THREAD_STRUCTURE_ATOM = Atom.make<EnvironmentThreadStructure | null>(null).pipe(
   Atom.withLabel("mobile-thread-structure:empty"),
 );
@@ -135,15 +131,6 @@ export function useQuietVisibleTurnItemsValue<A>(
       : environmentThreadDetails.quietVisibleTurnItemsValueAtom(ref, select),
   );
   return ref === null ? select(EMPTY_QUIET_VISIBLE_TURN_ITEMS) : (value as A);
-}
-
-export function useSelectedThreadProjection(): EnvironmentThread | null {
-  const { selectedThreadDetailRef } = useThreadSelection();
-  return useAtomValue(
-    selectedThreadDetailRef === null
-      ? EMPTY_THREAD_PROJECTION_ATOM
-      : environmentThreadDetails.threadAtom(selectedThreadDetailRef),
-  );
 }
 
 /** Keeps its value through streamed assistant text and reasoning deltas. */

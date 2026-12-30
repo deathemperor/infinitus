@@ -1,3 +1,4 @@
+import { scopedSettingsAreMixed } from "@infinitus/client-runtime/scoped-settings";
 import { AuthSettingsWriteScope, EnvironmentAuthorizationError } from "@infinitus/contracts/auth";
 import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import {
@@ -28,7 +29,6 @@ import {
   planProjectOverridesClear,
   planScopedSettingsClear,
   planScopedSettingsPatch,
-  scopedSettingsAreMixed,
   scopedSettingsSource,
   settlePendingScopedWrites,
   type ProjectOverrideEntry,

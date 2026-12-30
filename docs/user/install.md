@@ -22,9 +22,34 @@ One command installs the server as a self-contained executable — no Node.js:
 curl -fsSL https://infinitus.run/install.sh | sh
 ```
 
+<<<<<<< HEAD
 It takes the newest release's `infinitus-<version>-linux-<arch>.tar.gz` (releases cut
 after 0.5.0-alpha.11 attach them, with `SHA256SUMS`), verifies it, unpacks it
 under `~/.infinitus/runtime` and installs the `infinitus` command into `~/.local/bin`. Then run:
+=======
+```powershell
+# Windows (PowerShell)
+irm https://t3.codes/install.ps1 | iex
+```
+
+Set `T3CODE_CHANNEL=nightly` for nightly builds or `T3CODE_VERSION=<ver>` to pin a version. On macOS and Linux, if the desktop app already set up a newer `t3`, the script keeps it unless you set one of these. To try once without installing, run `npx t3@latest` (requires Node.js; always runs the latest stable release).
+
+| Task                          | Command                                                                 |
+| ----------------------------- | ----------------------------------------------------------------------- |
+| Start server and open web app | `t3` (or `t3 ./my-project`)                                             |
+| Start server without browser  | `t3 serve`                                                              |
+| Set up remote access          | `t3 up` ([Remote access](./remote-access.md))                           |
+| Run in the background         | `t3 service install` ([Background service](./background-service.md))    |
+| Update                        | `t3 update`                                                             |
+| Reclaim database space        | `t3 doctor` ([Details](./background-service.md#reclaim-database-space)) |
+| Uninstall                     | `t3 uninstall`                                                          |
+
+If `t3` reports a server is already running, connect with `t3 pair` or pass a separate `--base-dir`. Run `t3 --help` for all commands.
+
+### Intel Macs
+
+There is no standalone `t3` binary for Intel Macs—use the desktop app, or build a server from source with `vp` ([development runbook](https://github.com/pingdotgg/t3code/blob/main/docs/operations/00_development.md#first-checkout)):
+>>>>>>> upstream-sync-20bf9468bb-upstream-renamed
 
 ```bash
 infinitus
@@ -122,18 +147,19 @@ If a working CLI times out during Infinitus's readiness check, increase its prob
 T3CODE_CODEX_PROBE_TIMEOUT_MS=60000 T3CODE_CLAUDE_PROBE_TIMEOUT_MS=60000 t3 serve
 ```
 
-| Provider     | Environment variable                   |
-| ------------ | -------------------------------------- |
-| Codex        | `T3CODE_CODEX_PROBE_TIMEOUT_MS`        |
-| Claude       | `T3CODE_CLAUDE_PROBE_TIMEOUT_MS`       |
-| Grok Build   | `T3CODE_CURSOR_PROBE_TIMEOUT_MS`       |
-| Antigravity  | `T3CODE_ANTIGRAVITY_PROBE_TIMEOUT_MS`  |
-| Kiro         | `T3CODE_KIRO_PROBE_TIMEOUT_MS`         |
-| fx           | `T3CODE_FX_PROBE_TIMEOUT_MS`           |
-| Pi           | `T3CODE_PI_PROBE_TIMEOUT_MS`           |
-| Muse Code    | `T3CODE_MUSE_PROBE_TIMEOUT_MS`         |
-| OpenCode     | `T3CODE_OPENCODE_PROBE_TIMEOUT_MS`     |
-| ACP Registry | `T3CODE_ACP_REGISTRY_PROBE_TIMEOUT_MS` |
+| Provider       | Environment variable                   |
+| -------------- | -------------------------------------- |
+| Codex          | `T3CODE_CODEX_PROBE_TIMEOUT_MS`        |
+| Claude         | `T3CODE_CLAUDE_PROBE_TIMEOUT_MS`       |
+| Grok Build     | `T3CODE_CURSOR_PROBE_TIMEOUT_MS`       |
+| Antigravity    | `T3CODE_ANTIGRAVITY_PROBE_TIMEOUT_MS`  |
+| Kiro           | `T3CODE_KIRO_PROBE_TIMEOUT_MS`         |
+| fx             | `T3CODE_FX_PROBE_TIMEOUT_MS`           |
+| Pi             | `T3CODE_PI_PROBE_TIMEOUT_MS`           |
+| Muse Code      | `T3CODE_MUSE_PROBE_TIMEOUT_MS`         |
+| OpenCode       | `T3CODE_OPENCODE_PROBE_TIMEOUT_MS`     |
+| GitHub Copilot | `T3CODE_COPILOT_PROBE_TIMEOUT_MS`      |
+| ACP Registry   | `T3CODE_ACP_REGISTRY_PROBE_TIMEOUT_MS` |
 
 ## Next steps
 

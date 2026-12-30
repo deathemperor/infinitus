@@ -7,7 +7,11 @@ An Infinitus Connect connection passes through four stages:
 3. **The host's tunnel** (`cloudflared`) forwards the request to the host.
 4. **Infinitus on the host** answers.
 
+<<<<<<< HEAD
 When a connection fails, open **Settings → Environments**, select the environment, and choose **Details**—the first failed stage identifies the cause below. On the host itself, run `infinitus connect status` or check **Settings → Sharing & access**.
+=======
+When a connection fails, open **Settings → Environments**, select the environment, and choose **Details** (**What went wrong** on mobile)—the first failed stage identifies the cause below. On the host itself, run `t3 connect status` or check **Settings → Sharing & access**.
+>>>>>>> upstream-sync-20bf9468bb-upstream-renamed
 
 ## The host's tunnel is offline
 
@@ -49,7 +53,9 @@ The host's Infinitus Connect address failed DNS, TLS, connection, or timed out.
 
 ## This device can't reach Infinitus Connect
 
-The issue is on the client device's network:
+If the app says **Infinitus Connect did not answer in time**, Infinitus Connect itself may be slow. Wait a few minutes while Infinitus retries.
+
+If it keeps failing, or the app says **This device can't reach Infinitus Connect**, check the client device's network:
 
 1. Check for captive portals or dead Wi-Fi.
 2. Temporarily disable VPNs, firewalls, ad blockers, or DNS filters (on iPhone, test turning off Wi-Fi **Connectivity Assist**).

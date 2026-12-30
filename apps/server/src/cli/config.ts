@@ -1,3 +1,5 @@
+import * as NodeUtil from "node:util";
+
 import * as NetService from "@infinitus/shared/Net";
 import { PRODUCT_NAME } from "@infinitus/shared/productName";
 import { isWildcardHost, normalizeHostname } from "@infinitus/shared/hostClassification";
@@ -10,6 +12,7 @@ import * as OtelEnvironment from "@infinitus/shared/otelEnvironment";
 import { parsePersistedServerObservabilitySettings } from "@infinitus/shared/serverSettings";
 import { DesktopBackendBootstrap } from "@infinitus/contracts/desktopBootstrap";
 import * as Config from "effect/Config";
+import * as DateTime from "effect/DateTime";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -315,9 +318,23 @@ export const resolveServerConfig = Effect.fn("config.resolveServerConfig")(funct
   }
   const serverTracePath = env.traceFile ?? derivedPaths.serverTracePath;
   if (options?.prepareDirectories !== false) {
-    yield* fs.makeDirectory(cwd, { recursive: true });
-    yield* ServerConfig.ensureServerDirectories(derivedPaths);
-    yield* fs.makeDirectory(path.dirname(serverTracePath), { recursive: true });
+    yield* fs.makeDirectory(cwd, { recursive: true }).pipe(
+      Effect.andThen(ServerConfig.ensureServerDirectories(derivedPaths)),
+      Effect.andThen(fs.makeDirectory(path.dirname(serverTracePath), { recursive: true })),
+      // The system error under a PlatformError has the folder and the reason.
+      Effect.catchTags({
+        PlatformError: (error) => {
+          const { code, errno, path: folder } = (error.cause ?? {}) as NodeJS.ErrnoException;
+          const reason = errno
+            ? ` ${folder}: ${NodeUtil.getSystemErrorMessage(errno)} (${code})`
+            : "";
+          return new CliError.UserError({
+            cause: error,
+            userMessage: `Could not create the folder${reason}. Check the path and its permissions, or choose another folder.`,
+          });
+        },
+      }),
+    );
   }
   const persistedObservabilitySettings = yield* loadPersistedObservabilitySettings(
     derivedPaths.settingsPath,
@@ -538,8 +555,8 @@ export const resolveCliAuthConfig = (
     cliLogLevel,
     options,
   );
-  // Logs go to stdout, where --json and --token-only print, and resolving can
-  // log, for example when it sweeps abandoned attachment uploads.
+  // Keeps --json and --token-only quiet when resolving logs, for example when it sweeps
+  // abandoned attachment uploads.
   return options?.quietLogs === true
     ? resolved.pipe(Effect.provideService(References.MinimumLogLevel, "Error"))
     : resolved;
@@ -588,6 +605,12 @@ const parseDurationInput = (value: string): Duration.Duration | null => {
   return Option.isSome(decoded) ? decoded.value : null;
 };
 
+const invalidDuration = Effect.fail(
+  new SchemaIssue.InvalidValue({
+    message: "Invalid duration. Use values like 5m, 1h, 30d, or 15 minutes.",
+  }),
+);
+
 export const DurationFromString = Schema.String.pipe(
   Schema.decodeTo(
     Schema.Duration,
@@ -597,13 +620,29 @@ export const DurationFromString = Schema.String.pipe(
         if (duration !== null) {
           return Effect.succeed(duration);
         }
-        return Effect.fail(
-          new SchemaIssue.InvalidValue({
-            message: "Invalid duration. Use values like 5m, 1h, 30d, or 15 minutes.",
-          }),
-        );
+        return invalidDuration;
       },
       encode: (duration) => Effect.succeed(Duration.format(duration)),
+    }),
+  ),
+);
+
+/** A token lifetime: `Infinity` or `100000000000d` would put the expiry outside the dates a token can carry. */
+export const TtlFromString = DurationFromString.pipe(
+  Schema.decodeTo(
+    Schema.Duration,
+    SchemaTransformation.transformEffect({
+      decode: (ttl) =>
+        DateTime.now.pipe(
+          Effect.flatMap((now) =>
+            Number.isNaN(
+              DateTime.add(now, { milliseconds: Duration.toMillis(ttl) }).epochMilliseconds,
+            )
+              ? invalidDuration
+              : Effect.succeed(ttl),
+          ),
+        ),
+      encode: Effect.succeed,
     }),
   ),
 );
