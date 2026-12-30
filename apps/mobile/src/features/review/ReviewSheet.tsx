@@ -1,3 +1,4 @@
+import { useAtomValue } from "@effect/atom-react";
 import { settlePromise, squashAtomCommandFailure } from "@infinitus/client-runtime/state/runtime";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import type { EnvironmentId, ThreadId } from "@infinitus/contracts/baseSchemas";
@@ -58,6 +59,8 @@ import { NATIVE_REVIEW_DIFF_CONTENT_WIDTH } from "./nativeReviewDiffAdapter";
 import { useAppearanceCodeSurface } from "../settings/appearance/useAppearanceCodeSurface";
 import { useReviewDiffData } from "./useReviewDiffData";
 import { useReviewDiffPrewarming } from "./useReviewDiffPrewarming";
+import { useDiffColorOverrides } from "../diffs/useDiffColorOverrides";
+import { diffFilesCollapsedAtom } from "../../state/diff-preferences";
 import { useReviewFileVisibility } from "./reviewFileVisibility";
 import { useReviewSections } from "./useReviewSections";
 import { useNativeReviewDiffBridge } from "./useNativeReviewDiffBridge";
@@ -366,6 +369,7 @@ const ReviewFileNavigatorRow = function ReviewFileNavigatorRow(props: {
   readonly onSelectFile: (fileId: string | null) => void;
 }) {
   const { file, selected, onSelectFile } = props;
+  const diffColors = useDiffColorOverrides();
   const handlePress = () => {
     onSelectFile(selected ? null : file.id);
   };
@@ -385,12 +389,18 @@ const ReviewFileNavigatorRow = function ReviewFileNavigatorRow(props: {
       {file.additions > 0 || file.deletions > 0 ? (
         <View className="mt-1 flex-row gap-2">
           {file.additions > 0 ? (
-            <Text className="text-2xs font-infinitus-bold text-adaptive-emerald-700-300">
+            <Text
+              className="text-2xs font-infinitus-bold text-adaptive-emerald-700-300"
+              style={diffColors && { color: diffColors.addText }}
+            >
               +{formatDiffCount(file.additions)}
             </Text>
           ) : null}
           {file.deletions > 0 ? (
-            <Text className="text-2xs font-infinitus-bold text-adaptive-rose-700-300">
+            <Text
+              className="text-2xs font-infinitus-bold text-adaptive-rose-700-300"
+              style={diffColors && { color: diffColors.deleteText }}
+            >
               −{formatDiffCount(file.deletions)}
             </Text>
           ) : null}
@@ -618,6 +628,8 @@ export function ReviewSheet(props: ReviewSheetProps) {
     cachedViewedFileIds: selectedSection?.id
       ? reviewCache.viewedFileIdsBySection[selectedSection.id]
       : undefined,
+    startsFolded: useAtomValue(diffFilesCollapsedAtom),
+    openedPath: initialFilePath,
   });
   const { collapsedFileIds, toggleExpandedFile, toggleViewedFile, viewedFileIds } = fileVisibility;
   const [quotedToastCount, setQuotedToastCount] = useState(0);
