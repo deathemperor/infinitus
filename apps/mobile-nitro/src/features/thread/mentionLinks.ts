@@ -1,4 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
+import { composerModelMentionSources } from "@infinitus/client-runtime/composer-model-mentions";
 import { resolveProviderMentionSkillsForCwd } from "@infinitus/client-runtime/providerSkills";
 import { EnvironmentId, ThreadId } from "@infinitus/contracts/baseSchemas";
 import type { ScopedThreadRef } from "@infinitus/contracts/environment";
@@ -18,7 +19,6 @@ import { useAppearanceTypography } from "../../ui/fonts.ts";
 import { useTheme } from "../../ui/theme.ts";
 import {
   mentionCandidates,
-  mentionedModelSources,
   mentionedSkills,
   mentionLinksJson,
   type MentionLinkTarget,
@@ -107,7 +107,7 @@ export function useMentionedModels(
   environmentId: EnvironmentId,
   text: string,
 ): ReadonlyArray<MentionModel> {
-  const sources = useMemo(() => mentionedModelSources(text), [text]);
+  const sources = useMemo(() => composerModelMentionSources(text), [text]);
   return useAtomValue(
     sources.length > 0 ? modelMentionsAtom([environmentId, ...sources].join("\n")) : noModelsAtom,
   );
@@ -137,7 +137,7 @@ export function useMentionLinks(
   const { environmentId, threadId } = threadRef;
   const candidates = mentionCandidates(text);
   const sources = useMemo(
-    () => (candidates.models ? mentionedModelSources(text) : []),
+    () => (candidates.models ? composerModelMentionSources(text) : []),
     [candidates.models, text],
   );
   const threadSkills = useAtomValue(
