@@ -702,10 +702,15 @@ describe("withMessageSenderNote", () => {
           environmentId: EnvironmentId.make("e"),
           threadId: ThreadId.make("r"),
           title: "x",
+          receiverLabel: "Box",
         },
       },
       "Hi",
+<<<<<<< HEAD
       '[Infinitus: the agent in Infinitus thread "r" on linked environment "e" sent this message, not the user.]\n\nHi',
+=======
+      '[T3 Code: the agent in T3 thread "r" on linked environment "e" sent this message, not the user. You are running on "Box", not on that environment.]\n\nHi',
+>>>>>>> upstream-sync-1430533d1a-upstream-renamed
     ],
     [
       { createdBy: "user", creationSource: "web", scheduledTaskId: ScheduledTaskId.make("s") },

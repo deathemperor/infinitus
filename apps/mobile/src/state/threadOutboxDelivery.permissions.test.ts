@@ -68,6 +68,7 @@ const state = vi.hoisted(() => ({
 }));
 vi.mock("react-native", () => ({ Alert: { alert: vi.fn() } }));
 vi.mock("../components/ui/Dialog", () => ({ alert: vi.fn(), confirm: state.pendingTaskConfirm }));
+vi.mock("../features/voice-input/VoiceInputProvider", () => ({ voiceInputAtom: {} }));
 vi.mock("./shell", () => ({ environmentShell: {} }));
 vi.mock("./session", async () => {
   const { Atom } = await import("effect/reactivity");
@@ -192,9 +193,17 @@ import { appAtomRegistry } from "./atom-registry";
 import { buildPendingNewTasks } from "./pending-new-tasks-model";
 import { pendingThreadCreationOutcomesAtom } from "./pending-thread-creation";
 import { environmentSession } from "./session";
+<<<<<<< HEAD
 import { deletePendingThreadMessage } from "./delete-pending-thread-message";
 import { dispatchingQueuedMessagesAtom } from "./queued-message-dispatch";
 import { editingQueuedMessageIdsAtom } from "./use-thread-outbox";
+=======
+import {
+  dispatchingQueuedMessageIdsAtom,
+  editingQueuedMessageIdsAtom,
+  retryingQueuedMessageIdsAtom,
+} from "./use-thread-outbox";
+>>>>>>> upstream-sync-1430533d1a-upstream-renamed
 
 const sendingMessageIds = () => Object.keys(appAtomRegistry.get(dispatchingQueuedMessagesAtom));
 import { createThreadOutboxDelivery } from "./threadOutboxDelivery";
@@ -623,9 +632,19 @@ describe("queued task launches", () => {
     await settled.promise.finally(release);
   }
 
-  it("resends an unedited launch instead of handing its text back", async () => {
-    await loseLaunchReply(queuedTask());
+  it("resends an unedited launch from its Unsent row instead of handing its text back", async () => {
+    const queued = queuedTask();
+    await loseLaunchReply(queued);
+    const retrying = () => appAtomRegistry.get(retryingQueuedMessageIdsAtom);
+    let retryingDuringResend = {};
+    state.start.mockImplementationOnce(async () => {
+      retryingDuringResend = retrying();
+      return AsyncResult.success({});
+    });
     await fireRetry();
+
+    expect(retryingDuringResend).toEqual({ [queued.messageId]: true });
+    expect(retrying()).toEqual({});
 
     expect(state.draftText).toBe("Keep this draft separate");
     // The resend reuses the launch's command and message ids, so the server replays it.
