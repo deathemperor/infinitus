@@ -1,5 +1,6 @@
 # Infinitus docs
 
+<<<<<<< HEAD
 ## Using Infinitus
 
 New to Infinitus? Start with the **[User Guide & Index](./user/README.md)** for how Infinitus works, prerequisites, expectations, and the complete directory of feature guides.
@@ -30,17 +31,17 @@ New to Infinitus? Start with the **[User Guide & Index](./user/README.md)** for 
 [Codex](./user/providers-codex.md) · [Claude](./user/providers-claude.md) · [Grok Build](./user/providers-grok.md) · [Antigravity](./user/providers-antigravity.md) · [OpenCode](./user/providers-opencode.md) · [Kiro](./user/providers-kiro.md) · [Pi](./user/providers-pi.md) · [Muse Code](./user/providers-muse.md) · [fx](./user/providers-fx.md) · [GitHub Copilot](./user/providers-copilot.md) · [ACP providers](./user/providers-acp.md)
 
 ---
+=======
+[Install and sign in](user/install.md) · [Connect a phone or another computer](user/remote-access.md) · [All user guides](user/README.md#documentation-index) · [FAQ](user/faq.md)
+>>>>>>> upstream-sync-05a22e8d03-upstream-renamed
 
 ## Working on Infinitus
 
-Start with the [development runbook](./operations/00_development.md),
-[contribution policy](../CONTRIBUTING.md), and [trademark policy](../TRADEMARK.md).
+[Development](operations/00_development.md) · [Dev container](operations/01_devcontainer.md) · [Contributing](../CONTRIBUTING.md) · [Documentation policy](../AGENTS.md#documentation)
 
-Internal docs preserve architectural decisions, trust boundaries, conventions, and cross-cutting
-traps that the source alone does not explain. Most code changes do not need an internal
-documentation update. Follow the [documentation rules](../AGENTS.md#documentation) before adding
-anything.
+### Internals
 
+<<<<<<< HEAD
 ### Internals (in reading order)
 
 - [00 · Glossary](./internals/00_glossary.md)
@@ -70,3 +71,13 @@ anything.
 - [03 · Release](./operations/03_release.md)
 - [04 · Observability](./operations/04_observability.md)
 - [05 · Relay observability](./operations/05_relay-observability.md)
+=======
+- [Architecture](internals/01_architecture.md) · [Effect](internals/02_effect-services.md) · [Providers](internals/03_providers.md) · [Scripts](internals/17_scripts.md)
+- [Auth](internals/04_environment-auth.md) · [Remote](internals/05_remote.md) · [Connect](internals/06_t3-connect.md) · [Updates](internals/07_server-updates.md) · [Analytics](internals/08_product-analytics.md)
+- [Connection runtime](internals/09_connection-runtime.md) · [Web](internals/10_web-ui.md) · [Mobile](internals/11_mobile-layout.md) · [Translation](internals/14_i18n.md) · [Client parity](internals/18_client-parity.md)
+- [Testing](internals/15_testing.md) · [Performance](internals/16_performance-regressions.md)
+
+### Runbooks
+
+[Connect setup](operations/02_connect-setup.md) · [Release](operations/03_release.md) · [Server diagnostics](operations/04_observability.md) · [Relay diagnostics](operations/05_relay-observability.md)
+>>>>>>> upstream-sync-05a22e8d03-upstream-renamed

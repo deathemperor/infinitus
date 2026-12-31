@@ -2,6 +2,7 @@ import { useAtomValue } from "@effect/atom-react";
 import { errorDisplayMessage, gitCommandErrorDetail } from "@infinitus/client-runtime/errors";
 import { runAtomCommand, squashAtomCommandFailure } from "@infinitus/client-runtime/state/runtime";
 import type { EnvironmentProject } from "@infinitus/client-runtime/state/shell";
+import { mergeBranchRefPages } from "@infinitus/client-runtime/state/vcs";
 import { AuthSourceControlWriteScope } from "@infinitus/contracts/auth";
 import type { VcsListRefsResult, VcsRef } from "@infinitus/contracts/git";
 import { sanitizeNewRefName } from "@infinitus/shared/git";
@@ -87,12 +88,10 @@ function useBranchPages(project: EnvironmentProject | null, query: string) {
     const page = AsyncResult.getOrElse(result, () => null);
     return page === null ? [] : [page];
   });
-  const refs = new Map<string, VcsRef>();
-  for (const page of pages) for (const ref of page.refs) refs.set(ref.name, ref);
   const failed = results.find((result) => result._tag === "Failure");
   const nextCursor = pages.length === results.length ? (pages.at(-1)?.nextCursor ?? null) : null;
   return {
-    branches: [...refs.values()],
+    branches: mergeBranchRefPages(pages),
     loading: results.length > 0 && pages.length < results.length && failed === undefined,
     error: failed?._tag === "Failure" ? formatQueryError(failed.cause) : null,
     loadMore:
@@ -197,13 +196,17 @@ function BranchPicker(props: { readonly draft: NewChatDraft }) {
   const [query, setQuery] = useState("");
   const pages = useBranchPages(project, sanitizeNewRefName(query.trim()));
   const [switching, setSwitching] = useState<string | null>(null);
-  const selected = worktree ? context.baseBranch : context.currentBranch;
+  const selected = worktree
+    ? props.draft.pullRequestReference
+      ? null
+      : context.baseBranch
+    : context.currentBranch;
 
   const select = async (branch: VcsRef) => {
     if (switching !== null || project === null) return;
     dismissKeyboard();
     if (worktree) {
-      updateNewChat({ baseBranch: branch.name });
+      updateNewChat({ baseBranch: branch.name, pullRequestReference: undefined });
       navigation.goBack();
       return;
     }
@@ -223,7 +226,7 @@ function BranchPicker(props: { readonly draft: NewChatDraft }) {
     );
     setSwitching(null);
     if (result._tag === "Success") {
-      navigation.goBack();
+      if (navigation.isFocused()) navigation.goBack();
       return;
     }
     const error = squashAtomCommandFailure(result);
@@ -309,6 +312,7 @@ function BranchPicker(props: { readonly draft: NewChatDraft }) {
           // The outbox starts a checkout in the project folder, so another worktree's branch waits.
           const elsewhere =
             !worktree &&
+            !branch.current &&
             branch.worktreePath !== null &&
             branch.worktreePath !== project?.workspaceRoot;
           return (

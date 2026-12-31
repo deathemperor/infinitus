@@ -8,6 +8,7 @@ import * as Option from "effect/Option";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as Ref from "effect/Ref";
+import * as CliError from "effect/cli/CliError";
 import * as DatabaseMigrationProgress from "./DatabaseMigrationProgress.ts";
 import {
   DATABASE_MIGRATIONS_FINISHED_MESSAGE,
@@ -573,15 +574,43 @@ const migrationEntries = [
     "LatestAuthoredMessageIndex",
     () => import("./Migrations/194_LatestAuthoredMessageIndex.ts"),
   ],
+<<<<<<< HEAD
   [195, "FewerEventIndexWrites", () => import("./Migrations/195_FewerEventIndexWrites.ts")],
+=======
+  [185, "FewerEventIndexWrites", () => import("./Migrations/185_FewerEventIndexWrites.ts")],
+  [186, "ResumingMessageIndex", () => import("./Migrations/186_ResumingMessageIndex.ts")],
+  [
+    187,
+    "RunningNativeSubagentIndex",
+    () => import("./Migrations/187_RunningNativeSubagentIndex.ts"),
+  ],
+  [
+    188,
+    "RefreshMultilineInlineCodeSearchText",
+    () => import("./Migrations/188_RefreshMultilineInlineCodeSearchText.ts"),
+  ],
+  [
+    189,
+    "SharedSessionSubagentIndexes",
+    () => import("./Migrations/189_SharedSessionSubagentIndexes.ts"),
+  ],
+  [190, "LaunchNotices", () => import("./Migrations/190_LaunchNotices.ts")],
+  [191, "SubagentThreadIndex", () => import("./Migrations/191_SubagentThreadIndex.ts")],
+  [192, "RunInstanceExecutionOrder", () => import("./Migrations/192_RunInstanceExecutionOrder.ts")],
+>>>>>>> upstream-sync-05a22e8d03-upstream-renamed
 ] as const;
 
 export const migrationManifest = migrationEntries.map(([id, name]) => [id, name] as const);
 
 // Startup screens warn before steps that scan or rewrite every turn item, event, or message.
 const LONG_MIGRATION_IDS: ReadonlySet<number> = new Set([
+<<<<<<< HEAD
   70, 72, 74, 76, 78, 79, 82, 83, 91, 92, 95, 96, 98, 102, 104, 105, 109, 140, 143, 144, 149, 159,
   163, 171, 173, 175, 178, 191, 194, 195,
+=======
+  60, 62, 64, 66, 68, 69, 72, 73, 81, 82, 85, 86, 88, 92, 94, 95, 99, 130, 133, 134, 139, 149, 153,
+  161, 163, 165, 168, 181, 184, 185, 186, 188,
+>>>>>>> upstream-sync-05a22e8d03-upstream-renamed
 ]);
 
 // The newest migration that can outlast the fixed 30-minute deadline of older service launchers on
@@ -687,6 +716,16 @@ export function checkMigrationHistory(
   return { latest };
 }
 
+/**
+ * Callers check the tag of Effect's error, so this extends it. The message says which build to
+ * start, so the CLI prints it without a stack trace.
+ */
+class UnsupportedMigrationHistoryError extends Migrator.MigrationError {
+  override get [CliError.userMessage]() {
+    return this.message;
+  }
+}
+
 export const checkMigrations = Effect.fn("checkMigrations")(function* (throughId?: number) {
   const sql = yield* SqlClient.SqlClient;
   const tables = yield* sql`
@@ -698,7 +737,10 @@ export const checkMigrations = Effect.fn("checkMigrations")(function* (throughId
   `;
   const result = checkMigrationHistory(recorded, throughId);
   if (result.reason !== undefined) {
-    return yield* new Migrator.MigrationError({ kind: "BadState", message: result.reason });
+    return yield* new UnsupportedMigrationHistoryError({
+      kind: "BadState",
+      message: result.reason,
+    });
   }
   const divergent = recorded.flatMap(({ id, name }) => {
     const expected = manifestNames.get(id);

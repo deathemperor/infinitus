@@ -35,6 +35,7 @@ const HoldsLock = Context.Reference<boolean>("t3code-relay/testkit/PGliteRelayDb
   defaultValue: () => false,
 });
 
+<<<<<<< HEAD
 interface RelayEvent {
   openPools: number;
 }
@@ -80,6 +81,10 @@ export const asEvent = <A, E, R>(effect: Effect.Effect<A, E, R>) =>
       ),
     );
   });
+=======
+/** Runs queries as if on their own connection, so a story can hold one while others continue. */
+export const onSeparateConnection = Effect.provideService(HoldsLock, true);
+>>>>>>> upstream-sync-05a22e8d03-upstream-renamed
 
 const execSql = (pg: PGlite, sqlText: string) =>
   Effect.tryPromise({

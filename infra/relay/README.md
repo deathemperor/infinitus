@@ -1,5 +1,6 @@
 # T3 Connect Relay
 
+<<<<<<< HEAD
 > [!NOTE]
 > Sign in to T3 Connect from the app under Settings > Sharing & access.
 
@@ -48,18 +49,16 @@ Shared request and response schemas live in
 [`packages/contracts/src/relay.ts`](../../packages/contracts/src/relay.ts). Shared client-side relay
 calls live in
 [`packages/client-runtime/src/relay/managedRelay.ts`](../../packages/client-runtime/src/relay/managedRelay.ts).
+=======
+The [relay](../../docs/internals/06_t3-connect.md) brokers access and delivers notifications.
+Regular API and WebSocket traffic goes through the tunnel to the host. Check the
+[authorization boundaries](../../docs/internals/04_environment-auth.md) before changing
+credentials. Change the [database schema](src/persistence/schema.ts) and migrations together.
+>>>>>>> upstream-sync-05a22e8d03-upstream-renamed
 
 ## Working Locally
 
-Install dependencies from the repository root, then run relay-focused checks from this directory:
-
-```sh
-vp install
-cd infra/relay
-vp test run
-```
-
-To run a smaller test set while iterating:
+After `vp i` at the repository root, run `vp test run` in `infra/relay` or focus on one story:
 
 ```sh
 vp test run stories/AuthAndLinking.story.ts
@@ -84,14 +83,9 @@ Clerk never receives ephemeral user create/delete webhooks) or `RELAY_LIVE_CLERK
 (with Alchemy stage env configured) to run a full Alchemy deploy → verify → destroy cycle
 (`NO_DESTROY=1` keeps the stage for debugging).
 
-Before considering a change complete, run the repository-wide checks from the root:
-
-```sh
-vp run check
-```
-
-Backend changes should include tests. Prefer testing the real business logic with external
-dependencies represented at their boundary rather than mocking internal behavior.
+Use your own user, never the one the deploy workflow uses: a tunnel your run leaves behind counts
+against that user's limit and can block deploys. Local runs all link the same environment, so run one
+at a time per user and stage.
 
 ## Deployment
 
