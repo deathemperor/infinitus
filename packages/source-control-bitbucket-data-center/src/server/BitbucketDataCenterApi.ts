@@ -8,6 +8,7 @@ import {
   parseGitRemoteHost,
   readSourceControlHostSettings,
 } from "@infinitus/source-control-core/shared/definition";
+import { decodeGitRemotePathSeparators } from "@infinitus/shared/git";
 import { isSshRemoteUrl } from "@infinitus/shared/sourceControl";
 import * as Cache from "effect/Cache";
 import * as Clock from "effect/Clock";
@@ -163,7 +164,9 @@ function sshEndpoint(
 ): { hostname: string; port: string | null; path: string } | null {
   const hostname = parseGitRemoteHost(remoteUrl)?.hostname;
   if (hostname === undefined) return null;
-  const url = /^ssh:\/\//iu.test(remoteUrl) ? URL.parse(remoteUrl) : null;
+  const url = /^ssh:\/\//iu.test(remoteUrl)
+    ? URL.parse(decodeGitRemotePathSeparators(remoteUrl))
+    : null;
   return url === null
     ? { hostname, port: null, path: remoteUrl.slice(remoteUrl.indexOf(":") + 1) }
     : { hostname, port: url.port || null, path: url.pathname };
