@@ -1,6 +1,7 @@
 import { sourceControlClients } from "@infinitus/client-runtime/source-control-clients";
 import { trimMessageText } from "@infinitus/shared/model";
 import { changeRequestTermKind } from "../lib/changeRequestTerm";
+import { setBackgroundUse } from "@infinitus/client-runtime/connection";
 import { errorDisplayMessage } from "@infinitus/client-runtime/errors";
 import { isBackgroundWorkRefusal } from "@infinitus/client-runtime/state/thread-execution";
 import * as Dialog from "../components/ui/Dialog";
@@ -56,6 +57,7 @@ import { appAtomRegistry } from "./atom-registry";
 import { restoredNewTaskDraftKey } from "./new-task-draft-key";
 import {
   clearPendingThreadCreationOutcome,
+  launchingCreationIds,
   pendingThreadCreationOutcomesAtom,
   recordPendingThreadCreationOutcome,
 } from "./pending-thread-creation";
@@ -183,10 +185,26 @@ function setQueuedMessageRetrying(queuedMessageId: MessageId, retrying: boolean)
   );
 }
 
+<<<<<<< HEAD
 function startDispatchAttempt(queuedMessageId: MessageId): AbortSignal {
   // An attempt in flight is sending, even while its retry count is kept.
   setQueuedMessageRetrying(queuedMessageId, false);
   return beginDispatchingQueuedMessage(queuedMessageId);
+=======
+function beginDispatchingQueuedMessage(queuedMessageId: MessageId): void {
+  appAtomRegistry.set(dispatchingQueuedMessageIdsAtom, {
+    ...appAtomRegistry.get(dispatchingQueuedMessageIdsAtom),
+    [queuedMessageId]: true,
+  });
+}
+
+function finishDispatchingQueuedMessage(queuedMessageId: MessageId): void {
+  launchingCreationIds.delete(queuedMessageId);
+  const { [queuedMessageId]: _finished, ...others } = appAtomRegistry.get(
+    dispatchingQueuedMessageIdsAtom,
+  );
+  appAtomRegistry.set(dispatchingQueuedMessageIdsAtom, others);
+>>>>>>> upstream-sync-61c9359150-upstream-renamed
 }
 
 function findThread(
@@ -867,7 +885,12 @@ export function createThreadOutboxDelivery(): {
   // unedited task whose reply was lost is resent in that workspace, not handed back.
   const launchedCreations = new Map<
     MessageId,
-    { readonly revision: number; readonly workspace: QueuedThreadCreation }
+    {
+      readonly revision: number;
+      readonly workspace: QueuedThreadCreation;
+      /** Set once the server has the task: what is left to do on this device. */
+      readonly finish?: Effect.Effect<void, DeliveryRetry>;
+    }
   >();
   // Targets the shell may have left out hold their thread family until they leave the queue, so
   // the row stays readable through dispatch.
@@ -931,9 +954,11 @@ export function createThreadOutboxDelivery(): {
       }
       blockedRecoveries.delete(queuedMessage.messageId);
       active.unsubscribe();
+      nameUnsentMessages();
       wakeThreads();
     });
     blockedRecoveries.set(queuedMessage.messageId, { message: queuedMessage, unsubscribe });
+    nameUnsentMessages();
   });
 
   const sendQueuedMessage = Effect.fn("ThreadOutbox.sendQueuedMessage")(function* (
@@ -1154,6 +1179,7 @@ export function createThreadOutboxDelivery(): {
       );
     }
     acknowledgedExistingThreadMessageIds.add(persistedMessage.messageId);
+    nameUnsentMessages();
     const outcome = yield* completeQueuedMessageDelivery(
       persistedMessage,
       deliveryRevision,
@@ -1305,10 +1331,16 @@ export function createThreadOutboxDelivery(): {
         startFromOrigin: false,
       };
     }
+<<<<<<< HEAD
     // Infinitus (fork, #1501): a delete or edit that aborted the upload
     // phase wins here; from this line on the send is off limits to both.
     if (!markDispatchingQueuedMessageSending(queuedMessage.messageId)) return;
     launchedCreations.set(persistedMessage.messageId, { revision: deliveryRevision, workspace });
+=======
+    const launch = { revision: deliveryRevision, workspace };
+    launchedCreations.set(persistedMessage.messageId, launch);
+    launchingCreationIds.add(persistedMessage.messageId);
+>>>>>>> upstream-sync-61c9359150-upstream-renamed
     const deliveryResult = yield* deliveryCommand(threadEnvironment.startTurn, {
       environmentId: queuedMessage.environmentId,
       input: buildProjectThreadStartTurnInput(
@@ -1363,6 +1395,7 @@ export function createThreadOutboxDelivery(): {
       return yield* restoreQueuedMessage(persistedMessage, failure.message);
     }
     recordPendingThreadCreationOutcome({ kind: "delivered", message: persistedMessage });
+<<<<<<< HEAD
     yield* Effect.forkDetach(pinCreatedThread(queuedMessage.environmentId, queuedMessage.threadId));
     const outcome = yield* completeQueuedMessageDelivery(
       persistedMessage,
@@ -1374,6 +1407,23 @@ export function createThreadOutboxDelivery(): {
       return yield* recoverEditedCreationAfterDelivery(persistedMessage);
     }
     if (outcome !== "removed") return yield* retryDelivery;
+=======
+    const finish = Effect.gen(function* () {
+      const outcome = yield* completeQueuedMessageDelivery(
+        persistedMessage,
+        deliveryRevision,
+        deliveredSequence(deliveryResult),
+      );
+      if (outcome === "edited") {
+        if (isEditingQueuedMessage(queuedMessage.messageId)) return;
+        return yield* recoverEditedCreationAfterDelivery(persistedMessage);
+      }
+      if (outcome !== "removed") return yield* retryDelivery;
+    });
+    launchedCreations.set(persistedMessage.messageId, { ...launch, finish });
+    nameUnsentMessages();
+    return yield* finish;
+>>>>>>> upstream-sync-61c9359150-upstream-renamed
   });
 
   /** The head of one thread's queue, as the inputs stand now. */
@@ -1426,6 +1476,10 @@ export function createThreadOutboxDelivery(): {
     }
     if (retryNotBefore(messageId) > Date.now()) {
       return { _tag: "Wait", until: retryNotBefore(messageId) };
+    }
+    const launched = launchedCreations.get(messageId);
+    if (launched?.finish && launched.revision === threadOutboxRevision(messageId)) {
+      return { _tag: "Dispatch", messageId, run: launched.finish };
     }
     let thread = findThread(threads, nextQueuedMessage);
     if (thread && scopedThreadKey(thread.environmentId, thread.id) !== threadKey) {
@@ -1647,13 +1701,40 @@ export function createThreadOutboxDelivery(): {
               error,
             }).pipe(Effect.as(false)),
           ),
-          Effect.ensuring(Effect.sync(() => finishDispatchingQueuedMessage(step.messageId))),
+          Effect.ensuring(
+            Effect.sync(() => {
+              // An accepted message whose removal failed stays locked: editing it would send it twice.
+              if (acknowledgedExistingThreadMessageIds.has(step.messageId)) return;
+              finishDispatchingQueuedMessage(step.messageId);
+            }),
+          ),
           Effect.uninterruptible,
         );
         if (sent) clearRetry(step.messageId);
         else scheduleRetry(step.messageId);
       }),
     );
+
+  /** Keeps the machines in use that still have to get a message, also while the app is closed. */
+  function nameUnsentMessages(): void {
+    if (disposed) return;
+    const { queuedMessagesByThreadKey, editingQueuedMessageIds } =
+      appAtomRegistry.get(deliveryInputsAtom);
+    setBackgroundUse(
+      "messages",
+      // A thread sends in order, so a head that waits for the user holds the rest of its queue.
+      Object.values(queuedMessagesByThreadKey).flatMap(([head]) =>
+        head &&
+        !editingQueuedMessageIds[head.messageId] &&
+        !acknowledgedExistingThreadMessageIds.has(head.messageId) &&
+        !launchedCreations.get(head.messageId)?.finish &&
+        blockedRecoveries.get(head.messageId)?.message !== head &&
+        (head.creation === undefined || isQueuedThreadCreationSendable(head))
+          ? [head.environmentId]
+          : [],
+      ),
+    );
+  }
 
   function wakeThreads(): void {
     for (const { wake } of threadFibers.values()) wake.openUnsafe();
@@ -1682,13 +1763,20 @@ export function createThreadOutboxDelivery(): {
       }
     }
     readyEnvironmentIds = ready;
+    nameUnsentMessages();
 
     const queuedMessageIds = new Set(queued.map((message) => message.messageId));
     for (const messageId of acknowledgedExistingThreadMessageIds) {
-      if (!queuedMessageIds.has(messageId)) acknowledgedExistingThreadMessageIds.delete(messageId);
+      if (queuedMessageIds.has(messageId)) continue;
+      acknowledgedExistingThreadMessageIds.delete(messageId);
+      finishDispatchingQueuedMessage(messageId);
     }
     for (const messageId of launchedCreations.keys()) {
       if (!queuedMessageIds.has(messageId)) launchedCreations.delete(messageId);
+    }
+    // Removing a delivered message interrupts its fiber before the fiber can clear the retry.
+    for (const messageId of retries.keys()) {
+      if (!queuedMessageIds.has(messageId)) clearRetry(messageId);
     }
     for (const [messageId, release] of familyMounts) {
       if (!queuedMessageIds.has(messageId)) {
@@ -1740,6 +1828,7 @@ export function createThreadOutboxDelivery(): {
     dispose: () => {
       disposed = true;
       stopDelivering();
+      setBackgroundUse("messages", []);
       stopCollectingOutcomes();
       for (const { fiber } of threadFibers.values()) {
         if (fiber !== undefined) Effect.runFork(Fiber.interrupt(fiber));

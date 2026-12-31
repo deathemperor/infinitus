@@ -95,8 +95,15 @@ const layerRelayApi = Layer.mergeAll(
 );
 
 /**
+<<<<<<< HEAD
  * Full relay domain runtime. What it still requires is only its external boundaries: database,
  * configuration, identity, HTTP, Cloudflare clients, queues, email, hook inbox, team transcripts.
+=======
+ * Full relay domain runtime composed from only its external boundaries
+ * (`RelayDb`, `RelayConfiguration`, `IdentityProvider`, `HttpClient`,
+ * `ManagedEndpointTunnelClient`, `ManagedEndpointDnsClient`, `HookInbox`,
+ * `AccountEmails`, `ApnsDeliveryQueueSender`, `FcmDeliveryQueueSender`, `SharedCache`).
+>>>>>>> upstream-sync-61c9359150-upstream-renamed
  */
 export const layerRelayRuntime = Layer.empty.pipe(
   Layer.provideMerge(MobileRegistrations.layer),

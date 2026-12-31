@@ -52,6 +52,7 @@ export type RelayAgentAwarenessPhase = typeof RelayAgentAwarenessPhase.Type;
 
 export const RelayAgentAwarenessPreferences = Schema.Struct({
   liveActivitiesEnabled: Schema.Boolean,
+  liveActivityEnvironmentId: Schema.optionalKey(EnvironmentId),
   notificationsEnabled: Schema.Boolean,
   notifyOnApproval: Schema.Boolean,
   notifyOnInput: Schema.Boolean,
@@ -358,9 +359,19 @@ export const RelayEnvironmentLinkRequest = Schema.Struct({
   notificationsEnabled: Schema.Boolean,
   liveActivitiesEnabled: Schema.Boolean,
   managedTunnelsEnabled: Schema.Boolean,
+<<<<<<< HEAD
 }).annotate({
   description: `Links an authenticated cloud user to an ${PRODUCT_NAME} environment.`,
 });
+=======
+  renewOnly: Schema.optional(
+    Schema.Boolean.annotate({
+      description:
+        "Set by a host that links itself again on restart. The relay refuses when the account no longer has the link, so a restart cannot undo a removal.",
+    }),
+  ),
+}).annotate({ description: "Links an authenticated cloud user to a T3 environment." });
+>>>>>>> upstream-sync-61c9359150-upstream-renamed
 export type RelayEnvironmentLinkRequest = typeof RelayEnvironmentLinkRequest.Type;
 
 export const RelayEnvironmentLinkResponse = Schema.Struct({
@@ -383,6 +394,7 @@ export const RelayEnvironmentLinkProofInvalidReason = Schema.Literals([
   "origin_not_allowed",
   "endpoint_not_secure",
   "environment_key_mismatch",
+  "link_removed",
 ]);
 export type RelayEnvironmentLinkProofInvalidReason =
   typeof RelayEnvironmentLinkProofInvalidReason.Type;
@@ -899,6 +911,15 @@ export const RelayEnvironmentUnlinkParams = Schema.Struct({
 });
 export type RelayEnvironmentUnlinkParams = typeof RelayEnvironmentUnlinkParams.Type;
 
+export const RelayEnvironmentUnlinkQuery = Schema.Struct({
+  linkedAt: Schema.optionalKey(
+    TrimmedNonEmptyString.annotate({
+      description:
+        "The `linkedAt` the user saw. A link made since then stays, and the response is `ok: false`.",
+    }),
+  ),
+});
+
 export const RelayEnvironmentConnectResponse = Schema.Struct({
   environmentId: EnvironmentId,
   endpoint: RelayManagedEndpoint,
@@ -1162,7 +1183,13 @@ export const RelayRegisterLiveActivityEndpoint = HttpApiEndpoint.post(
   },
 ).annotate(OpenApi.Summary, "Register a Live Activity push token");
 
+export const RelayAgentActivitySnapshotQuery = Schema.Struct({
+  liveActivityEnvironmentId: Schema.optionalKey(EnvironmentId),
+});
+export type RelayAgentActivitySnapshotQuery = typeof RelayAgentActivitySnapshotQuery.Type;
+
 export const RelayAgentActivitySnapshotResponse = Schema.Struct({
+  liveActivityAggregate: Schema.optionalKey(Schema.NullOr(RelayAgentActivityAggregateState)),
   aggregate: Schema.NullOr(RelayAgentActivityAggregateState),
 });
 export type RelayAgentActivitySnapshotResponse = typeof RelayAgentActivitySnapshotResponse.Type;
@@ -1172,6 +1199,7 @@ export const RelayAgentActivitySnapshotEndpoint = HttpApiEndpoint.get(
   "/v1/mobile/agent-activity",
   {
     headers: RelayDpopRequestHeaders,
+    query: RelayAgentActivitySnapshotQuery,
     success: RelayAgentActivitySnapshotResponse,
     error: RelayAuthAndInternalErrors,
   },
@@ -1234,6 +1262,7 @@ const RelayClientGroup = HttpApiGroup.make("client")
     HttpApiEndpoint.delete("unlinkEnvironment", "/v1/client/environment-links/:environmentId", {
       headers: RelayBearerRequestHeaders,
       params: RelayEnvironmentUnlinkParams,
+      query: RelayEnvironmentUnlinkQuery,
       success: RelayOkResponse,
       error: RelayAuthAndInternalErrors,
     }).annotate(OpenApi.Summary, "Unlink an environment"),
