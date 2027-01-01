@@ -56,6 +56,7 @@ export const NeonDatabase = Effect.gen(function* () {
   const orgId = yield* Config.NonEmptyString("NEON_ORG_ID").pipe(Config.option);
   const project =
     mode === "shared-database"
+<<<<<<< HEAD
       ? yield* Neon.Project("RelayNeonProject", {
           name: "infinitus-relay",
           region: "aws-ap-southeast-1",
@@ -64,6 +65,14 @@ export const NeonDatabase = Effect.gen(function* () {
           historyRetentionSeconds: 21600,
           ...(Option.isSome(orgId) ? { orgId: orgId.value } : {}),
           migrations,
+=======
+      ? yield* Planetscale.PostgresDatabase("RelayPostgresDatabase", {
+          name: "t3coderelay",
+          region: { slug: "us-west" },
+          clusterSize: "PS_1280",
+          migrations: { dir: schema.out, table: "relay_migrations" },
+          replicas: 2,
+>>>>>>> upstream-sync-628b3b6b6f-upstream-renamed
         }).pipe(RemovalPolicy.protect())
       : yield* Neon.Project.ref("RelayNeonProject", { stage: "prod" });
   const branch =
@@ -77,6 +86,7 @@ export const NeonDatabase = Effect.gen(function* () {
 export const RelayHyperdrive = Effect.gen(function* () {
   const { branch, project } = yield* NeonDatabase;
   return yield* Cloudflare.Hyperdrive.Connection("RelayHyperdrive", {
+<<<<<<< HEAD
     // The direct endpoint: Hyperdrive is the pooler, so Neon's pgbouncer
     // stays out of the path (Cloudflare's Neon guide says the same).
     origin: (branch ?? project).origin,
@@ -86,5 +96,16 @@ export const RelayHyperdrive = Effect.gen(function* () {
     // Infinitus: this account's Hyperdrive accepts 5-20; upstream's 40 is
     // sized for their PlanetScale cluster and comes back on every sync.
     originConnectionLimit: 20,
+=======
+    // Hyperdrive pools connections itself, so a PgBouncer in front of Postgres only adds work.
+    // It splits the limit across regional pools, and a query holds its connection for the whole
+    // round trip, so too low a limit queues clients while Postgres is idle. More backends cost
+    // CPU, and Hyperdrive can briefly exceed this: stay well under max_connections (250).
+    origin: runtimeRole.origin,
+    caching: {
+      disabled: true,
+    },
+    originConnectionLimit: relayDatabaseMode(stage) === "shared-database" ? 180 : 40,
+>>>>>>> upstream-sync-628b3b6b6f-upstream-renamed
   });
 });

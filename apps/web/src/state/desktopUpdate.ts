@@ -10,6 +10,8 @@ import { msg } from "gt-react";
 
 import { markedTextEnglish, type MarkedText } from "@infinitus/client-runtime/errors";
 
+import { APP_VERSION } from "../branding";
+
 type DesktopUpdateBridge = Pick<DesktopBridge, "getUpdateState" | "onUpdateState">;
 
 const INITIAL_STATE_READ_ATTEMPT_COUNT = 3;
@@ -100,4 +102,26 @@ export const desktopInstallWhenIdleAtom = Atom.make(false).pipe(
 
 export function useDesktopUpdateState(): DesktopUpdateState | null {
   return AsyncResult.getOrElse(useAtomValue(desktopUpdateStateAtom), () => null);
+}
+
+// Derived so download progress does not re-render components that only read the version.
+const runningAppVersionAtom = Atom.make(
+  (get) =>
+    AsyncResult.getOrElse(get(desktopUpdateStateAtom), () => null)?.currentVersion ?? APP_VERSION,
+).pipe(Atom.withLabel("desktop:running-app-version"));
+
+/** The installed app's version. A custom frontend's APP_VERSION is only its own build's. */
+export function useRunningAppVersion(): string {
+  return useAtomValue(runningAppVersionAtom);
+}
+
+/** `useRunningAppVersion` for code that can run before the update state has loaded. */
+export async function readRunningAppVersion(
+  bridge: Pick<DesktopBridge, "getUpdateState"> | undefined,
+): Promise<string> {
+  try {
+    return (await bridge?.getUpdateState())?.currentVersion ?? APP_VERSION;
+  } catch {
+    return APP_VERSION;
+  }
 }

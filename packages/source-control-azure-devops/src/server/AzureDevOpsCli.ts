@@ -14,6 +14,7 @@ import type { SourceControlRepositoryVisibility } from "@infinitus/contracts/sou
 import type { VcsError, VcsProcessExitFailureKind } from "@infinitus/contracts/vcs";
 
 import * as SourceControlHost from "@infinitus/source-control-core/server/SourceControlHost";
+import { decodeGitRemotePathSeparators } from "@infinitus/shared/git";
 import * as HostProcess from "@infinitus/shared/HostProcess";
 import { SpawnExecutableResolution } from "@infinitus/shared/shell";
 import { AzureCliInstallLocation } from "./azureCliLauncher.ts";
@@ -408,7 +409,11 @@ function scopeFromRemoteUrl(remote: string) {
   try {
     const scp = /^(?:[^@/]+@)?([^/:]+):(.+)$/u.exec(remote);
     const url = new URL(
-      remote.includes("://") ? remote : scp ? `ssh://${scp[1]}/${scp[2]}` : remote,
+      remote.includes("://")
+        ? decodeGitRemotePathSeparators(remote)
+        : scp
+          ? `ssh://${scp[1]}/${scp[2]}`
+          : remote,
     );
     if (url.search || url.hash) return null;
     const legacy = url.hostname.endsWith(".visualstudio.com");

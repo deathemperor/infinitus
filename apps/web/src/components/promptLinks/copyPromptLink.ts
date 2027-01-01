@@ -1,12 +1,10 @@
 import { thrownErrorMessage } from "@infinitus/client-runtime/errors";
-import { promptLinkSourceControl } from "@infinitus/client-runtime/prompt-links";
-import { sourceControlClients } from "@infinitus/client-runtime/source-control-clients";
+import { promptLinkRepositoryOf } from "@infinitus/client-runtime/prompt-links";
 import type { EnvironmentProject } from "@infinitus/client-runtime/state/shell";
 import {
   isAttachmentOnlyBootstrapPrompt,
   replaceComposerContextReferences,
 } from "@infinitus/shared/composerContextReferences";
-import { repositoryGroupingKeyOf } from "@infinitus/contracts/environment";
 import type { ModelSelection } from "@infinitus/contracts/modelSelection";
 import type { ServerProvider } from "@infinitus/contracts/server";
 import { trimMessageText } from "@infinitus/shared/model";
@@ -40,15 +38,6 @@ export function promptLinkFor(
   return buildNewThreadLink({ prompt: trimmed, ...context, origin: configuredHostedAppUrl() });
 }
 
-export function promptLinkRepositoryOf(
-  project: Pick<EnvironmentProject, "repositoryIdentity"> | undefined,
-): PromptLinkRepository | null {
-  const identity = project?.repositoryIdentity;
-  if (identity == null) return null;
-  const key = sourceControlClients.canonicalRepositoryKey(repositoryGroupingKeyOf(identity));
-  return promptLinkSourceControl.repository(`https://${key}`);
-}
-
 export function composerPromptLink(input: {
   readonly target: ComposerThreadTarget;
   readonly project: EnvironmentProject | undefined;
@@ -71,7 +60,7 @@ export function composerPromptLink(input: {
       null)
     : null;
   return promptLinkFor(prompt, {
-    repository: promptLinkRepositoryOf(input.project),
+    repository: promptLinkRepositoryOf(input.project?.repositoryIdentity),
     provider,
     model: provider === null ? null : (selection?.model ?? null),
   });

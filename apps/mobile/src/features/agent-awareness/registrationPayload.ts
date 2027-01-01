@@ -1,3 +1,4 @@
+import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import { resolveThreadAlertKinds } from "@infinitus/client-runtime/state/thread-alert-kinds";
 import type { RelayDeviceRegistrationRequest } from "@infinitus/contracts/relay";
 
@@ -27,6 +28,7 @@ export function makeRelayDeviceRegistrationRequest(
     readonly pushToStartToken?: string;
     readonly notificationsEnabled: boolean;
     readonly preferences: Preferences;
+    readonly liveActivityEnvironmentId?: EnvironmentId | null;
   } & (
     | { readonly platform?: "ios"; readonly iosMajorVersion: number }
     | {
@@ -56,6 +58,9 @@ export function makeRelayDeviceRegistrationRequest(
     ...(input.pushToStartToken ? { pushToStartToken: input.pushToStartToken } : {}),
     preferences: {
       liveActivitiesEnabled,
+      ...(input.platform !== "android" && input.liveActivityEnvironmentId
+        ? { liveActivityEnvironmentId: input.liveActivityEnvironmentId }
+        : {}),
       notificationsEnabled: pushAvailable && input.notificationsEnabled,
       ...resolveThreadAlertKinds(input.preferences.notificationsOnlyWhenNeeded === true),
     },

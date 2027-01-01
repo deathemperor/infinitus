@@ -15,7 +15,9 @@ export function workspaceConnectionStatusPresentation(
   state: WorkspaceState,
   resolve = mSource,
   syncingRows = false,
+  quietSync = false,
 ) {
+<<<<<<< HEAD
   const presentation = Workspace.workspaceConnectionStatusPresentation(state, resolve, syncingRows);
   if (
     presentation === null ||
@@ -26,4 +28,7 @@ export function workspaceConnectionStatusPresentation(
     return presentation;
   }
   return { ...presentation, showsProgress: true };
+=======
+  return Workspace.workspaceConnectionStatusPresentation(state, resolve, syncingRows, quietSync);
+>>>>>>> upstream-sync-628b3b6b6f-upstream-renamed
 }
