@@ -1,18 +1,18 @@
 import { useAtomMount, useAtomValue } from "@effect/atom-react";
 import { useFormattingLocale } from "../../i18n/formattingLocale";
 import { LegendList } from "@legendapp/list/react-native";
-import type { EnvironmentThreadShell } from "@infinitus/client-runtime/state/shell";
+import {
+  scopeThreadShell,
+  type EnvironmentThreadShell,
+} from "@infinitus/client-runtime/state/shell";
 import {
   deriveThreadSubagentsOverview,
-  deriveThreadTurnSubagents,
   hasAnyThreadSubagents,
   subagentThreadTarget,
   type SubagentThreadTarget,
   type ThreadSubagentOverviewRow,
-  type ThreadTurnSubagents,
 } from "@infinitus/client-runtime/state/thread-subagents";
 import type { SubagentWorkflowGroup } from "@infinitus/client-runtime/state/subagentRuntime";
-import { threadFamilyRead } from "@infinitus/client-runtime/state/threads";
 import type { EnvironmentId, ProjectId, ThreadId } from "@infinitus/contracts/baseSchemas";
 import type { OrchestrationProjectShell } from "@infinitus/contracts/orchestrationProject";
 import {
@@ -25,7 +25,6 @@ import { deriveSubagentElapsedMs } from "@infinitus/shared/orchestrationTiming";
 import { formatDuration, formatLiveDuration } from "@infinitus/shared/orchestrationTimingCopy";
 import { StackActions, useNavigation, type StaticScreenProps } from "@react-navigation/native";
 import * as DateTime from "effect/DateTime";
-import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import * as Haptics from "expo-haptics";
 import { part, plural, T, useGT, useMessages, Var } from "gt-react-native";
@@ -48,6 +47,7 @@ import {
   environmentThreadShells,
   threadFamilies,
 } from "../../state/threads";
+import { useThreadListActions } from "../home/useThreadListActions";
 import { InspectorSheetContext } from "../layout/workspace-inspector-sheet";
 import {
   buildSubagentProviderLookup,
@@ -228,7 +228,7 @@ const EMPTY_DESCENDANT_SUBAGENTS_ATOM = Atom.make<ReadonlyArray<OrchestrationV2T
 const EMPTY_THREAD_SHELL_ATOM = Atom.make<EnvironmentThreadShell | null>(null).pipe(
   Atom.withLabel("mobile-thread-running-subagents:empty"),
 );
-const NO_FAMILY_READ_ATOM = Atom.make(AsyncResult.initial());
+const NO_EXCLUDED_CHILDREN = Atom.make(null);
 const NO_FAMILY_MOUNT_ATOM = Atom.make(null).pipe(
   Atom.withLabel("mobile-thread-family-mount:empty"),
 );
@@ -241,38 +241,12 @@ function useMountThreadFamily(target: AgentsTarget | null, scope: "badge" | "she
   );
 }
 
-/** This turn's agents, without the archived children the agents sheet leaves out. */
-export function useThreadTurnSubagents(target: AgentsTarget | null): ThreadTurnSubagents | null {
-  const familySettled = useAtomValue(
-    target === null
-      ? NO_FAMILY_READ_ATOM
-      : threadFamilies.familyAtom(target.environmentId, target.threadId),
-    (result) => threadFamilyRead(result) === "settled",
-  );
-  const subagentsSource = useAtomValue(
-    target === null
-      ? EMPTY_SUBAGENTS_SOURCE_ATOM
-      : environmentThreadDetails.subagentsSourceAtom(target),
-  );
-  const descendantShells = useAtomValue(
-    target === null
-      ? EMPTY_DESCENDANT_SUBAGENTS_ATOM
-      : environmentThreadShells.descendantSubagentsAtom(target),
-  );
-  if (subagentsSource === null) return null;
-  return deriveThreadTurnSubagents(subagentsSource, {
-    shells: descendantShells,
-    childShellsComplete: familySettled,
-  });
-}
-
 export function useThreadHasSubagents(target: AgentsTarget | null): boolean {
   useMountThreadFamily(target, "badge");
-  const familySettled = useAtomValue(
+  const excludedChildIds = useAtomValue(
     target === null
-      ? NO_FAMILY_READ_ATOM
-      : threadFamilies.familyAtom(target.environmentId, target.threadId),
-    (result) => threadFamilyRead(result) === "settled",
+      ? NO_EXCLUDED_CHILDREN
+      : environmentThreadShells.excludedSubagentIdsAtom(target),
   );
   const subagentsSource = useAtomValue(
     target === null
@@ -296,7 +270,7 @@ export function useThreadHasSubagents(target: AgentsTarget | null): boolean {
     currentThreadId: target.threadId,
     projection: subagentsSource,
     shells: descendantShells,
-    childShellsComplete: familySettled,
+    excludedChildIds,
   });
 }
 
@@ -310,11 +284,10 @@ export function ThreadAgentsSheet(props: ThreadAgentsSheetProps) {
   const insets = useSafeAreaInsets();
   const gt = useGT();
   const messages = useMessages();
+  const { confirmDeleteThread } = useThreadListActions();
 
   useMountThreadFamily(target, "sheet");
-  const familyReadState = threadFamilyRead(
-    useAtomValue(threadFamilies.familyAtom(target.environmentId, target.threadId)),
-  );
+  const excludedChildIds = useAtomValue(environmentThreadShells.excludedSubagentIdsAtom(target));
 
   const subagentsSource = useAtomValue(environmentThreadDetails.subagentsSourceAtom(target));
   const descendantShells = useAtomValue(environmentThreadShells.descendantSubagentsAtom(target));
@@ -339,7 +312,7 @@ export function ThreadAgentsSheet(props: ThreadAgentsSheetProps) {
     currentThreadId: target.threadId,
     projection: subagentsSource,
     shells: descendantShells,
-    childShellsComplete: familyReadState === "settled",
+    excludedChildIds,
     resolve: messages,
   });
   const reachSubagents = [
@@ -415,6 +388,7 @@ export function ThreadAgentsSheet(props: ThreadAgentsSheetProps) {
     shellsById,
     projectsById,
     onOpen: openChildThread,
+    onDelete: (child) => confirmDeleteThread(scopeThreadShell(target.environmentId, child)),
   };
 
   const listItems: AgentsListItem[] = flattenOverviewToListItems(overview.rows, false);
@@ -506,7 +480,12 @@ export function ThreadAgentsSheet(props: ThreadAgentsSheetProps) {
 
   return (
     <View collapsable={false} className="flex-1 bg-sheet">
-      <SheetHeader title={gt`Agents`} subtitle={subtitle} onClose={() => navigation.goBack()} />
+      <SheetHeader
+        closeOnRight
+        title={gt`Agents`}
+        subtitle={subtitle}
+        onClose={() => navigation.goBack()}
+      />
       <ScreenContent>{content}</ScreenContent>
     </View>
   );
@@ -521,6 +500,7 @@ type AgentTreeContext = {
   readonly shellsById: ReadonlyMap<ThreadId, OrchestrationV2ThreadShell>;
   readonly projectsById: ReadonlyMap<ProjectId, OrchestrationProjectShell>;
   readonly onOpen: (child: SubagentThreadTarget, title: string | null) => void;
+  readonly onDelete: (child: OrchestrationV2ThreadShell) => void;
 };
 
 function AgentSubtree(props: {
@@ -619,6 +599,7 @@ function AgentRowBody(props: {
   const { row, tree } = props;
   const gt = useGT();
   const messages = useMessages();
+  const { childShell } = row;
   const displaySubagent =
     row.subagent ??
     (row.childShell !== null
@@ -668,7 +649,11 @@ function AgentRowBody(props: {
           >
             {presentation.statusLabel}
           </Text>
-          <AgentElapsed row={row} tickSeconds={tree.tickSeconds} />
+          <AgentElapsed
+            environmentId={tree.environmentId}
+            row={row}
+            tickSeconds={tree.tickSeconds}
+          />
           {presentation.runsOn !== null ? (
             <>
               <MetaSeparator />
@@ -715,16 +700,31 @@ function AgentRowBody(props: {
             : gt`Opens a read-only view of this agent's thread on ${{ label: target.linked.label }}`
       }
       stop={props.stop}
+      onDelete={
+        childShell === null || row.subtreeActive
+          ? null
+          : {
+              label: gt({ context: "verb, thread action" })`Delete`,
+              onPress: () => tree.onDelete(childShell),
+            }
+      }
     />
   );
 }
 
 function AgentElapsed(props: {
+  readonly environmentId: EnvironmentId;
   readonly row: Pick<ThreadSubagentOverviewRow, "status" | "startedAt" | "completedAt">;
   readonly tickSeconds: boolean;
 }) {
   if (isOrchestrationV2WorkActive(props.row.status)) {
-    return <LiveAgentElapsed row={props.row} tickSeconds={props.tickSeconds} />;
+    return (
+      <LiveAgentElapsed
+        environmentId={props.environmentId}
+        row={props.row}
+        tickSeconds={props.tickSeconds}
+      />
+    );
   }
   return <SettledAgentElapsed row={props.row} />;
 }
@@ -754,10 +754,11 @@ function SettledAgentElapsed(props: {
 }
 
 function LiveAgentElapsed(props: {
+  readonly environmentId: EnvironmentId;
   readonly row: Pick<ThreadSubagentOverviewRow, "status" | "startedAt" | "completedAt">;
   readonly tickSeconds: boolean;
 }) {
-  const elapsed = useSubagentElapsed(props.row, props.tickSeconds);
+  const elapsed = useSubagentElapsed(props.environmentId, props.row, props.tickSeconds);
   return elapsed === null ? null : (
     <>
       <MetaSeparator />
@@ -769,11 +770,13 @@ function LiveAgentElapsed(props: {
 }
 
 export function useSubagentElapsed(
+  environmentId: EnvironmentId,
   timing: Pick<ThreadSubagentOverviewRow, "status" | "startedAt" | "completedAt">,
   tickSeconds: boolean,
 ): string | null {
   const running = isOrchestrationV2WorkActive(timing.status);
   const nowMs = useVisibleElapsedClock(
+    environmentId,
     tickSeconds && running && timing.startedAt ? DateTime.toEpochMillis(timing.startedAt) : null,
   );
   const messages = useMessages();
