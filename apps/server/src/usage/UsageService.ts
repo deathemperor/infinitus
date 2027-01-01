@@ -1,5 +1,6 @@
 // oxlint-disable-next-line effecttsgo/node-builtin-import -- A synchronous digest inside the pure usage summary builder.
 import * as NodeCrypto from "node:crypto";
+<<<<<<< HEAD
 import { StatsRequest, StatsSnapshot, type StatsSession } from "@infinitus/contracts/stats";
 import { statsWindow, shiftStatsDay, statsDayFormatter } from "@infinitus/shared/stats";
 import {
@@ -10,6 +11,9 @@ import {
 import { makeStatsRepositoryScanner } from "../stats/statsRepositories.ts";
 import * as ProcessRunner from "../processRunner.ts";
 
+=======
+import * as NodeBuffer from "node:buffer";
+>>>>>>> upstream-sync-244a0d6df1-upstream-renamed
 import {
   defaultInstanceIdForDriver,
   ProviderInstanceId,
@@ -47,11 +51,15 @@ import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
+import * as Stream from "effect/Stream";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as SqlClient from "effect/sql/SqlClient";
 
-import { ATOMIC_WRITE_TEMP_PREFIX, writeFileStringAtomically } from "@infinitus/shared/atomicWrite";
+import {
+  sweepStaleAtomicWriteDirectories,
+  writeFileStringAtomically,
+} from "@infinitus/shared/atomicWrite";
 import { formatMalformedUsageWarning } from "@infinitus/shared/usageFormat";
 import { PRODUCT_NAME } from "@infinitus/shared/productName";
 import * as ServerConfig from "../config.ts";
@@ -61,13 +69,22 @@ import { BUILT_IN_USAGE_DRIVERS, type BuiltInUsageReadersEnv } from "../provider
 import type { ProviderDriver } from "@infinitus/provider-core/server/driver";
 import { mergeProviderInstanceEnvironment } from "@infinitus/provider-core/server/instanceEnvironment";
 import { expandHomePath } from "@infinitus/provider-core/server/pathExpansion";
+<<<<<<< HEAD
 import {
   EMPTY_TOTALS,
   type ProviderUsageInstance,
   type TranscriptUsageFormat,
   type UsageRecord,
+=======
+import type {
+  ProviderUsageInstance,
+  ProviderUsageScan,
+  TranscriptUsageFormat,
+  UsageRecord,
+>>>>>>> upstream-sync-244a0d6df1-upstream-renamed
 } from "@infinitus/provider-core/server/usage";
 import { grokUsageFormat } from "./grokTranscriptUsage.ts";
+import { fillAccountGaps } from "./recordedTurnUsage.ts";
 import {
   canonicalModelFilter,
   makeUsageDayFormatter,
@@ -102,6 +119,7 @@ import {
   ownRecords,
   LEGACY_SCAN_CACHE_FILE_NAMES,
   LEGACY_SCAN_CACHE_FILE_NAMES_WITH_CHANGES,
+  makeScanCacheReader,
   makeScanCacheWriter,
   SCAN_CACHE_FILE_NAME,
   scanCacheBase,
@@ -127,8 +145,8 @@ const MAX_HOURLY_WINDOW_MS = 24 * 60 * 60 * 1000;
 const CACHE_RETENTION_DAYS = 800;
 const STALE_TEMP_DIRECTORY_MS = 60 * 60 * 1000;
 
-const TRANSCRIPT_READ_CONCURRENCY = 4;
-const TRANSCRIPT_DIR_CONCURRENCY = 4;
+// Other file operations of the server queue behind these reads for libuv's four threads.
+const TRANSCRIPT_READ_CONCURRENCY = 2;
 const PERSIST_DEBOUNCE_MS = 2_000;
 const SUMMARY_CACHE_CAPACITY = 16;
 const PERSISTED_SUMMARY_LIMIT = 6;
@@ -141,6 +159,10 @@ const transcriptReaders = BUILT_IN_USAGE_DRIVERS.flatMap((driver) =>
 
 const scanReaders = BUILT_IN_USAGE_DRIVERS.flatMap((driver) =>
   driver.usage?.kind === "scan" ? [{ driver, reader: driver.usage }] : [],
+);
+
+const readersByDriver = new Map<string, (typeof transcriptReaders)[number]["reader"]>(
+  transcriptReaders.map(({ driver, reader }) => [driver.driverKind, reader]),
 );
 
 const providerRateModels = new Map(
@@ -189,6 +211,7 @@ const encodePersistedSummaryCache = Schema.encodeEffect(
   Schema.fromJsonString(PersistedSummaryCacheFile),
 );
 
+const SCAN_CACHE_CHUNK_BYTES = 4 * 1024 * 1024;
 const ScanCacheJson = Schema.fromJsonString(Schema.Unknown);
 const decodeScanCacheFile = Schema.decodeUnknownEffect(ScanCacheJson);
 
@@ -444,30 +467,49 @@ export const make = Effect.gen(function* () {
 
   // Without them usage still adds up, only not how much of it T3 Code ran. An imported session ran
   // elsewhere until T3 Code resumes it, and then a run attempt names it.
-  const readT3Sessions = sql<{ readonly sessionId: string }>`
-    SELECT json_extract(payload_json, '$.nativeThreadRef.nativeId') AS "sessionId"
+  const readT3Sessions = sql<{ readonly sessionId: string; readonly driver: string | null }>`
+    SELECT json_extract(payload_json, '$.nativeThreadRef.nativeId') AS "sessionId", driver
     FROM orchestration_v2_projection_provider_threads
     WHERE json_extract(payload_json, '$.nativeThreadRef.nativeId') IS NOT NULL
       AND COALESCE(thread_id, '') NOT LIKE 'import:%'
       AND COALESCE(thread_id, '') NOT LIKE 'thread:import:%'
     UNION
-    SELECT json_extract(payload_json, '$.nativeConversationHeadRef.nativeId')
+    SELECT json_extract(payload_json, '$.nativeConversationHeadRef.nativeId'), driver
     FROM orchestration_v2_projection_provider_threads
     WHERE json_extract(payload_json, '$.nativeConversationHeadRef.nativeId') IS NOT NULL
       AND COALESCE(thread_id, '') NOT LIKE 'import:%'
       AND COALESCE(thread_id, '') NOT LIKE 'thread:import:%'
     UNION
     -- A thread that moved on to a new session only names the last one. Its attempts keep the rest.
-    SELECT json_extract(payload_json, '$.nativeThreadId')
-    FROM orchestration_v2_projection_run_attempts
-    WHERE json_extract(payload_json, '$.nativeThreadId') IS NOT NULL
+    SELECT json_extract(attempt.payload_json, '$.nativeThreadId'), provider_thread.driver
+    FROM orchestration_v2_projection_run_attempts AS attempt
+    LEFT JOIN orchestration_v2_projection_provider_threads AS provider_thread
+      ON provider_thread.provider_thread_id = attempt.provider_thread_id
+    WHERE json_extract(attempt.payload_json, '$.nativeThreadId') IS NOT NULL
   `.pipe(
     readOnly,
-    Effect.map((rows): ReadonlySet<string> => new Set(rows.map(({ sessionId }) => sessionId))),
+    Effect.map((rows) => {
+      const t3Sessions = new Set<string>();
+      const t3ProviderSessions = new Map<UsageProviderKind, Set<string>>();
+      for (const { sessionId, driver } of rows) {
+        t3Sessions.add(sessionId);
+        const reader = driver === null ? undefined : readersByDriver.get(driver);
+        const recordedId = reader?.sessionIdOf?.(sessionId);
+        if (reader === undefined || recordedId === undefined) continue;
+        const ids = t3ProviderSessions.get(reader.provider);
+        if (ids === undefined) t3ProviderSessions.set(reader.provider, new Set([recordedId]));
+        else ids.add(recordedId);
+      }
+      return { t3Sessions, t3ProviderSessions };
+    }),
     Effect.catchCause((cause) =>
+<<<<<<< HEAD
       Effect.logWarning(`Could not read which sessions ${PRODUCT_NAME} ran`, cause).pipe(
         Effect.as<ReadonlySet<string>>(new Set()),
       ),
+=======
+      Effect.logWarning("Could not read which sessions T3 Code ran", cause).pipe(Effect.as({})),
+>>>>>>> upstream-sync-244a0d6df1-upstream-renamed
     ),
     Effect.withSpan("UsageService.readT3Sessions"),
   );
@@ -502,33 +544,11 @@ export const make = Effect.gen(function* () {
   let persistedFileCacheVersion = -1;
   let dedupeCollisionVersion = 0;
   const claudeRecords = new Map<string, UsageRecord>();
-  // Overlapping scans can share pending records, but only setFileCache may
-  // retain them after the scan. A newer read may win before we publish.
-  const pendingClaude = new Set<Map<string, UsageRecord>>();
-  const findClaudeRecord = (key: string) => {
-    const cached = claudeRecords.get(key);
-    if (cached !== undefined) return cached;
-    for (const pending of pendingClaude) {
-      const record = pending.get(key);
-      if (record !== undefined) return record;
-    }
-    return undefined;
-  };
   const dedupeKeyCounts = new Map<string, number>();
   const fileRollupCache = new WeakMap<CachedFile, Map<string, PreAggregatedFileRollup>>();
-  // Uncached reads that other windows' scans can join until their owner publishes.
-  type TranscriptRead = (TranscriptParseResult & { readonly sessionId?: string }) | null;
-  const coldReads = new Map<
-    string,
-    {
-      readonly owner: object;
-      readonly provider: UsageProviderKind;
-      readonly format: TranscriptUsageFormat<unknown>;
-      readonly size: number;
-      readonly mtimeMs: number;
-      readonly parsed: Promise<TranscriptRead>;
-    }
-  >();
+  // Each window, time zone and filter has its own scan, and every one of them would reopen the
+  // transcripts that agents are still writing. Scans take turns reading a directory instead.
+  const scanLock = yield* Semaphore.make(1);
 
   const removeDedupeCounts = (entry: CachedFile) => {
     for (const key of getFileMeta(entry).uniqueDedupeKeys) {
@@ -577,13 +597,11 @@ export const make = Effect.gen(function* () {
       }
     }
     addDedupeCounts(entry);
-    coldReads.delete(filePath);
     fileCache.set(filePath, entry);
     fileCacheVersion += 1;
     if (scanCacheLoaded) scanCacheChangedSinceBoot = true;
   };
   const deleteFileCache = (filePath: string): boolean => {
-    coldReads.delete(filePath);
     const previous = fileCache.get(filePath);
     if (previous === undefined) return false;
     removeDedupeCounts(previous);
@@ -1127,12 +1145,29 @@ export const make = Effect.gen(function* () {
   // Share first loads so concurrent readers cannot scan against a still-empty cache.
   const ensureScanCacheLoaded = yield* Effect.cached(
     Effect.gen(function* () {
-      const readDocument = (filePath: string) =>
-        fileSystem.readFileString(filePath).pipe(
-          Effect.flatMap((raw) => decodeScanCacheFile(raw)),
-          Effect.catchReason("PlatformError", "NotFound", () => Effect.succeed(null)),
-          Effect.catchCause(() => Effect.succeed("unreadable" as const)),
-        );
+      const readDocument = Effect.fn("UsageService.readScanCacheDocument")(
+        function* (filePath: string) {
+          const { size } = yield* fileSystem.stat(filePath);
+          if (Number(size) <= NodeBuffer.constants.MAX_STRING_LENGTH) {
+            return yield* decodeScanCacheFile(yield* fileSystem.readFileString(filePath));
+          }
+          const reader = makeScanCacheReader();
+          yield* fileSystem
+            .stream(filePath, { chunkSize: SCAN_CACHE_CHUNK_BYTES })
+            .pipe(Stream.runForEach((chunk) => Effect.sync(() => reader.push(chunk))));
+          return reader.end();
+        },
+        (effect, filePath) =>
+          effect.pipe(
+            Effect.catchReason("PlatformError", "NotFound", () => Effect.succeed(null)),
+            Effect.catchCause((cause) =>
+              Effect.logWarning("Could not load the saved usage scan", cause).pipe(
+                Effect.annotateLogs({ filePath }),
+                Effect.as("unreadable" as const),
+              ),
+            ),
+          ),
+      );
       const saved = yield* readDocument(scanCachePath);
       let document = saved === "unreadable" ? null : saved;
       const current = document !== null;
@@ -1384,11 +1419,13 @@ export const make = Effect.gen(function* () {
       yield* fileSystem.remove(legacyPath).pipe(Effect.ignore);
       yield* fileSystem.remove(`${legacyPath}.changes`).pipe(Effect.ignore);
     }
-    // Atomic writes share the state dir with settings saves; the idle threshold spares live ones.
-    const tempPrefixes = [
-      ATOMIC_WRITE_TEMP_PREFIX,
-      ...[SCAN_CACHE_FILE_NAME, ...LEGACY_SCAN_CACHE_FILE_NAMES].map((fileName) => `${fileName}.`),
-    ];
+    yield* sweepStaleAtomicWriteDirectories(config.stateDir).pipe(
+      Effect.provideService(FileSystem.FileSystem, fileSystem),
+      Effect.provideService(Path.Path, path),
+    );
+    const tempPrefixes = [SCAN_CACHE_FILE_NAME, ...LEGACY_SCAN_CACHE_FILE_NAMES].map(
+      (fileName) => `${fileName}.`,
+    );
     const staleBeforeMs = (yield* Clock.currentTimeMillis) - STALE_TEMP_DIRECTORY_MS;
     for (const name of yield* fileSystem.readDirectory(config.stateDir)) {
       if (!tempPrefixes.some((prefix) => name.startsWith(prefix))) continue;
@@ -1407,7 +1444,8 @@ export const make = Effect.gen(function* () {
 
   // Clear dirty before encoding to retain concurrent changes; restore it on failure for retry.
   const persistCaches = Effect.gen(function* () {
-    if (cacheDirty) {
+    // Merging an older scan sets dirty before `fileCache` holds it; a shutdown then would save it empty.
+    if (cacheDirty && scanCacheLoaded) {
       cacheDirty = false;
       const snapshotFileCacheVersion = fileCacheVersion;
       yield* Effect.gen(function* () {
@@ -1554,6 +1592,7 @@ export const make = Effect.gen(function* () {
     mtimeMs: number,
     provider: UsageProviderKind,
     format: TranscriptUsageFormat<unknown>,
+<<<<<<< HEAD
     coldReadOwner:
       | {
           readonly token: object;
@@ -1562,12 +1601,18 @@ export const make = Effect.gen(function* () {
         }
       | undefined,
     withStats = false,
+=======
+    scan: {
+      readonly reads: Set<Promise<unknown>>;
+      readonly signal: AbortSignal;
+      readonly claude: Map<string, UsageRecord>;
+    },
+>>>>>>> upstream-sync-244a0d6df1-upstream-renamed
   ): Effect.fn.Return<{
     readonly records: readonly UsageRecord[];
     readonly malformedRecords: readonly number[];
     readonly cached?: CachedFile;
     readonly failed?: true;
-    readonly joined?: true;
     readonly update?: { readonly entry: CachedFile; readonly replaces: CachedFile | undefined };
   }> {
     const cached = fileCache.get(filePath);
@@ -1602,6 +1647,7 @@ export const make = Effect.gen(function* () {
         ? cached.position
         : undefined;
 
+<<<<<<< HEAD
     const activity =
       withStats || cached?.activity !== undefined
         ? activityCollector(
@@ -1627,6 +1673,15 @@ export const make = Effect.gen(function* () {
         resumeFrom,
         observer === undefined ? undefined : { observer },
       );
+=======
+    // Fold content blocks and share copies here, so the records of a finished read stay small
+    // while the rest of the directory is read.
+    const read = async () => {
+      const reading = readTranscriptRecords(filePath, format, resumeFrom, { signal: scan.signal });
+      scan.reads.add(reading);
+      const result = await reading;
+      scan.reads.delete(reading);
+>>>>>>> upstream-sync-244a0d6df1-upstream-renamed
       if (result === null || provider !== "claude") return result;
       const pool = coldReadOwner?.claude ?? new Map<string, UsageRecord>();
       const records = dedupeWithinFile(
@@ -1635,6 +1690,7 @@ export const make = Effect.gen(function* () {
       return {
         ...result,
         ...shareClaudeRecords(records, result.tailRecords, {
+<<<<<<< HEAD
           get: (key) => pool.get(key) ?? findClaudeRecord(key),
           set: (key, record) => pool.set(key, record),
         }),
@@ -1684,6 +1740,15 @@ export const make = Effect.gen(function* () {
     } else {
       parsed = yield* Effect.promise(read);
     }
+=======
+          get: (key) => scan.claude.get(key) ?? claudeRecords.get(key),
+          set: (key, record) => scan.claude.set(key, record),
+        }),
+      };
+    };
+    const parsed: (TranscriptParseResult & { readonly sessionId?: string }) | null =
+      yield* Effect.promise(read);
+>>>>>>> upstream-sync-244a0d6df1-upstream-renamed
     // A read failure is not an empty transcript: caching it under this
     // (size, mtime) would silently drop the file's usage until it changes.
     if (parsed === null)
@@ -1752,7 +1817,6 @@ export const make = Effect.gen(function* () {
     return {
       records: tailRecords.length === 0 ? records : [...records, ...tailRecords],
       malformedRecords: parsed.malformedRecords,
-      ...(joined ? { joined: true as const } : {}),
       update: {
         entry: {
           size,
@@ -1792,6 +1856,10 @@ export const make = Effect.gen(function* () {
     /** Every transcript path the walk listed, in walk order, whatever its mtime. */
     readonly walked?: readonly string[];
     readonly refreshing?: true;
+    readonly accountHistory?: ProviderUsageScan["accountHistory"];
+    readonly accountEvents?: UsageSource["accountEvents"];
+    readonly accountFill?: UsageSource["accountFill"];
+    readonly distinctSessions?: number;
   }
 
   const scanTranscriptDir = Effect.fn("UsageService.scanTranscriptDir")(function* (
@@ -1826,13 +1894,22 @@ export const make = Effect.gen(function* () {
     }
     // scanSummary aggregates the saved files, as it does for a deleted directory.
     if (fromMemory) return { ...identity, files: [] } satisfies ScannedDir;
+    yield* scanLock.takeScoped(1);
+    // Interrupting a fiber leaves its promise running, so an interrupted scan aborts its reads and
+    // waits for their files to close before the next scan's turn.
+    const reads = new Set<Promise<unknown>>();
+    yield* Effect.addFinalizer(() =>
+      Effect.forEach(reads, (read) => Effect.promise(() => read), { discard: true }),
+    );
+    const signal = yield* Effect.abortSignal;
     const { files, walked, failedPaths } = yield* Effect.promise(() =>
       listTranscriptFiles(
         presentRoots.map(({ root }) => root),
         windowStartMs,
-        fileName === undefined ? undefined : { fileName },
+        { signal, ...(fileName === undefined ? {} : { fileName }) },
       ),
     );
+<<<<<<< HEAD
     const coldReadOwner = {
       token: {},
       paths: [] as string[],
@@ -1949,10 +2026,89 @@ export const make = Effect.gen(function* () {
             deleteFileCache(filePath)
           )
             cacheDirty = true;
+=======
+    const scan = { reads, signal, claude: new Map<string, UsageRecord>() };
+    const read = yield* Effect.forEach(
+      files,
+      (file) =>
+        readFileRecords(file.path, file.size, file.mtimeMs, provider, format, scan).pipe(
+          Effect.map((result) => ({ path: file.path, ...result })),
+        ),
+      { concurrency: TRANSCRIPT_READ_CONCURRENCY },
+    );
+    const parsedFiles: ScannedFile[] = read.map(
+      ({ path, records, malformedRecords, cached, update }) => {
+        if (update === undefined) {
+          return cached === undefined
+            ? { path, records, malformedRecords }
+            : { path, records, malformedRecords, cached };
+>>>>>>> upstream-sync-244a0d6df1-upstream-renamed
         }
+        // Another scan's aggregation may have stored corrected records of this file
+        // meanwhile. Then only a read of a later file replaces them.
+        const current = fileCache.get(path);
+        if (
+          current === update.replaces ||
+          current === undefined ||
+          isLaterRead(update.entry, current)
+        ) {
+          const stored: CachedFile = {
+            ...update.entry,
+            records: correctedBatch(update.entry.records),
+            tailRecords: correctedBatch(update.entry.tailRecords),
+          };
+          setFileCache(path, stored);
+          cacheDirty = true;
+          return { path, records, malformedRecords, cached: stored };
+        }
+        return {
+          path,
+          records:
+            update.entry.sessionId === undefined
+              ? records
+              : [...ownRecords(update.entry), ...update.entry.tailRecords],
+          malformedRecords,
+        };
+      },
+    );
+    const livePaths = new Set(files.map((file) => file.path));
+    for (const file of read) {
+      if (file.failed || !file.path.endsWith(".jsonl.zst")) continue;
+      const originalPath = file.path.slice(0, -4);
+      // A successfully read archive replaces the original's saved records and diagnostics.
+      if (!livePaths.has(originalPath) && deleteFileCache(originalPath)) cacheDirty = true;
+    }
+    if (sharedSessionProviders.has(provider)) {
+      // Archiving moves a rollout to another folder under the same name. Its saved legacy records
+      // have no key and other timestamps than the keyed ones read now, so they cannot deduplicate.
+      const walkedPaths = new Set(walked);
+      const rolloutName = (filePath: string) => path.basename(filePath, ".zst");
+      let liveRecords: Map<string, readonly UsageRecord[]> | undefined;
+      for (const [filePath, entry] of fileCache) {
+        if (
+          entry.provider !== provider ||
+          walkedPaths.has(filePath) ||
+          getFileMeta(entry).allHaveDedupeKey
+        )
+          continue;
+        liveRecords ??= new Map(
+          read.flatMap((file) =>
+            file.failed ? [] : [[rolloutName(file.path), file.records] as const],
+          ),
+        );
+        const moved = liveRecords.get(rolloutName(filePath));
+        const saved = entry.records[0] ?? entry.tailRecords[0];
+        if (
+          moved !== undefined &&
+          moved[0]?.sessionId === saved?.sessionId &&
+          // A cut-off copy must not discard usage only the cache still has.
+          moved.length >= entry.records.length + entry.tailRecords.length &&
+          transcriptDirs.some((root) => isWithinDirectory(filePath, root)) &&
+          deleteFileCache(filePath)
+        )
+          cacheDirty = true;
       }
-      return { read, parsedFiles };
-    }).pipe(Effect.ensuring(Effect.sync(releaseColdReads)));
+    }
     const unread = failedPaths + read.filter((file) => file.failed).length;
     // The first root holds active transcripts; without it, other roots alone are not complete.
     const primaryMissing = rootPresence[0]?.exists === false;
@@ -1962,7 +2118,7 @@ export const make = Effect.gen(function* () {
     }
     yield* Effect.annotateCurrentSpan({
       "usage.files": files.length,
-      "usage.files_parsed": read.filter((file) => file.update !== undefined && !file.joined).length,
+      "usage.files_parsed": read.filter((file) => file.update !== undefined).length,
     });
     return {
       ...identity,
@@ -1981,7 +2137,7 @@ export const make = Effect.gen(function* () {
             }
           : {}),
     } satisfies ScannedDir;
-  });
+  }, Effect.scoped);
 
   const collectDirs = Effect.fn("UsageService.collectDirs")(function* (
     { dirs, pending }: Effect.Success<ReturnType<typeof resolveTranscriptDirs>>,
@@ -2047,25 +2203,22 @@ export const make = Effect.gen(function* () {
       { concurrency: "unbounded" },
     );
 
-    // Scan independent transcript directories concurrently with bounded concurrency; Effect.forEach preserves order.
     const [transcripts, scanDirs] = yield* Effect.all(
       [
-        Effect.forEach(
-          dirs,
-          (dir) => {
-            const freshAt =
-              !transcriptsFromMemory &&
-              maxStaleMs !== undefined &&
-              maxStaleMs > 0 &&
-              !dirs.some(
-                (other) =>
-                  other.provider !== dir.provider &&
-                  other.transcriptDirs.some((otherRoot) =>
-                    dir.transcriptDirs.some(
-                      (root) =>
-                        isWithinDirectory(otherRoot, root) || isWithinDirectory(root, otherRoot),
-                    ),
+        Effect.forEach(dirs, (dir) => {
+          const freshAt =
+            !transcriptsFromMemory &&
+            maxStaleMs !== undefined &&
+            maxStaleMs > 0 &&
+            !dirs.some(
+              (other) =>
+                other.provider !== dir.provider &&
+                other.transcriptDirs.some((otherRoot) =>
+                  dir.transcriptDirs.some(
+                    (root) =>
+                      isWithinDirectory(otherRoot, root) || isWithinDirectory(root, otherRoot),
                   ),
+<<<<<<< HEAD
               )
                 ? freshFullScanAtMs(dir, windowStartMs, startedAtMs, maxStaleMs)
                 : undefined;
@@ -2081,6 +2234,21 @@ export const make = Effect.gen(function* () {
           },
           { concurrency: TRANSCRIPT_DIR_CONCURRENCY },
         ),
+=======
+                ),
+            )
+              ? freshFullScanAtMs(dir, windowStartMs, startedAtMs, maxStaleMs)
+              : undefined;
+          if (freshAt !== undefined && freshAt < oldestReusedScanAtMs) {
+            oldestReusedScanAtMs = freshAt;
+          }
+          return scanTranscriptDir(
+            dir,
+            windowStartMs,
+            transcriptsFromMemory || freshAt !== undefined,
+          );
+        }),
+>>>>>>> upstream-sync-244a0d6df1-upstream-renamed
         scans,
       ],
       { concurrency: "unbounded" },
@@ -2319,6 +2487,7 @@ export const make = Effect.gen(function* () {
         skipsPricing,
       };
     });
+<<<<<<< HEAD
     // Fork (#779): the swap timeline resolves beside the scan, for per-account spend.
     const [{ scannedDirs, effectiveScannedAtMs, fromMemory, skipsPricing }, , timeline] =
       yield* Effect.all(
@@ -2329,6 +2498,55 @@ export const make = Effect.gen(function* () {
         ],
         { concurrency: 3 },
       );
+=======
+    const [{ scannedDirs: collectedDirs, effectiveScannedAtMs, fromMemory, skipsPricing }] =
+      yield* Effect.all([collect, provisional ? Effect.void : ensureRates(false)], {
+        concurrency: 2,
+      });
+
+    const scannedDirs: ScannedDir[] = [];
+    for (const collected of collectedDirs) {
+      const { accountHistory, provider, dir } = collected;
+      const owner = scanReaders.find(({ reader }) => reader.provider === provider);
+      if (accountHistory === undefined || owner === undefined) {
+        scannedDirs.push(collected);
+        continue;
+      }
+      const { accountEvents, accountFill, distinctSessions, records } = yield* fillAccountGaps({
+        driver: owner.driver.driverKind,
+        provider,
+        rateModel: owner.reader.rateModel,
+        account: dir,
+        history: accountHistory,
+        events: collected.files?.flatMap((file) => file.records) ?? [],
+        otherEvents: collectedDirs.flatMap((other) =>
+          other !== collected && other.provider === provider && other.accountHistory !== undefined
+            ? (other.files?.flatMap((file) => file.records) ?? [])
+            : [],
+        ),
+        sinceMs: Math.max(windowStartMs, retentionCutoffMs),
+        window: { ...input, ...hourlyWindow },
+        modelFilter: input.modelFilter,
+      }).pipe(Effect.provideService(SqlClient.SqlClient, sql));
+      scannedDirs.push({ ...collected, accountEvents });
+      if (records?.length === 0) continue;
+      const fillDir = path.join(config.stateDir, "recorded-turns", collected.volumeId || dir);
+      scannedDirs.push({
+        provider,
+        dir: fillDir,
+        volumeId: yield* Effect.promise(() => readDirectoryVolumeId(config.stateDir)),
+        accountFill,
+        distinctSessions,
+        ...(records === null
+          ? {
+              files: [],
+              status: "failed",
+              message: "Turns recorded on this machine could not be read.",
+            }
+          : { files: [{ path: fillDir, records, malformedRecords: [] }] }),
+      });
+    }
+>>>>>>> upstream-sync-244a0d6df1-upstream-renamed
 
     const priceOverrides = createOverrideRateTable(settings.usagePriceOverrides);
     const modelAliases = resolveModelAliases(settings.usageModelAliases);
@@ -2509,7 +2727,7 @@ export const make = Effect.gen(function* () {
     const rateModelResolver = (provider: UsageProviderKind, model: string) =>
       providerRateModels.get(provider)?.(model);
 
-    const t3Sessions = yield* readT3Sessions;
+    const t3SessionOptions = yield* readT3Sessions;
     const aggregator = new UsageAggregator({
       timeZone: input.timeZone,
       sinceDay: input.sinceDay,
@@ -2522,7 +2740,7 @@ export const make = Effect.gen(function* () {
       ...(timeline === null ? {} : { attribute: timeline.accountAt }),
       rateModel: rateModelResolver,
       ...(input.modelFilter === undefined ? {} : { modelFilter: input.modelFilter }),
-      t3Sessions,
+      ...t3SessionOptions,
     });
 
     let resolvedAny = false;
@@ -2668,6 +2886,9 @@ export const make = Effect.gen(function* () {
         message,
         refreshing,
         hostId: sourceHostId,
+        accountEvents,
+        accountFill,
+        distinctSessions,
       },
     ] of scannedDirs.entries()) {
       let scannedFiles = 0;
@@ -2796,7 +3017,7 @@ export const make = Effect.gen(function* () {
         scannedFiles,
         skippedFiles,
         malformedRecords,
-        distinctSessions: sessionIds.size,
+        distinctSessions: distinctSessions ?? sessionIds.size,
         message:
           malformedRecords > 0
             ? [sourceMessage, formatMalformedUsageWarning(malformedRecords)]
@@ -2808,6 +3029,8 @@ export const make = Effect.gen(function* () {
         ...(refreshing || (fromMemory && counted && transcriptFormats.has(provider))
           ? { refreshing: true }
           : {}),
+        ...(accountEvents === undefined ? {} : { accountEvents }),
+        ...(accountFill === undefined ? {} : { accountFill }),
       });
     }
 

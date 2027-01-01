@@ -13,6 +13,7 @@ import {
   type WorktreeMcpSetupScriptStatus,
   type WorktreeMcpStatusResult,
 } from "@infinitus/contracts/worktreeMcp";
+import { isTemporaryWorktreeBranch } from "@infinitus/shared/git";
 import { resolveProjectSettings } from "@infinitus/shared/projectSettings";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
@@ -232,23 +233,41 @@ const make = Effect.gen(function* () {
           .listLocalBranchNames(projectCwd)
           .pipe(asOperationFailed("Unable to list branches"))
       : [];
-    if (localBranchNames.includes(input.branch)) {
+    const blocking = yield* gitWorkflow.findBlockingBranch({
+      cwd: projectCwd,
+      branch: input.branch,
+      localBranchNames,
+      // A task folder picks a free name when only the case differs.
+      exactCase: taskPlan !== null,
+    });
+    if (blocking?.relation === "same") {
       const existingRef = yield* gitWorkflow
-        .listRefs({ cwd: projectCwd, query: input.branch, refKind: "local" })
+        .listRefs({ cwd: projectCwd, query: blocking.name, refKind: "local" })
         .pipe(
           Effect.map((result) =>
-            result.refs.find((ref) => ref.name === input.branch && ref.isRemote !== true),
+            result.refs.find((ref) => ref.name === blocking.name && ref.isRemote !== true),
           ),
           Effect.orElseSucceed(() => undefined),
         );
       const checkoutPath = existingRef?.worktreePath ?? null;
       return yield* failure(
         "invalid_request",
-        `Branch '${input.branch}' already exists${
+        `Branch '${blocking.name}' already exists${
           checkoutPath === null ? "" : ` and is checked out at '${checkoutPath}'`
         }. Choose a different branch name, or delete the existing branch${
           checkoutPath === null ? "" : " and its worktree"
         } first.`,
+      );
+    }
+
+    // Task folders can flatten temporary names or let the project's layout choose the checkout.
+    if (
+      blocking !== undefined &&
+      (taskPlan === null || (!taskPlan.laysOutFolder && !isTemporaryWorktreeBranch(input.branch)))
+    ) {
+      return yield* failure(
+        "invalid_request",
+        `Branch '${input.branch}' conflicts with existing branch '${blocking.name}'. Choose a different branch name.`,
       );
     }
 

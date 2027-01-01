@@ -160,6 +160,7 @@ describe("DesktopAppIdentity", () => {
     ),
   );
 
+<<<<<<< HEAD
   it.effect("keeps a development run in its own userData directory", () =>
     withIdentity(
       Effect.gen(function* () {
@@ -198,12 +199,21 @@ describe("DesktopAppIdentity", () => {
         setDockIcon: [],
         setName: [],
       };
+=======
+  it.effect("uses the Beta runtime name and About panel title", () => {
+    const calls: ElectronAppCalls = {
+      setAboutPanelOptions: [],
+      setDockIcon: [],
+      setName: [],
+    };
+>>>>>>> upstream-sync-244a0d6df1-upstream-renamed
 
-      return withIdentity(
-        Effect.gen(function* () {
-          const identity = yield* DesktopAppIdentity.DesktopAppIdentity;
-          yield* identity.configure;
+    return withIdentity(
+      Effect.gen(function* () {
+        const identity = yield* DesktopAppIdentity.DesktopAppIdentity;
+        yield* identity.configure;
 
+<<<<<<< HEAD
           const runtimeName = calls.setName[0];
           assert.isDefined(runtimeName);
           assert.equal(runtimeName, `${PRODUCT_NAME} ${stage}`);
@@ -214,4 +224,12 @@ describe("DesktopAppIdentity", () => {
       );
     },
   );
+=======
+        assert.strictEqual(calls.setName[0], "T3 Code Beta");
+        assert.strictEqual(calls.setAboutPanelOptions[0]?.applicationName, "T3 Code (Beta)");
+      }),
+      { calls },
+    );
+  });
+>>>>>>> upstream-sync-244a0d6df1-upstream-renamed
 });

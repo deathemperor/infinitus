@@ -1,3 +1,5 @@
+import { parseActiveThreadPath } from "../keyboard/hardwareKeyboardCommands";
+
 function dataFromNotificationResponse(response: unknown): Record<string, unknown> | null {
   if (typeof response !== "object" || response === null) {
     return null;
@@ -100,6 +102,7 @@ function normalizeThreadDeepLink(value: string): string | null {
   }
 }
 
+<<<<<<< HEAD
 /** Infinitus (fork, #1375): where an environment's account alert (a limit,
     a switch, a lapsed sign-in) lands — Settings › Accounts. The relay sends
     it as an ordinary push with this deep link and no thread. */
@@ -107,12 +110,12 @@ export const INFINITUS_ACCOUNTS_DEEP_LINK = "/settings/accounts";
 /** Infinitus (fork, #1076): a lapsed sign-in's alert lands on the home
     screen, where the sign-in cards are. */
 export const INFINITUS_HOME_DEEP_LINK = "/";
+=======
+/** Encoded like the links in alerts; navigation paths leave characters such as `:` plain. */
+>>>>>>> upstream-sync-244a0d6df1-upstream-renamed
 export function threadDeepLinkOnScreen(pathname: string): string | null {
-  const match = /^\/threads\/([^/]+)\/([^/]+)(?:\/|$)/.exec(pathname);
-  if (!match?.[1] || !match[2]) {
-    return null;
-  }
-  return `/threads/${match[1]}/${match[2]}`;
+  const thread = parseActiveThreadPath(pathname);
+  return thread && encodeThreadDeepLink(thread);
 }
 
 export function extractAgentNotificationDeepLink(response: unknown): string | null {
