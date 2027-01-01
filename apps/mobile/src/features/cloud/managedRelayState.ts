@@ -10,7 +10,6 @@ import {
   createRuntimeCommand,
   runAtomCommand,
 } from "@infinitus/client-runtime/state/runtime";
-import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import type { RelayClientEnvironmentRecord, RelayHostRequest } from "@infinitus/contracts/relay";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
@@ -35,8 +34,7 @@ export const deregisterManagedRelayEnvironmentCommand = createRuntimeCommand(
     scheduler: managedRelayMutationScheduler,
     concurrency: {
       mode: "serial",
-      key: (input: { readonly accountId: string; readonly environmentId: EnvironmentId }) =>
-        input.accountId,
+      key: (input: Parameters<typeof deregisterManagedRelayEnvironment>[1]) => input.accountId,
     },
     execute: (input, registry) => deregisterManagedRelayEnvironment(registry, input),
   },

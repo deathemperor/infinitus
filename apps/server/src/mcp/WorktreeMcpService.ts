@@ -13,6 +13,7 @@ import {
   type WorktreeMcpSetupScriptStatus,
   type WorktreeMcpStatusResult,
 } from "@infinitus/contracts/worktreeMcp";
+import { isTemporaryWorktreeBranch } from "@infinitus/shared/git";
 import { resolveProjectSettings } from "@infinitus/shared/projectSettings";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
@@ -249,6 +250,22 @@ const make = Effect.gen(function* () {
           checkoutPath === null ? "" : " and its worktree"
         } first.`,
       );
+    }
+
+    // Task folders can flatten temporary names or let the project's layout choose the checkout.
+    if (
+      taskPlan === null ||
+      (!taskPlan.laysOutFolder && !isTemporaryWorktreeBranch(input.branch))
+    ) {
+      const conflict = localBranchNames.find(
+        (name) => name.startsWith(`${input.branch}/`) || input.branch.startsWith(`${name}/`),
+      );
+      if (conflict !== undefined) {
+        return yield* failure(
+          "invalid_request",
+          `Branch '${input.branch}' conflicts with existing branch '${conflict}'. Choose a different branch name.`,
+        );
+      }
     }
 
     let baseRef = input.baseRef;
