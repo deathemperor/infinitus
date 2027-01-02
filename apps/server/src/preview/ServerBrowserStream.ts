@@ -118,6 +118,7 @@ const makeHandler = Effect.fnUntraced(function* (browser: ServerBrowser.ServerBr
           threadId,
           tabId,
           canOperate,
+          sessionId: session.sessionId,
           maxWidth: intParam(params, "maxWidth", 1280, MAX_FRAME_WIDTH),
           maxHeight: intParam(params, "maxHeight", 800, MAX_FRAME_HEIGHT),
           quality: intParam(params, "quality", DEFAULT_QUALITY, 100),
@@ -318,7 +319,7 @@ const makeHandler = Effect.fnUntraced(function* (browser: ServerBrowser.ServerBr
 });
 
 const hostSetup = (cause: unknown): PreviewStreamHostSetup | undefined =>
-  isSandboxError(cause)
+  isSandboxError(cause) && cause.setupCommand !== undefined
     ? { need: "sandbox", command: cause.setupCommand }
     : isLibrariesError(cause)
       ? { need: "libraries", command: cause.setupCommand }
@@ -327,6 +328,8 @@ const isSandboxError = Schema.is(PreviewBrowserHost.PreviewBrowserSandboxError);
 const isLibrariesError = Schema.is(PreviewBrowserHost.PreviewBrowserLibrariesError);
 const isBrowserUnavailable = Schema.is(
   Schema.Union([
+    PreviewBrowserHost.PreviewBrowserSandboxError,
+    PreviewBrowserHost.PreviewBrowserRootError,
     PreviewBrowser.PreviewBrowserInstallError,
     PreviewBrowser.PreviewBrowserInstallingError,
     PreviewBrowser.PreviewBrowserUnsupportedError,

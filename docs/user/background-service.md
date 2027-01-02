@@ -1,5 +1,6 @@
 # Running the server in the background
 
+<<<<<<< HEAD
 A Linux machine can run the Infinitus server as a service for your user, so it
 stays available to your phone, a browser or the desktop app without a terminal
 kept open.
@@ -28,6 +29,8 @@ inside is the server, run as `./infinitus` below.
 If the machine is an SSH remote of your desktop app, skip all of this: the
 desktop puts the matching server on it by itself.
 
+=======
+>>>>>>> upstream-sync-d623a105fe-upstream-renamed
 ## Manage the service
 
 Run these on the machine that will host the server:
@@ -73,9 +76,13 @@ If your projects don't appear, sign in to Infinitus Connect, or run `t3 pair` an
 
 ## Local network access
 
+<<<<<<< HEAD
 With Infinitus Connect on, your signed-in desktop and mobile apps connect directly over your LAN or Tailscale when they can reach the host there, and through Infinitus Connect otherwise. There is nothing to turn on. A Linux virtual machine opens only Tailscale by itself, because its other network can belong to a hosting provider. If it is on your own LAN, run `infinitus up --lan`. Direct connections use plain HTTP, so on a network you don't trust, add `T3CODE_HOST=127.0.0.1` to `service.env` to keep every connection inside Infinitus Connect. Hosted `app.t3.codes` always uses Infinitus Connect.
 
 To pair devices over your LAN or tailnet without Infinitus Connect, run `infinitus up --lan` (sets `T3CODE_LAN=true` in `service.env`), or `infinitus up --no-lan` to stop. `T3CODE_HOST` overrides `T3CODE_LAN`.
+=======
+See [remote pairing](./remote-access.md#pair-over-a-lan-or-private-network). Linux VMs automatically expose only Tailscale for direct access. Use `t3 up --lan` to enable LAN or `t3 up --no-lan` to stop. On untrusted networks set `T3CODE_HOST=127.0.0.1` in `service.env` to keep traffic inside Connect. It overrides `T3CODE_LAN`.
+>>>>>>> upstream-sync-d623a105fe-upstream-renamed
 
 ## Configure the service environment
 
@@ -101,8 +108,9 @@ A missing file is ignored; other read failures stop service startup.
 If the file contains credentials, restrict access to that file with `chmod 600`
 (for the default Infinitus home, `chmod 600 ~/.infinitus/service.env`).
 
-## Platform support
+If an agent is missing, set **Settings → Providers → Command** to its absolute path on the host. After restarting, check `t3 service status` and refresh the provider.
 
+<<<<<<< HEAD
 Linux needs systemd user services. Setup enables lingering so the server starts
 at boot and keeps running after logout. If this needs administrator permission,
 setup prints a recovery command before changing the service.
@@ -158,6 +166,12 @@ no device was connected to that machine for a while. The thread warning icons
 stay. A machine running an older Infinitus
 can't tell when a problem clears, so there only the timed choices are
 offered and a swipe hides the pill for an hour.
+=======
+## Keep running after logout
+
+- Linux needs systemd user services and lingering. For memory pressure run `t3 service protect` as your user, review the changes before granting sudo, then restart the service. Reverse with `t3 service protect --undo`.
+- On macOS and Windows stay logged in and lock the screen. On macOS, if protected folders fail, grant Full Disk Access to the `t3` path in `~/Library/LaunchAgents/com.t3tools.t3code.service.plist`.
+>>>>>>> upstream-sync-d623a105fe-upstream-renamed
 
 ## Troubleshooting
 
@@ -172,17 +186,9 @@ administrator can enable lingering with:
 sudo loginctl enable-linger "$(id -un)"
 ```
 
-Infinitus automatically prunes old internal history while keeping conversations. To keep large databases small, turn on **Settings → Labs → Delete old tool calls** on each machine. Once its database passes 1 GiB, Infinitus then permanently deletes tool calls, their output and reasoning that nobody has needed for a while:
+**Settings → Labs → Delete old tool calls** permanently removes older tool details and reasoning above 1 GiB, including inactive subagent output after two days and ordinary thread output after 30. Compaction can shorten older calls after two days. Messages remain. Turn this off on each host to stop deletion. Lost details stay lost and long outputs can still be truncated.
 
-- **Subagents:** after 2 days without activity. The parent thread keeps the prompt and the answer.
-- **Other threads:** after 30 days without activity.
-- **Compacted threads:** 2 days after a compaction, long tool input and output from before it goes. The calls stay with the start and end of a long input, and commands keep the last 2,000 characters of their output.
-
-Messages, answers, plans, failed steps, checkpoints, rendered pages, side chats and anything a live fork still shows stay. Turning it off stops the deletion but does not bring anything back. The provider's own session files are separate and are not changed.
-
-With or without it, very long tool input and output is shortened when it is saved.
-
-Infinitus returns freed space to the disk in the background while you keep working. With 1 GiB or more to return, that takes minutes to a few hours. To get it back at once, use **Reclaim** in **Settings → Maintenance** on any client. Infinitus on that machine goes offline for a few minutes, and running agents stop. Databases from older versions never shrink on their own until you do this once.
+Space returns gradually. **Settings → Maintenance → Reclaim** forces compaction and **stops running agents**. Older databases need this once before they shrink automatically.
 
 Over SSH, allow sudo to prompt:
 

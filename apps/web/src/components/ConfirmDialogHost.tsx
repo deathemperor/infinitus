@@ -65,12 +65,22 @@ export function ConfirmDialogHost() {
   const copy = resolveConfirmDialogCopy(state.status === "idle" ? "" : state.message, m);
   const confirmVariant = state.status === "idle" ? "default" : state.variant;
   const details = state.status === "idle" ? null : state.details;
+  const confirmLabel = (state.status === "idle" ? undefined : state.confirmLabel) ?? <T>Confirm</T>;
+  const alternative = state.status === "idle" ? undefined : state.alternative;
   const onCancel = () => queue.respond(state, false);
   const onConfirm = () => queue.respond(state, true);
+<<<<<<< HEAD
   // Fork (#826): Enter confirms, so initial focus lands on Confirm, except for a
   // destructive confirmation, which keeps upstream's Cancel. Escape still cancels.
   const confirmRef = useRef<HTMLButtonElement>(null);
   const focusConfirm = confirmVariant !== "destructive";
+=======
+  const onAlternative = () => {
+    if (state !== queue.read() || state.status !== "confirming") return;
+    alternative?.onSelect();
+    queue.respond(state, false);
+  };
+>>>>>>> upstream-sync-d623a105fe-upstream-renamed
 
   return (
     <AlertDialog
@@ -100,9 +110,24 @@ export function ConfirmDialogHost() {
           <AlertDialogClose render={<Button variant="outline" />}>
             <T>Cancel</T>
           </AlertDialogClose>
+<<<<<<< HEAD
           <Button ref={confirmRef} variant={confirmVariant} onClick={onConfirm}>
             <T>Confirm</T>
           </Button>
+=======
+          {alternative ? (
+            <Button variant="outline" onClick={onAlternative}>
+              {alternative.label}
+            </Button>
+          ) : null}
+          {focusConfirm && confirmVariant === "default" ? (
+            <AlertDialogAction onClick={onConfirm}>{confirmLabel}</AlertDialogAction>
+          ) : (
+            <Button variant={confirmVariant} onClick={onConfirm}>
+              {confirmLabel}
+            </Button>
+          )}
+>>>>>>> upstream-sync-d623a105fe-upstream-renamed
         </AlertDialogFooter>
       </AlertDialogPopup>
     </AlertDialog>

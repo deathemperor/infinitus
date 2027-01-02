@@ -1,6 +1,6 @@
 import { withHttpsScheme } from "@infinitus/client-runtime/pull-request-references";
-import { sourceControlClients } from "@infinitus/client-runtime/source-control-clients";
-import { SOURCE_CONTROL_MEDIA_ASSET, type AssetResource } from "@infinitus/contracts/assets";
+import { pullRequestMediaResource } from "@infinitus/client-runtime/pull-request-markdown";
+import type { AssetResource } from "@infinitus/contracts/assets";
 import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 
 import type { AssetUrlState } from "../../state/assets.ts";
@@ -9,6 +9,7 @@ export interface ForgeMediaLocation {
   readonly environmentId: EnvironmentId;
   readonly cwd: string;
   readonly repository?: string;
+  readonly host?: string | undefined;
 }
 
 export type ForgeMediaSource =
@@ -21,17 +22,11 @@ export function forgeMediaSource(
   location: ForgeMediaLocation | null,
 ): ForgeMediaSource {
   const direct = withHttpsScheme(url);
-  const fetchUrl = sourceControlClients.mediaUrl(direct)?.fetchUrl;
-  return location && fetchUrl
-    ? {
-        environmentId: location.environmentId,
-        resource: {
-          _tag: SOURCE_CONTROL_MEDIA_ASSET,
-          cwd: location.cwd,
-          url: fetchUrl,
-          ...(location.repository ? { repository: location.repository } : {}),
-        },
-      }
+  const resource = location
+    ? pullRequestMediaResource(direct, location.cwd, location.repository, location.host)
+    : null;
+  return location && resource
+    ? { environmentId: location.environmentId, resource }
     : { url: direct };
 }
 

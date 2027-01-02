@@ -3,11 +3,13 @@ import type { ChatAttachment } from "@infinitus/contracts/chatAttachment";
 import type { ModelSelection } from "@infinitus/contracts/modelSelection";
 import {
   type OrchestrationV2Command,
+  type OrchestrationV2ConversationMessage,
   type OrchestrationV2GoalCommand,
   type OrchestrationV2ProviderGoalStatus,
   type OrchestrationV2Run,
   OrchestrationV2ProviderCapabilities,
   OrchestrationV2ThreadProjection,
+  isNativeMaintenanceCommand,
 } from "@infinitus/contracts/orchestrationV2";
 import { ProviderInstanceId } from "@infinitus/contracts/providerInstance";
 import { isSlashCommand } from "@infinitus/shared/composerTrigger";
@@ -77,19 +79,6 @@ export function isProviderSignOutPrompt(message: {
   return message.attachments.length === 0 && message.text.trim().toLowerCase() === "/logout";
 }
 
-export function isNativeMaintenanceCommand(message: {
-  readonly text: string;
-  readonly attachments: ReadonlyArray<ChatAttachment>;
-  readonly context?:
-    | import("@infinitus/contracts/composerContext").OrchestrationMessageContext
-    | undefined;
-}): boolean {
-  return (
-    message.attachments.length === 0 &&
-    ["/compact", "/logout"].includes(message.text.trim().toLowerCase())
-  );
-}
-
 /**
  * A goal command sent into active work stops that work when it starts or
  * replaces goal work, or ends a goal that is driving the run.
@@ -150,6 +139,19 @@ export function resolveMessageDispatchIntent(
   return turns !== undefined && !turns.supportsActiveSteering && providerSwitchWaitsForTurn(turns)
     ? { type: "queue_after_active" }
     : mode;
+}
+
+/** A person typed it into a client; agents, schedules and the server send the rest. */
+export function isDirectUserMessage(
+  message: Pick<OrchestrationV2ConversationMessage, "createdBy" | "creationSource"> & {
+    readonly scheduledTaskId?: OrchestrationV2ConversationMessage["scheduledTaskId"];
+  },
+): boolean {
+  return (
+    message.scheduledTaskId === undefined &&
+    message.createdBy === "user" &&
+    (message.creationSource === "web" || message.creationSource === "mobile")
+  );
 }
 
 /** A run that still owns the thread's provider turn. */

@@ -1,3 +1,4 @@
+import { toServerClock } from "@infinitus/client-runtime/clock";
 import type { ThreadStructure } from "@infinitus/client-runtime/state/shell";
 import type { EnvironmentId, RunId, ThreadId } from "@infinitus/contracts/baseSchemas";
 import type { ScopedThreadRef } from "@infinitus/contracts/environment";
@@ -145,7 +146,11 @@ export function useWorktreeSetup(input: {
       thread: { readonly environmentId: EnvironmentId; readonly threadId: ThreadId } | null,
       checkingProject = false,
     ) => {
-      const startedAt = checkingProject ? new Date().toISOString() : null;
+      // The card times every snapshot on the host's clock, this local one included.
+      const startedAt =
+        thread && checkingProject
+          ? new Date(toServerClock(thread.environmentId, Date.now())).toISOString()
+          : null;
       const projectCheck: WorktreeSetupSnapshot | null =
         thread && startedAt
           ? {
