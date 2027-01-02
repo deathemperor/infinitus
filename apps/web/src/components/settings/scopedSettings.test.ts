@@ -1,3 +1,4 @@
+import { scopedSettingsAreMixed } from "@infinitus/client-runtime/scoped-settings";
 import { EnvironmentAuthorizationError } from "@infinitus/contracts/auth";
 import { EnvironmentId, ProjectId } from "@infinitus/contracts/baseSchemas";
 import { ProviderInstanceId } from "@infinitus/contracts/providerInstance";
@@ -24,7 +25,6 @@ import {
   planScopedSettingsClear,
   planScopedSettingsPatch,
   resolveScopedSettingsTargets,
-  scopedSettingsAreMixed,
   scopedSettingsSource,
   selectScopedSettingsEnvironments,
 } from "./scopedSettings";

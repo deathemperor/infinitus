@@ -1,10 +1,18 @@
 import type { EnvironmentId } from "@infinitus/contracts/baseSchemas";
 import type { EnvironmentMachineKind } from "@infinitus/contracts/environment";
-import { useGT } from "gt-react";
+import { T, useGT } from "gt-react";
 
 import type { SidebarProjectSnapshot } from "~/sidebarProjectGrouping";
 import { EnvironmentMachineIcon } from "./EnvironmentMachineIcon";
 import { SharedTooltipTrigger } from "./ui/shared-tooltip";
+
+export function ProjectOfflineLabel() {
+  return (
+    <span className="shrink-0 text-xs text-muted-foreground">
+      <T>Offline</T>
+    </span>
+  );
+}
 
 export function ProjectEnvironmentBadge(props: {
   readonly group: Pick<SidebarProjectSnapshot, "memberProjects">;
@@ -37,6 +45,7 @@ export function ProjectEnvironmentBadge(props: {
         />
       }
       label={description}
+      clickThrough
     >
       <EnvironmentMachineIcon
         aria-hidden
