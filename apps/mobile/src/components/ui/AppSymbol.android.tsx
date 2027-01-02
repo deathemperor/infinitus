@@ -116,6 +116,7 @@ import IconPencil from "@tabler/icons-react-native/IconPencil";
 import IconPlug from "@tabler/icons-react-native/IconPlug";
 import IconPhoto from "@tabler/icons-react-native/IconPhoto";
 import IconPin from "@tabler/icons-react-native/IconPin";
+import IconPower from "@tabler/icons-react-native/IconPower";
 import IconPinnedOff from "@tabler/icons-react-native/IconPinnedOff";
 import IconPlayerPause from "@tabler/icons-react-native/IconPlayerPause";
 import IconPlayerPauseFilled from "@tabler/icons-react-native/IconPlayerPauseFilled";
@@ -214,6 +215,7 @@ const ANDROID_ICON_BY_SF_SYMBOL = {
   circle: IconCircle,
   "circle.fill": IconCircleFilled,
   "circle.dashed": IconCircleDashed,
+  "square.stack.3d.up": IconStack2,
   "circle.inset.filled": IconCircleDot,
   "circle.dashed.inset.filled": IconCircleDot,
   "calendar.badge.clock": IconCalendarClock,
@@ -287,6 +289,7 @@ const ANDROID_ICON_BY_SF_SYMBOL = {
   photo: IconPhoto,
   pin: IconPin,
   "pin.slash": IconPinnedOff,
+  power: IconPower,
   play: IconPlayerPlay,
   "play.fill": IconPlayerPlayFilled,
   pause: IconPlayerPause,

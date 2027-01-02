@@ -1,5 +1,9 @@
 import { resolveModelShortName } from "@infinitus/client-runtime/provider-clients";
-import { resolveProviderInstanceDisplayName } from "@infinitus/client-runtime/state/provider-instance-display";
+import {
+  createProviderInstanceBadgeResolver,
+  type ProviderInstanceBadge,
+  resolveProviderInstanceDisplayName,
+} from "@infinitus/client-runtime/state/provider-instance-display";
 import type { ProjectId } from "@infinitus/contracts/baseSchemas";
 import { isManagedDriverAllowed } from "@infinitus/contracts/managedPolicy";
 import type { ModelCapabilities, ProviderOptionSelection } from "@infinitus/contracts/model";
@@ -8,7 +12,10 @@ import { isProviderDriverKind } from "@infinitus/contracts/providerInstance";
 import type { RuntimeMode } from "@infinitus/contracts/providerPolicy";
 import type { ServerConfig } from "@infinitus/contracts/server";
 import { resolveReportedProviderEnabled } from "@infinitus/contracts/settings";
-import { getProviderOptionDescriptors } from "@infinitus/shared/model";
+import {
+  compatibleProviderOptionSelections,
+  getProviderOptionDescriptors,
+} from "@infinitus/shared/model";
 
 export type ModelOption = {
   readonly key: string;
@@ -17,9 +24,11 @@ export type ModelOption = {
   readonly providerKey: string;
   readonly providerLabel: string;
   readonly providerIconUrl: string | null;
+  readonly providerBadge: ProviderInstanceBadge | undefined;
   readonly driver: string;
   readonly isDefault: boolean;
   readonly isLegacy: boolean;
+  readonly isHidden: boolean;
   readonly notice?: string;
   readonly supportsAudioInput?: boolean;
   readonly capabilities: ModelCapabilities | null;
@@ -31,6 +40,7 @@ export type ProviderGroup = {
   readonly providerKey: string;
   readonly providerLabel: string;
   readonly providerIconUrl: string | null;
+  readonly providerBadge: ProviderInstanceBadge | undefined;
   readonly driver: string;
   readonly models: ReadonlyArray<ModelOption>;
 };
@@ -128,6 +138,7 @@ function computeModelOptions(
     provider.auth.status !== "unauthenticated" &&
     !(provider.driver === "antigravity" && provider.availability === "unavailable");
 
+  const providerBadgeFor = createProviderInstanceBadgeResolver(config);
   for (const provider of config?.providers ?? []) {
     if (!usable(provider)) continue;
     const providerLabel = resolveProviderInstanceDisplayName({
@@ -135,6 +146,7 @@ function computeModelOptions(
       driver: provider.driver,
       displayName: provider.displayName,
     });
+    const providerBadge = providerBadgeFor(provider.instanceId);
     const preferences = config?.settings?.providerModelPreferences?.[provider.instanceId];
     const hidden = new Set(preferences?.hiddenModels ?? []);
     const order = new Map((preferences?.modelOrder ?? []).map((slug, index) => [slug, index]));
@@ -161,9 +173,11 @@ function computeModelOptions(
         providerKey: provider.instanceId,
         providerLabel,
         providerIconUrl: provider.iconUrl ?? null,
+        providerBadge,
         driver: provider.driver,
         isDefault: model.isDefault === true,
         isLegacy: model.isLegacy === true,
+        isHidden: !model.isCustom && hidden.has(model.slug),
         ...(model.notice ? { notice: model.notice } : {}),
         supportsAudioInput: model.supportsAudioInput === true,
         capabilities: model.capabilities,
@@ -185,6 +199,7 @@ export function groupByProvider(options: ReadonlyArray<ModelOption>): ReadonlyAr
         providerKey: option.providerKey,
         providerLabel: option.providerLabel,
         providerIconUrl: option.providerIconUrl,
+        providerBadge: option.providerBadge,
         driver: option.driver,
         models: [option],
       });
@@ -199,15 +214,21 @@ export function optionDescriptors(option: ModelOption | null, selection: ModelSe
     : [];
 }
 
-/** `selection` with option `id` set to `value`, replacing any earlier value. */
+/** `selection` with option `id` set to `value`. Other options the model cannot run with it move. */
 export function withOption(
+  option: ModelOption | null,
   selection: ModelSelection,
   id: string,
   value: ProviderOptionSelection["value"],
 ): ModelSelection {
+  const picked = { id, value };
   return {
     ...selection,
-    options: [...(selection.options ?? []).filter((option) => option.id !== id), { id, value }],
+    options: compatibleProviderOptionSelections(
+      option?.capabilities?.optionDescriptors ?? [],
+      [...(selection.options ?? []).filter((other) => other.id !== id), picked],
+      [picked],
+    ),
   };
 }
 

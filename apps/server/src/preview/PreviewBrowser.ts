@@ -78,7 +78,7 @@ export interface PreviewBrowserRelease {
   readonly sha256: string;
 }
 
-const previewBrowserRelease = (
+export const previewBrowserRelease = (
   platform: NodeJS.Platform,
   arch: NodeJS.Architecture,
 ): PreviewBrowserRelease | null => {
