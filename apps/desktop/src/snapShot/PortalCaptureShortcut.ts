@@ -94,7 +94,8 @@ export class PortalCaptureShortcut {
     managedByHyprland = false,
   ) {
     this.appId = appId;
-    this.trigger = portalShortcutTrigger(shortcut);
+    // Hyprland owns the keys, so a saved chord the portal can't express must not block the action.
+    this.trigger = managedByHyprland ? "" : portalShortcutTrigger(shortcut);
     this.onCapture = onCapture;
     this.onStateChanged = onStateChanged;
     this.bus = bus;
@@ -102,6 +103,7 @@ export class PortalCaptureShortcut {
     if (managedByHyprland)
       this.state = {
         shortcutRegistered: false,
+        shortcutActionRegistered: false,
         shortcutPending: true,
         shortcutMessage: "Connecting to Hyprland shortcuts…",
       };
@@ -180,6 +182,7 @@ export class PortalCaptureShortcut {
     if (this.closed) return;
     this.state = {
       shortcutCanRetry: !this.managedByHyprland && (!this.hasSession || this.version >= 2),
+      ...(this.managedByHyprland ? { shortcutActionRegistered: false } : {}),
       ...state,
     };
     this.onStateChanged();
